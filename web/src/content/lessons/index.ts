@@ -1,0 +1,61 @@
+import type { LessonManifest } from "../types";
+import w01d01 from "./w01-d01";
+import w01d02 from "./w01-d02";
+import w01d03 from "./w01-d03";
+import w01d04 from "./w01-d04";
+import w01d05 from "./w01-d05";
+import w02d01 from "./w02-d01";
+import w02d02 from "./w02-d02";
+import w02d03 from "./w02-d03";
+import w02d04 from "./w02-d04";
+import w02d05 from "./w02-d05";
+import w03d01 from "./w03-d01";
+import w03d02 from "./w03-d02";
+import w03d03 from "./w03-d03";
+import w03d04 from "./w03-d04";
+import w03d05 from "./w03-d05";
+import w04d01 from "./w04-d01";
+import w04d02 from "./w04-d02";
+import w04d03 from "./w04-d03";
+import w04d04 from "./w04-d04";
+import w04d05 from "./w04-d05";
+
+export const lessons: LessonManifest[] = [
+  w01d01,
+  w01d02,
+  w01d03,
+  w01d04,
+  w01d05,
+  w02d01,
+  w02d02,
+  w02d03,
+  w02d04,
+  w02d05,
+  w03d01,
+  w03d02,
+  w03d03,
+  w03d04,
+  w03d05,
+  w04d01,
+  w04d02,
+  w04d03,
+  w04d04,
+  w04d05,
+];
+
+export function findLesson(id: string): LessonManifest | undefined {
+  return lessons.find((lesson) => lesson.id === id);
+}
+
+export function isUnlocked(id: string, passed: Set<string>): boolean {
+  const index = lessons.findIndex((lesson) => lesson.id === id);
+  if (index < 0) return false;
+  if (index === 0) return true;
+  return passed.has(lessons[index - 1].id);
+}
+
+export function nextLessonId(id: string): string | null {
+  const index = lessons.findIndex((lesson) => lesson.id === id);
+  if (index < 0) return null;
+  return lessons[index + 1]?.id ?? null;
+}

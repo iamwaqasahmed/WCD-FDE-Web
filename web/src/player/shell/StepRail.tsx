@@ -1,0 +1,88 @@
+import type { Step } from "@/content/types";
+import { CheckMark, LockMark } from "@/components/ui/marks";
+import { kindLabel } from "./step-meta";
+
+export function StepRail({
+  steps,
+  activeId,
+  done,
+  canOpen,
+  onChoose,
+}: {
+  steps: Step[];
+  activeId: string | null;
+  done: string[];
+  canOpen: (step: Step, index: number) => boolean;
+  onChoose: (step: Step) => void;
+}) {
+  return (
+    <nav aria-label="Day steps">
+      <p className="mb-3 px-2 text-[0.68rem] font-bold tracking-[0.16em] text-pine uppercase">Today&apos;s flow</p>
+      <ol className="space-y-0.5">
+        {steps.map((step, index) => {
+          const open = canOpen(step, index);
+          const active = step.id === activeId;
+          const finished = done.includes(step.id);
+          return (
+            <li key={step.id}>
+              <button
+                type="button"
+                disabled={!open}
+                aria-current={active ? "step" : undefined}
+                onClick={() => onChoose(step)}
+                className={`${active ? "focus-ring-light" : "focus-ring"} flex w-full items-center gap-2 rounded-lg px-2 py-1 text-left transition-colors duration-200 ease-out disabled:cursor-not-allowed ${itemFace(active, open)}`}
+              >
+                <StepIndex index={index} active={active} finished={finished} open={open} />
+                <span className="min-w-0 flex-1 truncate text-sm leading-5 font-semibold">{step.title}</span>
+                <span className={`shrink-0 text-[0.65rem] ${active ? "text-paper/75" : open ? "text-ink-soft" : "text-lock"}`}>
+                  {kindLabel(step.kind)}
+                </span>
+                <StepMark active={active} finished={finished} open={open} />
+                {finished ? <span className="sr-only">Completed</span> : null}
+                {!open ? <span className="sr-only">Locked</span> : null}
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
+  );
+}
+
+function itemFace(active: boolean, open: boolean): string {
+  if (active) return "bg-pine text-paper shadow-sm";
+  if (open) return "text-ink hover:bg-white/80";
+  return "text-lock";
+}
+
+function StepIndex({
+  index,
+  active,
+  finished,
+  open,
+}: {
+  index: number;
+  active: boolean;
+  finished: boolean;
+  open: boolean;
+}) {
+  const number = String(index + 1).padStart(2, "0");
+  const face = active
+    ? "bg-gold-bright text-pine-deep"
+    : finished
+      ? "bg-pine text-paper"
+      : open
+        ? "bg-white text-pine ring-1 ring-pine/20"
+        : "bg-lock-wash text-lock";
+  return (
+    <span className={`flex size-6 shrink-0 items-center justify-center rounded-md text-[0.65rem] font-bold tabular-nums ${face}`}>
+      {number}
+    </span>
+  );
+}
+
+function StepMark({ active, finished, open }: { active: boolean; finished: boolean; open: boolean }) {
+  if (finished) return <CheckMark className={`size-3.5 shrink-0 ${active ? "text-gold-bright" : "text-pine"}`} />;
+  if (!open) return <LockMark className="size-3.5 shrink-0 text-lock" />;
+  return null;
+}
