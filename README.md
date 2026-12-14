@@ -41,3 +41,5 @@ npm run dev
 Open the address the dev server prints, usually http://localhost:3000. Python 3.12 or newer has to be on the path. Day 1's setup chapter builds the practice world. Until that build has been run, a check says to build `rel-w1d1` first.
 
 Details of the site are in [web/README.md](web/README.md).
+
+# WCD-FDE-Web
