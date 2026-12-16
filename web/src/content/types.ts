@@ -165,4 +165,5 @@ export type CourseModule = {
   number: number;
   title: string;
   outcome: string;
+  arc: string;
 };

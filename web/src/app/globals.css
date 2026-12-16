@@ -104,19 +104,6 @@
   background: var(--color-paper);
 }
 
-@media (min-width: 768px) {
-  .how-it-works-steps::before {
-    content: "";
-    position: absolute;
-    top: 2rem;
-    right: 16%;
-    left: 16%;
-    height: 1px;
-    background: var(--color-line);
-    pointer-events: none;
-  }
-}
-
 html {
   background: var(--color-paper);
   color: var(--color-ink);

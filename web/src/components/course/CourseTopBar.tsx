@@ -1,36 +1,56 @@
 import Link from "next/link";
-import { ProgressBar } from "@/components/ui/ProgressBar";
+import { ButtonLink } from "@/components/ui/Button";
+import { overviewPath, simulationPath } from "@/content/routes";
+import type { CatalogLesson, CourseModule } from "@/content/types";
+import { CourseWeekMenu } from "./CourseWeekMenu";
+import { currentWeek, placeWeeks } from "./course-place";
 
-const links = [
-  { href: "#curriculum", label: "Curriculum" },
-  { href: "#how", label: "How it works" },
-  { href: "#outcomes", label: "Outcomes" },
-];
+export function CourseTopBar({
+  modules,
+  lessons,
+  continueId,
+  continueLesson,
+  resume,
+  passed,
+  total,
+}: {
+  modules: CourseModule[];
+  lessons: CatalogLesson[];
+  continueId: string | null;
+  continueLesson: CatalogLesson | null;
+  resume: string | null;
+  passed: number;
+  total: number;
+}) {
+  const weeks = placeWeeks(modules, lessons, continueId);
+  const current = currentWeek(weeks);
+  const day = continueLesson?.lesson ?? 1;
+  const action = resume ? `Continue Day ${day}` : "Begin Day 1";
 
-export function CourseTopBar({ passed, total }: { passed: number; total: number }) {
-  const label = `${passed} of ${total} passed`;
   return (
     <header className="course-nav sticky top-0 z-20 text-ink">
-      <div className="mx-auto flex h-[var(--course-bar)] max-w-7xl items-center gap-4 px-6 lg:px-8">
-        <Link href="/" className="focus-ring serif shrink-0 rounded-lg text-lg leading-none text-pine">
+      <div className="mx-auto flex h-[var(--course-bar)] max-w-7xl items-center gap-3 px-6 lg:px-8">
+        <Link href={overviewPath} className="focus-ring serif shrink-0 rounded-lg text-lg leading-none text-pine">
           Al-Waha
         </Link>
-        <nav className="flex min-w-0 items-center gap-0.5 text-sm font-medium" aria-label="Course">
-          {links.map((link, index) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`focus-ring rounded-full px-2.5 py-1 text-ink-soft transition-colors hover:bg-pine-mist hover:text-pine ${
-                index === 0 ? "" : index === 1 ? "hidden sm:inline-flex" : "hidden md:inline-flex"
-              }`}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-        <div className="ml-auto flex min-w-0 items-center gap-3 sm:w-56">
-          <p className="hidden shrink-0 text-sm font-semibold text-pine sm:block">{label}</p>
-          <ProgressBar className="min-w-0 flex-1" value={passed} max={total} label={label} />
+        <Link
+          href={overviewPath}
+          className="focus-ring hidden rounded-full px-2.5 py-1 text-sm font-medium text-ink-soft hover:bg-pine-mist hover:text-pine lg:inline-flex"
+        >
+          Overview
+        </Link>
+        <Link
+          href={simulationPath}
+          className="focus-ring hidden rounded-full px-2.5 py-1 text-sm font-medium text-ink-soft hover:bg-pine-mist hover:text-pine sm:inline-flex"
+        >
+          Simulation
+        </Link>
+        {current ? <CourseWeekMenu weeks={weeks} current={current} /> : null}
+        <div className="ml-auto flex shrink-0 items-center gap-3">
+          <p className="hidden text-sm font-semibold text-pine tabular-nums md:block">
+            {passed} of {total} days
+          </p>
+          {continueId ? <ButtonLink href={`/lessons/${continueId}`}>{action}</ButtonLink> : null}
         </div>
       </div>
     </header>

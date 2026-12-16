@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { courseTagline } from "@/content/course-marketing";
+import { simulationPath } from "@/content/routes";
 import { CourseStatsRow } from "./CourseStatsRow";
 
 export function CourseHero() {
@@ -12,6 +14,12 @@ export function CourseHero() {
         Al-Waha Health Cluster
       </h1>
       <p className="mt-4 max-w-xl text-lg leading-relaxed text-on-pine-body">{courseTagline}</p>
+      <p className="mt-3 max-w-xl text-sm leading-relaxed text-on-pine-body">
+        <Link href={simulationPath} className="focus-ring-light font-semibold text-gold-bright">
+          The simulation
+        </Link>{" "}
+        explains the client and how the world is built.
+      </p>
       <div className="mt-8">
         <CourseStatsRow tone="hero" />
       </div>

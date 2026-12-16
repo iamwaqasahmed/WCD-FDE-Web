@@ -1,15 +1,12 @@
-import { CourseHome } from "@/components/course/CourseHome";
 import { CourseFooter } from "@/components/course/CourseFooter";
-import { CourseHowItWorks } from "@/components/course/CourseHowItWorks";
-import { CourseOutcomes } from "@/components/course/CourseOutcomes";
+import { ProgramHome } from "@/components/course/ProgramHome";
+import { coursePath } from "@/content/routes";
 
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-paper">
-      <CourseHome />
-      <CourseHowItWorks />
-      <CourseOutcomes />
-      <CourseFooter />
+      <ProgramHome />
+      <CourseFooter href={coursePath} label="The course" />
     </div>
   );
 }

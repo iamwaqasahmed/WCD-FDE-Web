@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { MarkdownView } from "../MarkdownView";
 import { FileButton } from "../shell/FileButton";
 import { usePrimaryAction } from "../shell/PlayerActions";
+import { coursePath } from "@/content/routes";
 import { primaryLabel } from "../shell/step-meta";
 import { StepFrame } from "../shell/StepFrame";
 
@@ -37,7 +38,7 @@ export function SolutionStepView({ lessonId, title }: { lessonId: string; title:
     setError("");
   }
 
-  usePrimaryAction({ label: primaryLabel("solution"), href: "/" });
+  usePrimaryAction({ label: primaryLabel("solution"), href: coursePath });
 
   const match = /^w(\d\d)-d(\d\d)$/.exec(lessonId);
   const day = match ? Number(match[2]) : null;

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
 import { LockMark } from "@/components/ui/marks";
+import { coursePath } from "@/content/routes";
 
 export function HoldingPage({
   eyebrow,
@@ -18,7 +19,7 @@ export function HoldingPage({
     <main className="player-shell flex h-dvh flex-col overflow-hidden bg-paper">
       <header className="player-chrome shrink-0">
         <div className="flex h-12 items-center px-4 lg:px-5">
-          <Link href="/" className="focus-ring-light serif rounded-lg text-lg leading-none">
+          <Link href={coursePath} className="focus-ring-light serif rounded-lg text-lg leading-none">
             Al-Waha
           </Link>
         </div>
@@ -38,8 +39,8 @@ export function HoldingPage({
             {eyebrow ? <p className="text-xs font-semibold tracking-[0.14em] text-gold uppercase">{eyebrow}</p> : null}
             <h1 className="serif mt-2 text-3xl leading-tight text-ink sm:text-4xl">{title}</h1>
             <p className={`mt-4 leading-relaxed ${tone === "clay" ? "text-clay" : "text-ink-soft"}`}>{body}</p>
-            <ButtonLink href="/" className="mt-8">
-              Back to curriculum
+            <ButtonLink href={coursePath} className="mt-8">
+              Back to the course
             </ButtonLink>
           </div>
         </div>
