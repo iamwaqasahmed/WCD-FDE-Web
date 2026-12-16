@@ -8,36 +8,49 @@ export function StepRail({
   done,
   canOpen,
   onChoose,
+  compact = false,
 }: {
   steps: Step[];
   activeId: string | null;
   done: string[];
   canOpen: (step: Step, index: number) => boolean;
   onChoose: (step: Step) => void;
+  compact?: boolean;
 }) {
   return (
     <nav aria-label="Day steps">
-      <p className="mb-3 px-2 text-[0.68rem] font-bold tracking-[0.16em] text-pine uppercase">Today&apos;s flow</p>
+      {compact ? null : (
+        <p className="mb-3 px-2 text-[0.68rem] font-bold tracking-[0.16em] text-pine uppercase">Today&apos;s flow</p>
+      )}
       <ol className="space-y-0.5">
         {steps.map((step, index) => {
           const open = canOpen(step, index);
           const active = step.id === activeId;
           const finished = done.includes(step.id);
+          const name = `${index + 1}. ${step.title}, ${kindLabel(step.kind)}`;
           return (
             <li key={step.id}>
               <button
                 type="button"
                 disabled={!open}
                 aria-current={active ? "step" : undefined}
+                aria-label={compact ? name : undefined}
+                title={compact ? step.title : undefined}
                 onClick={() => onChoose(step)}
-                className={`${active ? "focus-ring-light" : "focus-ring"} flex w-full items-center gap-2 rounded-lg px-2 py-1 text-left transition-colors duration-200 ease-out disabled:cursor-not-allowed ${itemFace(active, open)}`}
+                className={`${active ? "focus-ring-light" : "focus-ring"} flex w-full items-center gap-2 rounded-lg text-left transition-colors duration-200 ease-out disabled:cursor-not-allowed ${
+                  compact ? "justify-center px-0 py-1" : "px-2 py-1"
+                } ${itemFace(active, open)}`}
               >
                 <StepIndex index={index} active={active} finished={finished} open={open} />
-                <span className="min-w-0 flex-1 truncate text-sm leading-5 font-semibold">{step.title}</span>
-                <span className={`shrink-0 text-sm ${active ? "text-on-pine-soft" : open ? "text-ink-soft" : "text-lock"}`}>
-                  {kindLabel(step.kind)}
-                </span>
-                <StepMark active={active} finished={finished} open={open} />
+                {compact ? null : (
+                  <>
+                    <span className="min-w-0 flex-1 truncate text-sm leading-5 font-semibold">{step.title}</span>
+                    <span className={`shrink-0 text-sm ${active ? "text-on-pine-soft" : open ? "text-ink-soft" : "text-lock"}`}>
+                      {kindLabel(step.kind)}
+                    </span>
+                    <StepMark active={active} finished={finished} open={open} />
+                  </>
+                )}
                 {finished ? <span className="sr-only">Completed</span> : null}
                 {!open ? <span className="sr-only">Locked</span> : null}
               </button>

@@ -215,7 +215,7 @@ body {
 }
 
 .read-column {
-  max-width: 68ch;
+  max-width: 62ch;
   font-size: 1.0625rem;
 }
 
@@ -282,6 +282,56 @@ body {
 .chapter a:hover,
 .chapter button:hover {
   color: var(--color-pine-2);
+}
+
+.chapter button.is-open {
+  text-decoration-thickness: 2px;
+}
+
+.reference-read,
+.reading-preface {
+  max-width: 62ch;
+  margin-inline: auto;
+}
+
+.reading-preface {
+  margin-bottom: 1.5rem;
+  color: var(--color-ink-soft);
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.reference-pane .chapter {
+  line-height: 1.75;
+}
+
+.reference-pane .chapter h1 {
+  margin-top: 0;
+  font-size: 1.85rem;
+}
+
+.reference-pane .chapter th:first-child,
+.reference-pane .chapter td:first-child {
+  width: auto;
+  white-space: normal;
+}
+
+.reference-code {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border-radius: 1rem;
+  padding: 1rem 1.1rem;
+  font-family: var(--font-plex), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+::highlight(ref-find) {
+  background-color: rgb(242 197 106 / 0.95);
+  color: var(--color-ink);
 }
 
 .chapter pre {

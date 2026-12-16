@@ -2,14 +2,15 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { LessonPayload, Step } from "@/content/types";
-import { FileDrawer } from "./FileDrawer";
 import { completedSteps, currentStep, focusStep, markStep } from "./local-progress";
-import { OpenFileContext } from "./open-file";
+import { ReferenceProvider } from "./reference/context";
+import { ReferenceSlot } from "./reference/ReferencePane";
 import { HoldingPage } from "./shell/HoldingPage";
 import { PlayerActionProvider, PlayerActions } from "./shell/PlayerActions";
 import { PlayerSkeleton } from "./shell/PlayerSkeleton";
 import { PlayerTopBar } from "./shell/PlayerTopBar";
 import { StepBody } from "./shell/StepBody";
+import { DesktopRail } from "./shell/DesktopRail";
 import { StepRail } from "./shell/StepRail";
 import { StepsSheet } from "./shell/StepsSheet";
 
@@ -18,7 +19,6 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
   const [error, setError] = useState("");
   const [activeId, setActiveId] = useState<string | null>(null);
   const [done, setDone] = useState<string[]>([]);
-  const [drawer, setDrawer] = useState<string | null>(null);
   const [sheet, setSheet] = useState(false);
   const stageRef = useRef<HTMLElement>(null);
 
@@ -108,7 +108,7 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
   }
 
   return (
-    <OpenFileContext.Provider value={setDrawer}>
+    <ReferenceProvider lessonId={lessonId} stepId={active?.id ?? null} onContinue={() => { if (active) complete(active); }}>
       <div className="player-shell flex h-dvh flex-col overflow-hidden bg-paper">
         <PlayerTopBar
           lesson={lesson}
@@ -119,8 +119,14 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
           onOpenSteps={() => setSheet(true)}
         />
         <PlayerActionProvider>
-          <div className="grid min-h-0 flex-1 overflow-hidden lg:grid-cols-[18rem_minmax(0,1fr)]">
-            <aside className="course-menu step-scroll hidden min-h-0 overflow-y-auto px-3 py-4 lg:block">{rail}</aside>
+          <ReferenceSlot>
+            <DesktopRail
+              steps={lesson.steps}
+              activeId={active?.id ?? null}
+              done={done}
+              canOpen={canOpen}
+              onChoose={choose}
+            />
             <div className="flex min-h-0 min-w-0 flex-col">
               <main ref={stageRef} className="player-stage min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto px-6 py-8 lg:px-10 lg:py-10">
                 {active ? (
@@ -143,11 +149,10 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
               </main>
               <PlayerActions onBack={goBack} backDisabled={!previous || !canOpen(previous, index - 1)} />
             </div>
-          </div>
+          </ReferenceSlot>
         </PlayerActionProvider>
       </div>
       {sheet ? <StepsSheet onClose={() => setSheet(false)}>{rail}</StepsSheet> : null}
-      <FileDrawer path={drawer} onClose={() => setDrawer(null)} />
-    </OpenFileContext.Provider>
+    </ReferenceProvider>
   );
 }

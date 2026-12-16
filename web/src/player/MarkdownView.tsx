@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { resolveHref } from "./chapter";
-import { useOpenFile } from "./open-file";
+import { useCitation, useOpenFile } from "./reference/context";
 
 function textOf(node: ReactNode): string {
   if (typeof node === "string" || typeof node === "number") return String(node);
@@ -16,20 +16,45 @@ function textOf(node: ReactNode): string {
   return "";
 }
 
-export function MarkdownView({ text, from }: { text: string; from: string }) {
+function decodeHref(href: string): string {
+  const clean = href.split("#")[0];
+  try {
+    return decodeURI(clean);
+  } catch {
+    return clean;
+  }
+}
+
+export function MarkdownView({
+  text,
+  from,
+  origin = "chapter",
+}: {
+  text: string;
+  from: string;
+  origin?: "chapter" | "pane";
+}) {
   const openFile = useOpenFile();
+  const citation = useCitation();
   return (
     <div className="chapter">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{
           a: ({ href, children }) => {
-            const target = href ? resolveHref(from, href) : null;
+            const link = href ?? "";
+            const target = link ? resolveHref(from, decodeHref(link)) : null;
             if (!target) {
               return <span>{children}</span>;
             }
+            const open = origin === "chapter" && citation === target;
             return (
-              <button type="button" className="focus-ring" onClick={() => openFile(target)}>
+              <button
+                type="button"
+                className={`focus-ring${open ? " is-open rounded-sm bg-pine-mist" : ""}`}
+                aria-current={open ? "true" : undefined}
+                onClick={() => openFile(target, { href: link, markdown: text, from, origin, label: textOf(children) })}
+              >
                 {children}
               </button>
             );

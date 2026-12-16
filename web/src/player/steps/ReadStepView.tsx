@@ -5,6 +5,7 @@ import type { ReadStep } from "@/content/types";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { sliceChapter } from "../chapter";
 import { MarkdownView } from "../MarkdownView";
+import { useSetChapter } from "../reference/context";
 import { usePrimaryAction } from "../shell/PlayerActions";
 import { primaryLabel } from "../shell/step-meta";
 import { StepFrame } from "../shell/StepFrame";
@@ -12,6 +13,7 @@ import { StepFrame } from "../shell/StepFrame";
 export function ReadStepView({ step, onContinue }: { step: ReadStep; onContinue: () => void }) {
   const [text, setText] = useState<string | null>(null);
   const [error, setError] = useState("");
+  const setChapter = useSetChapter();
 
   useEffect(() => {
     let alive = true;
@@ -33,6 +35,11 @@ export function ReadStepView({ step, onContinue }: { step: ReadStep; onContinue:
       alive = false;
     };
   }, [step.path, step.part]);
+
+  useEffect(() => {
+    if (!text) return;
+    setChapter({ path: step.path, title: step.title, text });
+  }, [text, step.path, step.title, setChapter]);
 
   usePrimaryAction({ label: primaryLabel("read"), onClick: onContinue });
 
