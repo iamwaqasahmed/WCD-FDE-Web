@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import type { InterviewStep } from "@/content/types";
 import { Button } from "@/components/ui/Button";
 import { SavedMark } from "@/components/ui/SavedMark";
+import { usePrimaryAction } from "../shell/PlayerActions";
+import { primaryLabel } from "../shell/step-meta";
 import { StepFrame } from "../shell/StepFrame";
 import { InterviewConversation } from "./interview/InterviewConversation";
 import { InterviewNotes } from "./interview/InterviewNotes";
@@ -82,7 +84,14 @@ export function InterviewStepView({
   function update(index: number, patch: Partial<NoteRow>) {
     setRows((current) => current.map((row, place) => (place === index ? { ...row, ...patch } : row)));
     setSaved(false);
+    setError("");
   }
+
+  usePrimaryAction({
+    label: primaryLabel("interview"),
+    disabled: !saved || !transcript,
+    onClick: onContinue,
+  });
 
   return (
     <StepFrame
@@ -93,9 +102,6 @@ export function InterviewStepView({
         <>
           <Button type="button" variant={saved ? "quiet" : "primary"} onClick={saveNotes}>
             Save notes
-          </Button>
-          <Button type="button" variant={saved ? "primary" : "quiet"} disabled={!saved || !transcript} onClick={onContinue}>
-            Continue
           </Button>
           <SavedMark show={saved} />
         </>

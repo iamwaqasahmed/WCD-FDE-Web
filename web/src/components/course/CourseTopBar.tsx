@@ -29,7 +29,7 @@ export function CourseTopBar({ passed, total }: { passed: number; total: number 
           ))}
         </nav>
         <div className="ml-auto flex min-w-0 items-center gap-3 sm:w-56">
-          <p className="hidden shrink-0 text-xs font-semibold text-pine sm:block">{label}</p>
+          <p className="hidden shrink-0 text-sm font-semibold text-pine sm:block">{label}</p>
           <ProgressBar className="min-w-0 flex-1" value={passed} max={total} label={label} />
         </div>
       </div>

@@ -22,3 +22,20 @@ export function kindLabel(kind: Step["kind"]): string {
 export function isWideStep(kind: Step["kind"]): boolean {
   return wide.has(kind);
 }
+
+const primaryLabels: Record<Step["kind"], string> = {
+  read: "Continue",
+  predict: "Continue",
+  interview: "Continue",
+  form: "Continue",
+  work: "Continue",
+  knowledge: "Continue",
+  hints: "Continue",
+  steering: "Continue",
+  check: "Run checks",
+  solution: "Close",
+};
+
+export function primaryLabel(kind: Step["kind"]): string {
+  return primaryLabels[kind];
+}

@@ -1,11 +1,13 @@
 import type { ReactNode } from "react";
 import type { Step } from "@/content/types";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { kindLabel } from "./step-meta";
 
 export function StepFrame({
   kind,
   title,
   lede,
+  eyebrow,
   stepNumber,
   stepCount,
   children,
@@ -14,6 +16,7 @@ export function StepFrame({
   kind: Step["kind"];
   title: string;
   lede?: string;
+  eyebrow?: string;
   stepNumber?: number;
   stepCount?: number;
   children: ReactNode;
@@ -30,7 +33,16 @@ export function StepFrame({
             </p>
           ) : null}
         </div>
-        <h2 id="step-heading" tabIndex={-1} className="serif mt-3 text-3xl leading-tight text-ink outline-none sm:text-[2rem]">
+        {eyebrow ? (
+          <div className="mt-3">
+            <Eyebrow>{eyebrow}</Eyebrow>
+          </div>
+        ) : null}
+        <h2
+          id="step-heading"
+          tabIndex={-1}
+          className={`serif text-3xl leading-tight text-ink outline-none sm:text-[2rem] ${eyebrow ? "mt-2" : "mt-3"}`}
+        >
           {title}
         </h2>
         {lede ? <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink-soft">{lede}</p> : null}

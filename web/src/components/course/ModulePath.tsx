@@ -1,43 +1,51 @@
-import { CheckMark, LockMark } from "@/components/ui/marks";
-import { ProgressBar } from "@/components/ui/ProgressBar";
-import type { CourseModule } from "@/content/types";
-import { type ModuleStanding } from "./module-status";
+import Link from "next/link";
+import { CheckMark } from "@/components/ui/marks";
+import type { CatalogLesson, CourseModule } from "@/content/types";
+import { dayNumber, lessonBefore, lockedDayName, spineLockLine } from "./day-lock";
+
+const weekBar: Record<number, string> = {
+  1: "bg-pine",
+  2: "bg-[#0f5c62]",
+  3: "bg-gold",
+  4: "bg-clay",
+};
 
 export function ModulePath({
   modules,
-  progress,
+  lessons,
+  continueId,
 }: {
   modules: CourseModule[];
-  progress: Record<number, { passed: number; total: number; standing: ModuleStanding }>;
+  lessons: CatalogLesson[];
+  continueId: string | null;
 }) {
   return (
-    <ol className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+    <ol className="mt-4 grid gap-5">
       {modules.map((module) => {
-        const count = progress[module.number] ?? { passed: 0, total: 0, standing: "open" as const };
+        const days = lessons
+          .filter((lesson) => lesson.module === module.number)
+          .sort((a, b) => a.lesson - b.lesson);
+        const locked = days.filter((lesson) => lesson.locked);
         return (
-          <li key={module.number} className={`course-week-card min-w-0 rounded-2xl px-4 py-4 ${frame(count.standing)}`}>
-            <div className="flex items-start justify-between gap-2">
-              <p className="mono text-xs font-medium text-on-pine-soft">Week {String(module.number).padStart(2, "0")}</p>
-              <StandingMark standing={count.standing} />
+          <li key={module.number} className="min-w-0">
+            <div className="flex items-center gap-3">
+              <span className={`h-5 w-1 shrink-0 rounded-full ${weekBar[module.number] ?? "bg-pine"}`} aria-hidden />
+              <p className="text-sm font-semibold text-on-pine">Week {dayNumber(module.number)}</p>
+              <p className="serif min-w-0 truncate text-base text-on-pine">{module.title}</p>
             </div>
-            <p
-              className={`serif mt-1 text-base leading-snug ${count.standing === "ahead" ? "text-on-pine-soft" : "text-on-pine"}`}
-            >
-              {module.title}
-            </p>
-            <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-on-pine-soft">{module.outcome}</p>
-            {count.standing !== "ahead" ? (
-              <ProgressBar
-                className="mt-3"
-                tone="chrome"
-                compact
-                value={count.passed}
-                max={count.total}
-                label={`${module.title}: ${count.passed} of ${count.total}`}
-              />
-            ) : (
-              <p className="mt-3 text-xs text-on-pine-soft">Opens when the prior week is complete</p>
-            )}
+            <p className="mt-1 max-w-3xl text-sm leading-relaxed text-on-pine-soft">{module.outcome}</p>
+            <ol className="mt-3 grid grid-cols-5 gap-2 sm:max-w-md">
+              {days.map((lesson) => (
+                <li key={lesson.id}>
+                  <DayNode lesson={lesson} current={lesson.id === continueId} previous={lessonBefore(lessons, lesson.id)} />
+                </li>
+              ))}
+            </ol>
+            {locked.length > 0 ? (
+              <p className="mt-2 max-w-3xl text-sm leading-relaxed text-on-pine-soft" aria-hidden>
+                {locked.map((lesson) => spineLockLine(lesson, lessonBefore(lessons, lesson.id))).join(" ")}
+              </p>
+            ) : null}
           </li>
         );
       })}
@@ -45,35 +53,40 @@ export function ModulePath({
   );
 }
 
-function StandingMark({ standing }: { standing: ModuleStanding }) {
-  if (standing === "here") {
+function DayNode({
+  lesson,
+  current,
+  previous,
+}: {
+  lesson: CatalogLesson;
+  current: boolean;
+  previous: CatalogLesson | null;
+}) {
+  const day = dayNumber(lesson.lesson);
+  const face = nodeFace(lesson, current);
+  const className = `flex size-11 items-center justify-center rounded-xl text-sm font-bold tabular-nums ${face}`;
+
+  if (lesson.locked) {
     return (
-      <span className="rounded-full bg-gold-bright px-2 py-0.5 text-[0.65rem] font-bold tracking-wide text-pine-deep uppercase">
-        Now
+      <span className={className} aria-label={lockedDayName(lesson, previous)}>
+        {day}
       </span>
     );
   }
-  if (standing === "done") {
-    return (
-      <span className="inline-flex items-center gap-1 text-xs font-semibold text-gold-bright">
-        <CheckMark className="size-3.5" />
-        Done
-      </span>
-    );
-  }
-  if (standing === "ahead") {
-    return (
-      <span className="inline-flex items-center gap-1 text-xs text-on-pine-quiet">
-        <LockMark className="size-3" />
-      </span>
-    );
-  }
-  return null;
+
+  const name = lesson.passed ? `Day ${day}, passed` : `Day ${day}`;
+  return (
+    <Link href={`/lessons/${lesson.id}`} className={`focus-ring-light ${className}`} aria-label={name} aria-current={current ? "true" : undefined}>
+      {lesson.passed ? <CheckMark className="size-4" /> : day}
+    </Link>
+  );
 }
 
-function frame(standing: ModuleStanding): string {
-  if (standing === "here") return "border border-gold-bright/55 bg-white/14 ring-1 ring-gold-bright/30";
-  if (standing === "done") return "border border-white/20 bg-white/10";
-  if (standing === "ahead") return "border border-white/10 bg-black/20";
-  return "border border-white/18 bg-white/8";
+function nodeFace(lesson: CatalogLesson, current: boolean): string {
+  if (lesson.locked) return "bg-lock-wash text-lock";
+  if (lesson.passed) {
+    return current ? "bg-pine text-paper ring-2 ring-gold-bright" : "bg-pine text-paper";
+  }
+  if (current) return "bg-paper-raised text-pine ring-2 ring-pine";
+  return "border border-white/30 bg-white/10 text-on-pine";
 }

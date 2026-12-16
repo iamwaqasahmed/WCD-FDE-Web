@@ -6,6 +6,7 @@ import { FileDrawer } from "./FileDrawer";
 import { completedSteps, currentStep, focusStep, markStep } from "./local-progress";
 import { OpenFileContext } from "./open-file";
 import { HoldingPage } from "./shell/HoldingPage";
+import { PlayerActionProvider, PlayerActions } from "./shell/PlayerActions";
 import { PlayerSkeleton } from "./shell/PlayerSkeleton";
 import { PlayerTopBar } from "./shell/PlayerTopBar";
 import { StepBody } from "./shell/StepBody";
@@ -98,34 +99,52 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
   }
 
   const rail = <StepRail steps={lesson.steps} activeId={active?.id ?? null} done={done} canOpen={canOpen} onChoose={choose} />;
+  const index = lesson.steps.findIndex((step) => step.id === active?.id);
+  const previous = index > 0 ? lesson.steps[index - 1] : null;
+
+  function goBack() {
+    if (!previous || !canOpen(previous, index - 1)) return;
+    choose(previous);
+  }
 
   return (
     <OpenFileContext.Provider value={setDrawer}>
       <div className="player-shell flex h-dvh flex-col overflow-hidden bg-paper">
-        <PlayerTopBar lesson={lesson} stepNumber={stepNumber} stepCount={lesson.steps.length} onOpenSteps={() => setSheet(true)} />
-        <div
-          ref={stageRef}
-          className="grid min-h-0 flex-1 overflow-x-hidden overflow-y-auto bg-paper [container-type:size] lg:grid-cols-[18rem_minmax(0,1fr)]"
-        >
-          <aside className="course-menu step-scroll sticky top-0 z-10 hidden h-[100cqh] self-start overflow-y-auto px-3 py-4 lg:block">
-            {rail}
-          </aside>
-          <main className="player-stage min-h-full min-w-0 px-6 py-8 lg:px-10 lg:py-10">
-            {active ? (
-              <div key={active.id} className="step-enter w-full">
-                <StepBody
-                  lesson={lesson}
-                  step={active}
-                  onContinue={() => complete(active)}
-                  onPassed={() => {
-                    complete(active);
-                    load().catch(() => undefined);
-                  }}
-                />
-              </div>
-            ) : null}
-          </main>
-        </div>
+        <PlayerTopBar
+          lesson={lesson}
+          stepNumber={stepNumber}
+          stepCount={lesson.steps.length}
+          activeId={active?.id ?? null}
+          done={done}
+          onOpenSteps={() => setSheet(true)}
+        />
+        <PlayerActionProvider>
+          <div className="grid min-h-0 flex-1 overflow-hidden lg:grid-cols-[18rem_minmax(0,1fr)]">
+            <aside className="course-menu step-scroll hidden min-h-0 overflow-y-auto px-3 py-4 lg:block">{rail}</aside>
+            <div className="flex min-h-0 min-w-0 flex-col">
+              <main ref={stageRef} className="player-stage min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto px-6 py-8 lg:px-10 lg:py-10">
+                {active ? (
+                  <div key={active.id} className="step-enter w-full">
+                    <StepBody
+                      lesson={lesson}
+                      step={active}
+                      onContinue={() => complete(active)}
+                      onPassed={() => {
+                        complete(active);
+                        load().catch(() => undefined);
+                      }}
+                      onOpenWork={() => {
+                        const work = lesson.steps.find((item) => item.kind === "work");
+                        if (work) choose(work);
+                      }}
+                    />
+                  </div>
+                ) : null}
+              </main>
+              <PlayerActions onBack={goBack} backDisabled={!previous || !canOpen(previous, index - 1)} />
+            </div>
+          </div>
+        </PlayerActionProvider>
       </div>
       {sheet ? <StepsSheet onClose={() => setSheet(false)}>{rail}</StepsSheet> : null}
       <FileDrawer path={drawer} onClose={() => setDrawer(null)} />

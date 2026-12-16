@@ -2,32 +2,33 @@
 
 import { useState } from "react";
 import type { CheckStep } from "@/content/types";
-import { Button, ButtonLink } from "@/components/ui/Button";
-import { StatusPill } from "@/components/ui/StatusPill";
-import { TerminalBlock } from "@/components/ui/TerminalBlock";
+import { usePrimaryAction } from "../shell/PlayerActions";
+import { primaryLabel } from "../shell/step-meta";
 import { StepFrame } from "../shell/StepFrame";
-
-type Result = { which: string; release: string; code: number; output: string };
-
-function checkLabel(check: { which: string; release?: string }) {
-  return `alwaha.check ${check.which}${check.release ? ` --release ${check.release}` : ""}`;
-}
+import { CheckResult } from "./check/CheckResult";
+import { PassBand } from "./check/PassBand";
+import { checkCommand, type CheckResultRow } from "./check/result";
 
 export function CheckStepView({
   lessonId,
+  day,
   step,
   nextId,
   onPassed,
+  onOpenWork,
 }: {
   lessonId: string;
+  day: number;
   step: CheckStep;
   nextId: string | null;
   onPassed: () => void;
+  onOpenWork?: () => void;
 }) {
-  const [results, setResults] = useState<Result[]>([]);
+  const [results, setResults] = useState<CheckResultRow[]>([]);
   const [ok, setOk] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const missed = results.some((result) => result.code !== 0);
 
   async function run() {
     setBusy(true);
@@ -49,6 +50,16 @@ export function CheckStepView({
     if (body.ok) onPassed();
   }
 
+  usePrimaryAction(
+    busy
+      ? { label: "Running…", disabled: true, onClick: run }
+      : ok && nextId
+        ? { label: "Next day", href: `/lessons/${nextId}` }
+        : ok
+          ? { label: primaryLabel("check"), note: "This rehearsal ends here" }
+          : { label: primaryLabel("check"), onClick: run },
+  );
+
   return (
     <StepFrame
       kind="check"
@@ -58,63 +69,33 @@ export function CheckStepView({
       {results.length === 0 ? (
         <ul className="grid gap-2">
           {step.checks.map((check) => (
-            <li key={`${check.which}-${check.release ?? ""}`} className="flex items-center gap-3 rounded-xl border border-line bg-paper-raised px-3 py-2">
+            <li
+              key={`${check.which}-${check.release ?? ""}`}
+              className="flex items-center gap-3 rounded-xl border border-line bg-paper-raised px-3 py-2"
+            >
               <span className="size-2 shrink-0 rounded-full bg-line" />
-              <span className="mono text-sm">{checkLabel(check)}</span>
+              <span className="mono text-sm">{checkCommand(check)}</span>
             </li>
           ))}
         </ul>
       ) : (
         <ul className="grid gap-3">
           {results.map((result) => (
-            <CheckCard key={`${result.which}-${result.release}`} result={result} />
+            <CheckResult key={`${result.which}-${result.release}`} result={result} />
           ))}
         </ul>
       )}
+      {missed && onOpenWork ? (
+        <button type="button" className="focus-ring mt-4 text-sm font-semibold text-pine" onClick={onOpenWork}>
+          Back to the work files
+        </button>
+      ) : null}
       {error ? (
         <p className="mt-3 text-sm text-clay" role="alert">
           {error}
         </p>
       ) : null}
-      <Button className="mt-5" type="button" disabled={busy} onClick={run}>
-        {busy ? <span className="size-2 animate-pulse rounded-full bg-[#f7f3ea]" aria-hidden /> : null}
-        {busy ? "Running…" : "Run checks"}
-      </Button>
-      {ok ? <PassNote nextId={nextId} /> : null}
+      {ok ? <PassBand day={day} nextId={nextId} /> : null}
     </StepFrame>
-  );
-}
-
-function CheckCard({ result }: { result: Result }) {
-  const passed = result.code === 0;
-  return (
-    <li className={`rounded-2xl border bg-paper-raised p-4 ${passed ? "border-pine/30" : "border-clay/40"}`}>
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="mono text-sm">{checkLabel(result)}</p>
-        <StatusPill tone={passed ? "pine" : "clay"}>{passed ? "Passed" : "Miss"}</StatusPill>
-      </div>
-      <details className="mt-3" open={!passed}>
-        <summary className="cursor-pointer text-sm font-semibold text-ink-soft">Output</summary>
-        <div className="mt-2">
-          <TerminalBlock text={result.output || `(no output, exit ${result.code})`} />
-        </div>
-      </details>
-    </li>
-  );
-}
-
-function PassNote({ nextId }: { nextId: string | null }) {
-  return (
-    <div className="rise mt-6 rounded-2xl border border-pine/25 bg-pine-mist px-5 py-5">
-      <p className="serif text-3xl text-pine">Passed</p>
-      <p className="mt-2 text-ink-soft">The next day is open, and the solution can be compared.</p>
-      {nextId ? (
-        <ButtonLink className="mt-4" href={`/lessons/${nextId}`}>
-          Next day
-        </ButtonLink>
-      ) : (
-        <p className="mt-3 text-ink-soft">This rehearsal ends here.</p>
-      )}
-    </div>
   );
 }

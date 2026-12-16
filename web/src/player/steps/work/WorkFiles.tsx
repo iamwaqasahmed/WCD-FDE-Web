@@ -7,6 +7,7 @@ import { FileButton } from "../../shell/FileButton";
 export function WorkFiles({
   files,
   selected,
+  unsaved,
   fresh,
   prepare,
   log,
@@ -17,6 +18,7 @@ export function WorkFiles({
 }: {
   files: string[];
   selected: string;
+  unsaved: boolean;
   fresh: string;
   prepare: WorkStep["prepare"];
   log: string;
@@ -38,7 +40,7 @@ export function WorkFiles({
       ) : null}
       {log ? (
         <div className="mb-3">
-          <TerminalBlock text={log} />
+          <TerminalBlock text={log} tone="desk" />
         </div>
       ) : null}
       <p className="px-2 text-xs font-semibold uppercase tracking-[0.14em] text-gold">Work files</p>
@@ -46,7 +48,12 @@ export function WorkFiles({
         {files.length === 0 ? <li className="px-2 py-1 text-sm text-ink-soft">No files yet.</li> : null}
         {files.map((file) => (
           <li key={file}>
-            <FileButton label={file} selected={file === selected} onClick={() => onOpen(file)} />
+            <FileButton
+              label={file}
+              selected={file === selected}
+              mark={file === selected && unsaved ? "Unsaved" : undefined}
+              onClick={() => onOpen(file)}
+            />
           </li>
         ))}
       </ul>

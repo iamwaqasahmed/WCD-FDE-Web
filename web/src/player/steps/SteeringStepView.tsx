@@ -4,6 +4,8 @@ import { useState } from "react";
 import type { SteeringStep } from "@/content/types";
 import { Button } from "@/components/ui/Button";
 import { Panel } from "@/components/ui/Panel";
+import { usePrimaryAction } from "../shell/PlayerActions";
+import { primaryLabel } from "../shell/step-meta";
 import { StepFrame } from "../shell/StepFrame";
 
 export function SteeringStepView({
@@ -36,17 +38,14 @@ export function SteeringStepView({
     setOutput(body.output ?? "");
   }
 
+  usePrimaryAction({
+    label: primaryLabel("steering"),
+    disabled: !output,
+    onClick: onContinue,
+  });
+
   return (
-    <StepFrame
-      kind="steering"
-      title={step.title}
-      lede={step.blurb}
-      actions={
-        <Button type="button" disabled={!output} onClick={onContinue}>
-          Continue
-        </Button>
-      }
-    >
+    <StepFrame kind="steering" title={step.title} lede={step.blurb}>
       <Button type="button" disabled={busy} onClick={show}>
         {busy ? "Opening…" : "Show the public questions"}
       </Button>

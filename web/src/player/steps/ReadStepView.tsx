@@ -2,10 +2,11 @@
 
 import { useEffect, useState } from "react";
 import type { ReadStep } from "@/content/types";
-import { Button } from "@/components/ui/Button";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { sliceChapter } from "../chapter";
 import { MarkdownView } from "../MarkdownView";
+import { usePrimaryAction } from "../shell/PlayerActions";
+import { primaryLabel } from "../shell/step-meta";
 import { StepFrame } from "../shell/StepFrame";
 
 export function ReadStepView({ step, onContinue }: { step: ReadStep; onContinue: () => void }) {
@@ -33,30 +34,26 @@ export function ReadStepView({ step, onContinue }: { step: ReadStep; onContinue:
     };
   }, [step.path, step.part]);
 
+  usePrimaryAction({ label: primaryLabel("read"), onClick: onContinue });
+
   return (
-    <StepFrame
-      kind="read"
-      title={step.title}
-      actions={
-        <Button type="button" onClick={onContinue}>
-          Continue
-        </Button>
-      }
-    >
-      {error ? (
-        <p className="text-sm text-clay" role="alert">
-          {error}
-        </p>
-      ) : null}
-      {text === null && !error ? (
-        <div className="grid gap-3">
-          <Skeleton className="h-4 w-4/5" />
-          <Skeleton className="h-4 w-full" />
-          <Skeleton className="h-4 w-11/12" />
-          <Skeleton className="h-4 w-3/4" />
-        </div>
-      ) : null}
-      {text ? <MarkdownView text={text} from={step.path} /> : null}
+    <StepFrame kind="read" title={step.title}>
+      <div className="read-column">
+        {error ? (
+          <p className="text-sm text-clay" role="alert">
+            {error}
+          </p>
+        ) : null}
+        {text === null && !error ? (
+          <div className="grid gap-3">
+            <Skeleton className="h-4 w-4/5" />
+            <Skeleton className="h-4 w-full" />
+            <Skeleton className="h-4 w-11/12" />
+            <Skeleton className="h-4 w-3/4" />
+          </div>
+        ) : null}
+        {text ? <MarkdownView text={text} from={step.path} /> : null}
+      </div>
     </StepFrame>
   );
 }

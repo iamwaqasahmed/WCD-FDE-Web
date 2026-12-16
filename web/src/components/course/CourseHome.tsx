@@ -7,7 +7,6 @@ import { CourseHero } from "./CourseHero";
 import { CourseHomeSkeleton } from "./CourseHomeSkeleton";
 import { CourseResumePanel } from "./CourseResumePanel";
 import { CourseTopBar } from "./CourseTopBar";
-import { moduleStanding, type ModuleStanding } from "./module-status";
 import { ModulePath } from "./ModulePath";
 import { ModuleSection } from "./ModuleSection";
 
@@ -33,16 +32,6 @@ export function CourseHome() {
   const open = catalog.lessons.find((lesson) => !lesson.locked && !lesson.passed) ?? catalog.lessons[0];
   const continueId = catalog.lessons.some((lesson) => lesson.id === resume && !lesson.locked) ? resume : open?.id ?? null;
   const continueLesson = catalog.lessons.find((lesson) => lesson.id === continueId) ?? null;
-  const progress: Record<number, { passed: number; total: number; standing: ModuleStanding }> = {};
-  for (const module of catalog.modules) {
-    const lessons = catalog.lessons.filter((lesson) => lesson.module === module.number);
-    const passedCount = lessons.filter((lesson) => lesson.passed).length;
-    progress[module.number] = {
-      passed: passedCount,
-      total: lessons.length,
-      standing: moduleStanding(lessons, continueLesson?.module === module.number),
-    };
-  }
   const startedSet = new Set(started);
 
   return (
@@ -62,7 +51,7 @@ export function CourseHome() {
           </div>
           <div className="mt-10 lg:col-span-2">
             <p className="text-xs font-semibold tracking-[0.14em] text-on-pine-soft uppercase">Program arc</p>
-            <ModulePath modules={catalog.modules} progress={progress} />
+            <ModulePath modules={catalog.modules} lessons={catalog.lessons} continueId={continueId} />
           </div>
         </div>
       </section>
@@ -84,6 +73,7 @@ export function CourseHome() {
                 key={module.number}
                 module={module}
                 lessons={catalog.lessons.filter((lesson) => lesson.module === module.number)}
+                catalogLessons={catalog.lessons}
                 continueId={continueId}
                 started={startedSet}
               />

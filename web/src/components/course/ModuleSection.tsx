@@ -1,17 +1,20 @@
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { StatusPill } from "@/components/ui/StatusPill";
 import type { CatalogLesson, CourseModule } from "@/content/types";
+import { lessonBefore } from "./day-lock";
 import { LessonRow } from "./LessonRow";
 import { moduleStanding, type ModuleStanding } from "./module-status";
 
 export function ModuleSection({
   module,
   lessons,
+  catalogLessons,
   continueId,
   started,
 }: {
   module: CourseModule;
   lessons: CatalogLesson[];
+  catalogLessons: CatalogLesson[];
   continueId: string | null;
   started: Set<string>;
 }) {
@@ -41,7 +44,9 @@ export function ModuleSection({
             <p className="text-sm font-semibold text-pine tabular-nums">
               {passed} / {lessons.length}
             </p>
-            {standing === "ahead" ? <StatusPill tone="lock">Locked</StatusPill> : null}
+            {standing === "ahead" ? (
+              <p className="max-w-48 text-right text-sm leading-snug text-ink-soft">Opens when the previous week is complete</p>
+            ) : null}
             {standing === "here" ? <StatusPill tone="gold">In progress</StatusPill> : null}
             {standing === "done" ? <StatusPill tone="pine">Complete</StatusPill> : null}
           </div>
@@ -58,6 +63,7 @@ export function ModuleSection({
           <LessonRow
             key={lesson.id}
             lesson={lesson}
+            previous={lessonBefore(catalogLessons, lesson.id)}
             current={lesson.id === continueId}
             started={started.has(lesson.id)}
           />
@@ -68,7 +74,7 @@ export function ModuleSection({
 }
 
 function stripe(standing: ModuleStanding): string {
-  if (standing === "here") return "bg-gold-bright";
+  if (standing === "here") return "bg-gold";
   if (standing === "done") return "bg-pine";
   if (standing === "ahead") return "bg-line";
   return "bg-pine/45";

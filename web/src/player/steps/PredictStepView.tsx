@@ -3,8 +3,11 @@
 import { useEffect, useState } from "react";
 import type { PredictStep } from "@/content/types";
 import { Button } from "@/components/ui/Button";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { TextArea } from "@/components/ui/Field";
 import { SavedMark } from "@/components/ui/SavedMark";
+import { usePrimaryAction } from "../shell/PlayerActions";
+import { primaryLabel } from "../shell/step-meta";
 import { StepFrame } from "../shell/StepFrame";
 
 export function PredictStepView({
@@ -50,6 +53,12 @@ export function PredictStepView({
     setSaved(true);
   }
 
+  usePrimaryAction({
+    label: primaryLabel("predict"),
+    disabled: !saved || !text.trim(),
+    onClick: onContinue,
+  });
+
   return (
     <StepFrame
       kind="predict"
@@ -59,15 +68,12 @@ export function PredictStepView({
           <Button type="button" variant={saved ? "quiet" : "primary"} disabled={!text.trim()} onClick={save}>
             Save prediction
           </Button>
-          <Button type="button" variant={saved ? "primary" : "quiet"} disabled={!saved || !text.trim()} onClick={onContinue}>
-            Continue
-          </Button>
           <SavedMark show={saved} />
         </>
       }
     >
       <blockquote className="pull">{step.prompt}</blockquote>
-      <p className="mt-3 text-sm text-ink-soft">The checker requires the file. It does not grade the wording.</p>
+      {saved && text.trim() ? <PredictionCard text={text.trim()} /> : null}
       <TextArea
         className="mt-4 min-h-40"
         value={text}
@@ -82,5 +88,22 @@ export function PredictStepView({
         </p>
       ) : null}
     </StepFrame>
+  );
+}
+
+function PredictionCard({ text }: { text: string }) {
+  const paragraphs = text.split(/\n{2,}/).map((part) => part.trim()).filter(Boolean);
+  return (
+    <div className="mt-4 rounded-2xl border border-line bg-paper-raised px-4 py-4 shadow-quiet">
+      <Eyebrow>Your prediction</Eyebrow>
+      <div className="mt-2">
+        {paragraphs.map((paragraph, index) => (
+          <p key={index} className="mt-2 leading-relaxed text-ink first:mt-0">
+            {paragraph}
+          </p>
+        ))}
+      </div>
+      <p className="mt-3 text-sm text-ink-soft">The checker requires this file. It does not grade the wording.</p>
+    </div>
   );
 }

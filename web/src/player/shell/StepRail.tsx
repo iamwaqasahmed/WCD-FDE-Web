@@ -34,7 +34,7 @@ export function StepRail({
               >
                 <StepIndex index={index} active={active} finished={finished} open={open} />
                 <span className="min-w-0 flex-1 truncate text-sm leading-5 font-semibold">{step.title}</span>
-                <span className={`shrink-0 text-[0.65rem] ${active ? "text-paper/75" : open ? "text-ink-soft" : "text-lock"}`}>
+                <span className={`shrink-0 text-sm ${active ? "text-on-pine-soft" : open ? "text-ink-soft" : "text-lock"}`}>
                   {kindLabel(step.kind)}
                 </span>
                 <StepMark active={active} finished={finished} open={open} />

@@ -2,15 +2,18 @@ import { ButtonLink } from "@/components/ui/Button";
 import { CheckMark, LockMark } from "@/components/ui/marks";
 import { StatusPill } from "@/components/ui/StatusPill";
 import type { CatalogLesson } from "@/content/types";
+import { opensWhen } from "./day-lock";
 
 export function LessonRow({
   lesson,
   current,
   started,
+  previous,
 }: {
   lesson: CatalogLesson;
   current: boolean;
   started: boolean;
+  previous: CatalogLesson | null;
 }) {
   const locked = lesson.locked;
   const highlight = !locked && current;
@@ -18,7 +21,7 @@ export function LessonRow({
   return (
     <li
       className={`group grid gap-3 rounded-xl px-2 py-3.5 transition-colors duration-200 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center ${
-        locked ? "opacity-75" : highlight ? "bg-pine-mist shadow-[inset_3px_0_0_var(--color-pine)]" : "hover:bg-paper-2/90"
+        highlight ? "bg-pine-mist shadow-[inset_3px_0_0_var(--color-pine)]" : locked ? "" : "hover:bg-paper-2/90"
       }`}
     >
       <DayMark lesson={lesson} current={current} />
@@ -30,10 +33,10 @@ export function LessonRow({
         {lesson.passed ? <StatusPill tone="pine">Passed</StatusPill> : null}
         {!lesson.passed && started && !locked ? <StatusPill tone="gold">In progress</StatusPill> : null}
         {locked ? (
-          <StatusPill tone="lock">
-            <LockMark className="mr-1 size-3" />
-            Locked
-          </StatusPill>
+          <p className="inline-flex max-w-56 items-start gap-1.5 text-sm font-semibold leading-snug text-lock">
+            <LockMark className="mt-0.5 size-3.5 shrink-0" />
+            {opensWhen(lesson, previous)}
+          </p>
         ) : (
           <ButtonLink
             href={`/lessons/${lesson.id}`}

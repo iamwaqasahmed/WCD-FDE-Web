@@ -3,10 +3,13 @@
 import { useEffect, useState } from "react";
 import type { KnowledgeStep } from "@/content/types";
 import { Button } from "@/components/ui/Button";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { TextArea, TextInput } from "@/components/ui/Field";
 import { Panel } from "@/components/ui/Panel";
-import { SavedMark } from "@/components/ui/SavedMark";
+import { usePrimaryAction } from "../shell/PlayerActions";
+import { primaryLabel } from "../shell/step-meta";
 import { StepFrame } from "../shell/StepFrame";
+import { WriteStatus } from "./WriteStatus";
 
 const ZONES = ["zone-hospital", "zone-private", "zone-public"] as const;
 
@@ -63,11 +66,18 @@ export function KnowledgeStepView({
     const body = await response.json();
     if (!response.ok) {
       setError(body.error ?? "Could not save.");
+      setSaved(false);
       return;
     }
     setSaved(true);
     setError("");
   }
+
+  usePrimaryAction({
+    label: primaryLabel("knowledge"),
+    disabled: !saved || !ready,
+    onClick: onContinue,
+  });
 
   return (
     <StepFrame
@@ -75,15 +85,9 @@ export function KnowledgeStepView({
       title={step.title}
       lede="Write both answers in your own sentences. The checker does not score the prose. The file is still part of done."
       actions={
-        <>
-          <Button type="button" variant={saved ? "quiet" : "primary"} disabled={!ready} onClick={save}>
-            Save knowledge
-          </Button>
-          <Button type="button" variant={saved ? "primary" : "quiet"} disabled={!saved || !ready} onClick={onContinue}>
-            Continue
-          </Button>
-          <SavedMark show={saved} />
-        </>
+        <Button type="button" variant={saved ? "quiet" : "primary"} disabled={!ready} onClick={save}>
+          Save knowledge
+        </Button>
       }
     >
       <div className="grid gap-4">
@@ -98,6 +102,7 @@ export function KnowledgeStepView({
               onChange={(event) => {
                 setAnswers((current) => current.map((answer, place) => (place === index ? event.target.value : answer)));
                 setSaved(false);
+                setError("");
               }}
             />
           </label>
@@ -105,7 +110,7 @@ export function KnowledgeStepView({
       </div>
       {step.zones ? (
         <Panel className="mt-4 grid gap-4 p-5">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold">Zones</p>
+          <Eyebrow>Zones</Eyebrow>
           {ZONES.map((zone) => (
             <label key={zone} className="grid gap-1">
               <span className="font-semibold">{zone}</span>
@@ -114,17 +119,14 @@ export function KnowledgeStepView({
                 onChange={(event) => {
                   setZones((current) => ({ ...current, [zone]: event.target.value }));
                   setSaved(false);
+                  setError("");
                 }}
               />
             </label>
           ))}
         </Panel>
       ) : null}
-      {error ? (
-        <p className="mt-3 text-sm text-clay" role="alert">
-          {error}
-        </p>
-      ) : null}
+      <WriteStatus error={error} saved={saved} />
     </StepFrame>
   );
 }

@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import type { WorkStep } from "@/content/types";
-import { Button } from "@/components/ui/Button";
+import { usePrimaryAction } from "../shell/PlayerActions";
+import { primaryLabel } from "../shell/step-meta";
 import { StepFrame } from "../shell/StepFrame";
 import { useOpenFile } from "../open-file";
 import { PacketList } from "./work/PacketList";
@@ -46,7 +47,7 @@ export function WorkStepView({
 
   async function openWork(file: string) {
     setSelected(file);
-    setSaved(false);
+    setSaved(true);
     const response = await fetch(`/api/work?lessonId=${lessonId}&file=${encodeURIComponent(file)}`);
     const body = await response.json();
     if (!response.ok) {
@@ -108,21 +109,23 @@ export function WorkStepView({
     await openWork(name);
   }
 
+  usePrimaryAction({
+    label: primaryLabel("work"),
+    disabled: !saved && files.length === 0,
+    onClick: onContinue,
+  });
+
   return (
     <StepFrame
       kind="work"
       title={step.title}
       lede="Prepare the folder, then edit the files this day grades. Packet files open beside the editor for reading. Saving writes into this day's work folder."
-      actions={
-        <Button type="button" disabled={!saved && files.length === 0} onClick={onContinue}>
-          Continue
-        </Button>
-      }
     >
       <div className="grid items-start gap-4 lg:grid-cols-[15rem_minmax(0,1fr)_13rem]">
         <WorkFiles
           files={files}
           selected={selected}
+          unsaved={Boolean(selected) && !saved}
           fresh={fresh}
           prepare={step.prepare}
           log={log}

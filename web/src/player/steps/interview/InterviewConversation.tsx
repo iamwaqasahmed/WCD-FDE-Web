@@ -1,5 +1,6 @@
 import type { PersonaCard } from "@/content/types";
 import { Button } from "@/components/ui/Button";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { TextInput } from "@/components/ui/Field";
 import { Panel } from "@/components/ui/Panel";
 
@@ -74,9 +75,14 @@ export function InterviewConversation({
         <p className="mt-2 text-sm text-ink-soft">{remaining} of 12 left</p>
       </div>
       {transcript ? (
-        <div className="mt-4 rounded-2xl rounded-tl-md bg-paper-2 px-4 py-3">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold">{card?.name}</p>
-          <p className="mt-1 leading-relaxed whitespace-pre-wrap">{transcript}</p>
+        <div className="mt-4 w-full bg-paper-2 px-4 py-3">
+          {card ? (
+            <>
+              <Eyebrow>{card.role}</Eyebrow>
+              <p className="serif mt-1 text-xl leading-tight text-ink">{card.name}</p>
+            </>
+          ) : null}
+          <p className="mt-2 font-sans leading-relaxed whitespace-pre-wrap text-ink">{transcript}</p>
         </div>
       ) : null}
     </Panel>

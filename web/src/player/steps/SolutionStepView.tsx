@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { MarkdownView } from "../MarkdownView";
 import { FileButton } from "../shell/FileButton";
+import { usePrimaryAction } from "../shell/PlayerActions";
+import { primaryLabel } from "../shell/step-meta";
 import { StepFrame } from "../shell/StepFrame";
 
 export function SolutionStepView({ lessonId, title }: { lessonId: string; title: string }) {
@@ -10,6 +12,7 @@ export function SolutionStepView({ lessonId, title }: { lessonId: string; title:
   const [selected, setSelected] = useState("");
   const [text, setText] = useState("");
   const [error, setError] = useState("");
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     fetch(`/api/solution?lessonId=${lessonId}`)
@@ -17,6 +20,7 @@ export function SolutionStepView({ lessonId, title }: { lessonId: string; title:
         const body = await response.json();
         if (!response.ok) throw new Error(body.error ?? "The solution stays closed.");
         setFiles(body.files ?? []);
+        setReady(true);
       })
       .catch((reason: Error) => setError(reason.message));
   }, [lessonId]);
@@ -33,13 +37,22 @@ export function SolutionStepView({ lessonId, title }: { lessonId: string; title:
     setError("");
   }
 
+  usePrimaryAction({ label: primaryLabel("solution"), href: "/" });
+
   const match = /^w(\d\d)-d(\d\d)$/.exec(lessonId);
+  const day = match ? Number(match[2]) : null;
   const from = match ? `Week ${match[1]}/Day ${match[2]}/Solution_Copy/${selected}` : selected;
+  const eyebrow = error
+    ? "This solution stays closed."
+    : ready && day != null
+      ? `Opened after Day ${day} passed`
+      : undefined;
 
   return (
     <StepFrame
       kind="solution"
       title={title}
+      eyebrow={eyebrow}
       lede="The checks have passed. Read the solution chapters. Do not start from its work folder."
     >
       {error ? (
@@ -58,7 +71,7 @@ export function SolutionStepView({ lessonId, title }: { lessonId: string; title:
             ))}
           </ul>
         </div>
-        <div className="min-w-0">
+        <div className="read-column min-w-0">
           {text ? <MarkdownView text={text} from={from} /> : <p className="text-ink-soft">Choose a chapter to compare.</p>}
         </div>
       </div>
