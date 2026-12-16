@@ -73,29 +73,4 @@ export const simulationParts: SimulationPart[] = [
       "The pages, the people you interview, and the systems you call are stand-ins. They behave like the cluster for the length of the rehearsal.",
     ],
   },
-  {
-    id: "morning",
-    title: "How a morning is built",
-    paragraphs: [
-      "One generated world is shared by everyone on the practice profile, so the morning you open is the morning the checks expect. Each day is one release, named rel-w1d1 through rel-w4d5. That release is the pack the cluster hands you that morning.",
-      "You do not receive the full history on the first day. A choice that is reasonable on Monday can be incomplete by Thursday, because a later release brings a file you do not have yet.",
-      "People are interview cards. They answer the question you ask. They do not volunteer the constraint that would change the design. Systems you meet later, such as sign-in, a feed, or a private-cloud address, are stand-ins for this rehearsal. They are not the cluster’s production network.",
-    ],
-  },
-  {
-    id: "checks",
-    title: "How your work is judged",
-    paragraphs: [
-      "You write into work/. The checks read that folder and say pass or fail. They do not hand back the missing fact, and they do not grade the wording of a prediction or a note.",
-      "The grader’s private files, and the notes that name the causes, stay closed. Opening them skips the day.",
-    ],
-  },
-  {
-    id: "move",
-    title: "How you move",
-    paragraphs: [
-      "You are one person, and you hold the whole job: the access request, the engineering, the questions, and the sketch. Coding assistants are allowed. Patient data, secrets, and unpublished cluster documents stay out of their prompts.",
-      "The solution for a day opens after that day’s checks pass. You read it. You start the next morning from your own work folder.",
-    ],
-  },
 ];

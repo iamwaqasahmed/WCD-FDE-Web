@@ -298,6 +298,19 @@ body {
   line-height: 1.6;
 }
 
+.sim-panel > section:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.world-record :not(pre) > code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  background: var(--color-paper-raised);
+  border-radius: 0.35rem;
+  padding: 0.08rem 0.35rem;
+}
+
 .chapter code {
   font-family: var(--font-plex), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.9em;
