@@ -13,6 +13,11 @@ export type PrimaryAction = {
 
 const SetPrimary = createContext<(action: PrimaryAction | null) => void>(() => undefined);
 const ReadPrimary = createContext<PrimaryAction | null>(null);
+const ForwardLabel = createContext("Continue");
+
+export function ForwardProvider({ label, children }: { label: string; children: ReactNode }) {
+  return <ForwardLabel.Provider value={label}>{children}</ForwardLabel.Provider>;
+}
 
 export function PlayerActionProvider({ children }: { children: ReactNode }) {
   const [primary, setPrimary] = useState<PrimaryAction | null>(null);
@@ -43,23 +48,25 @@ export function usePrimaryAction(action: PrimaryAction) {
 
 export function PlayerActions({ onBack, backDisabled }: { onBack: () => void; backDisabled: boolean }) {
   const primary = useContext(ReadPrimary);
+  const forward = useContext(ForwardLabel);
   return (
     <div className="sticky bottom-0 z-20 flex shrink-0 items-center justify-between gap-3 border-t border-line bg-paper px-6 py-3 lg:px-10">
       <Button type="button" variant="quiet" disabled={backDisabled} onClick={onBack}>
         Back
       </Button>
-      <PrimaryControl primary={primary} />
+      <PrimaryControl primary={primary} forward={forward} />
     </div>
   );
 }
 
-function PrimaryControl({ primary }: { primary: PrimaryAction | null }) {
+function PrimaryControl({ primary, forward }: { primary: PrimaryAction | null; forward: string }) {
   if (!primary) return null;
+  const label = primary.label === "Continue" ? forward : primary.label;
   if (primary.note) return <p className="text-sm text-ink-soft">{primary.note}</p>;
-  if (primary.href) return <ButtonLink href={primary.href}>{primary.label}</ButtonLink>;
+  if (primary.href) return <ButtonLink href={primary.href}>{label}</ButtonLink>;
   return (
     <Button type="button" disabled={primary.disabled} onClick={primary.onClick}>
-      {primary.label}
+      {label}
     </Button>
   );
 }

@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import type { CheckStep } from "@/content/types";
+import { Button } from "@/components/ui/Button";
 import { usePrimaryAction } from "../shell/PlayerActions";
 import { primaryLabel } from "../shell/step-meta";
 import { StepFrame } from "../shell/StepFrame";
+import { SolutionLock } from "./SolutionLock";
 import { CheckResult } from "./check/CheckResult";
 import { PassBand } from "./check/PassBand";
 import { checkCommand, type CheckResultRow } from "./check/result";
@@ -14,6 +16,7 @@ export function CheckStepView({
   day,
   step,
   nextId,
+  passed,
   onPassed,
   onOpenWork,
 }: {
@@ -21,6 +24,7 @@ export function CheckStepView({
   day: number;
   step: CheckStep;
   nextId: string | null;
+  passed: boolean;
   onPassed: () => void;
   onOpenWork?: () => void;
 }) {
@@ -56,7 +60,7 @@ export function CheckStepView({
       : ok && nextId
         ? { label: "Next day", href: `/lessons/${nextId}` }
         : ok
-          ? { label: primaryLabel("check"), note: "This rehearsal ends here" }
+          ? { label: primaryLabel("check"), note: "Tonight is done." }
           : { label: primaryLabel("check"), onClick: run },
   );
 
@@ -64,8 +68,12 @@ export function CheckStepView({
     <StepFrame
       kind="check"
       title={step.title}
-      lede="These are the checks named in the finish chapter. A miss names the problem and withholds the gold value."
+      lede="These are the checks named in the finish chapter. A miss names the problem and stays beside the work."
     >
+      <div className="mb-4">
+        <SolutionLock passed={passed || ok} />
+      </div>
+      <div role="status" aria-live="polite">
       {results.length === 0 ? (
         <ul className="grid gap-2">
           {step.checks.map((check) => (
@@ -86,9 +94,9 @@ export function CheckStepView({
         </ul>
       )}
       {missed && onOpenWork ? (
-        <button type="button" className="focus-ring mt-4 text-sm font-semibold text-pine" onClick={onOpenWork}>
-          Back to the work files
-        </button>
+        <Button type="button" variant="quiet" className="mt-4" onClick={onOpenWork}>
+          Fix this in the work files
+        </Button>
       ) : null}
       {error ? (
         <p className="mt-3 text-sm text-clay" role="alert">
@@ -96,6 +104,7 @@ export function CheckStepView({
         </p>
       ) : null}
       {ok ? <PassBand day={day} nextId={nextId} /> : null}
+      </div>
     </StepFrame>
   );
 }

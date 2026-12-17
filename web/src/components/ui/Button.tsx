@@ -2,14 +2,17 @@ import Link from "next/link";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
 const variants = {
-  primary: "bg-pine text-paper-raised hover:bg-pine-2",
-  quiet: "border border-line bg-paper-raised text-ink hover:border-pine/40 hover:bg-white",
-  light: "focus-ring-light bg-paper-raised text-pine hover:bg-white",
-  inverse: "focus-ring-light border border-on-pine-quiet bg-transparent text-on-pine hover:bg-white/10",
+  primary:
+    "focus-ring bg-pine text-on-pine hover:bg-pine-deep disabled:bg-lock-wash disabled:text-lock disabled:opacity-100",
+  quiet:
+    "focus-ring border border-line bg-paper-raised text-ink hover:border-pine/40 hover:bg-paper-2 disabled:text-lock disabled:opacity-100",
+  light: "focus-ring-light bg-paper-raised text-pine hover:bg-paper-2 disabled:text-lock disabled:opacity-100",
+  inverse:
+    "focus-ring-light border border-on-pine-quiet bg-transparent text-on-pine hover:bg-white/10 disabled:opacity-40",
 };
 
 const base =
-  "focus-ring inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-[color,background-color,border-color,box-shadow] duration-200 ease-out disabled:cursor-not-allowed disabled:opacity-40";
+  "inline-flex min-h-9 cursor-pointer items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-[color,background-color,border-color] duration-200 ease-out disabled:cursor-not-allowed";
 
 export function Button({
   variant = "primary",

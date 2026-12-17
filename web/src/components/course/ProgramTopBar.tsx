@@ -5,9 +5,11 @@ import { SiteLinks } from "./SiteLinks";
 
 export function ProgramTopBar({
   begun,
+  href = coursePath,
   current = "overview",
 }: {
   begun: boolean;
+  href?: string;
   current?: "overview" | "simulation";
 }) {
   const action = begun ? "Continue the course" : "Start the course";
@@ -18,7 +20,7 @@ export function ProgramTopBar({
           Al-Waha
         </Link>
         <SiteLinks current={current} />
-        <ButtonLink href={coursePath} className="ml-auto px-3 sm:px-4">
+        <ButtonLink href={href} className="ml-auto px-3 sm:px-4">
           <span className="sm:hidden">{begun ? "Continue" : "Start"}</span>
           <span className="hidden sm:inline">{action}</span>
         </ButtonLink>

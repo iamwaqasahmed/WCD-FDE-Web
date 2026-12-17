@@ -4,7 +4,7 @@ export function PlayerSkeleton() {
   return (
     <div className="player-shell flex h-dvh flex-col overflow-hidden bg-paper" aria-hidden>
       <div className="player-chrome px-4">
-        <div className="flex h-12 items-center gap-4">
+        <div className="flex h-[var(--course-bar)] items-center gap-4">
           <Skeleton className="h-5 w-20 bg-white/15" />
           <Skeleton className="h-4 w-64 bg-white/15" />
         </div>
@@ -17,7 +17,7 @@ export function PlayerSkeleton() {
           <Skeleton className="h-12" />
           <Skeleton className="h-12" />
         </div>
-        <div className="max-w-[44rem] px-6 py-8 lg:px-10">
+        <div className="max-w-[34rem] px-6 py-8 lg:px-10">
           <Skeleton className="h-5 w-16" />
           <Skeleton className="mt-3 h-9 w-2/3" />
           <Skeleton className="mt-6 h-4 w-full" />

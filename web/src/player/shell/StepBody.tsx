@@ -27,7 +27,9 @@ export function StepBody({
   if (step.kind === "predict") return <PredictStepView key={step.id} lessonId={lesson.id} step={step} onContinue={onContinue} />;
   if (step.kind === "form") return <FormStepView key={step.id} lessonId={lesson.id} step={step} onContinue={onContinue} />;
   if (step.kind === "interview") return <InterviewStepView key={step.id} lessonId={lesson.id} step={step} onContinue={onContinue} />;
-  if (step.kind === "work") return <WorkStepView key={step.id} lessonId={lesson.id} step={step} onContinue={onContinue} />;
+  if (step.kind === "work") {
+    return <WorkStepView key={step.id} lessonId={lesson.id} step={step} passed={lesson.passed} onContinue={onContinue} />;
+  }
   if (step.kind === "knowledge") return <KnowledgeStepView key={step.id} lessonId={lesson.id} step={step} onContinue={onContinue} />;
   if (step.kind === "hints") return <HintsStepView key={step.id} step={step} onContinue={onContinue} />;
   if (step.kind === "steering") return <SteeringStepView key={step.id} lessonId={lesson.id} step={step} onContinue={onContinue} />;
@@ -40,6 +42,7 @@ export function StepBody({
         day={lesson.lesson}
         step={step}
         nextId={lesson.nextId}
+        passed={lesson.passed}
         onPassed={onPassed}
         onOpenWork={hasWork ? onOpenWork : undefined}
       />

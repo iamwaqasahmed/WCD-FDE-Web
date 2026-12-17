@@ -6,6 +6,7 @@ import { usePrimaryAction } from "../shell/PlayerActions";
 import { primaryLabel } from "../shell/step-meta";
 import { StepFrame } from "../shell/StepFrame";
 import { useOpenFile } from "../open-file";
+import { SolutionLock } from "./SolutionLock";
 import { PacketList } from "./work/PacketList";
 import { packetPath } from "./work/packet-path";
 import { WorkEditor } from "./work/WorkEditor";
@@ -14,10 +15,12 @@ import { WorkFiles } from "./work/WorkFiles";
 export function WorkStepView({
   lessonId,
   step,
+  passed,
   onContinue,
 }: {
   lessonId: string;
   step: WorkStep;
+  passed: boolean;
   onContinue: () => void;
 }) {
   const openFile = useOpenFile();
@@ -121,7 +124,10 @@ export function WorkStepView({
       title={step.title}
       lede="Prepare the folder, then edit the files this day grades. Packet files open beside the editor for reading. Saving writes into this day's work folder."
     >
-      <div className="grid items-start gap-4 lg:grid-cols-[15rem_minmax(0,1fr)_13rem]">
+      <div className="mb-4">
+        <SolutionLock passed={passed} />
+      </div>
+      <div className="grid items-start gap-4 @min-[48rem]:grid-cols-[15rem_minmax(0,1fr)_13rem]">
         <WorkFiles
           files={files}
           selected={selected}

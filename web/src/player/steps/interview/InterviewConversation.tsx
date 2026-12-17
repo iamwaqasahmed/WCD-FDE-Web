@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { TextInput } from "@/components/ui/Field";
 import { Panel } from "@/components/ui/Panel";
+import { ProgressBar } from "@/components/ui/ProgressBar";
 
 export function InterviewConversation({
   personas,
@@ -67,11 +68,7 @@ export function InterviewConversation({
         </Button>
       </div>
       <div className="mt-3">
-        <div className="flex gap-1" aria-hidden>
-          {Array.from({ length: 12 }, (_, index) => (
-            <span key={index} className={`h-1.5 flex-1 rounded-full ${index < used ? "bg-gold" : "bg-paper-2"}`} />
-          ))}
-        </div>
+        <ProgressBar value={used} max={12} label={`${used} of 12 questions asked`} />
         <p className="mt-2 text-sm text-ink-soft">{remaining} of 12 left</p>
       </div>
       {transcript ? (

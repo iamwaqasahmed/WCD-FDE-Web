@@ -19,8 +19,8 @@ export function currentWeek(weeks: WeekPlace[]): WeekPlace | null {
 }
 
 export function weekStandingLabel(standing: ModuleStanding): string {
-  if (standing === "here") return "This week";
-  if (standing === "done") return "Complete";
-  if (standing === "ahead") return "Opens later";
+  if (standing === "here") return "In progress";
+  if (standing === "done") return "Passed";
+  if (standing === "ahead") return "Locked";
   return "Ready";
 }

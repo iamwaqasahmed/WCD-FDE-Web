@@ -2,16 +2,27 @@ import Link from "next/link";
 import { coursePath, overviewPath, simulationPath } from "@/content/routes";
 
 const links = [
-  { id: "overview", href: overviewPath, label: "Overview", className: "hidden sm:inline-flex" },
-  { id: "simulation", href: simulationPath, label: "Simulation", className: "inline-flex" },
-  { id: "course", href: coursePath, label: "Course", className: "hidden sm:inline-flex" },
+  { id: "overview", href: overviewPath, label: "Overview" },
+  { id: "simulation", href: simulationPath, label: "Simulation" },
+  { id: "course", href: coursePath, label: "Course" },
 ] as const;
 
-export function SiteLinks({ current }: { current: "overview" | "simulation" | "course" }) {
+export function SiteLinks({
+  current,
+  className = "",
+}: {
+  current: "overview" | "simulation" | "course";
+  className?: string;
+}) {
   return (
-    <nav className="flex min-w-0 items-center gap-0.5 text-sm font-medium" aria-label="Site">
+    <nav className={`hidden min-w-0 items-center gap-0.5 text-sm font-medium sm:flex ${className}`} aria-label="Site">
       {links.map((link) => (
-        <Link key={link.id} href={link.href} aria-current={current === link.id ? "page" : undefined} className={`focus-ring rounded-full px-2.5 py-1 ${link.className} ${face(current === link.id)}`}>
+        <Link
+          key={link.id}
+          href={link.href}
+          aria-current={current === link.id ? "page" : undefined}
+          className={`focus-ring inline-flex min-h-9 items-center rounded-full px-2.5 ${face(current === link.id)}`}
+        >
           {link.label}
         </Link>
       ))}

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 export function useCover(): boolean {
-  const query = "(min-width: 1280px)";
+  const query = "(min-width: 1024px)";
   const [cover, setCover] = useState(() => (
     typeof window === "undefined" ? true : !window.matchMedia(query).matches
   ));

@@ -61,7 +61,7 @@ export function SolutionStepView({ lessonId, title }: { lessonId: string; title:
           {error}
         </p>
       ) : null}
-      <div className="grid gap-4 lg:grid-cols-[16rem_minmax(0,1fr)]">
+      <div className="grid gap-4 @min-[40rem]:grid-cols-[16rem_minmax(0,1fr)]">
         <div className="rounded-2xl border border-line bg-paper-raised p-3 shadow-quiet">
           <p className="px-2 text-xs font-semibold uppercase tracking-[0.14em] text-gold">Chapters</p>
           <ul className="mt-2 max-h-[28rem] overflow-y-auto">

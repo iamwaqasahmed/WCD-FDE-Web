@@ -150,6 +150,12 @@ export type LessonPayload = {
   nextId: string | null;
 };
 
+export type StepOutline = {
+  id: string;
+  kind: Step["kind"];
+  title: string;
+};
+
 export type CatalogLesson = {
   id: string;
   module: number;
@@ -159,6 +165,7 @@ export type CatalogLesson = {
   release: string;
   passed: boolean;
   locked: boolean;
+  steps: StepOutline[];
 };
 
 export type CourseModule = {

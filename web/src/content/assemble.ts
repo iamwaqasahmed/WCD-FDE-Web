@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { repoRoot } from "@/server/paths";
-import type { LessonManifest, Step } from "./types";
+import type { LessonManifest, Step, StepOutline } from "./types";
 
 const MECHANISM = "## How the replacement works";
 
@@ -165,4 +165,12 @@ export function assembleSteps(manifest: LessonManifest, passed: boolean): Step[]
   }
 
   return steps;
+}
+
+export function stepOutline(manifest: LessonManifest, passed: boolean): StepOutline[] {
+  return assembleSteps(manifest, passed).map((step) => ({
+    id: step.id,
+    kind: step.kind,
+    title: step.title,
+  }));
 }

@@ -107,7 +107,7 @@ export function InterviewStepView({
         </>
       }
     >
-      <div className="grid items-start gap-4 lg:grid-cols-2">
+      <div className="grid items-start gap-4 @min-[40rem]:grid-cols-2">
         <InterviewConversation
           personas={step.personas}
           persona={persona}

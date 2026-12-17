@@ -3,6 +3,7 @@ import { StatusPill } from "@/components/ui/StatusPill";
 import type { CatalogLesson, CourseModule } from "@/content/types";
 import { lessonBefore } from "./day-lock";
 import { LessonRow } from "./LessonRow";
+import { weekStandingLabel } from "./course-place";
 import { moduleStanding, type ModuleStanding } from "./module-status";
 
 export function ModuleSection({
@@ -35,7 +36,7 @@ export function ModuleSection({
         <div className="flex flex-wrap items-start gap-4">
           <WeekMark number={module.number} standing={standing} />
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-semibold tracking-[0.12em] text-gold uppercase">Week {module.number}</p>
+            <p className="text-xs font-semibold tracking-[0.16em] text-gold uppercase">Week {module.number}</p>
             <h2 id={`week-${module.number}-title`} className="serif mt-1 text-2xl leading-tight sm:text-3xl">
               {module.title}
             </h2>
@@ -45,11 +46,10 @@ export function ModuleSection({
             <p className="text-sm font-semibold text-pine tabular-nums">
               {passed} / {lessons.length}
             </p>
+            <StatusPill tone={standingTone(standing)}>{weekStandingLabel(standing)}</StatusPill>
             {standing === "ahead" ? (
-              <p className="max-w-48 text-right text-sm leading-snug text-ink-soft">Opens when the previous week is complete</p>
+              <p className="max-w-48 text-right text-sm leading-snug text-lock">Opens when the previous week's checks pass</p>
             ) : null}
-            {standing === "here" ? <StatusPill tone="gold">In progress</StatusPill> : null}
-            {standing === "done" ? <StatusPill tone="pine">Complete</StatusPill> : null}
           </div>
         </div>
         <ProgressBar
@@ -74,9 +74,14 @@ export function ModuleSection({
   );
 }
 
+function standingTone(standing: ModuleStanding): "pine" | "lock" | "quiet" {
+  if (standing === "ahead") return "lock";
+  if (standing === "open") return "quiet";
+  return "pine";
+}
+
 function stripe(standing: ModuleStanding): string {
-  if (standing === "here") return "bg-gold";
-  if (standing === "done") return "bg-pine";
+  if (standing === "here" || standing === "done") return "bg-pine";
   if (standing === "ahead") return "bg-line";
   return "bg-pine/45";
 }
@@ -88,12 +93,12 @@ function WeekMark({ number, standing }: { number: number; standing: ModuleStandi
   return (
     <span
       className={`serif flex size-14 shrink-0 items-center justify-center rounded-2xl text-2xl ${
-        ahead ? "bg-lock-wash text-lock" : done ? "bg-pine text-paper" : "bg-pine-mist text-pine"
+        ahead ? "bg-lock-wash text-lock" : done ? "bg-pine text-on-pine" : "bg-pine-mist text-pine"
       } ${here ? "ring-2 ring-pine ring-offset-2 ring-offset-paper-raised" : ""}`}
     >
       {number}
       {ahead ? <span className="sr-only">, locked</span> : null}
-      {done ? <span className="sr-only">, complete</span> : null}
+      {done ? <span className="sr-only">, passed</span> : null}
     </span>
   );
 }

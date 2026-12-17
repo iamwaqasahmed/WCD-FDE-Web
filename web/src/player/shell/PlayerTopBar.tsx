@@ -1,58 +1,92 @@
+"use client";
+
 import Link from "next/link";
-import { modules } from "@/content/course";
-import { coursePath } from "@/content/routes";
+import { useCourseCatalog } from "@/components/course/use-catalog";
 import { Button } from "@/components/ui/Button";
-import { StepSegments } from "@/components/ui/StepSegments";
-import type { LessonPayload } from "@/content/types";
+import { coursePath } from "@/content/routes";
+import type { LessonPayload, Step } from "@/content/types";
+import { courseDay } from "./place";
+import { StepMenu } from "./StepMenu";
+import type { useTypeSize } from "./use-type-size";
 
 export function PlayerTopBar({
   lesson,
-  stepNumber,
-  stepCount,
   activeId,
-  done,
-  onOpenSteps,
+  steps,
+  canOpen,
+  onChoose,
+  outlined,
+  onToggleOutline,
+  onOpenOutline,
+  typeSize,
 }: {
   lesson: LessonPayload;
-  stepNumber: number;
-  stepCount: number;
   activeId: string | null;
-  done: string[];
-  onOpenSteps: () => void;
+  steps: Step[];
+  canOpen: (step: Step, index: number) => boolean;
+  onChoose: (step: Step) => void;
+  outlined: boolean;
+  onToggleOutline: () => void;
+  onOpenOutline: () => void;
+  typeSize: ReturnType<typeof useTypeSize>;
 }) {
-  const moduleTitle = modules.find((item) => item.number === lesson.module)?.title;
+  const { catalog } = useCourseCatalog();
+  const lessons = catalog?.lessons ?? [];
+  const index = lessons.findIndex((item) => item.id === lesson.id);
+  const day = index >= 0 ? index + 1 : courseDay(lesson.module, lesson.lesson);
+  const total = lessons.length || 20;
   return (
     <header className="player-chrome z-30 shrink-0">
-      <div className="flex min-h-12 flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2 lg:px-5">
+      <div className="flex h-[var(--course-bar)] items-center gap-2 px-4 lg:gap-3 lg:px-5">
         <Link href={coursePath} className="focus-ring-light serif shrink-0 rounded-lg text-lg leading-none text-on-pine">
           Al-Waha
         </Link>
-        <div className="hidden h-4 w-px bg-white/15 sm:block" aria-hidden />
-        <nav className="min-w-0 flex-1 text-sm" aria-label="Breadcrumb">
-          <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-on-pine-soft">
-            <li>
-              <Link href={`${coursePath}#week-${lesson.module}`} className="focus-ring-light rounded font-medium text-on-pine hover:text-white">
-                Week {lesson.module}
-              </Link>
-            </li>
-            <li aria-hidden className="text-on-pine-quiet">
-              /
-            </li>
-            <li className="font-semibold text-on-pine">
-              Day {lesson.lesson}
-              <span className="hidden font-normal text-on-pine-soft md:inline"> · {lesson.title}</span>
-            </li>
-          </ol>
-          {moduleTitle ? <p className="mt-0.5 truncate text-sm text-on-pine-soft">{moduleTitle}</p> : null}
-        </nav>
-        <p className="shrink-0 rounded-full bg-gold-bright/15 px-3 py-1 text-sm font-semibold text-gold-bright ring-1 ring-gold-bright/45 tabular-nums">
-          Step {stepNumber} of {stepCount}
-        </p>
-        <Button type="button" variant="inverse" className="lg:hidden" onClick={onOpenSteps}>
-          Steps
-        </Button>
+        <div className="flex min-w-0 flex-1 items-center gap-2 text-sm text-on-pine">
+          <p className="truncate font-semibold">
+            Week {lesson.module}
+            <span className="font-normal text-on-pine-quiet"> · </span>
+            Day {day} of {total}
+          </p>
+          <span className="text-on-pine-quiet" aria-hidden>
+            ·
+          </span>
+          <StepMenu steps={steps} activeId={activeId} canOpen={canOpen} onChoose={onChoose} />
+        </div>
+        <div className="flex shrink-0 items-center gap-1.5">
+          <TypeSize typeSize={typeSize} />
+          <Button type="button" variant="inverse" className="lg:hidden" onClick={onOpenOutline}>
+            Outline
+          </Button>
+          <Button type="button" variant="inverse" className="hidden lg:inline-flex" onClick={onToggleOutline}>
+            {outlined ? "Hide outline" : "Show outline"}
+          </Button>
+        </div>
       </div>
-      <StepSegments steps={lesson.steps} activeId={activeId} done={done} />
     </header>
+  );
+}
+
+function TypeSize({ typeSize }: { typeSize: ReturnType<typeof useTypeSize> }) {
+  return (
+    <div className="hidden items-center sm:flex" role="group" aria-label="Reading size">
+      <button
+        type="button"
+        className="focus-ring-light min-h-9 rounded-full px-2 text-sm text-on-pine disabled:opacity-40"
+        disabled={typeSize.step === 0}
+        onClick={typeSize.smaller}
+      >
+        A<span className="text-xs">−</span>
+        <span className="sr-only">Smaller reading text</span>
+      </button>
+      <button
+        type="button"
+        className="focus-ring-light min-h-9 rounded-full px-2 text-base text-on-pine disabled:opacity-40"
+        disabled={typeSize.step === 2}
+        onClick={typeSize.larger}
+      >
+        A<span className="text-xs">+</span>
+        <span className="sr-only">Larger reading text</span>
+      </button>
+    </div>
   );
 }

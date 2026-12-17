@@ -1,8 +1,8 @@
 export const chapters = [
   {
     id: "overview",
-    label: "Overview",
-    line: "The rehearsal, from the first morning to the real client.",
+    label: "The rehearsal",
+    line: "From the first morning to the real client.",
   },
   {
     id: "client",

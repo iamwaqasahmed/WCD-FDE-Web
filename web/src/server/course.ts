@@ -1,9 +1,9 @@
 import fs from "fs";
 import path from "path";
-import { assembleSteps, releaseId } from "@/content/assemble";
+import { assembleSteps, releaseId, stepOutline } from "@/content/assemble";
 import { modules } from "@/content/course";
 import { findLesson, isUnlocked, lessons, nextLessonId } from "@/content/lessons";
-import type { CatalogLesson, LessonPayload } from "@/content/types";
+import type { CatalogLesson, LessonManifest, LessonPayload, StepOutline } from "@/content/types";
 import { clearPass, hasPassed, passedIds, writePass } from "./progress";
 import { runCheck, runInterview, runPrepare, runSteering } from "./python";
 import {
@@ -16,6 +16,14 @@ import {
   workDir,
   workFile,
 } from "./paths";
+
+function dayOutline(lesson: LessonManifest, passed: boolean): StepOutline[] {
+  try {
+    return stepOutline(lesson, passed);
+  } catch {
+    return [];
+  }
+}
 
 export function catalog(): { modules: typeof modules; lessons: CatalogLesson[] } {
   const passed = passedIds();
@@ -30,6 +38,7 @@ export function catalog(): { modules: typeof modules; lessons: CatalogLesson[] }
       release: releaseId(lesson),
       passed: passed.has(lesson.id),
       locked: !isUnlocked(lesson.id, passed),
+      steps: dayOutline(lesson, passed.has(lesson.id)),
     })),
   };
 }

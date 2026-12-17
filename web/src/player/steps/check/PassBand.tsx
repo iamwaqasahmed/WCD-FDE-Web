@@ -1,18 +1,19 @@
-function nextDay(id: string | null): number | null {
-  const match = id?.match(/-d(\d+)$/);
-  return match ? Number(match[1]) : null;
+function nextPlace(id: string | null): string | null {
+  const match = id?.match(/w(\d+)-d(\d+)/);
+  if (!match) return null;
+  return `Week ${Number(match[1])}, Day ${Number(match[2])}`;
 }
 
 export function PassBand({ day, nextId }: { day: number; nextId: string | null }) {
-  const next = nextDay(nextId);
-  const body =
-    next == null
-      ? "This rehearsal ends here."
-      : `The solution is open on this day. The next morning is Day ${next}.`;
+  const next = nextPlace(nextId);
   return (
-    <div className="day-passed mt-6 w-full overflow-hidden rounded-2xl border-b-[3px] border-gold-bright bg-pine px-5 py-5 text-on-pine">
-      <h3 className="serif text-3xl">Day {day} passed</h3>
-      <p className="mt-2 max-w-2xl leading-relaxed text-on-pine-body">{body}</p>
+    <div className="mt-6 rounded-2xl border border-pine/30 bg-pine-mist px-5 py-5">
+      <p className="text-sm font-semibold text-pine">Passed</p>
+      <h3 className="serif mt-1 text-2xl text-ink">Day {day} is complete</h3>
+      <p className="mt-2 max-w-2xl leading-relaxed text-ink">The solution is open on this day. It stays closed until you choose it.</p>
+      <p className="mt-2 max-w-2xl leading-relaxed text-ink-soft">
+        {next ? `Tomorrow is ${next}. Start with the reading. Tonight is done.` : "Tonight is done. This rehearsal ends here."}
+      </p>
     </div>
   );
 }

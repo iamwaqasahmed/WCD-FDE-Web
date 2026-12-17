@@ -6,7 +6,7 @@ export function ProgramOverview({ modules, lessons }: { modules: CourseModule[];
   return (
     <section id="overview" className="scroll-mt-20 border-t border-line bg-paper-2/70 py-14 lg:py-16" aria-labelledby="overview-heading">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <p className="text-xs font-semibold tracking-[0.14em] text-gold uppercase">Program overview</p>
+        <p className="text-xs font-semibold tracking-[0.16em] text-gold uppercase">Program overview</p>
         <h2 id="overview-heading" className="serif mt-2 max-w-xl text-3xl leading-tight text-ink">
           The shape of the four weeks
         </h2>

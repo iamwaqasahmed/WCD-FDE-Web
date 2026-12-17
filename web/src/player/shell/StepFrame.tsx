@@ -10,6 +10,7 @@ export function StepFrame({
   eyebrow,
   stepNumber,
   stepCount,
+  column = false,
   children,
   actions,
 }: {
@@ -19,20 +20,14 @@ export function StepFrame({
   eyebrow?: string;
   stepNumber?: number;
   stepCount?: number;
+  column?: boolean;
   children: ReactNode;
   actions?: ReactNode;
 }) {
   return (
-    <section className="w-full min-w-0">
+    <section className={column ? "mx-auto w-full min-w-0 max-w-[34em]" : "w-full min-w-0"}>
       <header className="border-b border-line pb-5">
-        <div className="flex flex-wrap items-center gap-2">
-          <p className="inline-flex rounded-full bg-pine px-2.5 py-1 text-xs font-semibold text-paper">{kindLabel(kind)}</p>
-          {stepNumber && stepCount ? (
-            <p className="text-xs font-medium text-ink-soft tabular-nums">
-              Step {stepNumber} of {stepCount}
-            </p>
-          ) : null}
-        </div>
+        <p className="sr-only">{kindLabel(kind)}</p>
         {eyebrow ? (
           <div className="mt-3">
             <Eyebrow>{eyebrow}</Eyebrow>

@@ -64,7 +64,7 @@ function WeekLink({ week, current, onPick }: { week: WeekPlace; current: boolean
       className={`focus-ring block rounded-xl px-3 py-3 ${current ? "bg-pine-mist" : "hover:bg-paper-2"}`}
     >
       <span className="flex items-center justify-between gap-3">
-        <span className="text-xs font-semibold tracking-[0.12em] text-gold uppercase">Week {week.module.number}</span>
+        <span className="text-xs font-semibold tracking-[0.16em] text-gold uppercase">Week {week.module.number}</span>
         <StatusPill tone={pillTone(week.standing)}>{weekStandingLabel(week.standing)}</StatusPill>
       </span>
       <span className="serif mt-1 block text-lg leading-tight text-ink">{week.module.title}</span>
@@ -74,8 +74,7 @@ function WeekLink({ week, current, onPick }: { week: WeekPlace; current: boolean
 }
 
 function pillTone(standing: WeekPlace["standing"]): "gold" | "pine" | "lock" | "quiet" {
-  if (standing === "here") return "gold";
-  if (standing === "done") return "pine";
+  if (standing === "here" || standing === "done") return "pine";
   if (standing === "ahead") return "lock";
   return "quiet";
 }

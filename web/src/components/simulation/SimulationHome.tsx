@@ -3,12 +3,15 @@
 import { useEffect, useState } from "react";
 import { ProgramTopBar } from "@/components/course/ProgramTopBar";
 import { useCourseCatalog } from "@/components/course/use-catalog";
-import { isChapter, type ChapterId } from "./chapters";
+import { ChapterFooter } from "./ChapterFooter";
+import { ChapterMenu } from "./ChapterMenu";
+import { ChapterRail } from "./ChapterRail";
+import { chapters, isChapter, type ChapterId } from "./chapters";
 import { SimulationRecord } from "./SimulationRecord";
-import { SimulationTabs } from "./SimulationTabs";
 
 export function SimulationHome() {
-  const { begun } = useCourseCatalog();
+  const { begun, continueId } = useCourseCatalog();
+  const continueHref = continueId ? `/lessons/${continueId}` : "/course";
   const [chapter, setChapter] = useState<ChapterId>("overview");
 
   useEffect(() => {
@@ -19,34 +22,34 @@ export function SimulationHome() {
   function select(id: ChapterId) {
     setChapter(id);
     window.history.replaceState(null, "", `#${id}`);
-    requestAnimationFrame(() => {
-      const panel = document.getElementById(`panel-${id}`);
-      const tabs = document.getElementById("simulation-chapters");
-      if (!panel || !tabs) return;
-      const courseBar = document.querySelector("header.course-nav")?.getBoundingClientRect().height ?? 52;
-      const top = panel.getBoundingClientRect().top + window.scrollY - courseBar - tabs.offsetHeight;
-      window.scrollTo({ top: Math.max(0, top) });
-    });
+    window.scrollTo({ top: 0 });
   }
+
+  const index = chapters.findIndex((item) => item.id === chapter);
+  const current = chapters[index] ?? chapters[0];
 
   return (
     <>
-      <ProgramTopBar begun={begun} current="simulation" />
-      <main className="min-w-0 overflow-x-clip">
-        <header className="mx-auto max-w-6xl px-6 pt-10 lg:px-8">
-          <p className="text-xs font-semibold tracking-[0.16em] text-gold uppercase">The simulation</p>
-          <h1 className="serif mt-2 max-w-3xl text-4xl leading-tight text-ink">A client, written one morning at a time</h1>
-          <p className="mt-3 max-w-2xl text-lg leading-relaxed text-ink-soft">
-            Four weeks with one generated client, then a real one. The chapters below follow that story, from the morning you arrive to the morning a designer would add next.
-          </p>
-        </header>
-        <div id="simulation-chapters" className="sticky top-[var(--course-bar)] z-10 mt-8 border-y border-line bg-paper-2/95 backdrop-blur-md">
-          <div className="mx-auto max-w-6xl px-6 lg:px-8">
-            <SimulationTabs active={chapter} onSelect={select} />
+      <ProgramTopBar begun={begun} href={continueHref} current="simulation" />
+      <div className="lg:grid lg:grid-cols-[16rem_minmax(0,1fr)]">
+        <ChapterRail active={chapter} onSelect={select} />
+        <main className="min-w-0">
+          <header className="mx-auto max-w-5xl px-6 pt-10 lg:px-10">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="text-xs font-semibold tracking-[0.16em] text-gold uppercase">
+                Chapter {String(index + 1).padStart(2, "0")} of {chapters.length}
+              </p>
+              <ChapterMenu active={chapter} onSelect={select} />
+            </div>
+            <h1 className="serif mt-2 text-4xl leading-tight text-ink">{current.label}</h1>
+            <p className="mt-3 max-w-2xl text-lg leading-relaxed text-ink-soft">{current.line}</p>
+          </header>
+          <SimulationRecord chapter={chapter} onOpen={select} />
+          <div className="mx-auto max-w-5xl px-6 pb-16 lg:px-10">
+            <ChapterFooter active={chapter} begun={begun} onSelect={select} />
           </div>
-        </div>
-        <SimulationRecord begun={begun} chapter={chapter} onOpen={select} />
-      </main>
+        </main>
+      </div>
     </>
   );
 }

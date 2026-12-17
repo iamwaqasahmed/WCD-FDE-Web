@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export function CourseFooter({ href, label }: { href: string; label: string }) {
   return (
-    <footer className="border-t-[3px] border-gold-bright bg-pine-deep text-on-pine">
+    <footer className="pine-band border-t-[3px] border-gold-bright">
       <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-8 sm:flex-row sm:items-center sm:justify-between lg:px-8">
         <div>
           <p className="serif text-lg">Al-Waha Health Cluster</p>

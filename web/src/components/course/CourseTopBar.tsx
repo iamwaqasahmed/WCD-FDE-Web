@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
-import { overviewPath, simulationPath } from "@/content/routes";
+import { overviewPath } from "@/content/routes";
 import type { CatalogLesson, CourseModule } from "@/content/types";
 import { CourseWeekMenu } from "./CourseWeekMenu";
 import { currentWeek, placeWeeks } from "./course-place";
+import { SiteLinks } from "./SiteLinks";
 
 export function CourseTopBar({
   modules,
@@ -33,19 +34,12 @@ export function CourseTopBar({
         <Link href={overviewPath} className="focus-ring serif shrink-0 rounded-lg text-lg leading-none text-pine">
           Al-Waha
         </Link>
-        <Link
-          href={overviewPath}
-          className="focus-ring hidden rounded-full px-2.5 py-1 text-sm font-medium text-ink-soft hover:bg-pine-mist hover:text-pine lg:inline-flex"
-        >
-          Overview
-        </Link>
-        <Link
-          href={simulationPath}
-          className="focus-ring hidden rounded-full px-2.5 py-1 text-sm font-medium text-ink-soft hover:bg-pine-mist hover:text-pine sm:inline-flex"
-        >
-          Simulation
-        </Link>
-        {current ? <CourseWeekMenu weeks={weeks} current={current} /> : null}
+        <SiteLinks current="course" />
+        {current ? (
+          <div className="hidden min-w-0 md:block">
+            <CourseWeekMenu weeks={weeks} current={current} />
+          </div>
+        ) : null}
         <div className="ml-auto flex shrink-0 items-center gap-3">
           <p className="hidden text-sm font-semibold text-pine tabular-nums md:block">
             {passed} of {total} days

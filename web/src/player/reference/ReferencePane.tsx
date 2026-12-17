@@ -7,7 +7,9 @@ import { useReference } from "./context";
 import { FileView } from "./FileView";
 import { FindBox } from "./FindBox";
 import { ReadingSwitcher } from "./ReadingSwitcher";
+import { PaneSplit } from "./PaneSplit";
 import { useCover } from "./use-cover";
+import { usePaneSplit } from "./use-split";
 
 function focusable(node: HTMLElement | null): HTMLElement[] {
   if (!node) return [];
@@ -22,7 +24,7 @@ function runningHead(file: ReadingItem): string {
   return file.label;
 }
 
-export function ReferencePane() {
+export function ReferencePane({ docked, width }: { docked: boolean; width: number | null }) {
   const { model, close, back, select, adoptIndex } = useReference();
   const frame = model.stack[model.stack.length - 1];
   const previous = model.stack.length > 1 ? model.stack[model.stack.length - 2] : null;
@@ -75,20 +77,26 @@ export function ReferencePane() {
   return (
     <aside
       ref={panelRef}
-      className="reference-pane fixed inset-0 z-50 flex min-h-0 flex-col overflow-hidden bg-paper-raised xl:static xl:z-auto xl:w-[min(40rem,42vw)] xl:shrink-0 xl:border-l xl:border-line"
+      id="reference-pane"
+      style={docked && width ? { width } : undefined}
+      className={
+        docked
+          ? `reference-pane flex min-h-0 shrink-0 flex-col overflow-hidden border-l border-line bg-paper-raised ${width ? "" : "w-[min(40rem,42vw)]"}`
+          : "reference-pane fixed inset-0 z-50 flex min-h-0 flex-col overflow-hidden bg-paper-raised"
+      }
       role={cover ? "dialog" : "complementary"}
       aria-modal={cover ? true : undefined}
       aria-label={head}
     >
       <header className="shrink-0 border-b border-line bg-paper-raised/95">
-        <div className="flex items-center gap-2 px-3 py-2 xl:hidden">
+        <div className="flex items-center gap-2 px-3 py-2 lg:hidden">
           <button type="button" className="focus-ring rounded-md text-sm font-semibold text-pine" onClick={previous ? back : close}>
             ← {previous ? runningHead(previous.file) : chapter}
           </button>
         </div>
         <div className="flex min-w-0 items-center gap-1 px-2 py-1.5 sm:px-3">
           {previous ? (
-            <button type="button" className="focus-ring hidden shrink-0 rounded-md px-2 py-1 text-sm text-pine xl:inline" onClick={back}>
+            <button type="button" className="focus-ring hidden min-h-9 shrink-0 rounded-full px-3 text-sm font-semibold text-pine lg:inline" onClick={back}>
               Back
             </button>
           ) : null}
@@ -98,7 +106,7 @@ export function ReferencePane() {
             <span className="ml-2 hidden text-ink-soft sm:inline">· {kindLabel(file.kind, file.path, model.chapterPath)}</span>
           </p>
           <FindBox rootRef={bodyRef} seed={searchTerm(file.cue)} filePath={file.path} ready={fileReady} />
-          <button type="button" className="focus-ring hidden shrink-0 rounded-md px-2 py-1 text-sm text-ink-soft hover:text-ink xl:inline" onClick={close}>
+          <button type="button" className="focus-ring hidden min-h-9 shrink-0 rounded-full px-3 text-sm font-semibold text-ink-soft hover:text-ink lg:inline" onClick={close}>
             Close
           </button>
         </div>
@@ -115,15 +123,36 @@ export function ReferencePane() {
   );
 }
 
-export function ReferenceSlot({ children }: { children: ReactNode }) {
+export function ReferenceSlot({
+  children,
+  outlined,
+  wide,
+}: {
+  children: ReactNode;
+  outlined: boolean;
+  wide: boolean;
+}) {
   const { model } = useReference();
-  const columns = model.open
-    ? "lg:grid-cols-[18rem_minmax(0,1fr)] xl:grid-cols-[4.25rem_minmax(0,1fr)]"
-    : "lg:grid-cols-[18rem_minmax(0,1fr)]";
+  const cover = useCover();
+  const docked = model.open && !cover;
+  const split = usePaneSplit(docked, outlined, wide);
+  const columns = outlined ? "lg:grid-cols-[16rem_minmax(0,1fr)]" : "";
   return (
-    <div className="flex min-h-0 flex-1 overflow-hidden">
+    <div ref={split.ref} className="flex min-h-0 flex-1 overflow-hidden">
       <div className={`grid min-h-0 min-w-0 flex-1 overflow-hidden ${columns}`}>{children}</div>
-      {model.open ? <ReferencePane /> : null}
+      {docked ? (
+        <PaneSplit
+          width={split.width}
+          min={split.min}
+          max={split.max}
+          total={split.total}
+          onMove={split.move}
+          onCommit={split.commit}
+          onReset={split.reset}
+          onNudge={split.nudge}
+        />
+      ) : null}
+      {model.open ? <ReferencePane docked={docked} width={split.width} /> : null}
     </div>
   );
 }

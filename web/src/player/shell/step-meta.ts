@@ -23,6 +23,10 @@ export function isWideStep(kind: Step["kind"]): boolean {
   return wide.has(kind);
 }
 
+export function hidesOutline(kind: Step["kind"]): boolean {
+  return kind === "work" || kind === "check" || kind === "interview";
+}
+
 const primaryLabels: Record<Step["kind"], string> = {
   read: "Continue",
   predict: "Continue",

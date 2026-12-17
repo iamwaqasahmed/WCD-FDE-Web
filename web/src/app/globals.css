@@ -18,9 +18,9 @@
   --color-line: #ddd4c4;
   /* Primary button, current day, passed day. */
   --color-pine: #0e6b52;
-  /* Hover on pine buttons. */
-  --color-pine-2: #12866a;
-  /* Hero and player bar. */
+  /* Gradient stop on pine chrome. Not a label color. */
+  --color-pine-raise: #0e4d3c;
+  /* Hover on pine buttons. Darker, so the label still clears. */
   --color-pine-deep: #0b3f32;
   /* Wash behind the current day only. */
   --color-pine-mist: #e5f6ee;
@@ -48,27 +48,37 @@
   --color-on-pine-quiet: #b8c9bf;
 
   --shadow-quiet: 0 1px 1px rgb(11 63 50 / 0.05), 0 16px 36px rgb(11 63 50 / 0.07);
+
+  /* Work editor. Ink on a warm paper well, same family as the page. */
+  --color-editor: #f3eee4;
+  --color-editor-muted: #4e5a52;
+  --color-editor-line: #e7e1d4;
+  --color-editor-select: #d9efe6;
 }
 
 :root {
   --course-bar: 3.25rem;
 
-  /* Night desk. The work editor and its prepare log. The check log uses it later. */
-  --color-desk: #0f172a;
-  --color-desk-well: #0b1120;
-  --color-desk-ink: #eef1f4;
-  --color-desk-muted: #94a3b8;
-  --color-desk-pass: #4ade80;
-  --color-desk-hint: #fb923c;
-  --color-desk-fail: #f87171;
+  /* Aliases for the paper editor. Older call sites still read these names. */
+  --color-desk: var(--color-editor);
+  --color-desk-well: var(--color-editor);
+  --color-desk-ink: var(--color-ink);
+  --color-desk-muted: var(--color-editor-muted);
+  --color-desk-pass: var(--color-pine);
+  --color-desk-hint: var(--color-gold);
+  --color-desk-fail: var(--color-clay);
 }
 
-.course-hero {
-  background:
-    radial-gradient(ellipse 70% 55% at 8% -12%, rgb(242 197 106 / 0.22), transparent 50%),
-    radial-gradient(ellipse 48% 42% at 100% 0%, rgb(18 134 106 / 0.55), transparent 52%),
-    linear-gradient(165deg, #0e5342 0%, var(--color-pine-deep) 48%, #082e25 100%);
-  box-shadow: inset 0 -3px 0 var(--color-gold-bright);
+.course-hero,
+.player-chrome,
+.pine-band {
+  background: linear-gradient(180deg, var(--color-pine-raise) 0%, var(--color-pine-deep) 100%);
+  color: var(--color-on-pine);
+}
+
+.course-hero,
+.player-chrome {
+  border-bottom: 3px solid var(--color-gold-bright);
 }
 
 .course-nav {
@@ -83,10 +93,9 @@
     linear-gradient(180deg, rgb(229 246 238) 0%, rgb(247 244 238 / 0.55) 22rem, var(--color-paper-raised) 100%);
 }
 
-.player-chrome {
-  border-bottom: 3px solid var(--color-gold-bright);
-  background: linear-gradient(180deg, #0e4d3c 0%, var(--color-pine-deep) 100%);
-  color: var(--color-on-pine);
+.editor-well textarea::selection {
+  background: var(--color-editor-select);
+  color: var(--color-ink);
 }
 
 .course-glass {
@@ -204,7 +213,7 @@ body {
   margin: 0;
   border-left: 3px solid var(--color-gold);
   border-radius: 0 1rem 1rem 0;
-  background: rgb(138 100 36 / 0.07);
+  background: var(--color-gold-soft);
   padding: 0.95rem 1.05rem;
   color: var(--color-ink);
   line-height: 1.65;
@@ -215,15 +224,17 @@ body {
 }
 
 .read-column {
-  max-width: 62ch;
-  font-size: 1.0625rem;
+  max-width: 34em;
+  margin-inline: auto;
 }
 
 .chapter {
   max-width: none;
   color: var(--color-ink);
-  font-size: 1.0625rem;
-  line-height: 1.7;
+  font-family: var(--font-fraunces), "Fraunces", serif;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  font-optical-sizing: auto;
 }
 
 .chapter > :first-child {
@@ -257,8 +268,13 @@ body {
 
 .chapter p,
 .chapter li {
-  line-height: 1.7;
-  margin: 0.75rem 0;
+  line-height: 1.5;
+  margin: 1em 0;
+}
+
+.chapter button,
+.chapter a {
+  font-family: var(--font-sans);
 }
 
 .chapter ul,
@@ -281,7 +297,7 @@ body {
 
 .chapter a:hover,
 .chapter button:hover {
-  color: var(--color-pine-2);
+  color: var(--color-pine-deep);
 }
 
 .chapter button.is-open {
@@ -290,8 +306,22 @@ body {
 
 .reference-read,
 .reading-preface {
-  max-width: 62ch;
+  max-width: 34em;
   margin-inline: auto;
+}
+
+.reference-pane .reference-read {
+  max-width: none;
+  margin-inline: 0;
+}
+
+.reference-pane .chapter :is(p, ul, ol, blockquote, h1, h2, h3, h4) {
+  max-width: 34em;
+}
+
+.reference-pane .chapter table {
+  width: max-content;
+  max-width: 100%;
 }
 
 .reading-preface {
@@ -320,13 +350,14 @@ body {
   max-width: 100%;
   overflow-x: auto;
   margin: 0;
-  background: var(--color-ink);
-  color: var(--color-paper);
+  background: var(--color-editor);
+  color: var(--color-ink);
+  border: 1px solid var(--color-editor-line);
   border-radius: 1rem;
   padding: 1rem 1.1rem;
   font-family: var(--font-plex), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.84rem;
-  line-height: 1.6;
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
 ::highlight(ref-find) {
@@ -338,14 +369,15 @@ body {
   max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
-  margin: 1rem 0;
-  background: var(--color-ink);
-  color: var(--color-paper);
+  margin: 1em 0;
+  background: var(--color-editor);
+  color: var(--color-ink);
+  border: 1px solid var(--color-editor-line);
   border-radius: 1rem;
   padding: 1rem 1.1rem;
   font-family: var(--font-plex), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.84rem;
-  line-height: 1.6;
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
 .sim-panel > section:first-child {
@@ -354,7 +386,7 @@ body {
 }
 
 .world-record :not(pre) > code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--font-plex), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.9em;
   background: var(--color-paper-raised);
   border-radius: 0.35rem;
@@ -407,7 +439,7 @@ body {
   margin: 1.15rem 0;
   border-left: 3px solid var(--color-gold);
   border-radius: 0 0.9rem 0.9rem 0;
-  background: rgb(138 100 36 / 0.07);
+  background: var(--color-gold-soft);
   padding: 0.75rem 1rem;
   color: var(--color-ink-soft);
 }
@@ -429,7 +461,7 @@ body {
   font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--color-pine);
 }
@@ -441,7 +473,7 @@ body {
 }
 
 .progress-fill {
-  transition: width 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: width 250ms cubic-bezier(0, 0, 0, 1);
 }
 
 .skeleton {
@@ -490,7 +522,7 @@ body {
 }
 
 .step-enter {
-  animation: step-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: step-in 250ms cubic-bezier(0, 0, 0, 1) both;
 }
 
 @keyframes step-in {
@@ -520,7 +552,7 @@ body {
 }
 
 .sheet-in {
-  animation: sheet-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: sheet-in 250ms cubic-bezier(0, 0, 0, 1) both;
   background: var(--color-paper-raised);
 }
 
@@ -559,6 +591,14 @@ body {
   to {
     opacity: 1;
   }
+}
+
+.player-shell[data-type="0"] .chapter {
+  font-size: 1.125rem;
+}
+
+.player-shell[data-type="2"] .chapter {
+  font-size: 1.375rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

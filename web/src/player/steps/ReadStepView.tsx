@@ -44,7 +44,7 @@ export function ReadStepView({ step, onContinue }: { step: ReadStep; onContinue:
   usePrimaryAction({ label: primaryLabel("read"), onClick: onContinue });
 
   return (
-    <StepFrame kind="read" title={step.title}>
+    <StepFrame kind="read" title={step.title} column>
       <div className="read-column">
         {error ? (
           <p className="text-sm text-clay" role="alert">
