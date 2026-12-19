@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { courseTagline } from "@/content/course-marketing";
 import { simulationPath } from "@/content/routes";
-import { CourseStatsRow } from "./CourseStatsRow";
 
 export function CourseHero() {
   return (
@@ -20,9 +19,6 @@ export function CourseHero() {
         </Link>{" "}
         explains the client and how the world is built.
       </p>
-      <div className="mt-8">
-        <CourseStatsRow tone="hero" />
-      </div>
     </div>
   );
 }

@@ -3,10 +3,10 @@ import { Skeleton } from "@/components/ui/Skeleton";
 export function PlayerSkeleton() {
   return (
     <div className="player-shell flex h-dvh flex-col overflow-hidden bg-paper" aria-hidden>
-      <div className="player-chrome px-4">
-        <div className="flex h-[var(--course-bar)] items-center gap-4">
-          <Skeleton className="h-5 w-20 bg-white/15" />
-          <Skeleton className="h-4 w-64 bg-white/15" />
+      <div className="course-nav px-6">
+        <div className="mx-auto flex h-[var(--course-bar)] max-w-7xl items-center justify-between">
+          <Skeleton className="h-5 w-24" />
+          <Skeleton className="h-8 w-32" />
         </div>
       </div>
       <div className="grid min-h-0 flex-1 lg:grid-cols-[18rem_minmax(0,1fr)]">

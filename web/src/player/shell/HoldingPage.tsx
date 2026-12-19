@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { SiteMenu } from "@/components/course/SiteMenu";
 import { ButtonLink } from "@/components/ui/Button";
 import { LockMark } from "@/components/ui/marks";
 import { coursePath } from "@/content/routes";
@@ -17,13 +17,7 @@ export function HoldingPage({
   const gate = tone === "gate";
   return (
     <main className="player-shell flex h-dvh flex-col overflow-hidden bg-paper">
-      <header className="player-chrome shrink-0">
-        <div className="flex h-[var(--course-bar)] items-center px-4 lg:px-5">
-          <Link href={coursePath} className="focus-ring-light serif rounded-lg text-lg leading-none text-on-pine">
-            Al-Waha
-          </Link>
-        </div>
-      </header>
+      <SiteMenu current="course" />
       <div className="player-stage grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)] lg:grid-cols-[18rem_minmax(0,1fr)]">
         <aside className="course-menu hidden px-5 py-8 lg:block">
           {gate ? (

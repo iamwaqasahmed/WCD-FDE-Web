@@ -1,7 +1,15 @@
 import fs from "fs";
 import path from "path";
 
-export const repoRoot = path.resolve(process.cwd(), "..", "Version 02");
+function courseRoot(): string {
+  const mirror = path.resolve(process.cwd(), "course-mirror");
+  if (process.env.VERCEL && fs.existsSync(mirror)) return mirror;
+  const local = path.resolve(process.cwd(), "..", "Version 02");
+  if (fs.existsSync(local)) return local;
+  return mirror;
+}
+
+export const repoRoot = courseRoot();
 
 export function lessonFolder(module: number, lesson: number): string {
   const pad = (value: number) => String(value).padStart(2, "0");

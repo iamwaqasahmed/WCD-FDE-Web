@@ -9,6 +9,7 @@ export function StepRail({
   canOpen,
   onChoose,
   compact = false,
+  heading = true,
 }: {
   steps: Step[];
   activeId: string | null;
@@ -16,11 +17,12 @@ export function StepRail({
   canOpen: (step: Step, index: number) => boolean;
   onChoose: (step: Step) => void;
   compact?: boolean;
+  heading?: boolean;
 }) {
   return (
-    <nav aria-label="Day steps">
-      {compact ? null : (
-        <p className="mb-3 px-2 text-[0.68rem] font-bold tracking-[0.16em] text-pine uppercase">Today&apos;s flow</p>
+    <div>
+      {compact || !heading ? null : (
+        <p className="mb-3 px-2 text-[0.68rem] font-bold tracking-[0.16em] text-pine uppercase">Lessons</p>
       )}
       <ol className="space-y-0.5">
         {steps.map((step, index) => {
@@ -37,16 +39,18 @@ export function StepRail({
                 aria-label={compact ? name : undefined}
                 title={compact ? step.title : undefined}
                 onClick={() => onChoose(step)}
-                className={`${active ? "focus-ring-light" : "focus-ring"} flex w-full items-center gap-2 rounded-lg text-left transition-colors duration-200 ease-out disabled:cursor-not-allowed ${
-                  compact ? "justify-center px-0 py-1" : "px-2 py-1"
+                className={`${active ? "focus-ring-light" : "focus-ring"} flex w-full items-start gap-2 rounded-lg text-left transition-colors duration-200 ease-out disabled:cursor-not-allowed ${
+                  compact ? "justify-center px-0 py-1" : "px-2 py-1.5"
                 } ${itemFace(active, open)}`}
               >
                 <StepIndex index={index} active={active} finished={finished} open={open} />
                 {compact ? null : (
                   <>
-                    <span className="min-w-0 flex-1 truncate text-sm leading-5 font-semibold">{step.title}</span>
-                    <span className={`shrink-0 text-sm ${active ? "text-on-pine-soft" : open ? "text-ink-soft" : "text-lock"}`}>
-                      {kindLabel(step.kind)}
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm leading-5 font-semibold">{step.title}</span>
+                      <span className={`mt-0.5 block text-xs ${active ? "text-on-pine-soft" : open ? "text-ink-soft" : "text-lock"}`}>
+                        {kindLabel(step.kind)}
+                      </span>
                     </span>
                     <StepMark active={active} finished={finished} open={open} />
                   </>
@@ -58,7 +62,7 @@ export function StepRail({
           );
         })}
       </ol>
-    </nav>
+    </div>
   );
 }
 
@@ -88,14 +92,14 @@ function StepIndex({
         ? "bg-white text-pine ring-1 ring-pine/20"
         : "bg-lock-wash text-lock";
   return (
-    <span className={`flex size-6 shrink-0 items-center justify-center rounded-md text-[0.65rem] font-bold tabular-nums ${face}`}>
+    <span className={`mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-md text-[0.65rem] font-bold tabular-nums ${face}`}>
       {number}
     </span>
   );
 }
 
 function StepMark({ active, finished, open }: { active: boolean; finished: boolean; open: boolean }) {
-  if (finished) return <CheckMark className={`size-3.5 shrink-0 ${active ? "text-gold-bright" : "text-pine"}`} />;
-  if (!open) return <LockMark className="size-3.5 shrink-0 text-lock" />;
+  if (finished) return <CheckMark className={`mt-1 size-3.5 shrink-0 ${active ? "text-gold-bright" : "text-pine"}`} />;
+  if (!open) return <LockMark className="mt-1 size-3.5 shrink-0 text-lock" />;
   return null;
 }

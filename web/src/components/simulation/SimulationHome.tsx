@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ProgramTopBar } from "@/components/course/ProgramTopBar";
+import { SiteMenu } from "@/components/course/SiteMenu";
 import { useCourseCatalog } from "@/components/course/use-catalog";
 import { ChapterFooter } from "./ChapterFooter";
 import { ChapterMenu } from "./ChapterMenu";
@@ -10,8 +10,7 @@ import { chapters, isChapter, type ChapterId } from "./chapters";
 import { SimulationRecord } from "./SimulationRecord";
 
 export function SimulationHome() {
-  const { begun, continueId } = useCourseCatalog();
-  const continueHref = continueId ? `/lessons/${continueId}` : "/course";
+  const { begun } = useCourseCatalog();
   const [chapter, setChapter] = useState<ChapterId>("overview");
 
   useEffect(() => {
@@ -30,7 +29,7 @@ export function SimulationHome() {
 
   return (
     <>
-      <ProgramTopBar begun={begun} href={continueHref} current="simulation" />
+      <SiteMenu current="simulation" />
       <div className="lg:grid lg:grid-cols-[16rem_minmax(0,1fr)]">
         <ChapterRail active={chapter} onSelect={select} />
         <main className="min-w-0">

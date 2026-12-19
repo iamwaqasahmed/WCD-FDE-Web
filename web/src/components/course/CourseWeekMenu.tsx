@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { StatusPill } from "@/components/ui/StatusPill";
+import { coursePath } from "@/content/routes";
 import { weekStandingLabel, type WeekPlace } from "./course-place";
 
 export function CourseWeekMenu({ weeks, current }: { weeks: WeekPlace[]; current: WeekPlace }) {
@@ -58,7 +59,7 @@ export function CourseWeekMenu({ weeks, current }: { weeks: WeekPlace[]; current
 function WeekLink({ week, current, onPick }: { week: WeekPlace; current: boolean; onPick: () => void }) {
   return (
     <Link
-      href={`#week-${week.module.number}`}
+      href={`${coursePath}#week-${week.module.number}`}
       aria-current={current ? "true" : undefined}
       onClick={onPick}
       className={`focus-ring block rounded-xl px-3 py-3 ${current ? "bg-pine-mist" : "hover:bg-paper-2"}`}

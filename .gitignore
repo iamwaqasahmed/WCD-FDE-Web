@@ -13,6 +13,7 @@ Version 02/Week 01/Day 03/Student_Copy/work/
 web/.progress/
 web/.next/
 web/node_modules/
+web/course-mirror/
 
 .env
 .env.*

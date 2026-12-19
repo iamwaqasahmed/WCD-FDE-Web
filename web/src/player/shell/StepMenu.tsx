@@ -43,7 +43,7 @@ export function StepMenu({
     <div ref={rootRef} className="relative shrink-0">
       <button
         type="button"
-        className="focus-ring-light inline-flex min-h-9 items-center rounded-full bg-white/10 px-3 text-sm font-semibold text-on-pine"
+        className="focus-ring inline-flex min-h-9 items-center rounded-full bg-pine-mist px-3 text-sm font-semibold text-pine"
         aria-expanded={open}
         aria-controls={listId}
         onClick={() => setOpen((value) => !value)}

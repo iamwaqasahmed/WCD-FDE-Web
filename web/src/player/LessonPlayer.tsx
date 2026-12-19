@@ -14,7 +14,7 @@ import { StepBody } from "./shell/StepBody";
 import { hidesOutline, isWideStep, kindLabel } from "./shell/step-meta";
 import { StepsSheet } from "./shell/StepsSheet";
 import { useTypeSize } from "./shell/use-type-size";
-import { WeekRail } from "./shell/WeekRail";
+import { LessonRail } from "./shell/LessonRail";
 
 export function LessonPlayer({ lessonId }: { lessonId: string }) {
   const [lesson, setLesson] = useState<LessonPayload | null>(null);
@@ -134,7 +134,16 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
         <PlayerActionProvider>
           <ForwardProvider label={forward}>
             <ReferenceSlot outlined={outlined} wide={isWideStep(kind)}>
-              {outlined ? <WeekRail lessonId={lessonId} /> : null}
+              {outlined ? (
+                <LessonRail
+                  title={lesson.title}
+                  steps={lesson.steps}
+                  activeId={active?.id ?? null}
+                  done={done}
+                  canOpen={canOpen}
+                  onChoose={choose}
+                />
+              ) : null}
               <div className="@container flex min-h-0 min-w-0 flex-col">
                 <main ref={stageRef} className="player-stage min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto px-6 py-8 lg:px-10 lg:py-10">
                   {active ? (
@@ -163,7 +172,15 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
       </div>
       {sheet ? (
         <StepsSheet onClose={() => setSheet(false)}>
-          <WeekRail lessonId={lessonId} dock={false} />
+          <LessonRail
+            title={lesson.title}
+            steps={lesson.steps}
+            activeId={active?.id ?? null}
+            done={done}
+            canOpen={canOpen}
+            onChoose={choose}
+            dock={false}
+          />
         </StepsSheet>
       ) : null}
     </ReferenceProvider>

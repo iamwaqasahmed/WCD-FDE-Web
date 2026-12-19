@@ -10,6 +10,13 @@ export type PythonResult = {
 };
 
 export function runPython(args: string[], cwd: string, timeoutMs: number): Promise<PythonResult> {
+  if (process.env.VERCEL) {
+    return Promise.resolve({
+      code: 1,
+      output:
+        "This copy is for reading the course. Checks run on the installed site, where Python 3.12 is available.",
+    });
+  }
   return new Promise((resolve) => {
     const child = spawn("python", args, {
       cwd,

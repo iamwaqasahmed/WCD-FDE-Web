@@ -1,30 +1,20 @@
+"use client";
+
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
 import { overviewPath } from "@/content/routes";
-import type { CatalogLesson, CourseModule } from "@/content/types";
 import { CourseWeekMenu } from "./CourseWeekMenu";
 import { currentWeek, placeWeeks } from "./course-place";
 import { SiteLinks } from "./SiteLinks";
+import { useCourseCatalog } from "./use-catalog";
 
-export function CourseTopBar({
-  modules,
-  lessons,
-  continueId,
-  continueLesson,
-  resume,
-  passed,
-  total,
-}: {
-  modules: CourseModule[];
-  lessons: CatalogLesson[];
-  continueId: string | null;
-  continueLesson: CatalogLesson | null;
-  resume: string | null;
-  passed: number;
-  total: number;
-}) {
+export function SiteMenu({ current }: { current: "overview" | "simulation" | "course" }) {
+  const { catalog, resume, passed, continueId, continueLesson } = useCourseCatalog();
+  const modules = catalog?.modules ?? [];
+  const lessons = catalog?.lessons ?? [];
   const weeks = placeWeeks(modules, lessons, continueId);
-  const current = currentWeek(weeks);
+  const week = currentWeek(weeks);
+  const total = lessons.length || 20;
   const day = continueLesson?.lesson ?? 1;
   const action = resume ? `Continue Day ${day}` : "Begin Day 1";
 
@@ -34,10 +24,10 @@ export function CourseTopBar({
         <Link href={overviewPath} className="focus-ring serif shrink-0 rounded-lg text-lg leading-none text-pine">
           Al-Waha
         </Link>
-        <SiteLinks current="course" />
-        {current ? (
+        <SiteLinks current={current} />
+        {week ? (
           <div className="hidden min-w-0 md:block">
-            <CourseWeekMenu weeks={weeks} current={current} />
+            <CourseWeekMenu weeks={weeks} current={week} />
           </div>
         ) : null}
         <div className="ml-auto flex shrink-0 items-center gap-3">

@@ -4,6 +4,7 @@ import { assembleSteps, releaseId, stepOutline } from "@/content/assemble";
 import { modules } from "@/content/course";
 import { findLesson, isUnlocked, lessons, nextLessonId } from "@/content/lessons";
 import type { CatalogLesson, LessonManifest, LessonPayload, StepOutline } from "@/content/types";
+import { hostedReadOnly } from "./hosted";
 import { clearPass, hasPassed, passedIds, writePass } from "./progress";
 import { runCheck, runInterview, runPrepare, runSteering } from "./python";
 import {
@@ -63,6 +64,8 @@ export function lessonPayload(id: string): LessonPayload | { error: string; stat
 }
 
 export async function gradeLesson(id: string) {
+  const hosted = hostedReadOnly();
+  if (hosted) return hosted;
   const lesson = findLesson(id);
   if (!lesson) return { error: "Unknown day.", status: 404 };
   if (!isUnlocked(id, passedIds())) return { error: "Finish the previous day first.", status: 403 };
@@ -84,6 +87,8 @@ export async function gradeLesson(id: string) {
 }
 
 export async function askPersona(id: string, persona: string, question: string) {
+  const hosted = hostedReadOnly();
+  if (hosted) return hosted;
   const lesson = findLesson(id);
   if (!lesson?.interview) return { error: "This day has no interview.", status: 400 };
   if (!isUnlocked(id, passedIds())) return { error: "Finish the previous day first.", status: 403 };
@@ -109,6 +114,8 @@ export async function askPersona(id: string, persona: string, question: string) 
 }
 
 export async function prepareLesson(id: string, index: number) {
+  const hosted = hostedReadOnly();
+  if (hosted) return hosted;
   const lesson = findLesson(id);
   if (!lesson) return { error: "Unknown day.", status: 404 };
   if (!isUnlocked(id, passedIds())) return { error: "Finish the previous day first.", status: 403 };
@@ -123,6 +130,8 @@ export async function prepareLesson(id: string, index: number) {
 }
 
 export async function showSteering(id: string) {
+  const hosted = hostedReadOnly();
+  if (hosted) return hosted;
   const lesson = findLesson(id);
   if (!lesson?.steering) return { error: "This day has no steering page.", status: 400 };
   if (!isUnlocked(id, passedIds())) return { error: "Finish the previous day first.", status: 403 };
@@ -170,6 +179,8 @@ export function readWork(id: string, file: string): { text: string } | { error: 
 }
 
 export function writeWork(id: string, file: string, content: string) {
+  const hosted = hostedReadOnly();
+  if (hosted) return hosted;
   const lesson = findLesson(id);
   if (!lesson) return { error: "Unknown day.", status: 404 };
   if (!isUnlocked(id, passedIds())) return { error: "Finish the previous day first.", status: 403 };

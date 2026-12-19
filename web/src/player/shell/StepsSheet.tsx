@@ -16,7 +16,7 @@ export function StepsSheet({ onClose, children }: { onClose: () => void; childre
         className="course-menu sheet-in absolute inset-y-0 left-0 flex w-[min(20rem,88vw)] flex-col text-ink shadow-quiet"
         role="dialog"
         aria-modal="true"
-        aria-label="Course outline"
+        aria-label="Lessons"
       >
         <div className="flex items-center justify-between border-b border-line bg-paper-raised px-4 py-3">
           <p className="font-semibold text-ink">Outline</p>

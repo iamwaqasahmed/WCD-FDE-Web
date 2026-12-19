@@ -4,12 +4,12 @@ import Link from "next/link";
 import { useEffect } from "react";
 import { simulationPath } from "@/content/routes";
 import { CourseHomeSkeleton } from "./CourseHomeSkeleton";
-import { CourseTopBar } from "./CourseTopBar";
 import { ModuleSection } from "./ModuleSection";
+import { SiteMenu } from "./SiteMenu";
 import { useCourseCatalog } from "./use-catalog";
 
 export function CourseHome() {
-  const { catalog, resume, started, passed, continueId, continueLesson } = useCourseCatalog();
+  const { catalog, started, continueId } = useCourseCatalog();
 
   useEffect(() => {
     if (!catalog) return;
@@ -24,15 +24,7 @@ export function CourseHome() {
 
   return (
     <>
-      <CourseTopBar
-        modules={catalog.modules}
-        lessons={catalog.lessons}
-        continueId={continueId}
-        continueLesson={continueLesson}
-        resume={resume}
-        passed={passed}
-        total={catalog.lessons.length}
-      />
+      <SiteMenu current="course" />
       <main id="curriculum" className="mx-auto max-w-7xl scroll-mt-20 px-6 py-10 lg:px-8 lg:py-12">
         <header className="mb-8 max-w-2xl">
           <p className="text-xs font-semibold tracking-[0.16em] text-gold uppercase">Curriculum</p>
