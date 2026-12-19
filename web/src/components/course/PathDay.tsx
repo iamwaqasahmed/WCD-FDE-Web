@@ -1,9 +1,9 @@
 import Link from "next/link";
 import type { CatalogLesson } from "@/content/types";
 import { CheckMark, LockMark } from "@/components/ui/marks";
-import { dayNumber, opensWhen } from "./day-lock";
+import { dayNumber } from "./day-lock";
 
-export function PathDay({ lesson, previous }: { lesson: CatalogLesson; previous: CatalogLesson | null }) {
+export function PathDay({ lesson }: { lesson: CatalogLesson }) {
   const body = (
     <>
       <DayMark lesson={lesson} />
@@ -13,9 +13,7 @@ export function PathDay({ lesson, previous }: { lesson: CatalogLesson; previous:
           <span className="text-ink-soft"> · </span>
           {lesson.title}
         </span>
-        <span className="mt-0.5 block text-sm leading-snug text-ink-soft">
-          {lesson.locked ? opensWhen(lesson, previous) : lesson.summary}
-        </span>
+        <span className="mt-0.5 block text-sm leading-snug text-ink-soft">{lesson.summary}</span>
       </span>
     </>
   );

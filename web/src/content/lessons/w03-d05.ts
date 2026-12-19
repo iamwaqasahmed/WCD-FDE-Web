@@ -6,7 +6,7 @@ const lesson: LessonManifest = {
   module: 3,
   lesson: 5,
   title: "One fix",
-  summary: "One remeasured improvement, and requirements a later team could start from.",
+  summary: "Remeasure one retrieval fix, and write requirements a later team could start from.",
   checks: [
     { which: "eval", release: "rel-w3d5" },
     { which: "rcp", release: "rel-w3d5" },

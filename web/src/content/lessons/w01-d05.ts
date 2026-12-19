@@ -7,7 +7,7 @@ const lesson: LessonManifest = {
   module: 1,
   lesson: 5,
   title: "Score the proof",
-  summary: "Score the proof, publish the diagram, and answer steering.",
+  summary: "Score the scenario set, publish the diagram and the design, and answer steering.",
   checks: [
     { which: "agent", release: "rel-w1d5" },
     { which: "trajectory", release: "rel-w1d5" },

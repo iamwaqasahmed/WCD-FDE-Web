@@ -7,7 +7,7 @@ const lesson: LessonManifest = {
   module: 4,
   lesson: 5,
   title: "The proposal",
-  summary: "The last connections, and a proposal that can be presented.",
+  summary: "The contact center, the warehouse, and HR connect. The proposal can be presented.",
   checks: [
     { which: "integrate", release: "rel-w4d5" },
     { which: "ops", release: "rel-w4d5" },

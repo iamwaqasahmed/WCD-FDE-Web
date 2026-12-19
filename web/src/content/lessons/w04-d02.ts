@@ -6,7 +6,7 @@ const lesson: LessonManifest = {
   module: 4,
   lesson: 2,
   title: "The incident",
-  summary: "Reconstruct the incident. Old clinic hours leave the cache.",
+  summary: "Reconstruct the incident. Cached clinic hours drop when the circular changes.",
   checks: [
     { which: "incident", release: "rel-w4d2" },
     { which: "cache", release: "rel-w4d2" },

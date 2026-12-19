@@ -6,7 +6,7 @@ const lesson: LessonManifest = {
   module: 4,
   lesson: 3,
   title: "The surge",
-  summary: "Chat holds its latency while a batch runs.",
+  summary: "Chat holds its latency while a batch runs, at today's external price.",
   checks: [
     { which: "slo", release: "rel-w4d3" },
     { which: "surge", release: "rel-w4d3" },

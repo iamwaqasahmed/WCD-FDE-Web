@@ -6,7 +6,7 @@ const lesson: LessonManifest = {
   module: 2,
   lesson: 3,
   title: "The receipt",
-  summary: "The receipt clock and two usability tasks.",
+  summary: "The receipt follows the case clock. Two usability tasks get finished.",
   checks: [
     { which: "tests", release: "rel-w2d3" },
     { which: "ux", release: "rel-w2d3" },

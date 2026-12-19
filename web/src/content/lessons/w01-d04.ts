@@ -6,7 +6,7 @@ const lesson: LessonManifest = {
   module: 1,
   lesson: 4,
   title: "The agent",
-  summary: "A patient can ask for status and book. A return waits for a person.",
+  summary: "A patient asks for status and a booking. A return waits for a coordinator. A letter stays data.",
   checks: [{ which: "agent" }, { which: "trajectory" }],
   predict: "A patient can ask for status and for a booking. Write what you think has to happen before a slot is actually booked.",
   knowledge: {

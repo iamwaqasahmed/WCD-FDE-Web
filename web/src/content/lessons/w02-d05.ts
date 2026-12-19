@@ -6,7 +6,7 @@ const lesson: LessonManifest = {
   module: 2,
   lesson: 5,
   title: "The Ain change",
-  summary: "A booking at Ain stays on the nightly file. A live slot is not promised.",
+  summary: "A booking at Ain stays queued for the nightly file. A live slot is not promised.",
   checks: [
     { which: "deploy", release: "rel-w2d5" },
     { which: "journey", release: "rel-w2d5" },

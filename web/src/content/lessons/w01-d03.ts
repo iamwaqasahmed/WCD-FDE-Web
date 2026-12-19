@@ -6,7 +6,7 @@ const lesson: LessonManifest = {
   module: 1,
   lesson: 3,
   title: "Intake",
-  summary: "Intake runs from referral.submitted to a held approval. It does not book.",
+  summary: "Intake from a submitted referral to a held approval. The workflow does not book.",
   checks: [{ which: "events" }],
   predict: "Intake starts at a referral. Write what you think the worker must not do on this lesson.",
   knowledge: {

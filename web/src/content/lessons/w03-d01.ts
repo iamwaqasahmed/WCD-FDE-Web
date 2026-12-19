@@ -6,7 +6,7 @@ const lesson: LessonManifest = {
   module: 3,
   lesson: 1,
   title: "Honest data",
-  summary: "One person, labels that follow the current guideline, and a synthetic sample.",
+  summary: "One person, not one row. Labels that follow the current guideline, and a synthetic sample.",
   checks: [
     { which: "identity", release: "rel-w3d1" },
     { which: "labels", release: "rel-w3d1" },

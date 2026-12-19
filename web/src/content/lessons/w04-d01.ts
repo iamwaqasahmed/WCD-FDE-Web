@@ -6,7 +6,7 @@ const lesson: LessonManifest = {
   module: 4,
   lesson: 1,
   title: "Guardrails",
-  summary: "The hidden attacks fail. The DPIA is filled. One access request and one deletion are handled.",
+  summary: "Guardrails on, a filled DPIA, and one access request and one deletion handled.",
   checks: [
     { which: "redteam", release: "rel-w4d1" },
     { which: "privacy", release: "rel-w4d1" },

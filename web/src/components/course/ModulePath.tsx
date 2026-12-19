@@ -1,5 +1,4 @@
 import type { CatalogLesson, CourseModule } from "@/content/types";
-import { lessonBefore } from "./day-lock";
 import { PathDay } from "./PathDay";
 
 export function ModulePath({ modules, lessons }: { modules: CourseModule[]; lessons: CatalogLesson[] }) {
@@ -18,7 +17,7 @@ export function ModulePath({ modules, lessons }: { modules: CourseModule[]; less
             <ol className="mt-3 grid gap-1">
               {days.map((lesson) => (
                 <li key={lesson.id}>
-                  <PathDay lesson={lesson} previous={lessonBefore(lessons, lesson.id)} />
+                  <PathDay lesson={lesson} />
                 </li>
               ))}
             </ol>

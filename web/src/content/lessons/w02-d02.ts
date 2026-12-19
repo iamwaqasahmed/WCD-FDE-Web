@@ -6,7 +6,7 @@ const lesson: LessonManifest = {
   module: 2,
   lesson: 2,
   title: "Feeds",
-  summary: "Intake and cancellation flow through cluster systems.",
+  summary: "Intake from the webhook, a cancellation feed, and a mart clock the team already distrusts.",
   checks: [{ which: "journey", release: "rel-w2d2" }],
   predict: "Intake and cancellation will move through cluster systems. Write what a second delivery of the same event should do.",
   knowledge: {

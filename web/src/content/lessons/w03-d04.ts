@@ -6,7 +6,7 @@ const lesson: LessonManifest = {
   module: 3,
   lesson: 4,
   title: "Measure",
-  summary: "A draft benchmark that names the planted failures.",
+  summary: "A draft benchmark that names the planted failures. The second measured run waits.",
   checks: [
     { which: "eval", release: "rel-w3d4" },
     { which: "judge", release: "rel-w3d4" },

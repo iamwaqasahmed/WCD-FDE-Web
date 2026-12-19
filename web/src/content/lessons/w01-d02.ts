@@ -6,7 +6,7 @@ const lesson: LessonManifest = {
   module: 1,
   lesson: 2,
   title: "The approach",
-  summary: "Four baselines and an approach memo. Every problem gets a family.",
+  summary: "Measure the leaders' numbers, run four baselines, and give every problem a family.",
   checks: [{ which: "approach" }, { which: "brief" }],
   predict: "You are about to sort problems into families. Write which kind of problem you expect a model to make worse.",
   knowledge: {

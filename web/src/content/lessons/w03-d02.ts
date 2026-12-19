@@ -6,7 +6,7 @@ const lesson: LessonManifest = {
   module: 3,
   lesson: 2,
   title: "The adapter",
-  summary: "A registered adapter inside the quota. The external fine-tune is closed.",
+  summary: "A registered adapter inside the quota. Hours stay on retrieval. The cloud fine-tune is closed.",
   checks: [
     { which: "model", release: "rel-w3d2" },
     { which: "lora", release: "rel-w3d2" },
