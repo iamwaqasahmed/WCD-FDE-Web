@@ -2,23 +2,24 @@
 
 import { useEffect, useState } from "react";
 import type { CatalogLesson, CourseModule } from "@/content/types";
-import { lastTouchedLesson, startedLessons } from "@/player/local-progress";
+import { lastTouchedLesson, startedLessons } from "@/player/progress-store";
+import { useProgress } from "@/player/use-progress";
 
 export type Catalog = { modules: CourseModule[]; lessons: CatalogLesson[] };
 
 export function useCourseCatalog() {
   const [catalog, setCatalog] = useState<Catalog | null>(null);
-  const [resume, setResume] = useState<string | null>(null);
-  const [started, setStarted] = useState<string[]>([]);
+  const { ready } = useProgress();
 
   useEffect(() => {
     fetch("/api/catalog")
       .then((response) => response.json())
       .then((data: Catalog) => setCatalog(data))
       .catch(() => setCatalog({ modules: [], lessons: [] }));
-    setResume(lastTouchedLesson());
-    setStarted(startedLessons());
-  }, []);
+  }, [ready]);
+
+  const resume = ready ? lastTouchedLesson() : null;
+  const started = ready ? startedLessons() : [];
 
   const lessons = catalog?.lessons ?? [];
   const passed = lessons.filter((lesson) => lesson.passed).length;

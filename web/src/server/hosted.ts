@@ -2,7 +2,7 @@ export function hostedReadOnly(): { error: string; status: number } | null {
   if (!process.env.VERCEL) return null;
   return {
     error:
-      "This copy is for reading the course. Checks, interviews, and saved work run on the installed site, where Python 3.12 is available.",
+      "Checks, interviews, prepare, and steering run where Python 3.12 is installed. Your place in the course and your saved work stay with this account.",
     status: 403,
   };
 }

@@ -1,17 +1,8 @@
-"use client";
+import { requirePageSession } from "@/lib/require-page-session";
+import { LessonPageClient } from "./LessonPageClient";
 
-import dynamic from "next/dynamic";
-import { useParams } from "next/navigation";
-import { PlayerSkeleton } from "@/player/shell/PlayerSkeleton";
-
-const LessonPlayer = dynamic(
-  () => import("@/player/LessonPlayer").then((module) => ({ default: module.LessonPlayer })),
-  { loading: () => <PlayerSkeleton />, ssr: false },
-);
-
-export default function LessonPage() {
-  const params = useParams<{ id: string }>();
-  const lessonId = params?.id;
-  if (!lessonId || Array.isArray(lessonId)) return <PlayerSkeleton />;
-  return <LessonPlayer lessonId={lessonId} />;
+export default async function LessonPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  await requirePageSession(`/lessons/${id}`);
+  return <LessonPageClient lessonId={id} />;
 }

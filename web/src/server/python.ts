@@ -9,16 +9,21 @@ export type PythonResult = {
   output: string;
 };
 
+function pythonBin(): string {
+  if (process.env.PYTHON_BIN) return process.env.PYTHON_BIN;
+  return process.platform === "win32" ? "python" : "python3";
+}
+
 export function runPython(args: string[], cwd: string, timeoutMs: number): Promise<PythonResult> {
   if (process.env.VERCEL) {
     return Promise.resolve({
       code: 1,
       output:
-        "This copy is for reading the course. Checks run on the installed site, where Python 3.12 is available.",
+        "Checks, interviews, prepare, and steering run where Python 3.12 is installed. Your place in the course and your saved work stay with this account.",
     });
   }
   return new Promise((resolve) => {
-    const child = spawn("python", args, {
+    const child = spawn(pythonBin(), args, {
       cwd,
       windowsHide: true,
       env: {

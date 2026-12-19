@@ -1,13 +1,16 @@
+import { requireApiUser } from "@/lib/session";
 import { readSolution, solutionList } from "@/server/course";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-export function GET(request: Request) {
+export async function GET(request: Request) {
+  const gate = await requireApiUser(request);
+  if (!gate.user) return gate.response;
   const url = new URL(request.url);
   const lessonId = url.searchParams.get("lessonId") ?? "";
   const file = url.searchParams.get("file");
-  const result = file ? readSolution(lessonId, file) : solutionList(lessonId);
+  const result = file ? await readSolution(gate.user.id, lessonId, file) : await solutionList(gate.user.id, lessonId);
   if ("status" in result) return Response.json({ error: result.error }, { status: result.status });
   return Response.json(result);
 }

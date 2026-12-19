@@ -29,11 +29,12 @@ Start at [Version 02](<Version 02/README.md>). That page is the reading order. L
 
 ## The site
 
-The site reads Version 02. It does not keep a second copy of the chapters. Week 1 Day 1 is Arrival. Each later day stays locked until the previous day's checks pass. The Check step runs only the commands named for that day. The solution opens in the site only after that pass is recorded in `web/.progress/`. That folder is local.
+The site reads Version 02. It does not keep a second copy of the chapters. Week 1 Day 1 is Arrival. Each later day stays locked until the previous day's checks pass. The Check step runs only the commands named for that day. Each signed-in account keeps its own place, saved work, and pass records.
 
-From `web`:
+From the repository root, start the local database, then from `web`:
 
 ```text
+docker compose up -d db
 npm install
 npm run dev
 ```

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { stepIsOpen } from "@/content/step-open";
 import type { LessonPayload, Step } from "@/content/types";
-import { completedSteps, currentStep, focusStep, markStep } from "./local-progress";
+import { completedSteps, currentStep, focusStep, loadProgress, markStep } from "./progress-store";
 import { ReferenceProvider } from "./reference/context";
 import { ReferenceSlot } from "./reference/ReferencePane";
 import { HoldingPage } from "./shell/HoldingPage";
@@ -27,13 +27,14 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
   const stageRef = useRef<HTMLElement>(null);
 
   const load = useCallback((requested: string | null) => {
-    return fetch(`/api/lessons/${lessonId}`)
-      .then(async (response) => {
+    return Promise.all([
+      fetch(`/api/lessons/${lessonId}`).then(async (response) => {
         const body = await response.json();
         if (!response.ok) throw new Error(body.error ?? "Could not open this day.");
         return body as LessonPayload;
-      })
-      .then((payload) => {
+      }),
+      loadProgress(),
+    ]).then(([payload]) => {
         setLesson(payload);
         const finished = new Set(completedSteps(payload.id));
         setDone([...finished]);
@@ -42,7 +43,7 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
         const resumeId = saved && payload.steps.some((step) => step.id === saved) ? saved : (firstOpen?.id ?? null);
         const chosen = requested && stepIsOpen(payload.steps, requested, finished, resumeId, payload.passed) ? requested : resumeId;
         setActiveId(chosen);
-        if (chosen && requested && chosen === requested) focusStep(payload.id, chosen);
+        if (chosen && requested && chosen === requested) void focusStep(payload.id, chosen);
       });
   }, [lessonId]);
 
@@ -93,15 +94,15 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
 
   function choose(step: Step) {
     setActiveId(step.id);
-    focusStep(lessonId, step.id);
+    void focusStep(lessonId, step.id);
     setSheet(false);
   }
 
   function complete(step: Step) {
     const index = lesson?.steps.findIndex((item) => item.id === step.id) ?? -1;
     const next = lesson?.steps[index + 1]?.id ?? null;
-    markStep(lessonId, step.id, next);
-    setDone(completedSteps(lessonId));
+    void markStep(lessonId, step.id, next).then(() => setDone(completedSteps(lessonId)));
+    setDone([...new Set([...completedSteps(lessonId), step.id])]);
     if (next) setActiveId(next);
   }
 

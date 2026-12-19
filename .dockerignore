@@ -1,0 +1,9 @@
+**/node_modules
+**/.next
+**/.progress
+**/.data
+**/.vercel
+**/.env
+**/.env.*
+web/course-mirror
+.git

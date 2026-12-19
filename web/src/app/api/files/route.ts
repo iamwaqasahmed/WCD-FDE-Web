@@ -1,9 +1,12 @@
+import { requireApiUser } from "@/lib/session";
 import { packetList, readAllowed } from "@/server/course";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-export function GET(request: Request) {
+export async function GET(request: Request) {
+  const gate = await requireApiUser(request);
+  if (!gate.user) return gate.response;
   const url = new URL(request.url);
   const list = url.searchParams.get("list");
   if (list === "packet") {

@@ -5,7 +5,8 @@ import { modules } from "@/content/course";
 import { findLesson, isUnlocked, lessons, nextLessonId } from "@/content/lessons";
 import type { CatalogLesson, LessonManifest, LessonPayload, StepOutline } from "@/content/types";
 import { hostedReadOnly } from "./hosted";
-import { clearPass, hasPassed, passedIds, writePass } from "./progress";
+import { isWorkPath } from "./ids";
+import { clearPass, hasPassed, passedIds, writePass } from "./pass-store";
 import { runCheck, runInterview, runPrepare, runSteering } from "./python";
 import {
   isStudentReadable,
@@ -14,9 +15,9 @@ import {
   resolveRepoPath,
   solutionFile,
   studentDir,
-  workDir,
-  workFile,
 } from "./paths";
+import { materializeWork, saveWorkFile, syncWorkFromDisk, userStudentDir, userWorkDir } from "./sandbox";
+import { listWorkFiles, readWorkFile } from "./work-store";
 
 function dayOutline(lesson: LessonManifest, passed: boolean): StepOutline[] {
   try {
@@ -26,8 +27,8 @@ function dayOutline(lesson: LessonManifest, passed: boolean): StepOutline[] {
   }
 }
 
-export function catalog(): { modules: typeof modules; lessons: CatalogLesson[] } {
-  const passed = passedIds();
+export async function catalog(userId: string | null): Promise<{ modules: typeof modules; lessons: CatalogLesson[] }> {
+  const passed = userId ? await passedIds(userId) : new Set<string>();
   return {
     modules,
     lessons: lessons.map((lesson) => ({
@@ -44,10 +45,13 @@ export function catalog(): { modules: typeof modules; lessons: CatalogLesson[] }
   };
 }
 
-export function lessonPayload(id: string): LessonPayload | { error: string; status: number } {
+export async function lessonPayload(
+  id: string,
+  userId: string,
+): Promise<LessonPayload | { error: string; status: number }> {
   const lesson = findLesson(id);
   if (!lesson) return { error: "Unknown day.", status: 404 };
-  const passed = passedIds();
+  const passed = await passedIds(userId);
   const unlocked = isUnlocked(id, passed);
   return {
     id: lesson.id,
@@ -63,13 +67,19 @@ export function lessonPayload(id: string): LessonPayload | { error: string; stat
   };
 }
 
-export async function gradeLesson(id: string) {
+async function unlockedLesson(userId: string, id: string) {
+  const lesson = findLesson(id);
+  if (!lesson) return { error: "Unknown day.", status: 404 } as const;
+  if (!isUnlocked(id, await passedIds(userId))) return { error: "Finish the previous day first.", status: 403 } as const;
+  return lesson;
+}
+
+export async function gradeLesson(userId: string, id: string) {
   const hosted = hostedReadOnly();
   if (hosted) return hosted;
-  const lesson = findLesson(id);
-  if (!lesson) return { error: "Unknown day.", status: 404 };
-  if (!isUnlocked(id, passedIds())) return { error: "Finish the previous day first.", status: 403 };
-  const work = workDir(lesson.module, lesson.lesson);
+  const lesson = await unlockedLesson(userId, id);
+  if ("status" in lesson) return lesson;
+  const work = await materializeWork(userId, id, lesson.module, lesson.lesson);
   const results = [];
   for (const check of lesson.checks) {
     const result = await runCheck(check.which, work, check.release);
@@ -81,22 +91,23 @@ export async function gradeLesson(id: string) {
     });
   }
   const ok = results.every((result) => result.code === 0 && /passed/i.test(result.output));
-  if (ok) writePass(id, results.map((result) => result.output));
-  else clearPass(id);
+  if (ok) await writePass(userId, id, results.map((result) => result.output));
+  else await clearPass(userId, id);
   return { ok, results };
 }
 
-export async function askPersona(id: string, persona: string, question: string) {
+export async function askPersona(userId: string, id: string, persona: string, question: string) {
   const hosted = hostedReadOnly();
   if (hosted) return hosted;
   const lesson = findLesson(id);
   if (!lesson?.interview) return { error: "This day has no interview.", status: 400 };
-  if (!isUnlocked(id, passedIds())) return { error: "Finish the previous day first.", status: 403 };
+  if (!isUnlocked(id, await passedIds(userId))) return { error: "Finish the previous day first.", status: 403 };
   const card = lesson.interview.personas.find((item) => item.id === persona);
   if (!card || !/^[a-z0-9-]+$/.test(persona)) return { error: "Unknown persona.", status: 400 };
   const asked = question.trim();
   if (!asked) return { error: "Write a question first.", status: 400 };
-  const folder = path.join(workDir(lesson.module, lesson.lesson), "interviews");
+  await materializeWork(userId, id, lesson.module, lesson.lesson);
+  const folder = path.join(userWorkDir(userId, lesson.module, lesson.lesson), "interviews");
   fs.mkdirSync(folder, { recursive: true });
   const script = path.join(folder, `${persona}.questions.txt`);
   const prior = fs.existsSync(script)
@@ -104,6 +115,7 @@ export async function askPersona(id: string, persona: string, question: string) 
     : [];
   if (prior.length >= 12) return { error: "Twelve questions is the budget for this person.", status: 400 };
   fs.writeFileSync(script, [...prior, asked].join("\n") + "\n", "utf8");
+  await syncWorkFromDisk(userId, id, lesson.module, lesson.lesson);
   const result = await runInterview(persona, script);
   return {
     ok: result.code === 0,
@@ -113,28 +125,29 @@ export async function askPersona(id: string, persona: string, question: string) 
   };
 }
 
-export async function prepareLesson(id: string, index: number) {
+export async function prepareLesson(userId: string, id: string, index: number) {
   const hosted = hostedReadOnly();
   if (hosted) return hosted;
-  const lesson = findLesson(id);
-  if (!lesson) return { error: "Unknown day.", status: 404 };
-  if (!isUnlocked(id, passedIds())) return { error: "Finish the previous day first.", status: 403 };
+  const lesson = await unlockedLesson(userId, id);
+  if ("status" in lesson) return lesson;
   const actions = lesson.prepare ?? [{ label: "Prepare the work folder", args: [] }];
   const action = actions[index];
   if (!action) return { error: "Unknown prepare action.", status: 400 };
   if (action.args.some((arg) => !/^[a-z0-9-]+$/.test(arg))) {
     return { error: "Unknown prepare action.", status: 400 };
   }
-  const result = await runPrepare(studentDir(lesson.module, lesson.lesson), action.args);
+  await materializeWork(userId, id, lesson.module, lesson.lesson);
+  const result = await runPrepare(userStudentDir(userId, lesson.module, lesson.lesson), action.args);
+  await syncWorkFromDisk(userId, id, lesson.module, lesson.lesson);
   return { ok: result.code === 0, output: result.output.trim() };
 }
 
-export async function showSteering(id: string) {
+export async function showSteering(userId: string, id: string) {
   const hosted = hostedReadOnly();
   if (hosted) return hosted;
   const lesson = findLesson(id);
   if (!lesson?.steering) return { error: "This day has no steering page.", status: 400 };
-  if (!isUnlocked(id, passedIds())) return { error: "Finish the previous day first.", status: 403 };
+  if (!isUnlocked(id, await passedIds(userId))) return { error: "Finish the previous day first.", status: 403 };
   const result = await runSteering(lesson.steering.module);
   return { ok: result.code === 0, output: result.output.trim() };
 }
@@ -157,60 +170,48 @@ export function packetList(id: string): { files: string[] } | { error: string; s
   return { files: listFiles(packet) };
 }
 
-export function workList(id: string): { files: string[] } | { error: string; status: number } {
-  const lesson = findLesson(id);
-  if (!lesson) return { error: "Unknown day.", status: 404 };
-  if (!isUnlocked(id, passedIds())) return { error: "Finish the previous day first.", status: 403 };
-  return { files: listFiles(workDir(lesson.module, lesson.lesson)) };
+export async function workList(userId: string, id: string): Promise<{ files: string[] } | { error: string; status: number }> {
+  const lesson = await unlockedLesson(userId, id);
+  if ("status" in lesson) return lesson;
+  return { files: await listWorkFiles(userId, id) };
 }
 
-export function readWork(id: string, file: string): { text: string } | { error: string; status: number } {
-  const lesson = findLesson(id);
-  if (!lesson) return { error: "Unknown day.", status: 404 };
-  if (!isUnlocked(id, passedIds())) return { error: "Finish the previous day first.", status: 403 };
-  const abs = workFile(lesson.module, lesson.lesson, file);
-  if (!abs) return { error: "That file stays closed.", status: 403 };
-  if (!fs.existsSync(abs)) return { text: "" };
-  try {
-    return { text: readText(abs) };
-  } catch (error) {
-    return { error: error instanceof Error ? error.message : "Could not read that file.", status: 400 };
-  }
+export async function readWork(
+  userId: string,
+  id: string,
+  file: string,
+): Promise<{ text: string } | { error: string; status: number }> {
+  const lesson = await unlockedLesson(userId, id);
+  if ("status" in lesson) return lesson;
+  if (!isWorkPath(file)) return { error: "That file stays closed.", status: 403 };
+  return { text: (await readWorkFile(userId, id, file)) ?? "" };
 }
 
-export function writeWork(id: string, file: string, content: string) {
-  const hosted = hostedReadOnly();
-  if (hosted) return hosted;
-  const lesson = findLesson(id);
-  if (!lesson) return { error: "Unknown day.", status: 404 };
-  if (!isUnlocked(id, passedIds())) return { error: "Finish the previous day first.", status: 403 };
+export async function writeWork(userId: string, id: string, file: string, content: string) {
+  const lesson = await unlockedLesson(userId, id);
+  if ("status" in lesson) return lesson;
   if (typeof content !== "string" || content.length > 500_000) {
     return { error: "That file is too large to save here.", status: 400 };
   }
-  const abs = workFile(lesson.module, lesson.lesson, file);
-  if (!abs) return { error: "That file stays closed.", status: 403 };
-  fs.mkdirSync(path.dirname(abs), { recursive: true });
-  fs.writeFileSync(abs, content, "utf8");
+  if (!isWorkPath(file)) return { error: "That file stays closed.", status: 403 };
+  await saveWorkFile(userId, id, lesson.module, lesson.lesson, file, content);
   return { ok: true };
 }
 
-export function solutionList(id: string): { files: string[] } | { error: string; status: number } {
+export async function solutionList(userId: string, id: string) {
   const lesson = findLesson(id);
   if (!lesson) return { error: "Unknown day.", status: 404 };
-  if (!hasPassed(id)) return { error: "The solution opens after the checks pass.", status: 403 };
+  if (!(await hasPassed(userId, id))) return { error: "The solution opens after the checks pass.", status: 403 };
   const root = path.join(studentDir(lesson.module, lesson.lesson), "..", "Solution_Copy");
   return {
     files: listFiles(path.resolve(root)).filter((file) => file.endsWith(".md") && !file.startsWith("work/")),
   };
 }
 
-export function readSolution(
-  id: string,
-  file: string,
-): { text: string } | { error: string; status: number } {
+export async function readSolution(userId: string, id: string, file: string) {
   const lesson = findLesson(id);
   if (!lesson) return { error: "Unknown day.", status: 404 };
-  if (!hasPassed(id)) return { error: "The solution opens after the checks pass.", status: 403 };
+  if (!(await hasPassed(userId, id))) return { error: "The solution opens after the checks pass.", status: 403 };
   const abs = solutionFile(lesson.module, lesson.lesson, file);
   if (!abs || !fs.existsSync(abs)) return { error: "That file stays closed.", status: 403 };
   try {

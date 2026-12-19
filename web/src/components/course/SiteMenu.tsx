@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { AccountMenu } from "@/components/auth/AccountMenu";
 import { ButtonLink } from "@/components/ui/Button";
 import { overviewPath } from "@/content/routes";
 import { CourseWeekMenu } from "./CourseWeekMenu";
@@ -16,7 +17,7 @@ export function SiteMenu({ current }: { current: "overview" | "simulation" | "co
   const week = currentWeek(weeks);
   const total = lessons.length || 20;
   const day = continueLesson?.lesson ?? 1;
-  const action = resume ? `Continue Day ${day}` : "Begin Day 1";
+  const action = resume ? `Continue Day ${day}` : continueId ? "Begin Day 1" : "Sign in";
 
   return (
     <header className="course-nav sticky top-0 z-20 text-ink">
@@ -35,6 +36,7 @@ export function SiteMenu({ current }: { current: "overview" | "simulation" | "co
             {passed} of {total} days
           </p>
           {continueId ? <ButtonLink href={`/lessons/${continueId}`}>{action}</ButtonLink> : null}
+          <AccountMenu />
         </div>
       </div>
     </header>

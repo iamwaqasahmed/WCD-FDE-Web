@@ -1,0 +1,44 @@
+services:
+  db:
+    image: postgres:16
+    container_name: fde-course-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: fde
+      POSTGRES_PASSWORD: fde_local_only
+      POSTGRES_DB: fde_course
+    ports:
+      - "54329:5432"
+    volumes:
+      - fde_course_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fde -d fde_course"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    container_name: fde-course-web
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgresql://fde:fde_local_only@db:5432/fde_course
+      BETTER_AUTH_URL: http://localhost:3000
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:-local-dev-only-change-me-32chars-min}
+      PYTHON_BIN: python3
+    volumes:
+      - .:/app
+      - web_node_modules:/app/web/node_modules
+    working_dir: /app/web
+    command: ["sh", "-c", "npm install && node scripts/migrate.mjs && npm run dev -- --hostname 0.0.0.0"]
+
+volumes:
+  fde_course_pg:
+  web_node_modules:

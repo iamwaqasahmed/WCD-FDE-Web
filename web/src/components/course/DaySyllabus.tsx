@@ -2,10 +2,12 @@ import Link from "next/link";
 import { CheckMark, LockMark } from "@/components/ui/marks";
 import type { CatalogLesson, StepOutline } from "@/content/types";
 import { stepIsOpen } from "@/content/step-open";
-import { completedSteps, currentStep } from "@/player/local-progress";
+import { completedSteps, currentStep } from "@/player/progress-store";
+import { useProgress } from "@/player/use-progress";
 import { kindLabel } from "@/player/shell/step-meta";
 
 export function DaySyllabus({ lesson }: { lesson: CatalogLesson }) {
+  useProgress();
   if (!lesson.steps.length) return null;
   const done = new Set(completedSteps(lesson.id));
   const here = currentStep(lesson.id);
