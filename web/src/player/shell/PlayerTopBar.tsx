@@ -1,7 +1,7 @@
 "use client";
 
 import { SiteMenu } from "@/components/course/SiteMenu";
-import { Button } from "@/components/ui/Button";
+import { Button, ButtonLink } from "@/components/ui/Button";
 import type { LessonPayload, Step } from "@/content/types";
 import { courseDay } from "./place";
 import { StepMenu } from "./StepMenu";
@@ -42,6 +42,9 @@ export function PlayerTopBar({
         </p>
         <StepMenu steps={steps} activeId={activeId} canOpen={canOpen} onChoose={onChoose} />
         <div className="ml-auto flex shrink-0 items-center gap-1.5">
+          <ButtonLink href={`/lectures/${lesson.id}`} variant="quiet">
+            Notes
+          </ButtonLink>
           <TypeSize typeSize={typeSize} />
           <Button type="button" variant="quiet" className="lg:hidden" onClick={onOpenOutline}>
             Outline

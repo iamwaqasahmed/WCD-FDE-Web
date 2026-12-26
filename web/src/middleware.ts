@@ -1,19 +1,33 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSessionCookie } from "better-auth/cookies";
-
-const protectedPages = [/^\/course(?:\/|$)/, /^\/lessons(?:\/|$)/];
+import { GUEST_COOKIE, guestCookieOptions, isGuestId, newGuestId } from "@/lib/guest";
 
 export function middleware(request: NextRequest) {
-  const { pathname } = request.nextUrl;
-  if (!protectedPages.some((pattern) => pattern.test(pathname))) {
-    return NextResponse.next();
-  }
-  if (getSessionCookie(request)) return NextResponse.next();
-  const signIn = new URL("/sign-in", request.url);
-  signIn.searchParams.set("next", pathname);
-  return NextResponse.redirect(signIn);
+  const response = NextResponse.next();
+  if (getSessionCookie(request)) return response;
+  const current = request.cookies.get(GUEST_COOKIE)?.value;
+  if (isGuestId(current)) return response;
+  response.cookies.set(GUEST_COOKIE, newGuestId(), guestCookieOptions());
+  return response;
 }
 
 export const config = {
-  matcher: ["/course/:path*", "/lessons/:path*"],
+  matcher: [
+    "/course",
+    "/course/:path*",
+    "/lessons/:path*",
+    "/lectures",
+    "/lectures/:path*",
+    "/api/catalog",
+    "/api/progress",
+    "/api/lessons/:path*",
+    "/api/files",
+    "/api/work",
+    "/api/check",
+    "/api/interview",
+    "/api/prepare",
+    "/api/steering",
+    "/api/solution",
+    "/api/guest/:path*",
+  ],
 };

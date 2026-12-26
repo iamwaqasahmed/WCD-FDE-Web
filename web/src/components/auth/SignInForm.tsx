@@ -28,6 +28,7 @@ export function SignInForm() {
       setError(result.error.message ?? "Could not sign in.");
       return;
     }
+    await fetch("/api/guest/claim", { method: "POST" }).catch(() => undefined);
     resetProgressCache();
     router.push(next);
     router.refresh();

@@ -41,13 +41,18 @@ export function LessonRow({
             {opensWhen(lesson, previous)}
           </p>
         ) : (
-          <ButtonLink
-            href={`/lessons/${lesson.id}`}
-            variant={current && !lesson.passed ? "primary" : "quiet"}
-            className={current && !lesson.passed ? "shadow-sm" : ""}
-          >
-            {lesson.passed ? "Review" : current ? "Continue" : "Open"}
-          </ButtonLink>
+          <>
+            <ButtonLink href={`/lectures/${lesson.id}`} variant="quiet">
+              Notes
+            </ButtonLink>
+            <ButtonLink
+              href={`/lessons/${lesson.id}`}
+              variant={current && !lesson.passed ? "primary" : "quiet"}
+              className={current && !lesson.passed ? "shadow-sm" : ""}
+            >
+              {lesson.passed ? "Review" : current ? "Continue" : "Open"}
+            </ButtonLink>
+          </>
         )}
         </div>
       </div>

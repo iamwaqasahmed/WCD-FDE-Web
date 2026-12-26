@@ -237,6 +237,14 @@ body {
   font-optical-sizing: auto;
 }
 
+.lecture-read {
+  max-width: 46rem;
+}
+
+.lecture-read table {
+  font-size: 1rem;
+}
+
 .chapter > :first-child {
   margin-top: 0;
 }

@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { coursePath, overviewPath, simulationPath } from "@/content/routes";
+import { coursePath, lecturesPath, overviewPath, simulationPath, type SiteSection } from "@/content/routes";
 
 const links = [
   { id: "overview", href: overviewPath, label: "Overview" },
   { id: "simulation", href: simulationPath, label: "Simulation" },
+  { id: "lectures", href: lecturesPath, label: "Lectures" },
   { id: "course", href: coursePath, label: "Course" },
 ] as const;
 
@@ -11,7 +12,7 @@ export function SiteLinks({
   current,
   className = "",
 }: {
-  current: "overview" | "simulation" | "course";
+  current: SiteSection;
   className?: string;
 }) {
   return (

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
-import { simulationPath } from "@/content/routes";
+import { lecturesPath, simulationPath } from "@/content/routes";
 import { CourseHomeSkeleton } from "./CourseHomeSkeleton";
 import { ModuleSection } from "./ModuleSection";
 import { SiteMenu } from "./SiteMenu";
@@ -30,7 +30,11 @@ export function CourseHome() {
           <p className="text-xs font-semibold tracking-[0.16em] text-gold uppercase">Curriculum</p>
           <h1 className="serif mt-2 text-4xl leading-tight text-ink">Four weeks, twenty days of ship-ready work</h1>
           <p className="mt-3 text-lg leading-relaxed text-ink-soft">
-            Each week ends with a coherent milestone. Days unlock in order—finish today&apos;s checks to open tomorrow. The client itself is in{" "}
+            Each week ends with a coherent milestone. Days unlock in order—finish today&apos;s checks to open tomorrow. Read that day&apos;s chapter in{" "}
+            <Link href={lecturesPath} className="font-semibold text-pine underline decoration-pine/30 underline-offset-4">
+              the lecture notes
+            </Link>{" "}
+            before the lab. The client itself is in{" "}
             <Link href={simulationPath} className="font-semibold text-pine underline decoration-pine/30 underline-offset-4">
               the simulation
             </Link>

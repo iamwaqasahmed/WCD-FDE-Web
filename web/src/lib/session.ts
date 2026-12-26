@@ -10,12 +10,13 @@ export async function getRequestSession(request: Request) {
 }
 
 export async function requireApiUser(request: Request) {
-  const session = await getRequestSession(request);
-  if (!session?.user) {
+  const { getRequestLearner } = await import("./learner");
+  const learner = await getRequestLearner(request);
+  if (!learner) {
     return {
       user: null,
-      response: Response.json({ error: "Sign in to open your course." }, { status: 401 }),
+      response: Response.json({ error: "Open the course as a guest, or sign in." }, { status: 401 }),
     };
   }
-  return { user: session.user, response: null };
+  return { user: learner, response: null };
 }

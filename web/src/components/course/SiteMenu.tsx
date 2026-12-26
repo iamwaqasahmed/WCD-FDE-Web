@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { AccountMenu } from "@/components/auth/AccountMenu";
 import { ButtonLink } from "@/components/ui/Button";
-import { overviewPath } from "@/content/routes";
+import { overviewPath, type SiteSection } from "@/content/routes";
 import { CourseWeekMenu } from "./CourseWeekMenu";
 import { currentWeek, placeWeeks } from "./course-place";
 import { SiteLinks } from "./SiteLinks";
 import { useCourseCatalog } from "./use-catalog";
 
-export function SiteMenu({ current }: { current: "overview" | "simulation" | "course" }) {
+export function SiteMenu({ current }: { current: SiteSection }) {
   const { catalog, resume, passed, continueId, continueLesson } = useCourseCatalog();
   const modules = catalog?.modules ?? [];
   const lessons = catalog?.lessons ?? [];
@@ -17,7 +17,7 @@ export function SiteMenu({ current }: { current: "overview" | "simulation" | "co
   const week = currentWeek(weeks);
   const total = lessons.length || 20;
   const day = continueLesson?.lesson ?? 1;
-  const action = resume ? `Continue Day ${day}` : continueId ? "Begin Day 1" : "Sign in";
+  const action = resume ? `Continue Day ${day}` : "Begin Day 1";
 
   return (
     <header className="course-nav sticky top-0 z-20 text-ink">

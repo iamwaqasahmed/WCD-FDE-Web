@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { AuthShell } from "@/components/auth/AuthShell";
+import { ContinueAsGuest } from "@/components/auth/ContinueAsGuest";
 import { SignInForm } from "@/components/auth/SignInForm";
 
 export default function SignInPage() {
@@ -8,6 +9,7 @@ export default function SignInPage() {
       <Suspense>
         <SignInForm />
       </Suspense>
+      <ContinueAsGuest />
     </AuthShell>
   );
 }

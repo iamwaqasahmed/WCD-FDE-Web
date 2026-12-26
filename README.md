@@ -6,7 +6,7 @@ This folder has three parts.
 |---|---|
 | [Version 02](<Version 02/README.md>) | The course. Four weeks, twenty days, the case, the practice packs, and the simulated world the checks read. |
 | [Lecture Notes](<Lecture Notes/README.md>) | The lecture book. Twenty professional chapters, read before each day's lab. The notes teach forward deployed engineering judgment. They do not replace the simulation, and they do not contain lab answers. |
-| [web](web/README.md) | The self-paced site. It plays those days in the browser and runs the same checks. |
+| [web](web/README.md) | The self-paced site. It plays those days in the browser, shows the lecture notes, and runs the same checks. |
 
 Nothing in Version 02 is a real patient's record, a real facility, or a protocol for care.
 
@@ -30,7 +30,7 @@ Start at [Version 02](<Version 02/README.md>). That page is the reading order. L
 
 ## The site
 
-The site reads Version 02. It does not keep a second copy of the chapters. Week 1 Day 1 is Arrival. Each later day stays locked until the previous day's checks pass. The Check step runs only the commands named for that day. Each signed-in account keeps its own place, saved work, and pass records.
+The site reads Version 02 and Lecture Notes. It does not keep a second copy of the chapters. Week 1 Day 1 is Arrival. Each later day stays locked until the previous day's checks pass. The matching lecture chapter stays locked with that day. The Check step runs only the commands named for that day. A guest place stays in this browser. A signed-in account keeps its own place, saved work, and pass records.
 
 From the repository root, start the local database, then from `web`:
 

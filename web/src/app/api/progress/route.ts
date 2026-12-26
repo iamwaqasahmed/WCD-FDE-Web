@@ -17,7 +17,7 @@ async function knownStep(userId: string, lessonId: string, stepId: string): Prom
 
 export async function GET(request: Request) {
   const gate = await requireApiUser(request);
-  if (!gate.user) return gate.response;
+  if (!gate.user) return Response.json({ lastLessonId: null, lessons: {} });
   return Response.json(await readProgress(gate.user.id));
 }
 

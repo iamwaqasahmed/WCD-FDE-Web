@@ -15,6 +15,7 @@ web/.data/
 web/.next/
 web/node_modules/
 web/course-mirror/
+web/lecture-mirror/
 
 .env
 .env.*

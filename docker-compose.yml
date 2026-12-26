@@ -8,7 +8,7 @@ services:
       POSTGRES_PASSWORD: fde_local_only
       POSTGRES_DB: fde_course
     ports:
-      - "54329:5432"
+      - "55432:5432"
     volumes:
       - fde_course_pg:/var/lib/postgresql/data
     healthcheck:

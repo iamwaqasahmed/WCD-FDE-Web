@@ -42,11 +42,6 @@ export async function readProgress(userId: string): Promise<CourseProgress> {
   return { lastLessonId: state.rows[0]?.last_lesson_id ?? null, lessons };
 }
 
-export async function startedLessonIds(userId: string): Promise<string[]> {
-  const progress = await readProgress(userId);
-  return Object.keys(progress.lessons);
-}
-
 async function touchState(userId: string, lessonId: string) {
   await query(
     `INSERT INTO course_state (user_id, last_lesson_id, updated_at)
