@@ -6,7 +6,7 @@ export async function ensureGuestUser(guestId: string): Promise<void> {
   await query(
     `INSERT INTO "user" ("id", "name", "email", "emailVerified", "createdAt", "updatedAt")
      VALUES ($1, 'Guest', $2, FALSE, NOW(), NOW())
-     ON CONFLICT ("id") DO NOTHING`,
+     ON CONFLICT DO NOTHING`,
     [guestId, `${guestId}@guest.invalid`],
   );
 }
