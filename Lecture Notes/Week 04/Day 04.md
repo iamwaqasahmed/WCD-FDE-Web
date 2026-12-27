@@ -1,6 +1,6 @@
 # Week 4 Day 04 — Survive a site failure, a partner timeout, and a real date
 
-Read this chapter before you open `Version 02/Week 04/Day 04/Student_Copy`. The lecture teaches the ideas of the day. It does not do the lab.
+Read this chapter as part of the book. The lecture teaches the ideas of the day. It does not solve the simulation.
 
 The client of the rehearsal remains the fictional Al-Waha Health Cluster. Nothing in this book is a real patient's record, a real facility, or a protocol for care. A clinician assigns urgency. Emergency wording is handed to a human. The assistant does not triage, diagnose, or advise on care.
 
@@ -56,7 +56,7 @@ You should already know the Al-Waha facts that earlier days released. The cluste
 
 Today's background already says the site drill is open. You leave with two replicas, traffic on site-b after site-a dies, the breaker open on insure, and a rent-versus-buy draft that meets 8 February. A booking path that waits on insurance, or a purchase that cannot arrive before Ramadan, is not done.
 
-This chapter leaves the lab steps to the Student Copy. Commands, paste blocks, and file replacements stay in that folder. Hashes, drill budgets, partner timeouts, failover second counts, purchase lead-time counts, week counts, prices, hospital identifiers, and every date besides 8 February stay in the day's files. The Al-Waha trade-off paragraph, and the question of what still works when the Al-Waha model is down, belong to the lab after you have read those files.
+This chapter leaves the lab steps to the matching simulation morning. Commands, paste blocks, and file replacements stay in that folder. Hashes, drill budgets, partner timeouts, failover second counts, purchase lead-time counts, week counts, prices, hospital identifiers, and every date besides 8 February stay in the day's files. The Al-Waha trade-off paragraph, and the question of what still works when the Al-Waha model is down, belong to the lab after you have read those files.
 
 ## 5. Mental model
 
@@ -192,7 +192,7 @@ The disaster-recovery ladder is the set of strategies that meet those objectives
 
 This day's drill sits on the warm-standby or active-active rungs: both replicas placed, one site killed, new traffic on the healthy copy. A backup-and-restore plan cannot meet a patient-access RTO that assumes the second site is already serving. A pilot-light plan still has to start compute and load weights, which is a Day 3 cold start on the recovery clock. Choosing a rung is a trade between recovery time, recovery point, and cost. A more stringent rung than the objectives need spends money the deadline conversation will later have to defend. A cheaper rung than the objectives need fails the patient path on the morning of the drill.
 
-**Asynchronous replication lag** is the delay before the surviving copy holds the last write, and that lag is the floor of achievable RPO. Store topology for the rehearsal client stays in the lab files.
+**Asynchronous replication lag** is the delay before the surviving copy holds the last write, and that lag is the floor of achievable RPO. Store topology for the rehearsal client stays in the simulation files.
 
 On this morning, RTO clocks the patient path, RPO clocks durable work, and MTD sits above RTO. Chat restored while approvals are dropped has lost the coordinator's holds.
 
@@ -478,15 +478,11 @@ The architecture draft that holds this paragraph is a decision record. Nygard's 
 
 Interview notes from the enterprise architect and from finance support both artifacts. They keep quotations apart from interpretation. They name the second site, the workflow store, the partner, the lead time, and the rent route as the speakers' words. Figures stay in the files. The notes point at those files.
 
-## 14. Bridge into the Student Copy
+## 14. If you are also doing the simulation
 
-Open `Version 02/Week 04/Day 04/Student_Copy/00-background.md` next. That page says what the four weeks are, what earlier days already finished, and what today is. Then follow the numbered chapters in that folder.
+This chapter stands on its own. If you are also doing the Al-Waha Simulation, the matching morning is Week 4 Day 04. Open that morning only if you own the simulation. The book does not require the lab, and the lab does not require this chapter.
 
-Today you read the drop, run the drill demo, and interview the enterprise architect and finance. You sequence the sprint. You place the replicas, move traffic, resume approvals, open the breaker, decide what the patient still sees, and write the rent-versus-buy draft. You write the failover page, the architecture draft, and both interview notes. You answer two questions: what still works when the model is down, and why renting wins the deadline.
-
-The Student Copy walks those steps. Stay inside that folder. Keep solution material closed until the finish chapter says the day is done.
-
-Carry three questions into the lab. What is a site, and what is a partner? Where does pending work live when a process dies, and can the surviving site reach a current enough copy? Which route can be live before the named deadline?
+When you finish the chapter, return to the review questions and the transfer prompt. The transfer prompt is about your own organization. The expert companion is optional depth.
 
 ## 15. Chapter review, transfer prompt, and further reading
 

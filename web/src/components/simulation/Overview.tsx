@@ -1,4 +1,4 @@
-import { chapters, type ChapterId } from "./chapters";
+import { learnerChapters, type ChapterId } from "./chapters";
 
 const beats = [
   {
@@ -51,7 +51,7 @@ export function Overview({ onOpen }: { onOpen: (id: ChapterId) => void }) {
       </ol>
       <p className="mt-10 text-sm font-semibold tracking-[0.14em] text-gold uppercase">Read it in chapters</p>
       <ul className="mt-3 grid gap-3 sm:grid-cols-2">
-        {chapters.slice(1).map((chapter, index) => (
+        {learnerChapters.slice(1).map((chapter, index) => (
           <li key={chapter.id}>
             <button
               type="button"

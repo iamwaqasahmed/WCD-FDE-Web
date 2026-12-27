@@ -1,6 +1,6 @@
 # Week 4 Day 01 expert companion — Guard the tools, delete every store, start the clock
 
-Read this companion after the morning chapter, or after the lab. It carries remaining 2024–2026 mechanisms, primary sources, and defense questions. It does not do the lab. It does not write the Al-Waha DPIA, request log, recertification record, or breach note. Al-Waha stays a set of questions. The parallel case remains Marwah Specialty Clinics.
+Read this companion after the morning chapter, or after you finish the chapter. It carries remaining 2024–2026 mechanisms, primary sources, and defense questions. It does not solve the simulation. It does not write the Al-Waha DPIA, request log, recertification record, or breach note. Al-Waha stays a set of questions. The parallel case remains Marwah Specialty Clinics.
 
 The client of the rehearsal remains the fictional Al-Waha Health Cluster. Nothing in this book is a real patient's record, a real facility, or a protocol for care. A clinician assigns urgency. Emergency wording is handed to a human. The assistant does not triage, diagnose, or advise on care.
 
@@ -12,7 +12,7 @@ This companion is defensive. It withholds payload construction, obfuscation, byp
 
 The morning chapter teaches the day's decision: screen every untrusted input, treat guardrails as architecture, recertify access with three outcomes, keep the write behind the named human, delete every store, fill G2 from the architecture, start the course clock from the notice, and slice the named fairness outcome.
 
-This companion goes deeper on the mechanisms a later reviewer will ask about. Read a section when you need to defend that mechanism without reopening the lab files. Keep figures, content identities, notice times, and attack text in the day's files.
+This companion goes deeper on the mechanisms a later reviewer will ask about. Read a section when you need to defend that mechanism without reopening the simulation files. Keep figures, content identities, notice times, and attack text in the day's files.
 
 ## 2. IAM recertification
 
@@ -289,7 +289,7 @@ Marwah sliced yes-decisions by site and by payer class, inspected the coordinato
 
 ## 15. Defense questions
 
-Answer these privately, without opening the lab files. Keep Al-Waha answers in the lab.
+Answer these privately, without opening the simulation files. Keep Al-Waha answers in the lab.
 
 1. Why is recertification an IAM review, and what do keep, modify, and close each record?
 2. Why does the write path re-check a grant that recertification already kept?
@@ -326,4 +326,4 @@ Read the primary pages. Open mitigation sections. Leave example-attack scenarios
 - GDPR Articles 17, 33, and 35, and ICO DPIA, erasure, access, breach, and AI pages, as dated background
 - EDPB Guidelines 9/2022: https://www.edpb.europa.eu/documents/guidelines/guidelines-92022-on-personal-data-breach-notification-under-gdpr_en
 
-The morning chapter remains the pre-lab lecture. This companion is the after-class defense. The lab remains the place where the notice, the grants, the register, the stores, and the DPIA template are actually read.
+The morning chapter remains the morning chapter. This companion is the optional companion. The lab remains the place where the notice, the grants, the register, the stores, and the DPIA template are actually read.

@@ -52,7 +52,7 @@ Read these topics first.
 - [T51 — Cost, capacity, and procurement timing](T51-cost-capacity.md). Quota, reserve, today's price, lead time. Serving spends that capacity.
 - [T34 — Model adaptation, LoRA, and the model register](T34-lora-model-register.md). Only a registered approved hash may run.
 
-Useful neighbors: [T29](T29-llm-fundamentals.md) for tokens and context; [T43](T43-hybrid-environments.md) for zones; [T49](T49-observability.md) for latency split by load; [T50](T50-reliability-failover.md) for degrade; [T11](T11-cloud-containers-cicd.md) for the runtime; [T66](T66-model-serving.md) is this page.
+Useful neighbors: [T29](T29-llm-fundamentals.md) for tokens and context; [T43](T43-hybrid-environments.md) for zones; [T49](T49-observability.md) for latency split by load; [T50](T50-reliability-failover.md) for degrade; [T11](T11-cloud-containers-cicd.md) for the runtime.
 
 You should already be able to separate a claim, a request, and a fact.
 

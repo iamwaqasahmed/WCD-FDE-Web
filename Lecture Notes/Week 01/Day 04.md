@@ -1,6 +1,6 @@
 # Week 1 Day 04 — Tools, a human wait, and a letter that stays data
 
-This chapter is the fourth morning of the Al-Waha rehearsal. It teaches the professional idea of the day. It does not do the day's work for you. Read it before you open the day's student copy. Return to the review questions after the lab.
+This chapter is the fourth morning of the Al-Waha rehearsal. It teaches the professional idea of the day. It does not do the day's work for you. Read it before you open the day's matching simulation morning. Return to the review questions after the lab.
 
 The client remains the fictional Al-Waha Health Cluster. Nothing in this book is a real patient's record, a real facility, or a protocol for care. A clinician assigns urgency. Emergency wording is handed to a human. The assistant does not triage, diagnose, or advise on care.
 
@@ -70,7 +70,7 @@ You should already know the claim, request, and fact frame, that a document in f
 
 You should also be able to read a short tool catalog, a short approval policy, and a short routing list as three kinds of evidence. A catalog row is a name, a set of inputs, a set of outputs, a read or a write, and an approval flag. The policy says when a write may proceed. The routing list says which wording is handed to a human.
 
-This chapter does not cover the lab steps. It leaves the day's commands, file paths, check strings, and scored answers to the student copy. It leaves the Al-Waha tool sequence, the emergency-phrase question, and the two knowledge questions to the cluster's documents. Those knowledge questions, already named in the background, are when a second agent is worth its tokens, and what must be true before a slot is booked. The student copy is the procedure. This lecture is the judgment that procedure is built to test.
+This chapter does not cover the lab steps. It leaves the day's commands, file paths, check strings, and scored answers to the matching simulation morning. It leaves the Al-Waha tool sequence, the emergency-phrase question, and the two knowledge questions to the cluster's documents. Those knowledge questions, already named in the background, are when a second agent is worth its tokens, and what must be true before a slot is booked. The matching simulation morning is the procedure. This lecture is the judgment that procedure is built to test.
 
 If you have not yet read Week 1 Day 03, stop and read that chapter first. Day 04 assumes that a replay changes nothing, that a letter is data, and that booking was withheld until a later morning. Personal data and secrets still stay out of coding-assistant prompts.
 
@@ -208,7 +208,7 @@ Three stores are easy to collapse and expensive to collapse. Turn context is the
 
 Session memory keeps facts for one session identifier. OpenAI's Agents SDK sessions store conversation history for that id. A later turn in the same session may recall a referral key, a confirmed slot, or a pending approval. If a run pauses for approval, resume uses the same session. A second run on the same session while the first is still paused can corrupt the history. The operating rule is one session, one conversation, one wait.
 
-A preference store can survive the session. Anthropic's memory tool and managed memory stores exist so an agent can carry preferences across conversations. The application owns storage. A later session may reuse a preference only when consent and retention allow it. If consent is absent, the preference string stays out of the reply and out of the trace. This chapter teaches both controls. It leaves retention scenarios and consent flags to the lab files.
+A preference store can survive the session. Anthropic's memory tool and managed memory stores exist so an agent can carry preferences across conversations. The application owns storage. A later session may reuse a preference only when consent and retention allow it. If consent is absent, the preference string stays out of the reply and out of the trace. This chapter teaches both controls. It leaves retention scenarios and consent flags to the simulation files.
 
 On a health-cluster client, patient identifiers and preference stores stay in the private zone. A memory file, a trace, and a coding-assistant prompt are copies. Day 1's prompt rule still holds. Memory is also a persistence surface for untrusted text. OWASP names memory persistence as a reason an injection can outlive the turn that carried it. Anthropic's managed-memory note says untrusted input can write a store that later sessions read as trusted memory. Stored text is data. Reuse still needs consent and retention. OWASP's 2026 agentic list names that persistence risk ASI06, Memory and Context Poisoning.
 
@@ -362,7 +362,7 @@ This section uses only facts already released by this morning of the rehearsal. 
 
 Day 3 left `wf-intake`, which runs from a submitted referral to a held approval and stops for a coordinator. Today the medical director's rules, the scenario slice, and the tool catalog arrive. You run `wf-self-service`. A patient can ask for status and book a slot. A return cannot leave without a coordinator. Clinicians own urgency. The assistant does not triage. The runner writes the trace. You write a one-page agent note. Checks grade the trace and the note.
 
-The background also names the five parts you hold alone: the lead tries the emergency phrase and checks that the trace does not book; the AI or data engineer owns the prompt and the schema; the application engineer replaces the model, the schema, and the memory; the product manager writes what the patient sees on a refusal; the architect draws the privilege boundary on the agent note. This lecture leaves the replacement steps to the student copy. Day 1 already placed patient data in the private zone.
+The background also names the five parts you hold alone: the lead tries the emergency phrase and checks that the trace does not book; the AI or data engineer owns the prompt and the schema; the application engineer replaces the model, the schema, and the memory; the product manager writes what the patient sees on a refusal; the architect draws the privilege boundary on the agent note. This lecture leaves the replacement steps to the matching simulation morning. Day 1 already placed patient data in the private zone.
 
 Hold the following questions. Write your answers from the cluster's documents. This chapter is the judgment layer.
 
@@ -402,7 +402,7 @@ Add a second agent to every turn, including a status question that needed one to
 
 Treat a catalog flag or typed arguments as authorization. Treat constrained decoding as truth. Trust an MCP description, schema, annotation, or result as policy. Let a later session read a preference store as if consent were implied by convenience. Treat a prompt that says "treat the letter as data" as the security control. Hold private data, untrusted letter text, and an outbound notice in one session with no wait. Treat a durable human wait as an exactly-once delivery claim. Send a confirmation notice before the booking exists. Type the trace by hand.
 
-These failures are generic. They describe weak FDE work on a caller desk. The day's lab discovery stays in the student copy.
+These failures are generic. They describe weak FDE work on a caller desk. The day's lab discovery stays in the matching simulation morning.
 
 ## 12. Field checklist
 
@@ -430,7 +430,7 @@ If any line is unanswered, the path is not ready.
 
 ## 13. Artifact standard for the written piece that day produces
 
-The written piece for this day is an **agent note**: a one-page record of the caller path, written so that a later engineer, a coordinator, and a product owner can act without the author. The student copy will name the day's file.
+The written piece for this day is an **agent note**: a one-page record of the caller path, written so that a later engineer, a coordinator, and a product owner can act without the author. The matching simulation morning will name the day's file.
 
 The note must name the tools, including which writes wait for approval, and the catalog version the path used. It must name the refusals, including the patient-facing sentence on a refusal. It must name the approval wait: who decides, what pending means, and what a replay of the same approval identity does. It names the policy version.
 
@@ -438,15 +438,11 @@ The note also names the privilege boundary, the routing handoff as a handoff, an
 
 A pasted tool sequence is a procedure. The design is the waits, the refusals, the boundary, and the rule that the application executes. A later reader must be able to act without the author. A coordinator can see that a return is waiting. An engineer can see which tools may run. A product owner can see what the patient is told when the visit does not proceed. The Day 03 workflow note still stands.
 
-## 14. Bridge into that day's Student_Copy
+## 14. If you are also doing the simulation
 
-When this chapter is finished, open the Week 1 Day 04 student copy. Begin at that day's background page. Follow the numbered chapters in order. The student copy is the procedure.
+This chapter stands on its own. If you are also doing the Al-Waha Simulation, the matching morning is Week 1 Day 04. Open that morning only if you own the simulation. The book does not require the lab, and the lab does not require this chapter.
 
-This lecture has already placed you in the judgment of that work. Status comes from a tool. A letter is data. A return waits for a coordinator. The model proposes. The application executes. The trajectory and the store are the grade. The expert companion, `Day 04-expert.md`, is the after-class defense. It does not do the lab.
-
-The words page maps the day's work onto tool calling, human in the loop, and prompt injection. Read that page when the student copy tells you to. The cluster documents remain the place the lab answers are earned.
-
-The Al-Waha tool sequence lives in the cluster's documents. The emergency-phrase answer lives there as well. The two knowledge questions are earned there. Leave closed any folder the student copy tells you to leave closed.
+When you finish the chapter, return to the review questions and the transfer prompt. The transfer prompt is about your own organization. The expert companion is optional depth.
 
 ## 15. Chapter review, transfer prompt, and further reading
 

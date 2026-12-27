@@ -1,6 +1,6 @@
 # Week 2 Day 2 — Feeds, clocks, and the systems that own the fact
 
-This chapter is the lecture for Week 2 Day 2. Read it before the lab. It teaches feeds, clocks, acknowledgements, and zone crossing at working professional depth. It leaves the day's work in the packet.
+This chapter is the lecture for Week 2 Day 2. Read it as part of the book. It teaches feeds, clocks, acknowledgements, and zone crossing at working professional depth. It leaves the day's work in the packet.
 
 The rehearsal client remains the fictional Al-Waha Health Cluster. Nothing in this book is a real patient's record, a real facility, or a protocol for care. A clinician assigns urgency. Emergency wording is handed to a human. The assistant leaves triage, diagnosis, and care advice to clinicians.
 
@@ -63,7 +63,7 @@ From Week 1 you already hold these habits. A leader's sentence is a claim until 
 
 From Week 2 Day 1 you already hold these facts. A patient and a coordinator can sign in. Booking from chat still waits. The private cloud is the deployment target for the week. Today you leave deployment for a later morning. Day 1 placed one hospital on FHIR. Today two other hospitals still emit HL7.
 
-This chapter does not cover the lab steps. Commands, replacement functions, dropped sample fields, and check sentences stay in `Student_Copy`. Al-Waha's owner identifier, extra field, wait figure, date column, facility placement, demo sentences, patient SMS, and stored states stay in the packet. Day 3 will time the SMS receipt against a pinned case clock. Today the partner's yes or no is enough. Read the chapter for the decision. Open `Student_Copy` for the work.
+This chapter does not cover the lab steps. Commands, replacement functions, dropped sample fields, and check sentences stay in the matching simulation morning. Al-Waha's owner identifier, extra field, wait figure, date column, facility placement, demo sentences, patient SMS, and stored states stay in the packet. Day 3 will time the SMS receipt against a pinned case clock. Today the partner's yes or no is enough. Read the chapter for the decision. Open the matching simulation morning for the work.
 
 ## 5. Mental model
 
@@ -506,15 +506,11 @@ Today's written piece is an **integration note**. The packet may split the same 
 
 **Handover.** An on-call engineer who did not build the worker can tell which event to subscribe to, what a replay does, which acknowledgement was trusted, and which number on the wall is still a claim.
 
-## 14. Bridge into that day's Student_Copy
+## 14. If you are also doing the simulation
 
-Open `Version 02/Week 02/Day 02/Student_Copy`. Read `00-background.md`, then follow the numbered chapters in order. Today's drop is the feeds: a referral push, a cancelled clinic session, HL7 through the integration engine, WhatsApp beside SMS, and a mart read whose clock the team already distrusts.
+This chapter stands on its own. If you are also doing the Al-Waha Simulation, the matching morning is Week 2 Day 02. Open that morning only if you own the simulation. The book does not require the lab, and the lab does not require this chapter.
 
-You will sequence the sprint so subscriptions come before any use of the mart. You will subscribe to the webhook and to the cancellation event. You will write what the patient sees, where two pieces sit, the SMS line, and the mart clock. You will answer who owns the referral event, and what a replay of the cancellation does. Booking from chat still waits.
-
-This lecture chapter teaches the decision. The packet holds the owner identifier, the extra field, the wait figure, the date column, the facility placement, the demo sentences, the patient SMS, and the stored states. Leave `Solution_Copy` closed until the finish chapter says the day is done. Leave `problem_simulation/build` closed.
-
-After the checks pass, return to the review questions below. The expert companion for this day holds the verification card, the upgrade-order table, the EIP name card, and the remaining 2024–2026 source notes.
+When you finish the chapter, return to the review questions and the transfer prompt. The transfer prompt is about your own organization. The expert companion is optional depth.
 
 ## 15. Chapter review, transfer prompt, and further reading
 

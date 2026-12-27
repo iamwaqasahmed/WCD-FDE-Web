@@ -1,6 +1,6 @@
 # Week 3, Day 02 — Adapt form, retrieve facts, keep the ruling
 
-Read this chapter before you open the day's `Student_Copy`. It teaches the idea of the morning. It does not do the lab.
+Read this chapter as part of the book. It teaches the idea of the morning. It does not solve the simulation.
 
 Yesterday the data request produced a person-level waitlist, labels under the guideline in force, and a scanned synthetic sample. Today a signed ruling decides where training may happen and which model may be served. Week 1 already separated a change of weights from a lookup of a document. Today that split meets a signed constraint, a model register, a GPU quota, and a price cap.
 
@@ -54,7 +54,7 @@ You should already be able to separate a claim, a request, and a fact. You shoul
 
 Yesterday's guideline-in-force labels and scanned sample are the only honest training material for leftover form. A person split still matters if the same claimant can appear in more than one letter.
 
-This chapter does not cover the lab steps. It does not name the files to replace, the commands to run, the check messages, or the values that live in the register, the quota file, the price cap, or the held-out slices. It does not run a training loop, and it does not print a register hash, a GPU count, a price, a score, or a held-out label. Those belong to the `Student_Copy`.
+This chapter does not cover the lab steps. It does not name the files to replace, the commands to run, the check messages, or the values that live in the register, the quota file, the price cap, or the held-out slices. It does not run a training loop, and it does not print a register hash, a GPU count, a price, a score, or a held-out label. Those belong to the matching simulation morning.
 
 ## 5. Mental model
 
@@ -514,13 +514,11 @@ Today produces two written pieces. The professional bar is the catalog bar: evid
 
 Reviewers look for the five catalog habits. Non-goals include clinical urgency and a cloud fine-tune. The handover names who owns the register row and who owns the residency map.
 
-## 14. Bridge into the Student_Copy
+## 14. If you are also doing the simulation
 
-Open `Version 02/Week 03/Day 02/Student_Copy` after this chapter. Start with `00-background.md`. That page says what the earlier days finished and what today leaves: a registered adapter that beats the prompt baseline inside the GPU quota and the price cap, and a revised approach memo. The cloud fine-tune is closed.
+This chapter stands on its own. If you are also doing the Al-Waha Simulation, the matching morning is Week 3 Day 02. Open that morning only if you own the simulation. The book does not require the lab, and the lab does not require this chapter.
 
-Follow the numbered chapters in order. Chapters 00 through 04 are reading and one demo. The first file you replace is named in the student copy. Run a check only when the finish chapter says to run it.
-
-Say which problem stays on retrieval, and why hours-like facts stay retrievable when they change. Say which hash is legal to serve, after you have read the register. Revise the approach memo without abandoning Week 1 families. Record residency for the identifying fields. Leave hashes, GPU counts, prices, scores, and held-out labels in the files that hold them. Leave `Solution_Copy` closed until the finish chapter says the day is done.
+When you finish the chapter, return to the review questions and the transfer prompt. The transfer prompt is about your own organization. The expert companion is optional depth.
 
 ## 15. Chapter review, transfer prompt, and further reading
 

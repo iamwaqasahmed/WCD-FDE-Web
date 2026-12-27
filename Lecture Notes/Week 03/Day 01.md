@@ -1,6 +1,6 @@
 # Week 3, Day 01 — One person is not one row
 
-Read this chapter before you open the day's `Student_Copy`. It teaches the idea of the morning. It does not do the lab.
+Read this chapter as part of the book. It teaches the idea of the morning. It does not solve the simulation.
 
 The engagement has already arrived, measured, proved a thin slice, signed people in, connected feeds, tested, and deployed. Week 3 begins when the data request is approved. The first honest job is to decide who counts as one patient.
 
@@ -49,7 +49,7 @@ After this chapter you should be able to do the following.
 
 You should already be able to separate a claim, a request, and a fact. You should already know what in force means, the three zones, and that protected health information stays in the private zone. You should already know that Week 1 left the waitlist open as a split-identity problem, that Week 2 Day 1 used identity for the sign-in note, that a Hijri date is converted, and that a watermark stays out of prompts and submitted work.
 
-This chapter does not cover the lab steps. It does not name the day's files to replace, the commands to run, the check messages, or the values that live in the history extract. Those belong to the `Student_Copy`. The chapter teaches the decision. The lab is where you apply it to the cluster's files.
+This chapter does not cover the lab steps. It does not name the day's files to replace, the commands to run, the check messages, or the values that live in the history extract. Those belong to the matching simulation morning. The chapter teaches the decision. The lab is where you apply it to the cluster's files.
 
 ## 5. Mental model
 
@@ -440,15 +440,11 @@ Today produces two written pieces, and a sample datasheet beside the classificat
 
 Reviewers look for the five catalog habits. Refused options are named. Non-goals include rebuilding the cluster EMPI, rebuilding the sign-in service, and training an extractor on real letters. Every figure is said, counted, or measured.
 
-## 14. Bridge into that day's `Student_Copy`
+## 14. If you are also doing the simulation
 
-Open `Version 02/Week 03/Day 01/Student_Copy` after this chapter. Start with `00-background.md`. That page says what the earlier days finished and what today leaves: one person-level waitlist, a label sample under the current guideline, and a synthetic sample that passes the fidelity card.
+This chapter stands on its own. If you are also doing the Al-Waha Simulation, the matching morning is Week 3 Day 01. Open that morning only if you own the simulation. The book does not require the lab, and the lab does not require this chapter.
 
-Follow the numbered chapters in order. Chapters 00 through 04 are reading and one demo. The first file you replace is named in the student copy. Run a check only when the finish chapter says to run it.
-
-Define one patient in your own sentences, using the history patterns the background already released. Class the identifying fields before any export. Say why a row count and a patient count can disagree, and what a fidelity card compares. Leave marker strings, national identifiers, converted dates, and fidelity bounds in the files that hold them. Leave `Solution_Copy` closed until the finish chapter says the day is done.
-
-The expert companion for this day holds the remaining match-family, calendar-era, as-of, annotation, agreement, synthetic-privacy, datasheet, and 2024–2026 MPI reading. Open it after this chapter, or after the lab. It does not do the lab.
+When you finish the chapter, return to the review questions and the transfer prompt. The transfer prompt is about your own organization. The expert companion is optional depth.
 
 ## 15. Chapter review, transfer prompt, and further reading
 

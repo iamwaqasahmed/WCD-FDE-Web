@@ -1,8 +1,8 @@
 # Week 1 Day 01 expert companion — Arrive, hear the ask, and earn access
 
-This companion is the after-class defense for the first morning. Read the [morning chapter](<Day 01.md>) first. Open this file after that chapter, or after the lab, for remaining 2024–2026 mechanisms, primary URLs, and review questions.
+This companion is the optional companion for the first morning. Read the [morning chapter](<Day 01.md>) first. Open this file after that chapter, or after you have finished the chapter, for remaining 2024–2026 mechanisms, primary URLs, and review questions.
 
-The companion stays student-safe. It does not do the lab, answer Al-Waha questions, name interviewees, or quote kickoff files, form answers, persona cards, sample letters, credentials, or check strings. Worked illustrations stay on Qasr Port. Al-Waha appears only as already-released facts, and only as questions. Course laws stay fictional. Saudi pages are background. Nothing here is legal advice. A clinician assigns urgency.
+The companion stays student-safe. It does not solve the simulation, answer Al-Waha questions, name interviewees, or quote kickoff files, form answers, persona cards, sample letters, credentials, or check strings. Worked illustrations stay on Qasr Port. Al-Waha appears only as already-released facts, and only as questions. Course laws stay fictional. Saudi pages are background. Nothing here is legal advice. A clinician assigns urgency.
 
 Job pages and vendor terms date quickly. Every vendor row carries a date stamp. Re-read the live page. The client's in-force assistant-use rule still governs.
 
@@ -278,7 +278,7 @@ Notes a later reader can reconstruct need metadata, exact quotations, claim/requ
 
 ## 11. Review questions
 
-Answer these without opening the lab files. Use Qasr, public sources, or your own organization. Write no Al-Waha answers.
+Answer these without opening the simulation files. Use Qasr, public sources, or your own organization. Write no Al-Waha answers.
 
 1. Walk the five-question posting test on one 2026 snapshot from the catalog. Which answer decides whether the role is nearby?
 2. What is the deployment gap, as OpenAI's 22 October 2026 essay uses the phrase, and why does that gap fail to authorize a first-morning build?

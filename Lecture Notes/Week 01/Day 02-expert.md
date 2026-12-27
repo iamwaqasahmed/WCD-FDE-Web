@@ -1,8 +1,8 @@
 # Week 1 Day 02 expert companion — Measure, score, and defend the smallest approach
 
-Read the morning chapter first: [Week 1 Day 02](<Day 02.md>). This companion is the after-class defense. It works classification arithmetic on invented Wadiyan counts, compares precision-recall with ROC, scores a forecast-error zoo with invented MASE and pinball, works OpenAI's context-versus-behavior matrix, prices a SQL path against a token path without freezing a rate, and holds the full leakage checklist beside REFORMS, TRIPOD+AI, and PROBAST+AI. It then teaches BM25 mechanics and 2024–2026 evaluation practice.
+Read the morning chapter first: [Week 1 Day 02](<Day 02.md>). This companion is the optional companion. It works classification arithmetic on invented Wadiyan counts, compares precision-recall with ROC, scores a forecast-error zoo with invented MASE and pinball, works OpenAI's context-versus-behavior matrix, prices a SQL path against a token path without freezing a rate, and holds the full leakage checklist beside REFORMS, TRIPOD+AI, and PROBAST+AI. It then teaches BM25 mechanics and 2024–2026 evaluation practice.
 
-The companion stays student-safe. It does not assign families to the rehearsal client's nine problems. It does not print that client's wait figures, prices, or scores. Lab steps stay in `Student_Copy`. Al-Waha answers stay in the day's files.
+The companion stays student-safe. It does not assign families to the rehearsal client's nine problems. It does not print that client's wait figures, prices, or scores. Lab steps stay in the matching simulation morning. Al-Waha answers stay in the day's files.
 
 Wadiyan remains the invented municipal permit desk. Every count, error, and ranking below is invented for this parallel case.
 

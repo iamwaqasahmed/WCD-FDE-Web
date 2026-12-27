@@ -1,6 +1,6 @@
 # Week 3 Day 05 — Change one thing, then write the brief
 
-Read this chapter before you open the day's `Student_Copy`. It teaches the professional idea of the day. It does not do the lab for you.
+Read this chapter as part of the book. It teaches the professional idea of the day. It does not solve the simulation for you.
 
 ## 1. Field vignette
 
@@ -50,7 +50,7 @@ After this chapter you should be able to do the following.
 
 You should already be able to separate a claim, a request, and a fact. You should know that a document in force beats a wish, that a clinician owns urgency, and that patient identifiers stay off the external model. You should know that a citation is an in-force document the asker is allowed to see, and that a kept citation still carries version and audience. You should know that Day 4 left a draft benchmark with named failure families, that labels stay on the grading service, and that today's repair uses those names. You should know that a workshop vote records preference, and that Day 4 already asked you to write a value model beside that vote. You should know that Week 1 left the privacy assessment open.
 
-This chapter does not cover the lab steps. It does not write the Al-Waha requirements file, the Al-Waha readout, the Al-Waha benchmark update, or the Al-Waha improvement cost. It does not print prices. It does not answer which Al-Waha failure the second run moves, which Al-Waha gate the citation requirement sits on, or which Al-Waha system of record the citation story maps to. Those discoveries belong to the day's `Student_Copy`. Today runs no interview. Record the sponsor wish as a claim in the readout or in the spec's observed-problem section.
+This chapter does not cover the lab steps. It does not write the Al-Waha requirements file, the Al-Waha readout, the Al-Waha benchmark update, or the Al-Waha improvement cost. It does not print prices. It does not answer which Al-Waha failure the second run moves, which Al-Waha gate the citation requirement sits on, or which Al-Waha system of record the citation story maps to. Those discoveries belong to the day's the matching simulation morning. Today runs no interview. Record the sponsor wish as a claim in the readout or in the spec's observed-problem section.
 
 ## 5. Mental model
 
@@ -456,7 +456,7 @@ Weak work is usually fluent. The test is whether a later reader can see the one 
 
 ## 12. Field checklist
 
-Use this list before you call the day's packet ready. It is a professional checklist. The lab procedure stays in `Student_Copy`.
+Use this list before you call the day's packet ready. It is a professional checklist. The lab procedure stays in the matching simulation morning.
 
 - The business problem was decomposed into singular requirements, scope, and implementation priorities.
 - The failures were named with evidence before any repair began.
@@ -532,13 +532,11 @@ Today produces, or updates, three written pieces, and it produces a readout. The
 
 The RCP packet is finished only when the brief, the backlog, and the gate record agree.
 
-## 14. Bridge into today's Student_Copy
+## 14. If you are also doing the simulation
 
-Open `Version 02/Week 03/Day 05/Student_Copy`. Read `00-background.md` first. Then follow the numbered chapters in that folder.
+This chapter stands on its own. If you are also doing the Al-Waha Simulation, the matching morning is Week 3 Day 05. Open that morning only if you own the simulation. The book does not require the lab, and the lab does not require this chapter.
 
-The lab's requirements file is the rehearsal brief. This lecture will not draft it. Read prices from the sheet. Leave those figures on the pages the lab allows. Keep solution copies and facilitator folders closed.
-
-When the checks have passed, return to the review questions below. The transfer prompt is about your own organization. The expert companion, `Day 05-expert.md`, holds the remaining experiment-design, INVEST, fit-criterion, and 2024–2026 discovery depth. It does not do the lab.
+When you finish the chapter, return to the review questions and the transfer prompt. The transfer prompt is about your own organization. The expert companion is optional depth.
 
 ## 15. Chapter review, transfer prompt, and further reading
 

@@ -29,7 +29,7 @@ Every topic in this library. Core topics are T01 to T69. Prep topics are P01 to 
 | ID | File | Title | Prerequisites | Course days |
 | --- | --- | --- | --- | --- |
 | T13 | [T13-discovery-interviews.md](T13-discovery-interviews.md) | Discovery interviews and watching the work | T01, T14, T15, T16, T18 | W1D01 |
-| T14 | [T14-workflow-mapping.md](T14-workflow-mapping.md) | Workflow mapping and human decisions | T13, T18, T19, T35, T38, T65, T14 | W1D03 |
+| T14 | [T14-workflow-mapping.md](T14-workflow-mapping.md) | Workflow mapping and human decisions | T13, T18, T19, T35, T38, T65 | W1D03 |
 | T15 | [T15-problem-framing.md](T15-problem-framing.md) | Problem framing and use-case selection | T13, T04, T03, T14, T16, T17, T18, T26 | — |
 | T16 | [T16-baselines-measurement.md](T16-baselines-measurement.md) | Baselines and measurement design | T04, T07, T15, T19 | W1D02, W3D04 |
 | T17 | [T17-scoping-sow.md](T17-scoping-sow.md) | Scoping, non-goals, and the statement of work | T15, T04, T16, T18, T59, T61 | W2D05, W3D05 |
@@ -40,7 +40,7 @@ Every topic in this library. Core topics are T01 to T69. Prep topics are P01 to 
 | ID | File | Title | Prerequisites | Course days |
 | --- | --- | --- | --- | --- |
 | T19 | [T19-systems-of-record.md](T19-systems-of-record.md) | Systems of record, clocks, and lineage | T07, T04, T16, T20, T40, T41 | W1D03, W2D02 |
-| T20 | [T20-data-quality-pipelines.md](T20-data-quality-pipelines.md) | Data quality, pipelines, and data contracts | T07, T19, T08, T16, T40, T41, T20 | — |
+| T20 | [T20-data-quality-pipelines.md](T20-data-quality-pipelines.md) | Data quality, pipelines, and data contracts | T07, T19, T08, T16, T40, T41 | — |
 | T21 | [T21-identity-resolution.md](T21-identity-resolution.md) | Identity resolution | T07, T20, T19, T16, T42 | W3D01 |
 | T22 | [T22-domain-modeling.md](T22-domain-modeling.md) | Domain modeling and ontology | T14, T19, T21 | — |
 | T23 | [T23-annotation-labels.md](T23-annotation-labels.md) | Annotation, labels, and guidelines in force | T13 | W3D01 |
@@ -70,7 +70,7 @@ Every topic in this library. Core topics are T01 to T69. Prep topics are P01 to 
 | T37 | [T37-mcp-tool-contracts.md](T37-mcp-tool-contracts.md) | MCP and tool contracts | T35, T08, T42, T30, T33, T38, T39, T43, T53 | W1D04 |
 | T38 | [T38-human-in-the-loop.md](T38-human-in-the-loop.md) | Human-in-the-loop and bounded agency | T14, T35, T04, T18, T30, T37, T40, T45, T56, T65 | W1D04 |
 | T65 | [T65-durable-orchestration.md](T65-durable-orchestration.md) | Durable workflow orchestration | T35, T40, T14, T19, T38, T41, T50, T48, T61 | W1D03 |
-| T66 | [T66-model-serving.md](T66-model-serving.md) | Production model serving | T48, T51, T34, T29, T43, T49, T50, T11, T66 | W4D03 |
+| T66 | [T66-model-serving.md](T66-model-serving.md) | Production model serving | T48, T51, T34, T29, T43, T49, T50, T11 | W4D03 |
 | T67 | [T67-vector-stores.md](T67-vector-stores.md) | Vector stores and retrieval infrastructure | T32, T33, T25, T19, T43, T54, T20, T51 | W3D03 |
 
 ## Cluster G — Enterprise integration

@@ -1,6 +1,6 @@
 # Week 4 Day 05 expert companion — Connect, then propose what the client can run
 
-Read the morning chapter first. This companion is the after-class defense: remaining 2024–2026 mechanisms, primary sources, and questions you can answer without opening the lab. It does not do the lab. It does not rank the Al-Waha proposal. Al-Waha answers stay in the day's files.
+Read the morning chapter first. This companion is the optional companion: remaining 2024–2026 mechanisms, primary sources, and questions you can answer without opening the lab. It does not solve the simulation. It does not rank the Al-Waha proposal. Al-Waha answers stay in the day's files.
 
 The client of the rehearsal remains the fictional Al-Waha Health Cluster. Nothing here is a real patient's record or a protocol for care. A clinician assigns urgency. The assistant does not triage.
 
@@ -361,4 +361,4 @@ Summaries only. None of these is Al-Waha evidence. Course laws stay fictional. S
 - ISO 30401:2018. https://www.iso.org/standard/68683.html
 - NHS clinical safety. https://digital.nhs.uk/developer/guides-and-documentation/introduction-to-healthcare-technology/clinical-safety
 
-The morning chapter remains the lecture. The lab remains in `Student_Copy`. The ranking remains in the files.
+The morning chapter remains the lecture. The matching simulation morning is optional practice. The ranking remains in the files.

@@ -1,6 +1,6 @@
 # Week 4 Day 02 expert companion — Reconstruct the incident, then drop the stale hours
 
-Read this companion after the morning chapter, or after the lab. It holds remaining mechanisms, current and older public names, and review questions. It does not do the lab. It does not print Al-Waha timestamps, hashes, rates, costs, error detail, token counts, or hours sentences. Those values live in the day's files.
+Read this companion after the morning chapter, or after you finish the chapter. It holds remaining mechanisms, current and older public names, and review questions. It does not solve the simulation. It does not print Al-Waha timestamps, hashes, rates, costs, error detail, token counts, or hours sentences. Those values live in the day's files.
 
 The morning chapter taught the decision: reconstruct from joined telemetry, treat a completed wrong hours answer as an incident, drop the hours cache the changed circular justified, hold shadow traffic off the patient reply, and leave a timeline and a runbook. This companion stays with that decision and adds the 2024–2026 names a practitioner will meet on a client platform.
 
@@ -148,7 +148,7 @@ Harborlight tested both events. The seasonal hours circular dropped cached hours
 
 ## 9. Review questions
 
-Use these questions to defend the day's professional claims without opening the lab files again. They do not ask for Al-Waha values.
+Use these questions to defend the day's professional claims without leaving the book. They do not ask for Al-Waha values.
 
 1. Why is trace identity the join key across logs, traces, and metrics, and what can each signal say that the others cannot?
 2. What is the default for GenAI content capture, and why does that default belong on a clinic backend?
@@ -188,4 +188,4 @@ Public sources, summarized. They are background. Al-Waha evidence lives in the d
 - Saudi PDPL and SDAIA pages, as public background for the region of the case. Official texts prevail. Counsel interprets them. https://sdaia.gov.sa/en/SDAIA/about/Documents/PersonalDataProtectionLaw.pdf, https://sdaia.gov.sa/EN/Research/Pages/DataProtection.aspx
 - Palantir, Dev versus Delta. https://blog.palantir.com/dev-versus-delta-demystifying-engineering-roles-at-palantir-ad44c2a6e87
 
-The morning chapter remains the pre-lab lecture. The lab remains the day's `Student_Copy`. This companion is the after-class defense.
+The morning chapter remains the morning chapter. The matching simulation morning is optional practice. This companion is the optional companion.

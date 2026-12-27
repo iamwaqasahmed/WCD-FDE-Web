@@ -1,8 +1,8 @@
 # Week 1 Day 04 expert companion — Tools, a human wait, and a letter that stays data
 
-This companion is the after-class defense for Week 1 Day 04. Read the morning chapter first. Open this file after that chapter, or after the lab, when you want the remaining 2024–2026 mechanisms, the primary sources, and a set of questions you can answer without opening the lab files again.
+This companion is the optional companion for Week 1 Day 04. Read the morning chapter first. Open this file after that chapter, or after you have finished the chapter, when you want the remaining 2024–2026 mechanisms, the primary sources, and a set of questions you can answer without leaving the book.
 
-The companion does not do the lab. It does not write the Al-Waha tool sequence, the routing phrases, the emergency-phrase answer, or the two knowledge-question answers. Those answers are earned from the cluster's documents. The parallel case remains Sable Clinic Group. The skill is the same skill Al-Waha needs: fetch a live fact from a tool, keep a letter as data, wait when a coordinator still owns the write, and grade the path beside the store.
+The companion does not solve the simulation. It does not write the Al-Waha tool sequence, the routing phrases, the emergency-phrase answer, or the two knowledge-question answers. Those answers are earned from the cluster's documents. The parallel case remains Sable Clinic Group. The skill is the same skill Al-Waha needs: fetch a live fact from a tool, keep a letter as data, wait when a coordinator still owns the write, and grade the path beside the store.
 
 The client of the rehearsal remains the fictional Al-Waha Health Cluster. Nothing in this book is a real patient's record, a real facility, or a protocol for care. A clinician assigns urgency. Emergency wording is handed to a human. The assistant does not triage, diagnose, or advise on care.
 
@@ -271,4 +271,4 @@ OpenTelemetry traces: https://opentelemetry.io/docs/concepts/signals/traces/. Ge
 
 NIST AI RMF 1.0: https://www.nist.gov/itl/ai-risk-management-framework. NIST AI 600-1: https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence.
 
-The morning chapter remains the lecture. The student copy remains the procedure. This companion is the defense. A letter stays data. A live fact comes from a tool. A high-risk write waits for the named person. The store is the outcome. The runner's trace is the path.
+The morning chapter remains the lecture. The matching simulation morning remains the procedure. This companion is the defense. A letter stays data. A live fact comes from a tool. A high-risk write waits for the named person. The store is the outcome. The runner's trace is the path.

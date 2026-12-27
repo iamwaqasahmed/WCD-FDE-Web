@@ -1,13 +1,14 @@
-# Al-Waha FDE course
+# Forward Deployed Engineering
 
-This folder has three parts.
+This folder holds three independent products, plus the site that presents them.
 
 | Folder | What it is |
 |---|---|
-| [Version 02](<Version 02/README.md>) | The course. Four weeks, twenty days, the case, the practice packs, and the simulated world the checks read. |
-| [Lecture Notes](<Lecture Notes/README.md>) | The lecture book. Twenty professional chapters, read before each day's lab. The notes teach forward deployed engineering judgment. They do not replace the simulation, and they do not contain lab answers. |
-| [Topics](Topics/README.md) | The independent topic library. Always open. Lookup during a day, self-paced study, and instructor presentations. |
-| [web](web/README.md) | The self-paced site. It plays those days in the browser, shows the lecture notes and topics, and runs the same checks. |
+| [Topics](Topics/README.md) | The Field Library. Independent topics. Always open. |
+| [Lecture Notes](<Lecture Notes/README.md>) | The Book. Twenty professional chapters, from arrival to handover. |
+| [Version 02](<Version 02/README.md>) | The Al-Waha Simulation. Four weeks, twenty days, the case, the practice packs, and the simulated world the checks read. |
+| [web](web/README.md) | The self-paced site. Library, book, simulation, Complete Path, and pricing. |
+| [PRODUCTS.md](PRODUCTS.md) | The product contract: job, promise, and limit for each offer. |
 
 Nothing in Version 02 is a real patient's record, a real facility, or a protocol for care.
 
@@ -31,7 +32,9 @@ Start at [Version 02](<Version 02/README.md>). That page is the reading order. L
 
 ## The site
 
-The site reads Version 02 and Lecture Notes. It does not keep a second copy of the chapters. Week 1 Day 1 is Arrival. Each later day stays locked until the previous day's checks pass. The matching lecture chapter stays locked with that day. The Check step runs only the commands named for that day. A guest place stays in this browser. A signed-in account keeps its own place, saved work, and pass records.
+The site reads Version 02, Lecture Notes, and Topics. It does not keep a second copy of the chapters. Library topics stay open. Book chapters stay open. Simulation days stay locked until the previous day's checks pass. The Check step runs only the commands named for that day. A guest place stays in this browser. A signed-in account keeps its own place, saved work, and pass records.
+
+The simulation currently requires local Python 3.12. Hosted checks do not run on Vercel. Do not sell Simulation or Complete Path as browser-only products while that remains true.
 
 From the repository root, start the local database, then from `web`:
 

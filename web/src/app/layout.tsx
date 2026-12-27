@@ -19,9 +19,9 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Al-Waha — Forward deployed engineering",
+  title: "Forward Deployed Engineering",
   description:
-    "Self-paced course: design, build, deploy, and harden a production AI assistant for patient access at Al-Waha Health Cluster.",
+    "Self-paced Field Library, Book, and Al-Waha Simulation for people who want to become forward deployed engineers.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

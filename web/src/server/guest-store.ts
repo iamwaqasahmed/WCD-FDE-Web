@@ -44,4 +44,16 @@ export async function claimGuestProgress(userId: string, guestId: string): Promi
      ON CONFLICT (user_id, lesson_id, path) DO NOTHING`,
     [userId, guestId],
   );
+  await query(
+    `INSERT INTO book_progress (user_id, last_slug, completed_slugs, mode, updated_at)
+     SELECT $1, last_slug, completed_slugs, mode, NOW() FROM book_progress WHERE user_id = $2
+     ON CONFLICT (user_id) DO NOTHING`,
+    [userId, guestId],
+  );
+  await query(
+    `INSERT INTO library_progress (user_id, last_slug, studied_slugs, path_id, updated_at)
+     SELECT $1, last_slug, studied_slugs, path_id, NOW() FROM library_progress WHERE user_id = $2
+     ON CONFLICT (user_id) DO NOTHING`,
+    [userId, guestId],
+  );
 }

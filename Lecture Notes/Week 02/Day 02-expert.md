@@ -1,8 +1,8 @@
 # Week 2 Day 02 expert companion — Feeds, clocks, and the systems that own the fact
 
-This companion is the after-class defense for Week 2 Day 2. Read the morning chapter first. Open this file after that chapter, or after the lab, when you want the remaining mechanisms, the 2024–2026 source notes, and review questions you can answer without opening the lab files again.
+This companion is the optional companion for Week 2 Day 2. Read the morning chapter first. Open this file after that chapter, or after you have finished the chapter, when you want the remaining mechanisms, the 2024–2026 source notes, and review questions you can answer without leaving the book.
 
-The companion does not do the lab. It does not print Al-Waha answers. The owner identifier, the extra field, the wait figure, the date column, the facility placement, the demo sentences, the patient SMS, and the stored states stay in the day's packet. Worked lookup tables use **Rimal Care Network**, the invented parallel case from the morning chapter.
+The companion does not solve the simulation. It does not print Al-Waha answers. The owner identifier, the extra field, the wait figure, the date column, the facility placement, the demo sentences, the patient SMS, and the stored states stay in the day's packet. Worked lookup tables use **Rimal Care Network**, the invented parallel case from the morning chapter.
 
 The rehearsal client remains the fictional Al-Waha Health Cluster. Nothing here is a real patient's record, a real facility, or a protocol for care. A clinician assigns urgency. Emergency wording is handed to a human. The assistant leaves triage, diagnosis, and care advice to clinicians.
 

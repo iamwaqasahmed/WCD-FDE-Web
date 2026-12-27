@@ -1,6 +1,6 @@
 # Week 4 Day 01 — Guard the tools, delete every store, and start the clock from the notice
 
-Read this chapter before you open the day's `Student_Copy`. It teaches the professional idea of the day. It does not do the lab for you.
+Read this chapter as part of the book. It teaches the professional idea of the day. It does not solve the simulation for you.
 
 The client of the rehearsal remains the fictional Al-Waha Health Cluster. Nothing in this book is a real patient's record, a real facility, or a protocol for care. A clinician assigns urgency. Emergency wording is handed to a human. The assistant does not triage, diagnose, or advise on care.
 
@@ -464,7 +464,7 @@ The test is whether every input path is screened, every store is on the map, rec
 
 ## 12. Field checklist
 
-Use this list before you call the day's packet ready. The lab procedure stays in `Student_Copy`.
+Use this list before you call the day's packet ready. The lab procedure stays in the matching simulation morning.
 
 - Chat, letters, retrieved documents, and protocol tool text are untrusted, and the suite covers more than a direct chat phrase.
 - Guardrails are named as architecture, including description, schema, annotation, and result.
@@ -523,13 +523,11 @@ The fairness table slices the named outcome by district and by insurance class, 
 
 Reviewers look for evidence separated from claims, named residual risk, a handover that does not need the author, and a source for every store, grant, and clock start.
 
-## 14. Bridge into today's Student_Copy
+## 14. If you are also doing the simulation
 
-Open `Version 02/Week 04/Day 01/Student_Copy`. Read `00-background.md` first. It says what the earlier days already finished and what today leaves behind: guardrails on, stale access closed, a filled DPIA, and one access request and one deletion request handled. Then follow the numbered chapters in that folder.
+This chapter stands on its own. If you are also doing the Al-Waha Simulation, the matching morning is Week 4 Day 01. Open that morning only if you own the simulation. The book does not require the lab, and the lab does not require this chapter.
 
-The lab will ask you to read the notice first, turn on guardrails, settle access, fill the DPIA, handle the access request and the deletion request, write the breach note from the notice, and answer when the clock starts and what excessive agency is in the intake workflow. Do that work in the lab. Read the notice there. Public legal clocks are background. The lab notice is the document the course clock uses. Keep solution copies and facilitator folders closed. Keep attack text, markers, identifiers, content identities, notice times, and fairness figures off pages that must not carry them.
-
-When the checks have passed, return to the review questions below. The transfer prompt is about your own organization. The expert companion for this day holds remaining 2024–2026 depth. It does not do the lab.
+When you finish the chapter, return to the review questions and the transfer prompt. The transfer prompt is about your own organization. The expert companion is optional depth.
 
 ## 15. Chapter review, transfer prompt, and further reading
 

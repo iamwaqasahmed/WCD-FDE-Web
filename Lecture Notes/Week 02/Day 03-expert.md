@@ -1,6 +1,6 @@
 # Week 2 Day 03 expert companion — Tests that can fail, and an experience people can finish
 
-This companion is the after-class defense for Week 2 Day 03. Read the morning chapter first. The companion holds remaining mechanisms, primary sources, and review questions. It does not do the lab. It does not name the wait the clock file owns, the landing dates the lab counts, the accessibility clauses the unfinished scripts still miss, the receipt-switch name, or a planted fixture marker.
+This companion is the optional companion for Week 2 Day 03. Read the morning chapter first. The companion holds remaining mechanisms, primary sources, and review questions. It does not solve the simulation. It does not name the wait the clock file owns, the landing dates the lab counts, the accessibility clauses the unfinished scripts still miss, the receipt-switch name, or a planted fixture marker.
 
 The rehearsal client remains the fictional Al-Waha Health Cluster. Nothing here is a real patient’s record or a protocol for care. A clinician assigns urgency. Emergency wording is handed to a human. The parallel case remains Sahil Clinic Group. Al-Waha stays a set of questions.
 
@@ -232,7 +232,7 @@ Keep the healthcare rule. Health literacy here is operational. Emergency wording
 
 ## 13. How to defend the day
 
-A later reader should be able to hear these sentences without opening the lab files.
+A later reader should be able to hear these sentences without opening the simulation files.
 
 The receipt follows the case clock. The test pins and advances that clock. A laptop sleep tests the laptop. A laptop-clock freeze tests the wrong clock when the rule follows the case clock.
 

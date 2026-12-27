@@ -1,6 +1,6 @@
 # Week 1 Day 05 expert companion — Score the proof and ask for a decision
 
-This companion is the after-class defense for Week 1 Day 05. Read the morning chapter first. Open this file after that chapter, or after the lab, when you want the remaining 2024–2026 mechanisms, the primary sources, and the self-paced review questions. The companion does not do the lab. It does not write the Al-Waha steering readout, the Al-Waha design note, the Al-Waha diagram, or the Al-Waha trace note. It does not fill Stage 2 cells. Al-Waha stays questions. The parallel case remains Qasr Rolling Mill.
+This companion is the optional companion for Week 1 Day 05. Read the morning chapter first. Open this file after that chapter, or after you have finished the chapter, when you want the remaining 2024–2026 mechanisms, the primary sources, and the self-paced review questions. The companion does not solve the simulation. It does not write the Al-Waha steering readout, the Al-Waha design note, the Al-Waha diagram, or the Al-Waha trace note. It does not fill Stage 2 cells. Al-Waha stays questions. The parallel case remains Qasr Rolling Mill.
 
 The client remains the fictional Al-Waha Health Cluster. Nothing in this book is a real patient's record, a real facility, or a protocol for care. A clinician assigns urgency. Emergency wording is handed to a human. The assistant does not triage, diagnose, or advise on care.
 
@@ -236,7 +236,7 @@ If those objects disagree, the pack has already failed. A reliability sentence o
 
 ## 12. Self-paced defense
 
-Answer these from the morning chapter, this companion, and the public sources. Do not open the lab files to answer them. Do not write Al-Waha answers.
+Answer these from the morning chapter, this companion, and the public sources. Do not open the simulation files to answer them. Do not write Al-Waha answers.
 
 1. What is the difference between a task, a trial, a transcript, and an outcome? Why is one scored Friday run a trial rather than a reliability claim?
 2. What does pass@k measure, and what does pass^k measure? Why do the two metrics diverge as k grows? Why does this morning not compute either metric on Al-Waha?

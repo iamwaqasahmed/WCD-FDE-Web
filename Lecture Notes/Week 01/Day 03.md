@@ -1,6 +1,6 @@
 # Week 1 Day 03 — Intake that stops for a person
 
-This chapter is the third morning of the Al-Waha rehearsal. It teaches the professional idea of the day. Read it before you open the day's student copy.
+This chapter is the third morning of the Al-Waha rehearsal. It teaches the professional idea of the day. Read it before you open the day's matching simulation morning.
 
 The client remains the fictional Al-Waha Health Cluster. Nothing in this book is a real patient's record, a real facility, or a protocol for care. A clinician assigns urgency. Emergency wording is handed to a human. The assistant does not triage, diagnose, or advise on care.
 
@@ -76,7 +76,7 @@ You should already be able to separate a claim, a request, and a fact. You shoul
 
 You should also be able to read an event record, a policy page, and a calendar file as three kinds of evidence. Week 1 Day 02 already taught event time and processing time. Today those two clocks sit beside a third named start: the SLA start the policy names. A timestamp still needs zone, calendar, and cut-off before it becomes a civil day.
 
-This chapter teaches the professional idea of intake. Lab steps live in the student copy: commands, file paths, check strings, and scored answers. Al-Waha due dates, the working-day question, holiday dates, the start event, hospital identifiers, the retry count, the in-force page, and any hold lifetime are earned from the cluster's documents after you open that copy. The student copy is the procedure. This lecture is the judgment that procedure is built to test.
+This chapter teaches the professional idea of intake. Lab steps live in the matching simulation morning: commands, file paths, check strings, and scored answers. Al-Waha due dates, the working-day question, holiday dates, the start event, hospital identifiers, the retry count, the in-force page, and any hold lifetime are earned from the cluster's documents after you open that copy. The matching simulation morning is the procedure. This lecture is the judgment that procedure is built to test.
 
 If you have not yet read Week 1 Day 01 and Week 1 Day 02, read those chapters first.
 
@@ -356,7 +356,7 @@ Judgment on this day is the willingness to leave a smaller system than the spons
 
 ## 10. How this appears in Al-Waha, as questions
 
-This section uses only facts already released by this morning of the rehearsal. It asks questions. Answers come from the cluster's documents after you open the student copy.
+This section uses only facts already released by this morning of the rehearsal. It asks questions. Answers come from the cluster's documents after you open the matching simulation morning.
 
 Al-Waha is a fictional health cluster in patient access. A referral is a request from a local clinic for a hospital appointment. The weekend is Friday and Saturday. A working day is Sunday to Thursday. Access language says the SLA clock is counted in working days, holidays pause service clocks, Ramadan hours differ, and a Hijri date must be converted. The counting rule lives in the documents the cluster issues this morning.
 
@@ -443,7 +443,7 @@ If any line is unanswered, the path is unfinished.
 
 ## 13. Artifact standard for the written piece that day produces
 
-The written piece for this day is a **workflow note**: a one-page record of the intake path, written so that a later engineer, a supervisor, and a product owner can act without the author. The student copy will name the day's file. The bar below is the day's professional standard for the workflow note.
+The written piece for this day is a **workflow note**: a one-page record of the intake path, written so that a later engineer, a supervisor, and a product owner can act without the author. The matching simulation morning will name the day's file. The bar below is the day's professional standard for the workflow note.
 
 The note must name the human step: who holds the next decision, what state the file is in when the machine stops, and which irreversible writes the path leaves for that person today. On Northharbor the sentence is that the workflow stops for an adjuster. Payment waits. On a patient-access desk the sentence will name the coordinator and the writes that remain out of scope.
 
@@ -455,13 +455,11 @@ The note names the criteria rule, the retrieve, and the version the path used. I
 
 The note separates evidence from claims. A live hold is claimed only where the interface can keep that promise. A receipt is recorded as a receipt. The human step and the replay rule stay on the page. A later reader must be able to act.
 
-## 14. Bridge into that day's Student_Copy
+## 14. If you are also doing the simulation
 
-When this chapter is finished, open the Week 1 Day 03 student copy. Begin at that day's background page. Follow the numbered chapters in order. The student copy is the procedure: the cluster's documents, the intake path from a submitted referral to a held approval, the operational log, and the one-page note.
+This chapter stands on its own. If you are also doing the Al-Waha Simulation, the matching morning is Week 1 Day 03. Open that morning only if you own the simulation. The book does not require the lab, and the lab does not require this chapter.
 
-This lecture has already placed you in the judgment of that work. A submitted notice starts a known path. That path already calls tools. A replay leaves one file. Working calendars are domain facts the student must read. A civil day needs zone, calendar, and cut-off. The path stops for a person. Booking waits. A held wait must survive a restart.
-
-Al-Waha due dates, the working-day rule, the holiday list, the start event, hospital identifiers, the retry count, the in-force page, and any hold lifetime live in the cluster's documents. Leave closed any folder the student copy tells you to leave closed.
+When you finish the chapter, return to the review questions and the transfer prompt. The transfer prompt is about your own organization. The expert companion is optional depth.
 
 ## 15. Chapter review, transfer prompt, and further reading
 

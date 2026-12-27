@@ -2,7 +2,7 @@
 
 This chapter is the second morning of the four-week rehearsal. Yesterday you arrived, filed a least-privilege grant, kept secrets and private papers out of prompts, and interviewed people who live with the work. Today the leaders' numbers arrive. A figure on a page is a **claim** until a **baseline** prints it, or until you can point at the number in a file and still mark it as their figure. You match each named problem to an **approach family**, name the **system of record**, and write a reason. A language model is a later candidate. The first candidate is the cheapest family that can clear a measured gate: a query, a rule, a workflow, a table score, a seasonal forecast, extraction, retrieval, or a tool call. When a person already owns the decision, the work is blocked.
 
-The rehearsal client remains the fictional Al-Waha Health Cluster. The worked example uses a municipal permit desk. Yesterday's chapter is [Week 1 Day 01](<Day 01.md>). Reuse [frameworks](../frameworks.md), the [artifact catalog](../artifacts.md), and [the engagement lifecycle](../00-engagement-lifecycle.md). After this chapter, or after the lab, the [expert companion](<Day 02-expert.md>) holds the remaining arithmetic, reporting checklists, and 2024–2026 evaluation practice.
+The rehearsal client remains the fictional Al-Waha Health Cluster. The worked example uses a municipal permit desk. Yesterday's chapter is [Week 1 Day 01](<Day 01.md>). Reuse [frameworks](../frameworks.md), the [artifact catalog](../artifacts.md), and [the engagement lifecycle](../00-engagement-lifecycle.md). After this chapter, or after you have finished the chapter, the [expert companion](<Day 02-expert.md>) holds the remaining arithmetic, reporting checklists, and 2024–2026 evaluation practice.
 
 ## 1. Field vignette on a parallel case
 
@@ -55,7 +55,7 @@ By the end of this chapter you should be able to do the following.
 
 Read [Week 1 Day 01](<Day 01.md>) and the front matter named there. You should already be able to separate a claim, a request, and a fact; to treat a document in force as stronger than a wish; and to keep protected material out of prompts. Yesterday you had no measurements. Today figures arrive. A leader's sentence from yesterday is still a claim until a file or a baseline supports it.
 
-This chapter teaches the professional idea of measurement and approach choice. Lab commands, paste blocks, check strings, printed baseline lines, and the family assignment for the rehearsal client's nine problems belong to the student copy and to your own work after you open the files. A sentence that would let you skip that matching does not belong here.
+This chapter teaches the professional idea of measurement and approach choice. Lab commands, paste blocks, check strings, printed baseline lines, and the family assignment for the rehearsal client's nine problems belong to the matching simulation morning and to your own work after you open the files. A sentence that would let you skip that matching does not belong here.
 
 Healthcare language stays operational. A clinician assigns urgency. The assistant does not diagnose, triage, or advise on care. Course laws are fictional. Real Saudi public context is background only, never legal advice.
 
@@ -218,7 +218,7 @@ A **person split** holds out identities. scikit-learn's `GroupKFold` is the name
 
 TRIPOD+AI is used here as an operational checklist. Item 12a asks how the data were partitioned and asks authors to confirm that leakage did not cross the partitions, including leakage of individuals. Item 9b asks when each predictor was measured, and states that predictors should be measured before or at the time the model is intended to be used. Those items are the morning's TRIPOD+AI load: partition, leakage, and predictor timing. A clinician still assigns urgency. These notes give no care protocol.
 
-A lower honest score beats a higher leaking score. Fit imputers, scalers, and vocabularies on training identities only. The day's student copy names the printed lines.
+A lower honest score beats a higher leaking score. Fit imputers, scalers, and vocabularies on training identities only. The day's matching simulation morning names the printed lines.
 
 ### 7.8 Seasonal naive and forecast evaluation
 
@@ -475,11 +475,11 @@ The reason cell is an argument: decision, metric, system of record, rival, refus
 
 The brief marks claims, sizes every problem, and ranks the nine. A leader's wish stays inside a claim row. A measured size is the baseline. A claimed size is the leader's figure, marked as a claim. The brief keeps a vendor percent attached to the site that produced it. It writes that a wait improved only when a measurement you hold supports the sentence. It keeps a claimed impact in the claims table. The ranking talks about problem ids, files, and measurements or claims.
 
-## 14. Bridge into that day's `Student_Copy`
+## 14. If you are also doing the simulation
 
-After this chapter, open `Version 02/Week 01/Day 02/Student_Copy`. Start with `00-background.md`, then follow the numbered chapters in order. The student copy holds the setup, the extracts, the baselines, the memo, and the brief. Lab steps live there. Open `Solution_Copy` only when the finish chapter says the day is done. Leave `problem_simulation/build` closed.
+This chapter stands on its own. If you are also doing the Al-Waha Simulation, the matching morning is Week 1 Day 02. Open that morning only if you own the simulation. The book does not require the lab, and the lab does not require this chapter.
 
-Day 1 finished the arrival with no measurements. Today you run four baselines, write an approach memo with a family, a size, a citation, a system, and a reason on every row, and write a draft brief. You are still not building the assistant. You hold every part of the job. When the checks pass, return to the review questions and the Monday transfer prompt. Open the [expert companion](<Day 02-expert.md>) when you want the classification arithmetic, the forecast-error zoo, and the reporting checklists.
+When you finish the chapter, return to the review questions and the transfer prompt. The transfer prompt is about your own organization. The expert companion is optional depth.
 
 ## 15. Chapter review, transfer prompt, and further reading
 

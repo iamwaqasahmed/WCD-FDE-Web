@@ -1,6 +1,6 @@
 # Week 4 Day 03 — Hold the live desk while the campaign backlog runs
 
-Read this chapter before you open `Version 02/Week 04/Day 03/Student_Copy`. The lecture teaches the ideas of the day.
+Read this chapter as part of the book. The lecture teaches the ideas of the day.
 
 ## 1. Field vignette
 
@@ -49,7 +49,7 @@ You should already be able to use zone and residency, the registered-hash rule, 
 
 Today's background already says the surge is on the forecast. You leave with the registered adapters on one process, chat inside its latency while the batch runs, and a capacity table at today's external price. A batch sent to the external model because it is faster today, or a plan still priced at yesterday's rate, is unfinished. The background already says that chat must hold latency while the batch runs.
 
-This chapter leaves the lab steps in the `Student_Copy`. Commands, paste blocks, check strings, file replacements, and the sentences the day's pages must contain stay there as well. Al-Waha prices, hashes, tokens-per-second figures, backlog counts, peak times, cold-start lengths, and latency figures stay in the day's files. The lab is where you read them, measure them, and write them.
+This chapter leaves the lab steps in the matching simulation morning. Commands, paste blocks, check strings, file replacements, and the sentences the day's pages must contain stay there as well. Al-Waha prices, hashes, tokens-per-second figures, backlog counts, peak times, cold-start lengths, and latency figures stay in the day's files. The lab is where you read them, measure them, and write them.
 
 ## 5. Mental model
 
@@ -438,15 +438,11 @@ The morning interviews finance and the BI lead. Interview notes follow the catal
 
 Reviewers look for evidence separated from claims, refused options, named non-goals, a handover that needs no author, and a source for every number. Operations restores the split after restart without calling the author.
 
-## 14. Bridge into the Student Copy
+## 14. If you are also doing the simulation
 
-Open `Version 02/Week 04/Day 03/Student_Copy/00-background.md` next. That page says what the four weeks are, what earlier days already finished, and what today is. Then follow the numbered chapters in that folder.
+This chapter stands on its own. If you are also doing the Al-Waha Simulation, the matching morning is Week 4 Day 03. Open that morning only if you own the simulation. The book does not require the lab, and the lab does not require this chapter.
 
-Today you read the drop, run the demo, and interview finance and the BI lead. You sequence the sprint. You serve the registered adapters on one process. You batch the campaign load. You keep a patient row local. You return a cached public answer without a model call. You keep a chat reserve. You start one cold start before the peak. You record today's price on the capacity table. You write the capacity page and both interview notes. You answer two questions: why reactive scaling misses the first minutes, and what the price change punished.
-
-The Student Copy walks those steps. Stay inside that folder. Leave solution material closed until the finish chapter says the day is done.
-
-Carry three questions into the lab. What must remain true of chat while the batch runs? When must extra capacity start if a new process cannot serve until its cold start finishes? Which rate belongs on the capacity table after finance has issued a new file?
+When you finish the chapter, return to the review questions and the transfer prompt. The transfer prompt is about your own organization. The expert companion is optional depth.
 
 ## 15. Chapter review, transfer prompt, and further reading
 

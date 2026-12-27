@@ -1,12 +1,12 @@
 # Week 3, Day 03 expert companion — Cite the document in force
 
-Read the morning chapter first. This companion is the after-class defense. It holds remaining 2024–2026 mechanisms, primary sources, and review questions. It does not do the lab. It does not answer Al-Waha questions. Leave clause text, document identities, spans, leaflet text, and catalog preparation text in the files that hold them.
+Read the morning chapter first. This companion is the optional companion. It holds remaining 2024–2026 mechanisms, primary sources, and review questions. It does not solve the simulation. It does not answer Al-Waha questions. Leave clause text, document identities, spans, leaflet text, and catalog preparation text in the files that hold them.
 
 The morning already taught the decision: search proposes, the filter disposes, and the citation or the refusal is what the client sees. A catalog fact is a row lookup. A citation mark is not support. This companion names the production machinery a client site will already have, and it keeps every one of those machines downstream of status, audience, version, and support.
 
 ## 1. How to use this companion
 
-Use this page after the morning lecture, or after the lab, when you need to defend a production choice. The morning chapter stays the lecture. The day's `Student_Copy` stays the lab. If a sentence here would let you skip a lab discovery, the sentence does not belong, and this companion does not contain that sentence.
+Use this page after the morning lecture, or after you have finished the chapter, when you need to defend a production choice. The morning chapter stays the lecture. The matching simulation morning stays optional practice. If a sentence here would let you skip a lab discovery, the sentence does not belong, and this companion does not contain that sentence.
 
 Hold the classroom forms in mind while you read. Today's engagement still uses a token vector, a code boost, an in-force keep, a clause cut, and maps kept in the files already opened. A client who already runs a vector database, a reranker, a multilingual embedding model, or a photo pipeline still needs the same citation path. The names change. The allow rule does not.
 

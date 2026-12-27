@@ -1,6 +1,6 @@
 # Week 3 Day 05 expert companion — Change one thing, then write the brief
 
-Read the morning chapter first. This companion is the after-class defense. It carries the remaining mechanisms, the 2024–2026 sources, and review questions. It does not do the lab. It does not write the Al-Waha requirements file, the Al-Waha readout, or the Al-Waha improvement cost. It prints no Al-Waha prices. Al-Waha stays questions.
+Read the morning chapter first. This companion is the optional companion. It carries the remaining mechanisms, the 2024–2026 sources, and review questions. It does not solve the simulation. It does not write the Al-Waha requirements file, the Al-Waha readout, or the Al-Waha improvement cost. It prints no Al-Waha prices. Al-Waha stays questions.
 
 The parallel case remains Marwah Specialty Clinics, a fictional private clinic group. Marwah facts in this companion are invented. They are not Al-Waha facts.
 
@@ -8,7 +8,7 @@ The parallel case remains Marwah Specialty Clinics, a fictional private clinic g
 
 The morning chapter teaches the Friday decision: change one thing, remeasure, then write a brief a later team can start from. This companion goes deeper on experiment design, the requirements construct and 29148 currency, stories versus requirements and INVEST, fit criteria, two-way traceability, MoSCoW versus the Day 4 value model, discovery in 2024–2026, and the executive readout with cost.
 
-Use the companion after the morning lecture, or after the lab. Healthcare language stays operational. A clinician assigns urgency. The assistant hands red-flag wording to a human. Care protocols, diagnosis, and triage advice stay out.
+Use the companion after the morning lecture, or after you finish the chapter. Healthcare language stays operational. A clinician assigns urgency. The assistant hands red-flag wording to a human. Care protocols, diagnosis, and triage advice stay out.
 
 ## 2. Experiment design
 

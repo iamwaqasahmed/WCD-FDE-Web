@@ -1,6 +1,6 @@
 # Week 3, Day 04 expert companion — Measure the failures the average hides
 
-Read the morning chapter first. This companion is the after-class defense: remaining mechanisms, 2024–2026 sources, and questions you can answer without opening the lab files. It does not do the lab. It does not print Al-Waha scores, visit counts, calibration items, document identities, seat quotations, or vote identifiers. Northline Mutual remains the parallel case. Sunday stays the closed day. A licensed adjuster stays the owner of claim urgency. Al-Waha stays a set of questions.
+Read the morning chapter first. This companion is the optional companion: remaining mechanisms, 2024–2026 sources, and questions you can answer without opening the simulation files. It does not solve the simulation. It does not print Al-Waha scores, visit counts, calibration items, document identities, seat quotations, or vote identifiers. Northline Mutual remains the parallel case. Sunday stays the closed day. A licensed adjuster stays the owner of claim urgency. Al-Waha stays a set of questions.
 
 The morning taught the decision: write the rule, score the held-out slice, read the transcripts, calibrate any judge, name the failures, keep the workshop on evidence, and leave the second measured run until Day 5. This companion holds the laboratory form of those instruments.
 
@@ -207,7 +207,7 @@ Northline reported status explanations and payment journeys as separate slices, 
 
 ## 13. Defense questions
 
-Answer these without opening the lab files, without inventing Al-Waha measurements, and without assigning Al-Waha log rows.
+Answer these without opening the simulation files, without inventing Al-Waha measurements, and without assigning Al-Waha log rows.
 
 1. What can CI prove, what can monitoring prove, and why is a green CI suite silent about traffic the suite never contained?
 2. Why must someone read transcripts before an eval score is taken at face value?
@@ -262,4 +262,4 @@ Public sources are summarized here. Read the primary pages when you need the det
 - Nielsen Norman Group, dot voting. https://www.nngroup.com/articles/dot-voting/
 - Course frames and catalog. `Lecture Notes/frameworks.md` and `Lecture Notes/artifacts.md`.
 
-The morning chapter remains the pre-lab lecture. The lab remains the day's `Student_Copy`. Leave `Solution_Copy` closed until the finish chapter says the day is done. A second measured run waits until Day 5.
+The morning chapter remains the morning chapter. The matching simulation morning is optional practice. Leave `Solution_Copy` closed until the finish chapter says the day is done. A second measured run waits until Day 5.

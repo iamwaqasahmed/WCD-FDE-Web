@@ -1,6 +1,6 @@
 # Week 3, Day 04 — Measure the failures the average hides
 
-Read this chapter before you open the day's `Student_Copy`. It teaches the idea of the morning. It does not do the lab.
+Read this chapter as part of the book. It teaches the idea of the morning. It does not solve the simulation.
 
 Yesterday the engagement left an index that cites an in-force document the asker may see. Today that path has to be scored. A path that cannot be scored is still a demo.
 
@@ -51,7 +51,7 @@ By the end of this chapter you should be able to do the following.
 
 You should already be able to separate a claim from a fact, name a baseline, and treat a journey test as a check of system state. A fluent sentence is a different object from that state. Week 1 booking waits for an approval. A return cannot leave without a coordinator. A timeout does not book. Yesterday's citation rule still holds: a citation is an in-force document the asker may see. That rule is today's definition of a retrieval failure. Week 1's approval-before-write rule is today's definition of a workflow miss. Week 1's calendar does not count Friday as a working day. Week 1's forecast family compared a seasonal line with a mean. Week 2 Day 3 already treated continuous integration as the suite that runs on a change.
 
-This chapter leaves the lab steps to the day's `Student_Copy`. File replacements, commands, and check sentences live there. Read this chapter for the decision. Do the lab for the implementation.
+This chapter leaves the lab steps to the day's the matching simulation morning. File replacements, commands, and check sentences live there. Read this chapter for the decision. Do the lab for the implementation.
 
 Clinical urgency stays with a clinician. The assistant does not triage, diagnose, or advise on care. A workshop wish that triage go live leaves that constraint in force. This chapter leaves the workshop notes for the lab.
 
@@ -463,13 +463,11 @@ This chapter leaves the Al-Waha workshop notes and the Al-Waha experiment page f
 
 A later reader should be able to answer two questions from the day's knowledge page: what a retrieval failure is, and why a judge is calibrated. This chapter has taught both ideas. It leaves the Al-Waha sentences for the lab.
 
-## 14. Bridge into that day's Student_Copy
+## 14. If you are also doing the simulation
 
-Open `Version 02/Week 03/Day 04/Student_Copy` after this chapter. Start with `00-background.md`. That page says what the earlier days finished and what today leaves: a draft benchmark that names the four planted failures with evidence, and workshop notes. Labels stay on the grading service. A second measured run waits until Day 5.
+This chapter stands on its own. If you are also doing the Al-Waha Simulation, the matching morning is Week 3 Day 04. Open that morning only if you own the simulation. The book does not require the lab, and the lab does not require this chapter.
 
-The student copy is the lesson for the lab. The lecture chapter is the supportive idea. Follow the numbered chapters in order. Chapters 00 through 04 are reading and one demo. The first file you replace is named in the student copy. Leave checks unrun until the finish chapter says to run them.
-
-Keep this chapter's questions with you while you work. Score the held-out slice. Name the four failures with evidence. Keep the workshop on evidence. Write that the vote records preference, and write the value model beside it. Keep triage out of scope. Leave scores, visit counts, calibration items, and document identities in the files that hold them. Leave `Solution_Copy` closed until the finish chapter says the day is done.
+When you finish the chapter, return to the review questions and the transfer prompt. The transfer prompt is about your own organization. The expert companion is optional depth.
 
 ## 15. Chapter review, transfer prompt, and further reading
 
@@ -528,6 +526,6 @@ Public sources are summarized here. Read the primary pages when you need the det
 - Hyndman and Athanasopoulos. https://otexts.com/fpp3/toolbox.html
 - Course frames and catalog. `Lecture Notes/frameworks.md` and `Lecture Notes/artifacts.md`.
 
-The expert companion for this day holds the remaining 2024–2026 mechanisms, the judge-calibration laboratory, and the self-paced defense questions. It does not do the lab.
+The expert companion for this day holds the remaining 2024–2026 mechanisms, the judge-calibration laboratory, and the self-paced defense questions. It does not solve the simulation.
 
 The next morning is the second measured run and the rehearsal brief. Change one thing. Remeasure on the same held-out slice. Write requirements that leave the sponsor sentence as a claim. Triage stays a non-goal. A clinician owns urgency.

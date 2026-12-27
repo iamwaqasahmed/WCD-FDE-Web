@@ -6,11 +6,13 @@ export function LecturePager({
   next,
   lessonId,
   locked,
+  canSimulate,
 }: {
   previous: LecturePage | null;
   next: LecturePage | null;
   lessonId?: string;
   locked: boolean;
+  canSimulate: boolean;
 }) {
   return (
     <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
@@ -24,15 +26,15 @@ export function LecturePager({
         </ButtonLink>
       )}
       <div className="flex flex-wrap items-center gap-2">
-        {lessonId && !locked ? (
+        {lessonId && !locked && canSimulate ? (
           <ButtonLink href={`/lessons/${lessonId}`} variant="quiet">
-            Open the lab
+            Optional simulation morning
           </ButtonLink>
         ) : null}
         {next ? (
           <ButtonLink href={lecturePath(next.slug)}>Next: {lectureMenuLabel(next)}</ButtonLink>
         ) : (
-          <ButtonLink href="/course">The course</ButtonLink>
+          <ButtonLink href="/book">Book home</ButtonLink>
         )}
       </div>
     </div>

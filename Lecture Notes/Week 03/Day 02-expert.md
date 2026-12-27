@@ -1,6 +1,6 @@
 # Week 3, Day 02 expert companion — Adapt form, retrieve facts, keep the ruling
 
-Read this companion after the morning chapter, or after the lab. It holds the remaining 2024–2026 mechanisms, the primary sources, and the self-paced defense. It does not do the lab. It does not print a register hash, a GPU count, a price, a score, a gold label, a held-out label, or a routing answer for Al-Waha.
+Read this companion after the morning chapter, or after you finish the chapter. It holds the remaining 2024–2026 mechanisms, the primary sources, and the self-paced defense. It does not solve the simulation. It does not print a register hash, a GPU count, a price, a score, a gold label, a held-out label, or a routing answer for Al-Waha.
 
 The morning chapter already taught the day's decision: score a repaired prompt, diagnose leftover failures as form, fact, mixed, or illegal, retrieve facts that change, adapt leftover form on a registered private-zone adapter, and refuse any path the ruling, the register, the quota, or the price cap has closed. This companion stays on Amana Mutual for worked texture. Al-Waha remains questions.
 

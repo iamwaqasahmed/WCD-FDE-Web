@@ -1,6 +1,6 @@
 # Week 2 Day 05 expert companion — Sequence a change the interface can keep
 
-Read the morning chapter first. This companion is the after-class defense. It holds remaining mechanisms, Palm Court drills, and primary sources. It does not do the lab. It does not write Al-Waha's steering readout. It does not name a clinic code, a hash, a token, a quota figure, or a national identifier. It does not answer what a later operations stage adds to monitoring.
+Read the morning chapter first. This companion is the optional companion. It holds remaining mechanisms, Palm Court drills, and primary sources. It does not solve the simulation. It does not write Al-Waha's steering readout. It does not name a clinic code, a hash, a token, a quota figure, or a national identifier. It does not answer what a later operations stage adds to monitoring.
 
 The parallel case remains Layla Outpatient Group and Palm Court. Al-Waha stays the running engagement. A clinician assigns urgency. Emergency wording is handed to a human. The assistant does not triage, diagnose, or advise on care. Course laws stay fictional. Nothing here is legal advice.
 
@@ -8,7 +8,7 @@ The morning decision still binds. Sequence the change the interface can keep. Ke
 
 ## How to use this companion
 
-Use this file after the morning lecture, or after the lab, when you need to defend the day's professional claims without opening the lab files again. Each section names a mechanism the morning chapter taught in short form, then spends the remaining words on the operational questions a later client will also ask.
+Use this file after the morning lecture, or after you have finished the chapter, when you need to defend the day's professional claims without leaving the book. Each section names a mechanism the morning chapter taught in short form, then spends the remaining words on the operational questions a later client will also ask.
 
 Palm Court facts in this companion are invented for the parallel case. They are not Al-Waha facts. When a drill asks what Palm Court's invented note said, the morning chapter and this companion are the sources. When a question is about Ain, the day's packet is the source. Invent no Al-Waha rule from a Palm Court drill.
 
@@ -337,4 +337,4 @@ SRE testing: https://sre.google/sre-book/testing-reliability/. Release engineeri
 
 NIST AI RMF: https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf. Design Docs at Google: https://www.industrialempathy.com/posts/design-docs-at-google/. DCB0129 and DCB0160: https://digital.nhs.uk/services/clinical-safety/clinical-risk-management-standards. WHO: https://iris.who.int/handle/10665/341996.
 
-When you have finished this companion, return to the morning chapter's transfer prompt, or to the day's student copy if the lab is still open.
+When you have finished this companion, return to the morning chapter's transfer prompt, or to the day's matching simulation morning if the lab is still open.

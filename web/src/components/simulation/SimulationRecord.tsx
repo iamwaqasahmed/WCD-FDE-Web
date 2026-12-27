@@ -28,10 +28,14 @@ export function SimulationRecord({
             <CauseRecord />
           </>
         ) : null}
-        {chapter === "morning" ? <Pipeline part="morning" /> : null}
         {chapter === "mornings" ? <MorningRecord /> : null}
-        {chapter === "checks" ? <GradeRecord /> : null}
-        {chapter === "next" ? <Pipeline part="next" /> : null}
+        {chapter === "build" ? (
+          <>
+            <Pipeline part="morning" />
+            <GradeRecord />
+            <Pipeline part="next" />
+          </>
+        ) : null}
       </div>
     </article>
   );

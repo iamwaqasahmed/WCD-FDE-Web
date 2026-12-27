@@ -1,6 +1,6 @@
 # Week 2 Day 03 — Tests that can fail, and an experience people can finish
 
-This chapter is the lecture for the third morning of Week 2. Read it before the lab. It teaches tests that can fail, a receipt that follows a pinned clock, and an experience a named person can finish. Public sources include Fowler on non-determinism, clock wrappers, and the test pyramid, ApprovalTests on golden files, Hypothesis on property tests, Pact on schema and contract, Anthropic on regression versus capability evals, ISO 9241-11, WCAG 2.2 including status messages, and the packet’s access standard as the rule in force. The chapter does not do the day’s work for you.
+This chapter is the lecture for the third morning of Week 2. Read it as part of the book. It teaches tests that can fail, a receipt that follows a pinned clock, and an experience a named person can finish. Public sources include Fowler on non-determinism, clock wrappers, and the test pyramid, ApprovalTests on golden files, Hypothesis on property tests, Pact on schema and contract, Anthropic on regression versus capability evals, ISO 9241-11, WCAG 2.2 including status messages, and the packet’s access standard as the rule in force. The chapter does not do the day’s work for you.
 
 The rehearsal client remains the fictional Al-Waha Health Cluster. Nothing in this book is a real patient’s record, a real facility, or a protocol for care. A clinician assigns urgency. Emergency wording is handed to a human. The assistant leaves diagnosis, triage, and care advice with a clinician.
 
@@ -59,7 +59,7 @@ From Week 2 Day 1 you already hold sign-in. A patient and a coordinator can open
 
 From Week 2 Day 2 you already hold the feeds. Intake can subscribe to a push. A cancellation replay does not book twice. An SMS receipt, on that day, was the partner’s accept or reject. WhatsApp sat beside SMS. The mart wait stayed a claim. The SMS partner sits outside the private cloud.
 
-This chapter does not cover the lab steps. It does not tell you which command to run, which file to replace, which wait the clock file holds, which date a calendar case lands on, which accessibility clause a script still misses, which name the receipt switch carries, or which planted marker a fixture holds. Those discoveries belong to the day’s packet. Read the chapter for the decision. Open `Student_Copy` for the work. The expert companion after this chapter holds remaining mechanisms. It does not do the lab either.
+This chapter does not cover the lab steps. It does not tell you which command to run, which file to replace, which wait the clock file holds, which date a calendar case lands on, which accessibility clause a script still misses, which name the receipt switch carries, or which planted marker a fixture holds. Those discoveries belong to the day’s packet. Read the chapter for the decision. Open the matching simulation morning for the work. The expert companion after this chapter holds remaining mechanisms. It does not solve the simulation either.
 
 ## 5. Mental model
 
@@ -519,15 +519,11 @@ Today’s written pieces are a **definition of done** and **usability notes**. T
 
 This chapter states the bar. The lab is where Al-Waha’s pages are filled.
 
-## 14. Bridge into today's Student_Copy
+## 14. If you are also doing the simulation
 
-Open `Version 02/Week 02/Day 03/Student_Copy`. Read `00-background.md`, then follow the numbered chapters in order. Today's drop is the timing notice, the case clock, the receipt, the access clauses, and the usability scripts. The receipt follows the case clock. Two usability tasks must be finishable. Booking from chat still waits.
+This chapter stands on its own. If you are also doing the Al-Waha Simulation, the matching morning is Week 2 Day 03. Open that morning only if you own the simulation. The book does not require the lab, and the lab does not require this chapter.
 
-You will sequence the sprint so the suite comes before usability sign-off. You will replace the calendar, the reply, the receipt, and the four tests. You will finish the two foundation tasks, name the switch on the definition of done, and write the zone rows and the fixture note. You will answer why a fixed sleep is a weak receipt test, and what makes a journey test an AI test.
-
-This lecture chapter teaches the decision. The packet holds the delay, the due dates, and the accessibility-clause answers. Leave `Solution_Copy` closed until the finish chapter says the day is done. Leave `problem_simulation/build` closed.
-
-After the checks pass, return to the review questions below. Open [the expert companion](<Day 03-expert.md>) when you want the remaining mechanisms, including cassette modes, Hypothesis, pyramid diagnosis, and the longer WCAG and proxy notes.
+When you finish the chapter, return to the review questions and the transfer prompt. The transfer prompt is about your own organization. The expert companion is optional depth.
 
 ## 15. Chapter review, transfer prompt, and further reading
 

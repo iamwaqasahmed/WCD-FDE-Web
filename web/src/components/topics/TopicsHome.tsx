@@ -2,43 +2,55 @@ import Link from "next/link";
 import { CourseFooter } from "@/components/course/CourseFooter";
 import { SiteMenu } from "@/components/course/SiteMenu";
 import { ButtonLink } from "@/components/ui/Button";
+import { libraryPaths } from "@/content/library-paths";
 import { topicClusters, topicPath } from "@/content/topics";
 import type { TopicCard } from "@/server/topics";
-import { TopicMarkdown } from "./TopicMarkdown";
-import { TopicRail } from "./TopicRail";
+import { TopicSearch } from "./TopicSearch";
 
-export function TopicsHome({
-  heading,
-  text,
-  pages,
-}: {
-  heading: string;
-  text: string;
-  pages: TopicCard[];
-}) {
+export function TopicsHome({ pages }: { pages: TopicCard[] }) {
   return (
     <div className="min-h-screen bg-paper">
-      <SiteMenu current="topics" />
-      <div className="lg:grid lg:grid-cols-[16rem_minmax(0,1fr)]">
-        <TopicRail pages={pages} active="" />
-        <main className="min-w-0">
-          <header className="mx-auto max-w-5xl px-6 pt-10 lg:px-10">
-            <p className="text-xs font-semibold tracking-[0.16em] text-gold uppercase">The topic library</p>
-            <h1 className="serif mt-2 text-4xl leading-tight text-ink">{heading}</h1>
-            <p className="mt-3 max-w-2xl text-lg leading-relaxed text-ink-soft">
-              Open any topic at any time. Course days stay locked. Lectures stay tied to the day. Topics stay open.
-            </p>
-            <ButtonLink href={topicPath("t01")} className="mt-5">
-              Open T01
-            </ButtonLink>
-          </header>
-          <div className="mx-auto max-w-5xl px-6 py-10 lg:px-10">
-            <TopicMarkdown text={text} from="README.md" />
-            <HomeLists pages={pages} />
-          </div>
-        </main>
-      </div>
-      <CourseFooter href="/course" label="The course" />
+      <SiteMenu current="library" />
+      <main className="mx-auto max-w-5xl px-6 py-10 lg:px-10">
+        <p className="text-xs font-semibold tracking-[0.16em] text-gold uppercase">Field Library</p>
+        <h1 className="serif mt-2 text-4xl leading-tight text-ink">Open any topic</h1>
+        <p className="mt-3 max-w-2xl text-lg leading-relaxed text-ink-soft">
+          Search, follow a path, or browse a cluster. Topics stay open. A skim is 15 to 20 minutes. Full study is 60 to
+          90 minutes.
+        </p>
+        <div className="mt-6">
+          <TopicSearch />
+        </div>
+        <div className="mt-6 flex flex-wrap gap-2">
+          <ButtonLink href={topicPath("t01")}>Free sample: T01</ButtonLink>
+          <ButtonLink href={topicPath("p01")} variant="quiet">
+            Need the floor? Open P01
+          </ButtonLink>
+        </div>
+        <section className="mt-12">
+          <h2 className="serif text-2xl text-ink">Suggested paths</h2>
+          <ul className="mt-4 grid gap-3">
+            {libraryPaths.map((path) => (
+              <li key={path.id} className="rounded-xl border border-line bg-paper-raised px-4 py-3">
+                <p className="font-semibold text-ink">{path.title}</p>
+                <p className="mt-1 text-sm text-ink-soft">{path.line}</p>
+                <p className="mt-2 text-sm">
+                  <Link href={topicPath(path.slugs[0])} className="font-semibold text-pine">
+                    Start this path
+                  </Link>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <HomeLists pages={pages} />
+        <p className="mt-10 text-sm text-ink-soft">
+          <Link href={topicPath("how-to-use")} className="font-semibold text-pine">
+            How to use this library
+          </Link>
+        </p>
+      </main>
+      <CourseFooter href="/topics" label="The library" />
     </div>
   );
 }
@@ -46,7 +58,6 @@ export function TopicsHome({
 function HomeLists({ pages }: { pages: TopicCard[] }) {
   return (
     <div className="mt-12 grid gap-8">
-      <HomeGroup title="Front matter" pages={pages.filter((page) => page.kind === "front")} />
       {topicClusters.map((cluster) => (
         <HomeGroup
           key={cluster}
@@ -56,7 +67,6 @@ function HomeLists({ pages }: { pages: TopicCard[] }) {
       ))}
       <HomeGroup title="Prep" pages={pages.filter((page) => page.kind === "prep")} />
       <HomeGroup title="Context" pages={pages.filter((page) => page.kind === "context")} />
-      <HomeGroup title="Back matter" pages={pages.filter((page) => page.kind === "back")} />
     </div>
   );
 }
@@ -79,6 +89,7 @@ function HomeGroup({ title, pages }: { title: string; pages: TopicCard[] }) {
                 </span>
                 <span className="mt-0.5 block text-sm text-ink-soft">{page.line}</span>
               </span>
+              {page.locked ? <span className="text-sm font-semibold text-lock">Sample only</span> : null}
             </Link>
           </li>
         ))}

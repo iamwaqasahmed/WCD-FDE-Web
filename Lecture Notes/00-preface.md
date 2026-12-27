@@ -28,11 +28,11 @@ RAND's 2024 interviews with experienced AI practitioners ranked misunderstanding
 
 ## What this book trains
 
-The book trains judgment for non-routine work. The labs train performance of the day's task. In the language of van Merriënboer's 4C/ID model, the labs are the learning tasks. These chapters are supportive information: mental models and cognitive strategies. Procedural how-to stays in the day chapters, where it belongs, and then fades.
+The book trains judgment for non-routine work. The simulation trains performance of the day's task. In the language of van Merriënboer's 4C/ID model, the simulation mornings are the learning tasks. These chapters are supportive information: mental models and cognitive strategies. Procedural how-to stays in the simulation, where it belongs.
 
-Each morning chapter opens with a field problem, recalls what the engagement already knows, demonstrates expert reasoning on a parallel case, and then sends you into Al-Waha. The parallel case is how the book can show the method without solving the lab.
+Each chapter opens with a field problem, recalls what the engagement already knows, demonstrates expert reasoning on a parallel case, and then asks questions about Al-Waha. The parallel case is how the book can show the method without solving the simulation.
 
-Each day also has an expert companion. The morning chapter teaches the decision and stays inside a thirty-five to fifty minute read if you start from the vignette, the mental model, the decision rules, and the parallel case. The companion is the after-class defense: remaining 2024–2026 mechanisms, primary sources, and review questions. The companion does not do the lab. Al-Waha answers stay in the day's files.
+Each day also has an expert companion. The morning chapter teaches the decision and stays inside a thirty-five to fifty minute read if you start from the vignette, the mental model, the decision rules, and the parallel case. The companion is optional depth: remaining 2024–2026 mechanisms, primary sources, and review questions. The companion does not solve the simulation. Al-Waha answers stay in the simulation files.
 
 The eight competencies in [the competency model](00-competency-model.md) are the spine. The four weeks follow one engagement lifecycle: arrive, measure, prove, connect, evaluate, harden, and hand over. See [the engagement lifecycle](00-engagement-lifecycle.md).
 
@@ -50,4 +50,4 @@ It refuses to treat the case as law. Course laws are fictional. Real Saudi publi
 
 Read [How to use this book](00-how-to-use.md) for the daily rhythm. Read the competency model and the lifecycle so the twenty chapters feel like one engagement. Read the [writing standard](00-writing-standard.md) if you are teaching from these notes or later cutting slides from them.
 
-Then open [Week 1 Day 01](<Week 01/Day 01.md>) on the first morning, before the lab. Open [Week 1 Day 01 expert companion](<Week 01/Day 01-expert.md>) after that chapter, or after the lab, when you want the 2026 posting catalog and the remaining arrival mechanisms.
+Then open [Week 1 Day 01](<Week 01/Day 01.md>). Open [Week 1 Day 01 expert companion](<Week 01/Day 01-expert.md>) after that chapter when you want the 2026 posting catalog and the remaining arrival mechanisms.

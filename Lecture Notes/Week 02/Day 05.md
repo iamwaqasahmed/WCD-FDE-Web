@@ -1,6 +1,6 @@
 # Week 2 Day 05 — Sequence a change the interface can actually keep
 
-Read this chapter before you open that day's `Student_Copy`. It teaches the professional idea of a recorded change against a file-only scheduler. The lab chapters carry the procedure.
+Read this chapter as part of the book. It teaches the professional idea of a recorded change against a file-only scheduler. The lab chapters carry the procedure.
 
 The client remains the fictional Al-Waha Health Cluster. Nothing in this book is a real patient's record, a real facility, or a protocol for care. A clinician assigns urgency. Emergency wording is handed to a human. The assistant does not triage, diagnose, or advise on care.
 
@@ -49,7 +49,7 @@ You should already hold yesterday's private-cloud deploy: a URL, a health probe 
 
 You should already know that booking from chat has waited through the earlier Week 2 mornings. You should already know the Week 1 habit that a site with no live confirmation path returns queued, and that a hold is a short reservation. You should already know that SIU is a scheduling family, distinct from an admission notice. Today the missing piece is the file path and the change sequence.
 
-This chapter does not cover the lab steps. It does not give commands, paste blocks, file replacements, check strings, or the day's solution. It does not write Al-Waha's steering readout. It does not name a clinic code, a hash, a token, a quota figure, or a national identifier. It does not answer what a later operations stage adds to monitoring. Those values, when the client has issued them, live in the day's files. Read this chapter for the decision. Open the student copy for the procedure. Read the clinic's interface in the day's packet. Do not guess the interface from this lecture.
+This chapter does not cover the lab steps. It does not give commands, paste blocks, file replacements, check strings, or the day's solution. It does not write Al-Waha's steering readout. It does not name a clinic code, a hash, a token, a quota figure, or a national identifier. It does not answer what a later operations stage adds to monitoring. Those values, when the client has issued them, live in the day's files. Read this chapter for the decision. Open the matching simulation morning for the procedure. Read the clinic's interface in the day's packet. Do not guess the interface from this lecture.
 
 ## 5. Mental model
 
@@ -432,13 +432,11 @@ The readout is a decision note for steering. It answers what smoke showed, what 
 
 The look-back is short. It records what to keep, what to drop, and what remains open. Keep the smoke habit, the recorded change, the queued status, the pending language, and the replay rule. Drop a starter path that confirmed a chair the interface could not confirm. Leave open the later operations stack, and any live interface the client has not published. Google's postmortem culture is the public companion: https://sre.google/sre-book/postmortem-culture/. Keep the Friday look-back short.
 
-## 14. Bridge into the student copy
+## 14. If you are also doing the simulation
 
-Open `Version 02/Week 02/Day 05/Student_Copy`. Read `00-background.md` first, then follow the numbered chapters in order. This lecture chapter has taught the idea: recorded change, file-only integration, drop-path completeness, eventual consistency, arrival load and settlement, queued work, pending language, request replay, smoke tests, honest scope, monitoring blind spots, healthcare change at high level, and sequencing versus promising. The student copy carries the procedure. Read the change request and Ain's interface in the day's packet. Leave clinic codes in those files. Do not paste them into a prompt. Do not look for the lab steps here.
+This chapter stands on its own. If you are also doing the Al-Waha Simulation, the matching morning is Week 2 Day 05. Open that morning only if you own the simulation. The book does not require the lab, and the lab does not require this chapter.
 
-Stay inside today's folder. Leave `Solution_Copy` closed until the finish chapter says the day is done. Leave the grader's private build folder closed. Do not paste a clinic code, a hash, a token, a quota figure, or a national identifier into a prompt.
-
-When the checks have passed, return to this chapter's review questions and the transfer prompt. The transfer prompt is about your own organization. The expert companion for this day holds remaining mechanisms, Palm Court drills, and primary sources. It does not do the lab.
+When you finish the chapter, return to the review questions and the transfer prompt. The transfer prompt is about your own organization. The expert companion is optional depth.
 
 ## 15. Chapter review, transfer prompt, and further reading
 
@@ -480,4 +478,4 @@ NIST SP 800-128 and CM-3 teach recorded, approved change: https://csrc.nist.gov/
 
 Course laws in this rehearsal are fictional. Nothing in this chapter is legal advice.
 
-When you have finished this chapter, open the Day 5 student copy and begin with the background page.
+When you have finished this chapter, open the Day 5 matching simulation morning and begin with the background page.

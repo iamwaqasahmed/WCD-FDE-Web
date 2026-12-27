@@ -27,12 +27,12 @@ Every day chapter uses this spine:
 11. Failure modes of weak FDE work, generic, not the day's hidden trap
 12. Field checklist
 13. Artifact standard for the written piece that day produces
-14. Bridge into that day's `Student_Copy`
+14. If you are also doing the simulation
 15. Chapter review, transfer prompt, and further reading
 
 Target length is 8,000 to 11,000 words per morning day chapter. Each day also has an expert companion of 4,000 to 7,000 words. Front matter is shorter. The book should read as one engagement. A morning chapter at this length still teaches a decision. Extra words belong in mechanisms, worked parallel-case evidence, failure modes, and cited public practice. They do not belong in lab steps or Al-Waha answers.
 
-The morning chapter is the pre-lab lecture. Deepen it by replacement: cut restated slogans, and spend the recovered words on the day's missing mechanisms. Do not append a second lecture onto a chapter that is already near 11,000 words. The companion carries the remaining 2024–2026 mechanisms, optional tangents, and primary URLs. The companion stays student-safe. It does not do the lab.
+The morning chapter is the book chapter. Deepen it by replacement: cut restated slogans, and spend the recovered words on the day's missing mechanisms. Do not append a second lecture onto a chapter that is already near 11,000 words. The companion carries the remaining 2024–2026 mechanisms, optional tangents, and primary URLs. The companion stays student-safe. It does not solve the simulation.
 
 ## Parallel-case rule
 

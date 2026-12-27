@@ -1,6 +1,6 @@
 # Week 3, Day 01 expert companion — One person is not one row
 
-Read the morning chapter first. This companion is the after-class defense: remaining mechanisms, primary sources, and review questions. It does not do the lab. It does not answer Al-Waha. Cedarwell remains the parallel case. Converted history days, national identifiers, marker strings, gold labels, and fidelity bounds stay in the files that hold them.
+Read the morning chapter first. This companion is the optional companion: remaining mechanisms, primary sources, and review questions. It does not solve the simulation. It does not answer Al-Waha. Cedarwell remains the parallel case. Converted history days, national identifiers, marker strings, gold labels, and fidelity bounds stay in the files that hold them.
 
 The morning taught the decision: one patient is one person; a shared field opens an inspection; a calendar and an era are named before a wait; a clinic code is read as of the row's civil day; a label follows the guideline in force; a sample is scanned, classified, minimized, and described on a datasheet before it leaves. This companion holds the remaining depth those decisions rest on.
 
@@ -210,7 +210,7 @@ When a later reader asks why the Hovy and Lavid URL changed, the answer is bibli
 
 ## 13. Self-paced defense questions
 
-Answer these without opening the lab files. Use Cedarwell or your own organization. Do not write Al-Waha answers.
+Answer these without opening the simulation files. Use Cedarwell or your own organization. Do not write Al-Waha answers.
 
 1. Name one deterministic link, one probabilistic comparison, and one referential lookup, and name the refuse rule that still sits above each.
 2. Why does a comparison vector need a possible-link band, and why does the independence assumption fail for a shared household phone?
@@ -229,4 +229,4 @@ Answer these without opening the lab files. Use Cedarwell or your own organizati
 
 This companion refuses to do the lab. It refuses to publish converted history days, national identifiers, marker strings, gold labels, merge answers, or fidelity bounds. It refuses to construct a membership-inference procedure. It refuses to treat Saudi public pages as course law or as legal advice. It refuses to rebuild the cluster EMPI, the sign-in service, or an extractor trained on real letters.
 
-The morning chapter remains the pre-lab lecture. Open `Student_Copy` after that chapter. Leave `Solution_Copy` closed until the finish chapter says the day is done. Tomorrow the ruling is signed. Identity and labels have to be honest before an adapter is allowed to learn form from letters.
+The morning chapter remains the morning chapter. If you are also doing the simulation, the matching morning is optional practice. Leave `Solution_Copy` closed until the finish chapter says the day is done. Tomorrow the ruling is signed. Identity and labels have to be honest before an adapter is allowed to learn form from letters.

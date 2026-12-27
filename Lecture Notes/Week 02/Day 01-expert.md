@@ -1,6 +1,6 @@
 # Week 2 Day 1 expert companion — Sign-in, tokens, and the records contract
 
-This companion sits beside the morning lecture for Week 2 Day 1. Read the morning chapter first. This page carries remaining mechanisms, 2024–2026 sources, and self-paced defense questions. It is optional for the morning lecture. It is not a substitute for the lab, and it does not contain Al-Waha answers.
+This companion sits beside the morning lecture for Week 2 Day 1. Read the morning chapter first. This page carries remaining mechanisms, 2024–2026 sources, and self-paced defense questions. It is optional after the chapter. It does not contain Al-Waha answers.
 
 The client remains the fictional Al-Waha Health Cluster. Nothing on this page is a real patient's record, a real facility, or a protocol for care. A clinician assigns urgency. Emergency wording is handed to a human. The assistant leaves diagnosis, triage, and care advice with a clinician.
 
@@ -8,11 +8,11 @@ The parallel case remains Cedar Ridge Hospital Group. The skill is the same skil
 
 ## How to use this companion
 
-The morning chapter teaches the day's decisions. This companion goes deeper on the protocols a hospital architect will cite after those decisions. Commands stay in the student copy. Public standards are summarized, never pasted.
+The morning chapter teaches the day's decisions. This companion goes deeper on the protocols a hospital architect will cite after those decisions. Commands stay in the matching simulation morning. Public standards are summarized, never pasted.
 
 Use this page in one of two ways. After the morning lecture, read the sections that name a mechanism the morning chapter introduced and left thin. After the lab, use the defense questions to say why a public client uses PKCE, why a BFF keeps tokens off the browser, and why a refusal is a sentence a person can hear.
 
-This companion stays student-safe. It teaches ideas. It leaves generator commands, page clicks, check sentences, and Al-Waha answers in the day's files. The morning chapter remains the pre-lab lecture. This page is after-class depth: remaining protocol mechanisms, the 2024–2026 sources, and questions a later reader can defend without opening the lab files again.
+This companion stays student-safe. It teaches ideas. It leaves generator commands, page clicks, check sentences, and Al-Waha answers in the day's files. The morning chapter remains the morning chapter. This page is after-class depth: remaining protocol mechanisms, the 2024–2026 sources, and questions a later reader can defend without leaving the book.
 
 ## PKCE and client types
 
@@ -196,7 +196,7 @@ Two public authenticators appear in hospital conversations. Both stay fenced bac
 
 **Nafath** is Saudi Arabia's national digital-identity service, also called National Single Sign-On. The public site is https://www.iam.gov.sa/. Nafath is operated as national identity infrastructure. Public descriptions name request numbers, a PIN, local authentication, and biometric checks, and they name different strengths for different service sensitivities. Those public facts are background. They are not the cluster identity note. This companion maps no Al-Waha level onto a Nafath factor, and it maps no Cedar Ridge level onto a Nafath factor.
 
-A practitioner who has used Nafath or a passkey still reads the identity note in force. A national service can be a neighbour of the cluster identity service. It does not become the cluster's rule unless the identity office publishes that mapping. The student copy already forbids typing a national id. The identity note may name that identifier as something a level is checked against. You leave it untyped.
+A practitioner who has used Nafath or a passkey still reads the identity note in force. A national service can be a neighbour of the cluster identity service. It does not become the cluster's rule unless the identity office publishes that mapping. The matching simulation morning already forbids typing a national id. The identity note may name that identifier as something a level is checked against. You leave it untyped.
 
 Passkeys and Nafath also do not change the day's protocol. This day adds no second protocol. OpenID Connect, as the identity spec describes it, remains the sign-in pattern. SMART, SAML, a hospital smart-card stack, a passkey ceremony, and a national identity app may exist in the estate. Name them as neighbours. A passkey ceremony that the identity note does not name is an invented authenticator. A Nafath factor that the identity note does not name is the same invention. Copy the note.
 
@@ -251,7 +251,7 @@ Sit with these questions. Write the answers in the lab, from the files.
 
 ## Defense questions
 
-Answer these without opening the lab files. They defend the professional claims. They do not answer Al-Waha.
+Answer these without opening the simulation files. They defend the professional claims. They do not answer Al-Waha.
 
 1. Why can a public client not keep a client secret, and why does PKCE still bind the code exchange?
 2. Why is OAuth 2.1 labelled a draft, and which published document carries the security advice the draft is consolidating?

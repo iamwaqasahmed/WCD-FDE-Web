@@ -1,6 +1,6 @@
 # Week 4 Day 02 — Reconstruct the incident, then drop the stale hours
 
-Read this chapter before you open `Version 02/Week 04/Day 02/Student_Copy`. It teaches the professional idea of the day.
+Read this chapter as part of the book. It teaches the professional idea of the day.
 
 The client of the rehearsal remains the fictional Al-Waha Health Cluster. Nothing in this book is a real patient's record. A clinician assigns urgency. Emergency wording is handed to a human. The assistant does not triage. The parallel case is Harborlight Clinics, an invented private clinic group. Al-Waha stays questions.
 
@@ -382,15 +382,11 @@ A postmortem is the learning record written after service is restored. It is bla
 
 Reviewers look for evidence separated from claims, refused options, named non-goals, a handover that needs no author, and a source for every number. Interview notes keep quotations apart from interpretation.
 
-## 14. Bridge into the Student Copy
+## 14. If you are also doing the simulation
 
-Open `Version 02/Week 04/Day 02/Student_Copy/00-background.md` next. That page says what the four weeks are, what earlier days already finished, and what today is: the replay is open; you leave with a board for latency, errors, and tool failures, a timeline that matches the replay, and cached clinic hours that drop when the Ramadan circular changes. Then follow the numbered chapters in that folder.
+This chapter stands on its own. If you are also doing the Al-Waha Simulation, the matching morning is Week 4 Day 02. Open that morning only if you own the simulation. The book does not require the lab, and the lab does not require this chapter.
 
-Today you read the drop, run the demo, and interview the CISO and the patient representative. You sequence the sprint. You keep the tool, the registered identity, and the token count on the trace. You board latency, errors, and tool failures. You sum every hospital. You name the drifts the file holds. You drop the cached hours when the Ramadan circular changes. You hold shadow traffic until a comparison. You write the timeline, the dashboard page, the runbook, and both interview notes. You answer two questions the lab will name.
-
-The Student Copy walks those steps. Stay inside that folder. Keep solution material closed until the finish chapter says the day is done.
-
-Carry three questions into the lab. What do the spans show that a CPU graph cannot? Which document change is allowed to empty the hours cache? What must the patient still receive while a candidate runs on a copy of traffic?
+When you finish the chapter, return to the review questions and the transfer prompt. The transfer prompt is about your own organization. The expert companion is optional depth.
 
 ## 15. Chapter review, transfer prompt, and further reading
 

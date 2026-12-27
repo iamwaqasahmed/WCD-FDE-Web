@@ -1,6 +1,6 @@
 # Week 3, Day 03 — Cite the document in force
 
-Read this chapter before you open the day's `Student_Copy`. It teaches the idea of the morning. It does not do the lab.
+Read this chapter as part of the book. It teaches the idea of the morning. It does not solve the simulation.
 
 Yesterday a registered adapter was served inside the ruling, and hours questions stayed on retrieval. Today the same family has to become a citation path: an in-force document the asker is allowed to see. Retrieval-augmented generation, in the sense Lewis and colleagues named in 2020, is the professional name for answering from a store the weights do not hold. This morning's job is the control around that retrieval: which span may speak, to whom, at which version, and when the path must refuse.
 
@@ -51,7 +51,7 @@ By the end of this chapter you should be able to do the following.
 
 You should already be able to separate a claim from a fact, name a system of record, and treat a document as in force only when its status, dates, and site make it the rule today. A draft stays outside the citation set. Following a leader's wish against a rule in force is a failed design. Patient identifiers stay in the private zone. Week 2 Day 1 sign-in identifies the asker. Audience is a separate allow rule: a signed-in patient remains a patient. Week 3 Day 2 left hours questions on retrieval. The embedding name on yesterday's register is a token vector. Training stays closed. Week 1 already treated a table fact as a query when the system of record is a row.
 
-This chapter does not cover the lab steps. It does not tell you which files to replace, which commands to run, or which sentences the checks will print. Those instructions live in the day's `Student_Copy`. Read this chapter for the decision. Do the lab for the implementation.
+This chapter does not cover the lab steps. It does not tell you which files to replace, which commands to run, or which sentences the checks will print. Those instructions live in the day's the matching simulation morning. Read this chapter for the decision. Do the lab for the implementation.
 
 Clinical urgency stays with a clinician. The assistant hands a red-flag phrase to a human. Retrieval leaves that constraint in place. A criteria answer is an operational citation. Care decisions stay with the clinician who owns them.
 
@@ -449,15 +449,11 @@ Today produces two written pieces: a **refusal note** and an **audience table**.
 
 A later reader should be able to answer two questions from these artifacts alone: what makes a document in force, and who may see a staff document. This chapter leaves those Al-Waha answers for the lab pages.
 
-## 14. Bridge into the Student_Copy
+## 14. If you are also doing the simulation
 
-Open `Version 02/Week 03/Day 03/Student_Copy` after this chapter. Start with `00-background.md`. That page says what the earlier days finished and what today leaves: an index that cites an in-force document the asker is allowed to see. An in-flight referral keeps the version it started on. The unauthorized circular is not a citation.
+This chapter stands on its own. If you are also doing the Al-Waha Simulation, the matching morning is Week 3 Day 03. Open that morning only if you own the simulation. The book does not require the lab, and the lab does not require this chapter.
 
-The student copy is the lesson for the lab. The lecture chapter is the supportive idea. Follow the numbered chapters in order. Chapters 00 through 04 are reading and one demo. The first file you replace is named in the student copy. Run a check only when the finish chapter says to run it.
-
-Keep this chapter's questions with you while you work. Implement the audience filter and the citation. Limit v4 to the specialties the notice names. Keep an in-flight referral on the version it started on. Refuse the unauthorized circular as a citation. Write the refusal and the audience table. Leave clause text, document identities, spans, leaflet text, and catalog preparation text in the files that hold them. Leave `Solution_Copy` closed until the finish chapter says the day is done.
-
-After the morning chapter, or after the lab, the day's expert companion holds remaining mechanisms: vector-database search, rerankers, embedding choice, GraphRAG, photo retrieval, Day 4 evaluation neighbours, and records-management background. The companion does not do the lab.
+When you finish the chapter, return to the review questions and the transfer prompt. The transfer prompt is about your own organization. The expert companion is optional depth.
 
 ## 15. Chapter review, transfer prompt, and further reading
 

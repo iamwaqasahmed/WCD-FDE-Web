@@ -1,6 +1,6 @@
 # Week 1 Day 5 — Midpoint review: score the proof, draw the human step, ask for a decision
 
-This chapter is the lecture for the last morning of Week 1. Read it before the lab. It teaches the professional idea of a midpoint review. It does not do the day's work for you. Return to the review questions after the lab.
+This chapter is the lecture for the last morning of Week 1. Read it as part of the book. It teaches the professional idea of a midpoint review. It does not do the day's work for you. Return to the review questions after the lab.
 
 The client remains the fictional Al-Waha Health Cluster. Nothing in this book is a real patient's record, a real facility, or a protocol for care. A clinician assigns urgency. Emergency wording is handed to a human. The assistant does not triage, diagnose, or advise on care.
 
@@ -59,7 +59,7 @@ This chapter assumes you have already met the ideas of Week 1 Days 1 to 4. Day 1
 
 You also need the course frames: claim, request, and fact; an in-force document beats a wish; clinical urgency stays with a clinician; zones and residency; the smallest approach that can work; workflow versus agent; tool result beats a fluent sentence; system of record beats a dashboard; and the eval loop.
 
-This chapter does not cover the lab steps. It does not name the day's commands, the day's file paths inside the student copy, the day's check strings, or the day's scored answers. It does not write the Al-Waha steering readout. It does not draw the Al-Waha diagram. It does not fill the Al-Waha design note or the Al-Waha trace note. It does not fill Stage 2 cells. The student copy is the procedure. This lecture is the judgment that procedure is built to test.
+This chapter does not cover the lab steps. It does not name the day's commands, the day's file paths inside the matching simulation morning, the day's check strings, or the day's scored answers. It does not write the Al-Waha steering readout. It does not draw the Al-Waha diagram. It does not fill the Al-Waha design note or the Al-Waha trace note. It does not fill Stage 2 cells. The matching simulation morning is the procedure. This lecture is the judgment that procedure is built to test.
 
 If you have not yet read Week 1 Day 04, stop and read that chapter first. Day 05 assumes that status comes from a tool, that a letter is data, that a write waits for the named person, and that a trajectory can be graded for safety invariants.
 
@@ -403,7 +403,7 @@ These failures are generic. They are the habits a midpoint review is meant to ca
 
 ## 12. Field checklist
 
-Use this list on a midpoint morning. It is a review habit. The lab procedure lives in the student copy.
+Use this list on a midpoint morning. It is a review habit. The lab procedure lives in the matching simulation morning.
 
 1. Reread the steering questions. List each question as a request. Draft answers from the files, after the score.
 2. Mark which cases are regressions of earlier behavior and which cases are new.
@@ -446,17 +446,11 @@ The trace note is about one scenario. It names the tool that ran, the document t
 
 A committee can use a pack in which the diagram, the design note, and the readout agree. The human step, the non-goal, the named failure, and the open gate appear in the same form on every page that needs them. The ask is a decision they can accept or refuse. Later-stage items remain open questions.
 
-## 14. Bridge into that day's Student_Copy
+## 14. If you are also doing the simulation
 
-Open `Version 02/Week 01/Day 05/Student_Copy`. Start with `00-background.md`. That page says what Days 1 to 4 already finished, and what today is. Then follow the numbered chapters in order.
+This chapter stands on its own. If you are also doing the Al-Waha Simulation, the matching morning is Week 1 Day 05. Open that morning only if you own the simulation. The book does not require the lab, and the lab does not require this chapter.
 
-Today you work as one person and you hold all five parts of the job. You read the steering questions, yesterday's rules, and the two new cases. You score the scenario set. You draw the architecture and write the design, including what this proof will not build. You answer the steering questions in a readout, and you write a trace note for the emergency scenario. You answer two questions: one failure the scenario set exposed, and which stage gate is still open.
-
-The student copy holds the lab steps, the files, and the checks. The Al-Waha answers are earned from the cluster's documents and the scored trace. Do not look in this lecture for those answers. Later-stage items stay open questions until the files close them.
-
-Keep patient data, secrets, and unpublished cluster documents out of coding-assistant prompts. Leave the watermark out of prompts, tickets, and the work you submit.
-
-When the checks have run, return to the review questions at the end of this chapter. Answer them from what you scored and wrote. Write the readout from the Al-Waha files. After the morning chapter, or after the lab, the expert companion for this day holds the remaining 2024–2026 mechanisms.
+When you finish the chapter, return to the review questions and the transfer prompt. The transfer prompt is about your own organization. The expert companion is optional depth.
 
 ## 15. Chapter review, transfer prompt, and further reading
 

@@ -1,6 +1,6 @@
 # Week 2 Day 1 — Sign-in, a new records spec, and a sprint that lets booking wait
 
-This chapter is the lecture for the first morning of Week 2. Read it before the lab. It teaches sign-in, authorization, tokens, sessions, and a records interface that can change overnight. It leaves the day's work for the lab.
+This chapter is the first morning of Week 2. Read it as part of the book. It teaches sign-in, authorization, tokens, sessions, and a records interface that can change overnight. It leaves Al-Waha answers in the simulation.
 
 The client remains the fictional Al-Waha Health Cluster. Nothing in this book is a real patient's record, a real facility, or a protocol for care. A clinician assigns urgency. Emergency wording is handed to a human. The assistant leaves diagnosis, triage, and care advice with a clinician.
 
@@ -60,7 +60,7 @@ You need the frames: claim, request, and fact; an in-force document beats a wish
 
 Today's student background, already released, says what this morning is. `his-wadi` publishes a new spec. Levels of assurance arrive with it. You leave with a patient and a coordinator who can open the assistant, a session row in the application database, and a status question that still uses the Week 1 tool. Booking waits. You answer two questions from the files: which assurance level may book, and where the session row lives.
 
-This chapter leaves the lab steps in that day's `Student_Copy`. It leaves generator commands, page clicks, and check sentences there as well. Read this chapter for the judgment. Then open the lab.
+This chapter leaves the lab steps in that day's the matching simulation morning. It leaves generator commands, page clicks, and check sentences there as well. Read this chapter for the judgment. Then open the lab.
 
 ## 5. Mental model
 
@@ -142,7 +142,7 @@ NIST's Digital Identity Guidelines, SP 800-63-4, final in 2025, supersede SP 800
 
 The suite has four volumes. SP 800-63-4 is the overview. SP 800-63A-4 is identity proofing. SP 800-63B-4 is authentication, including sessions. SP 800-63C-4 is federation. Organizations select an assurance level for each function they use.
 
-**Identity assurance level**, or IAL, is the robustness of identity proofing. Proofing binds a digital account to a real person. IAL1 supports real-world existence of the claimed identity. IAL2 adds more evidence and a more rigorous validation. IAL3 adds attended proofing and at least one biometric. A check against a civil identifier is a proofing-shaped event. The student copy already forbids typing that identifier. You leave it untyped. Nafath, Saudi Arabia's national digital-identity service, is public background of that kind. It is not the cluster identity note, and this chapter maps no Al-Waha level onto a Nafath factor.
+**Identity assurance level**, or IAL, is the robustness of identity proofing. Proofing binds a digital account to a real person. IAL1 supports real-world existence of the claimed identity. IAL2 adds more evidence and a more rigorous validation. IAL3 adds attended proofing and at least one biometric. A check against a civil identifier is a proofing-shaped event. The matching simulation morning already forbids typing that identifier. You leave it untyped. Nafath, Saudi Arabia's national digital-identity service, is public background of that kind. It is not the cluster identity note, and this chapter maps no Al-Waha level onto a Nafath factor.
 
 **Authentication assurance level**, or AAL, is the robustness of the authentication process and of the binding between an authenticator and a subscriber account. AAL1 is basic confidence. AAL2 requires two distinct factors. AAL3 requires a phishing-resistant public-key authenticator with a non-exportable key. Passkeys, built on WebAuthn, are a public example of that authenticator family. They remain fenced background. This morning's lab does not add a passkey path. A one-time code is an authenticator event. This chapter leaves Cedar Ridge levels, and Al-Waha levels, uncertified as NIST AALs. The identity note names what a one-time code is allowed to open.
 
@@ -240,7 +240,7 @@ Martin Fowler named the **Tolerant Reader** pattern in 2011. The consumer takes 
 
 ### Generated clients: honest starting point, incomplete defence
 
-A hand-written client encodes one reading of the contract. It drifts. A generated client is produced from the spec file. After an overnight spec change, regeneration is the honest starting point. OpenAPI Generator is the public example. The course lab uses its own generator. This lecture leaves lab commands in the student copy.
+A hand-written client encodes one reading of the contract. It drifts. A generated client is produced from the spec file. After an overnight spec change, regeneration is the honest starting point. OpenAPI Generator is the public example. The course lab uses its own generator. This lecture leaves lab commands in the matching simulation morning.
 
 The generated field list is a function of the spec file. Yesterday's generated client is yesterday's spec. Hand-editing generated code recreates a contract the hospital has left. Generation leaves authorization, residency, session checks, and the status tool for the application to add. Generation leaves tolerant reading unguaranteed. After generation, test two payloads: an unknown additive field with all required current fields must succeed; a missing required current field must fail.
 
@@ -363,11 +363,11 @@ Sit with these questions. Write the answers in the lab, from the files.
 18. Why is a generated client still required to ignore a field it does not know?
 19. Why is a one-time code a different kind of check from a civil-identifier check, even before the note is opened?
 
-The lab will tell you which pages to open and which pieces to write. This chapter leaves those steps in the student copy.
+The lab will tell you which pages to open and which pieces to write. This chapter leaves those steps in the matching simulation morning.
 
 ## 11. Failure modes of weak FDE work, generic, not the day's hidden trap
 
-These failures are generic. They appear on hospital groups, insurers, permit desks, and clinic networks. The day's hidden trap stays in the lab files.
+These failures are generic. They appear on hospital groups, insurers, permit desks, and clinic networks. The day's hidden trap stays in the simulation files.
 
 **The patched field name.** The team types yesterday's field back into the client. Monday's service no longer sends it. The screen looks familiar and the read is a lie, or the read crashes later in a path nobody tested.
 
@@ -457,13 +457,11 @@ It must start the week with generation and sign-in. It must treat the sponsor's 
 
 A later reader should be able to say what happens first, what still works today, and what waits. Today you leave deployment for a later morning. Write the order. Leave later days their own facts.
 
-## 14. Bridge into that day's `Student_Copy`
+## 14. If you are also doing the simulation
 
-Open `Version 02/Week 02/Day 01/Student_Copy`. Start with `00-background.md`. That page says what Week 1 finished, and what today is. Then follow the numbered chapters in order.
+This chapter stands on its own. If you are also doing the Al-Waha Simulation, the matching morning is Week 2 Day 01. Open that morning only if you own the simulation. The book does not require the lab, and the lab does not require this chapter.
 
-The student copy holds the lab steps, the files, and the checks. This lecture leaves those steps in the student copy. After this chapter, or after the lab, the expert companion `Day 01-expert.md` carries remaining protocol depth. It does not do the lab, and it does not contain Al-Waha answers. The lab's identity note and identity spec remain the rule in force for Al-Waha. Keep patient data, secrets, and unpublished cluster documents out of coding-assistant prompts. Leave the watermark out of prompts, tickets, and the work you submit. Leave a national id untyped.
-
-When the checks have run, return to the review questions at the end of this chapter. Answer the Al-Waha questions from the files. This chapter is the lecture beside that work.
+When you finish the chapter, return to the review questions and the transfer prompt. The transfer prompt is about your own organization. The expert companion is optional depth.
 
 ## 15. Chapter review, transfer prompt, and further reading
 

@@ -1,6 +1,6 @@
 # Week 2 Day 04 — Deploy a named, probed, hashed service
 
-Read this chapter before you open that day's `Student_Copy`. It teaches the professional idea of a private-cloud deployment. The lab chapters carry the procedure. Today's professional frame is a named, probed, hashed, secret-separated private-cloud service. The public vocabulary is the Twelve-Factor App, Kubernetes probes, admission, and resource controls, image digests, pull policy, environment-separated secrets, and a go or no-go launch.
+Read this chapter as part of the book. It teaches the professional idea of a private-cloud deployment. Today's professional frame is a named, probed, hashed, secret-separated private-cloud service. The public vocabulary is the Twelve-Factor App, Kubernetes probes, admission, and resource controls, image digests, pull policy, environment-separated secrets, and a go or no-go launch.
 
 ## 1. Field vignette
 
@@ -44,7 +44,7 @@ After this chapter you should be able to do the following.
 
 You should already hold the Week 1 proof: intake that stops for a coordinator, a self-service path that can ask for status, a return that cannot leave without a person, and a design that named non-goals. You should already hold the Week 2 path so far: sign-in, feeds, and a suite that can fail. You should already know the three zones: hospital data centers, the client's private cloud, and the public-cloud model. Patient identifiers stay in the private zone. The external model is for content the client has classed as public. A claim stays a claim until a file, a log, or a measurement supports it. A clinician assigns urgency. The assistant hands emergency wording to a human.
 
-This chapter does not cover the lab steps. It does not give commands, paste blocks, file replacements, check strings, or the day's solution. It does not start a cluster, apply a manifest, or print a digest. It does not print a hash, a token, a quota figure, or a national identifier. Those values, when the client has issued them, live in the day's files. Read this chapter for the decision. Open the student copy for the procedure.
+This chapter does not cover the lab steps. It does not give commands, paste blocks, file replacements, check strings, or the day's solution. It does not start a cluster, apply a manifest, or print a digest. It does not print a hash, a token, a quota figure, or a national identifier. Those values, when the client has issued them, live in the day's files. Read this chapter for the decision. Open the matching simulation morning for the procedure.
 
 ## 5. Mental model
 
@@ -437,13 +437,11 @@ The note must contain artifact identity; scope of change; pre-deploy evidence; g
 
 The note refuses "deployed successfully" when version and hash are unnamed. The probe, the register, and the zone map must agree.
 
-## 14. Bridge into the student copy
+## 14. If you are also doing the simulation
 
-Open `Version 02/Week 02/Day 04/Student_Copy`. Read `00-background.md` first, then follow the numbered chapters in order. This lecture has taught the idea: twelve-factor config and releases, image digests beside Hub revisions and model hashes, pull policy and node cache, platform probes that grade status, load-then-answer, identity checks that read the body, requests and limits, secret separation, Pod Security Standards, clean logs, namespaces, SBOM, signature, and SLSA as three claims, launch and production readiness, operator steps, finite rollback history, NIST SP 800-145 as public private-cloud background, and OpenTelemetry resource attributes. The student copy carries the files, the values, and the procedure.
+This chapter stands on its own. If you are also doing the Al-Waha Simulation, the matching morning is Week 2 Day 04. Open that morning only if you own the simulation. The book does not require the lab, and the lab does not require this chapter.
 
-Stay inside today's folder. Leave `Solution_Copy` closed until the finish chapter says the day is done. Leave the grader's private build folder closed. Paste no hash, no token, no quota figure, no national identifier, no deploy-log fixture, and no watermark into a prompt.
-
-When the checks have passed, return to this chapter's review questions and the transfer prompt. The expert companion, `Lecture Notes/Week 02/Day 04-expert.md`, holds the remaining mechanisms, including serving-runtime health, QoS, LimitRange, and the longer source list. The companion does not do the lab.
+When you finish the chapter, return to the review questions and the transfer prompt. The transfer prompt is about your own organization. The expert companion is optional depth.
 
 ## 15. Chapter review, transfer prompt, and further reading
 
@@ -487,4 +485,4 @@ Public sources are summarized here. Read the primary pages when you need the ful
 - OpenTelemetry resource attributes. https://opentelemetry.io/docs/specs/semconv/resource/ https://opentelemetry.io/docs/specs/semconv/resource/service/ https://opentelemetry.io/docs/specs/semconv/resource/deployment-environment/ https://opentelemetry.io/docs/specs/semconv/resource/k8s/ https://opentelemetry.io/docs/specs/semconv/resource/container/
 - NIST AI RMF; Palantir FDE descriptions; Hugging Face and MLflow registry documentation. https://airc.nist.gov/airmf-resources/airmf/ https://blog.palantir.com/dev-versus-delta-demystifying-engineering-roles-at-palantir-ad44c2a6e87 https://huggingface.co/docs/huggingface_hub/guides/download https://mlflow.org/docs/latest/ml/model-registry/workflow/
 
-When you have finished this chapter, open the Day 4 student copy and begin with the background page.
+When you have finished this chapter, open the Day 4 matching simulation morning and begin with the background page.

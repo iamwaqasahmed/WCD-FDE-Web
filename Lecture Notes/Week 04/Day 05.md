@@ -1,6 +1,6 @@
 # Week 4 Day 05 — Connect the remaining systems, then propose what the client can run
 
-Read this chapter before you open `Version 02/Week 04/Day 05/Student_Copy`. The lecture teaches the professional idea of the day. The lab steps stay in the Student Copy. The expert companion beside this chapter holds remaining mechanisms, primary sources, and defense questions. The companion does not do the lab.
+Read this chapter as part of the book. The lecture teaches the professional idea of the day. The expert companion beside this chapter holds remaining mechanisms, primary sources, and defense questions. The companion does not solve the simulation.
 
 The client of the rehearsal remains the fictional Al-Waha Health Cluster. Nothing in this book is a real patient's record, a real facility, or a protocol for care. A clinician assigns urgency. Emergency wording is handed to a human. The assistant does not triage, diagnose, or advise on care.
 
@@ -65,7 +65,7 @@ You should already know the Al-Waha facts that earlier days released. Week 1 Day
 
 Today's background already says the contact center, the warehouse, and HR asked to be connected. You leave with staff sign-in and the bus still up after the drill, a handoff that has a summary, a late leave that cancels a session, a warehouse clock that stays distinct from the booking date, and a proposal that can be presented. A roadmap that starts with triage, or a handoff with an empty summary, is unfinished.
 
-This chapter leaves the lab steps to the Student Copy. Commands, paste blocks, and file replacements stay in that folder. The Al-Waha ranking stays in the day's files. You still write that proposal after you have read the drop.
+This chapter leaves the lab steps to the matching simulation morning. Commands, paste blocks, and file replacements stay in that folder. The Al-Waha ranking stays in the day's files. You still write that proposal after you have read the drop.
 
 ## 5. Mental model
 
@@ -477,15 +477,11 @@ Day 5 produces an operations plan and a proposal. The day also asks for a deploy
 
 The readout answers steering in outcome language. The retro keeps what worked, drops a roadmap that starts with triage, and leaves open what the client still has to run. Interview notes keep quotations apart from interpretation.
 
-## 14. Bridge into the Student Copy
+## 14. If you are also doing the simulation
 
-Open `Version 02/Week 04/Day 05/Student_Copy/00-background.md` next. Then follow the numbered chapters in that folder.
+This chapter stands on its own. If you are also doing the Al-Waha Simulation, the matching morning is Week 4 Day 05. Open that morning only if you own the simulation. The book does not require the lab, and the lab does not require this chapter.
 
-Today you read the drop, run the demo, and interview the access manager and the enterprise architect. You sequence the sprint. You keep staff sign-in, the bus, the handoff, late leave, and the warehouse clock. You write the ranking, the gate record, the deployment architecture, the operations plan, the proposal, the readout, and the retro. You answer two questions from the files: which event a new consultant leave creates, and which problem is first and which dependency it has.
-
-Stay inside that folder. Leave solution material closed until the finish chapter says the day is done.
-
-Carry three questions into the lab. What does a handoff need on the screen pop? Which clock does a referral wait use? What must the operations plan name so the client can run the system after you leave?
+When you finish the chapter, return to the review questions and the transfer prompt. The transfer prompt is about your own organization. The expert companion is optional depth.
 
 ## 15. Chapter review, transfer prompt, and further reading
 

@@ -2,7 +2,7 @@
 
 This chapter is the first morning of a four-week rehearsal. A **forward deployed engineer** sits with one client, works on that client's problem inside the client's constraints, and leaves a system the client can run. The rehearsal client is the fictional Al-Waha Health Cluster. The worked example uses a port authority. The skill is the same. The port facts are invented.
 
-Read this chapter before you open that day's student copy. The [preface](../00-preface.md), [competency model](../00-competency-model.md), [engagement lifecycle](../00-engagement-lifecycle.md), [frameworks](../frameworks.md), [artifact catalog](../artifacts.md), and [glossary](../glossary.md) are the front matter this chapter reuses. After the morning, or after the lab, the [expert companion](<Day 01-expert.md>) holds the 2026 posting catalog, the vendor data-handling matrix, and the remaining arrival mechanisms.
+Read this chapter as part of the book. The [preface](../00-preface.md), [competency model](../00-competency-model.md), [engagement lifecycle](../00-engagement-lifecycle.md), [frameworks](../frameworks.md), [artifact catalog](../artifacts.md), and [glossary](../glossary.md) are the front matter this chapter reuses. After the morning, or after you have finished the chapter, the [expert companion](<Day 01-expert.md>) holds the 2026 posting catalog, the vendor data-handling matrix, and the remaining arrival mechanisms.
 
 On this morning you hold every part of the job: lead, data, application, product, and architecture. Palantir's original pairing named the product and stakeholder work **Echo** and the technical outcome work **Delta**. Arrival day asks you to occupy both seats.
 
@@ -73,7 +73,7 @@ By the end of this chapter you should be able to do the following.
 
 Read the front matter of this book once: the [preface](../00-preface.md), [how to use this book](../00-how-to-use.md), the [competency model](../00-competency-model.md), the [engagement lifecycle](../00-engagement-lifecycle.md), [frameworks](../frameworks.md), and the [artifact catalog](../artifacts.md). You need no prior Al-Waha measurement. This is the first morning.
 
-This chapter teaches the professional idea of arrival. The student copy teaches setup, the form, the pipeline, and the two interviews. This chapter covers none of those lab steps. Commands, paste blocks, and the sentences the day's checks look for live in the student copy. A student who has not done the lab should still be able to discover the day's constraints. A sentence that would let you skip that discovery belongs in the lab folder.
+This chapter teaches the professional idea of arrival. The matching simulation morning teaches setup, the form, the pipeline, and the two interviews. This chapter covers none of those lab steps. Commands, paste blocks, and the sentences the day's checks look for live in the matching simulation morning. A student who has not done the lab should still be able to discover the day's constraints. A sentence that would let you skip that discovery belongs in the lab folder.
 
 Healthcare language in the Al-Waha sections stays operational. A clinician assigns urgency. Emergency wording is handed to a human. Clinical diagnosis, urgency, and care advice stay with clinicians. Course laws are fictional. Real Saudi public institutions may appear only as background. Nothing in this chapter is legal advice.
 
@@ -350,7 +350,7 @@ The rehearsal client is the Al-Waha Health Cluster, a fictional health system in
 
 The already-released case names three zones: hospital data centers, the cluster's private cloud on two sites, and one contracted public-cloud model. Labels already released include `public`, `internal`, and `phi`. Triage is clinician-owned. Patient access means referrals, appointments, reminders, and the contact center. The already-released background says the digital leader wants an AI front desk that books, reschedules, answers questions, and chases referrals, live before Ramadan. That sentence is a claim.
 
-This section asks questions. It answers none of them. Invent no counts, hashes, wait figures, prices, or scores. Read the kickoff files in the student copy.
+This section asks questions. It answers none of them. Invent no counts, hashes, wait figures, prices, or scores. Read the kickoff files in the matching simulation morning.
 
 Leaders will mention long specialist waits, abandoned calls, missed appointments, returned referrals, and a chatbot from 2023 that was switched off. Treat those sentences as claims.
 
@@ -405,7 +405,7 @@ Junior work arrives with opinions before learning the environment, takes the req
 
 ## 12. Field checklist
 
-Use this list on a first morning. It is a habit list. The lab script lives in the student copy.
+Use this list on a first morning. It is a habit list. The lab script lives in the matching simulation morning.
 
 - Write the sponsor sentence in their words. Mark it as a claim. Keep the date and the product name inside the claim.
 - Unpack the sentence into jobs-to-be-done. Name the person who currently does each job.
@@ -447,15 +447,11 @@ The notes keep a leader's sentence marked as a claim. Traceability is who was as
 
 Across both artifacts, reviewers look for evidence separated from claims, a decision with the refused options, named non-goals, a handover that stands without the author, and a source for every number, quote, and gate. On day one the decision is often a refusal: refuse the oversized grant, refuse to treat the wish as the plan, refuse the personal license, refuse to build. Write the refusal.
 
-## 14. Bridge into that day's `Student_Copy`
+## 14. If you are also doing the simulation
 
-Read this chapter first. After this chapter, open `Version 02/Week 01/Day 01/Student_Copy`. Start with `00-background.md`, then follow the numbered chapters in order. The student copy is the lesson for the lab. This chapter is the theory layer beside it. Look for no lab steps here.
+This chapter stands on its own. If you are also doing the Al-Waha Simulation, the matching morning is Week 1 Day 01. Open that morning only if you own the simulation. The book does not require the lab, and the lab does not require this chapter.
 
-The student copy will tell you how to set up, how to read the kickoff, how to fill the access form, how to keep the pipeline green, and how to run the two interviews. Follow those chapters. Open `Solution_Copy` only when the finish chapter says the day is done. Leave `problem_simulation/build` closed.
-
-Today you are one person, and you hold every part of the job. The lead files the access request. The data and application parts decide what may enter a prompt and keep the pipeline honest. The product part chooses questions. The architect sketches the three zones from the kickoff only. Echo work is the discovery, the interviews, the job unpack, and the honest narrative of what is still a claim. Delta work is the constraint, the grant, the pipeline, and the stop. Construction of the assistant waits.
-
-When the checks pass, return to the review questions below and to the Monday transfer prompt. The transfer prompt is about your own organization. It uses no Al-Waha names. The [expert companion](<Day 01-expert.md>) is optional after-class depth. It does not do the lab.
+When you finish the chapter, return to the review questions and the transfer prompt. The transfer prompt is about your own organization. The expert companion is optional depth.
 
 ## 15. Chapter review, transfer prompt, and further reading
 

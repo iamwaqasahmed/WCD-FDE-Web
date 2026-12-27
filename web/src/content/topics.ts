@@ -116,8 +116,8 @@ const back: TopicPage[] = [
 
 export const topicHome = {
   file: "README.md",
-  title: "FDE Topics",
-  line: "The independent knowledge library. Open any topic at any time.",
+  title: "Field Library",
+  line: "Independent topics. Open any topic at any time.",
 } as const;
 
 export const topicPages: TopicPage[] = [...front, ...cores, ...prep, ...context, ...back];

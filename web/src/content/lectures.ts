@@ -51,8 +51,8 @@ const back: LecturePage[] = [
 
 export const lectureHome = {
   file: "README.md",
-  title: "FDE Lecture Notes",
-  line: "The textbook you read beside the Al-Waha rehearsal.",
+  title: "The Book",
+  line: "One engagement, from arrival to handover.",
 } as const;
 
 export const lecturePages: LecturePage[] = [...front, ...days, ...back];
@@ -76,8 +76,8 @@ export function isWeekLecture(page: LecturePage): boolean {
 }
 
 export function lectureMenuLabel(page: LecturePage): string {
-  if (page.kind === "day") return page.line;
-  if (page.kind === "expert") return page.title;
+  if (page.kind === "day") return page.title;
+  if (page.kind === "expert") return "Companion";
   return page.title;
 }
 
@@ -91,8 +91,8 @@ function day(week: number, lesson: number, title: string): LecturePage {
   return {
     slug: lessonId,
     file: `Week ${pad(week)}/Day ${pad(lesson)}.md`,
-    title: `Week ${week} Day ${pad(lesson)}`,
-    line: title,
+    title,
+    line: `Week ${week} Day ${pad(lesson)}`,
     kind: "day",
     week,
     day: lesson,
@@ -107,7 +107,7 @@ function expert(week: number, lesson: number, title: string): LecturePage {
     slug: `${lessonId}-expert`,
     file: `Week ${pad(week)}/Day ${pad(lesson)}-expert.md`,
     title: `Week ${week} Day ${pad(lesson)} expert companion`,
-    line: `After-class defense for ${title}.`,
+    line: `Optional companion for ${title}.`,
     kind: "expert",
     week,
     day: lesson,

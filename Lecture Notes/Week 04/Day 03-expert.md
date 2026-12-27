@@ -1,6 +1,6 @@
 # Week 4 Day 03 expert companion — Hold the live desk while the campaign backlog runs
 
-Read this companion after the morning chapter, or after the lab. It carries remaining serving mechanisms, 2024–2026 sources, and defense questions. It does not do the lab. It does not print Al-Waha prices, hashes, throughput figures, backlog counts, peak times, cold-start lengths, or latency figures. Those values stay in the day's files.
+Read this companion after the morning chapter, or after you finish the chapter. It carries remaining serving mechanisms, 2024–2026 sources, and defense questions. It does not solve the simulation. It does not print Al-Waha prices, hashes, throughput figures, backlog counts, peak times, cold-start lengths, or latency figures. Those values stay in the day's files.
 
 The morning chapter taught the decision: hold chat while the campaign runs, keep patient rows and the campaign job on the private pool, start extra capacity one measured cold start before the peak, and price the table at today's rate. This companion deepens the mechanisms behind that decision.
 

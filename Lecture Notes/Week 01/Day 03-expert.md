@@ -1,6 +1,6 @@
 # Week 1 Day 03 expert companion — Intake that stops for a person
 
-This companion is the after-class defense for Week 1 Day 03. Read the morning chapter first. The companion carries remaining mechanisms, product wait families, receipt fine print, and primary URLs. It stays student-safe. It does not do the lab. Al-Waha answers stay in the day's files.
+This companion is the optional companion for Week 1 Day 03. Read the morning chapter first. The companion carries remaining mechanisms, product wait families, receipt fine print, and primary URLs. It stays student-safe. It does not solve the simulation. Al-Waha answers stay in the day's files.
 
 The client remains the fictional Al-Waha Health Cluster. Nothing here is a real patient's record, a real facility, or a protocol for care. A clinician assigns urgency. Emergency wording is handed to a human. The assistant does not triage, diagnose, or advise on care.
 
@@ -231,4 +231,4 @@ These sources are summarized. Prefer the primary pages. The morning chapter's fu
 - NIST AI RMF 1.0: https://www.nist.gov/itl/ai-risk-management-framework
 - Morning chapter: [Week 1 Day 03](<Day 03.md>)
 
-Al-Waha due dates, the working-day question, holiday dates, the start event, hospital identifiers, the retry count, the in-force page, and any hold lifetime stay in the cluster's documents. Open the student copy when the morning chapter and this companion have placed you in the judgment of the work.
+Al-Waha due dates, the working-day question, holiday dates, the start event, hospital identifiers, the retry count, the in-force page, and any hold lifetime stay in the cluster's documents. Open the matching simulation morning when the morning chapter and this companion have placed you in the judgment of the work.

@@ -2,6 +2,12 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  async redirects() {
+    return [
+      { source: "/library", destination: "/topics", permanent: false },
+      { source: "/course", destination: "/simulation", permanent: false },
+    ];
+  },
   outputFileTracingIncludes: {
     "/api/catalog": ["./course-mirror/**/*"],
     "/api/lessons/[id]": ["./course-mirror/**/*"],

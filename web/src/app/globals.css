@@ -69,6 +69,12 @@
   --color-desk-fail: var(--color-clay);
 }
 
+@media (max-width: 767px) {
+  :root {
+    --course-bar: 5.75rem;
+  }
+}
+
 .course-hero,
 .player-chrome,
 .pine-band {

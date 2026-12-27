@@ -1,6 +1,6 @@
 # Week 4 Day 04 expert companion — Survive a site failure, a partner timeout, and a real date
 
-Read this companion after the morning chapter, or after the lab. It is the self-paced defense of the day's professional claims. It does not do the lab. It does not print hashes, drill budgets, partner timeouts, week counts, prices, hospital identifiers, or any date besides those the morning already released. Al-Waha answers stay in the day's files.
+Read this companion after the morning chapter, or after you finish the chapter. It is the self-paced defense of the day's professional claims. It does not solve the simulation. It does not print hashes, drill budgets, partner timeouts, week counts, prices, hospital identifiers, or any date besides those the morning already released. Al-Waha answers stay in the day's files.
 
 The morning chapter taught the decision: classify the failure, fail over a site, stop calling a partner, resume durable work, and compare rent and buy against a real date. This companion holds the remaining mechanisms a practitioner needs in order to defend that decision from primary sources. The parallel case remains Marwah Private Clinics, with site-west, site-east, and Coverline. Al-Waha stays a set of questions.
 
@@ -95,7 +95,7 @@ The store must be reachable from the surviving site. Reachable is the first ques
 
 Google SRE data-processing writing treats workers as disposable and master state as durable. See https://sre.google/sre-book/data-processing-pipelines/ and https://sre.google/workbook/data-processing/. After a failure, a mutation has to be safe to apply again. That is the same idempotent-resume rule the coordinator queue needs.
 
-Store topology for the rehearsal client stays in the lab files and the architect interview. This companion does not invent that topology. The professional question is the one the morning already named: can the surviving site reach a current enough copy.
+Store topology for the rehearsal client stays in the simulation files and the architect interview. This companion does not invent that topology. The professional question is the one the morning already named: can the surviving site reach a current enough copy.
 
 On Marwah, two invented approvals, `apr-west-1` and `apr-west-2`, lived in the workflow store. The first restart rebuilt the coordinator queue from the dead process and found nothing. The filled design resumes those identifiers from a store that site-east can reach and that is current enough for the invented recovery-point need.
 
@@ -263,4 +263,4 @@ Public sources, summarized. They are background for the ideas. They are outside 
 - NIST AI RMF Manage; WHO AI for health; DGA bilingual policies as regional background. https://airc.nist.gov/airmf-resources/airmf/5-sec-core/ https://airc.nist.gov/airmf-resources/playbook/manage/ https://www.who.int/publications/i/item/9789240029200 https://dga.gov.sa/sites/default/files/2024-03/Digital%20Government%20Policies%20-%20V2.0.pdf
 - Course frameworks, glossary, and artifact catalog.
 
-The morning chapter remains the pre-lab lecture. This companion is the after-class defense. The lab remains the place where Al-Waha files are read, the drill is run, and the two knowledge questions are answered.
+The morning chapter remains the morning chapter. This companion is the optional companion. The lab remains the place where Al-Waha files are read, the drill is run, and the two knowledge questions are answered.

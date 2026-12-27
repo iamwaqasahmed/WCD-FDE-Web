@@ -17,7 +17,7 @@ export function HoldingPage({
   const gate = tone === "gate";
   return (
     <main className="player-shell flex h-dvh flex-col overflow-hidden bg-paper">
-      <SiteMenu current="course" />
+      <SiteMenu current="simulation" />
       <div className="player-stage grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)] lg:grid-cols-[18rem_minmax(0,1fr)]">
         <aside className="course-menu hidden px-5 py-8 lg:block">
           {gate ? (
@@ -34,7 +34,7 @@ export function HoldingPage({
             <h1 className="serif mt-2 text-3xl leading-tight text-ink sm:text-4xl">{title}</h1>
             <p className={`mt-4 leading-relaxed ${tone === "clay" ? "text-clay" : "text-ink-soft"}`}>{body}</p>
             <ButtonLink href={coursePath} className="mt-8">
-              Back to the course
+              Back to the simulation
             </ButtonLink>
           </div>
         </div>

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { LockMark } from "@/components/ui/marks";
 import { isWeekLecture, lectureMenuLabel, lecturePath } from "@/content/lectures";
 import type { LectureCard } from "@/server/lectures";
 
@@ -9,7 +8,7 @@ export function LectureRail({ pages, active }: { pages: LectureCard[]; active: s
       className="sticky top-[var(--course-bar)] hidden h-[calc(100dvh-var(--course-bar))] overflow-y-auto border-r border-line px-3 py-6 lg:block"
       aria-label="Lecture notes"
     >
-      <p className="px-2 text-xs font-semibold tracking-[0.16em] text-gold uppercase">Lecture notes</p>
+      <p className="px-2 text-xs font-semibold tracking-[0.16em] text-gold uppercase">The Book</p>
       <RailGroup label="Front matter" pages={pages.filter((page) => page.kind === "front")} active={active} />
       {[1, 2, 3, 4].map((week) => (
         <RailGroup
@@ -55,10 +54,7 @@ function RailLink({ page, current }: { page: LectureCard; current: boolean }) {
       <span className="min-w-0">
         <span className="block text-sm font-semibold">{lectureMenuLabel(page)}</span>
         {page.locked ? (
-          <span className={`mt-0.5 inline-flex items-center gap-1 text-xs ${current ? "text-on-pine-soft" : "text-lock"}`}>
-            <LockMark className="size-3" />
-            Locked
-          </span>
+          <span className={`mt-0.5 text-xs ${current ? "text-on-pine-soft" : "text-lock"}`}>Sample only</span>
         ) : null}
       </span>
     </Link>

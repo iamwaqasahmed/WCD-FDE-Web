@@ -57,7 +57,7 @@ export function LectureMenu({ pages, active }: { pages: LectureCard[]; active: s
                 >
                   <span>
                     <span className="block text-sm font-semibold text-ink">{lectureMenuLabel(page)}</span>
-                    {page.locked ? <span className="mt-0.5 block text-xs text-lock">Locked</span> : null}
+                    {page.locked ? <span className="mt-0.5 block text-xs text-lock">Sample only</span> : null}
                   </span>
                 </Link>
               </li>

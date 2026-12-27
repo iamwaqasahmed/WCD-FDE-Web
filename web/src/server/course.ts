@@ -51,6 +51,10 @@ export async function lessonPayload(
 ): Promise<LessonPayload | { error: string; status: number }> {
   const lesson = findLesson(id);
   if (!lesson) return { error: "Unknown day.", status: 404 };
+  const { canOpenSimulation, readEntitlements } = await import("./entitlements");
+  if (!canOpenSimulation(await readEntitlements(userId))) {
+    return { error: "The simulation is outside the free sample.", status: 403 };
+  }
   const passed = await passedIds(userId);
   const unlocked = isUnlocked(id, passed);
   return {

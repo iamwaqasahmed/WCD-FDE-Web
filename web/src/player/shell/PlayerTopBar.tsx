@@ -31,7 +31,7 @@ export function PlayerTopBar({
   const day = courseDay(lesson.module, lesson.lesson);
   return (
     <div className="z-30 shrink-0">
-      <SiteMenu current="course" />
+      <SiteMenu current="simulation" />
       <div className="flex h-11 items-center gap-2 border-b border-line bg-paper-raised px-4 lg:gap-3 lg:px-5">
         <p className="min-w-0 truncate text-sm font-semibold text-ink">
           Week {lesson.module}
@@ -42,11 +42,11 @@ export function PlayerTopBar({
         </p>
         <StepMenu steps={steps} activeId={activeId} canOpen={canOpen} onChoose={onChoose} />
         <div className="ml-auto flex shrink-0 items-center gap-1.5">
-          <ButtonLink href={`/lectures/${lesson.id}`} variant="quiet">
-            Notes
+          <ButtonLink href={`/lectures/${lesson.id}?mode=core`} variant="quiet">
+            Book
           </ButtonLink>
           <ButtonLink href="/topics" variant="quiet">
-            Topics
+            Library
           </ButtonLink>
           <TypeSize typeSize={typeSize} />
           <Button type="button" variant="quiet" className="lg:hidden" onClick={onOpenOutline}>

@@ -126,6 +126,29 @@ CREATE TABLE IF NOT EXISTS course_work_file (
   PRIMARY KEY (user_id, lesson_id, path)
 );
 
+CREATE TABLE IF NOT EXISTS learner_entitlement (
+  user_id TEXT NOT NULL REFERENCES "user"("id") ON DELETE CASCADE,
+  product TEXT NOT NULL,
+  granted_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  PRIMARY KEY (user_id, product)
+);
+
+CREATE TABLE IF NOT EXISTS book_progress (
+  user_id TEXT PRIMARY KEY REFERENCES "user"("id") ON DELETE CASCADE,
+  last_slug TEXT,
+  completed_slugs JSONB NOT NULL DEFAULT '[]'::jsonb,
+  mode TEXT NOT NULL DEFAULT 'core',
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS library_progress (
+  user_id TEXT PRIMARY KEY REFERENCES "user"("id") ON DELETE CASCADE,
+  last_slug TEXT,
+  studied_slugs JSONB NOT NULL DEFAULT '[]'::jsonb,
+  path_id TEXT,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
 CREATE INDEX IF NOT EXISTS session_user_id_idx ON "session" ("userId");
 CREATE INDEX IF NOT EXISTS account_user_id_idx ON "account" ("userId");
 CREATE INDEX IF NOT EXISTS verification_identifier_idx ON "verification" ("identifier");

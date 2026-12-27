@@ -1,12 +1,12 @@
 # Week 2 Day 04 — Expert companion: Deploy a named, probed, hashed service
 
-This companion is the after-class defense for Week 2 Day 04. Read the morning chapter first. The morning chapter teaches the deploy decision. This companion carries the remaining mechanisms: load-then-answer and serving-runtime health, four serving identities, requests, limits, Quality of Service, LimitRange, and GPU extended resources, pull policy and node cache, SBOM, signature, and SLSA as three claims, launch checklists and production readiness reviews, finite rollback history, NIST SP 800-145 private cloud, and OpenTelemetry resource attributes.
+This companion is the optional companion for Week 2 Day 04. Read the morning chapter first. The morning chapter teaches the deploy decision. This companion carries the remaining mechanisms: load-then-answer and serving-runtime health, four serving identities, requests, limits, Quality of Service, LimitRange, and GPU extended resources, pull policy and node cache, SBOM, signature, and SLSA as three claims, launch checklists and production readiness reviews, finite rollback history, NIST SP 800-145 private cloud, and OpenTelemetry resource attributes.
 
-The companion stays student-safe. It does not do the lab. It prints no hash, no credential, no quota figure, no national identifier, no public example hex, and no lab command. Al-Waha stays in the day's files. The parallel case remains Qamar Specialty Clinics, a fictional private clinic group. Course laws stay fictional. Nothing here is legal advice.
+The companion stays student-safe. It does not solve the simulation. It prints no hash, no credential, no quota figure, no national identifier, no public example hex, and no lab command. Al-Waha stays in the day's files. The parallel case remains Qamar Specialty Clinics, a fictional private clinic group. Course laws stay fictional. Nothing here is legal advice.
 
 ## 1. How to use this companion
 
-Use this file after the morning lecture, or after the lab, when you want to defend the day's professional claims from primary sources. The morning chapter already named the operating test: after the engineer leaves, an on-call stranger can name the artifact, read the probe, compare the registered identity, use the production credential, and roll back to a previous registered hash without rewriting clinic records.
+Use this file after the morning lecture, or after you have finished the chapter, when you want to defend the day's professional claims from primary sources. The morning chapter already named the operating test: after the engineer leaves, an on-call stranger can name the artifact, read the probe, compare the registered identity, use the production credential, and roll back to a previous registered hash without rewriting clinic records.
 
 The companion adds the mechanisms a later client will also ask about. A serving runtime can report live or ready and still leave the register unread. A Hub revision can move after a download. A warm node can start yesterday's bundle after a tag move. A GPU named only as a hope can leave weights unloadable. An SBOM can list ingredients while the replica still serves the previous row. A platform rollback can expire when old ReplicaSets are deleted. A telemetry record can omit the environment and the image digest.
 
@@ -205,7 +205,7 @@ A later incident on the same parallel case can reuse the same walk. Suppose a co
 
 ## 12. Self-paced defense questions
 
-Answer these without opening the lab files. Copy no hash, no token, no quota figure, and no national identifier into a note or a prompt.
+Answer these without opening the simulation files. Copy no hash, no token, no quota figure, and no national identifier into a note or a prompt.
 
 1. What does load-then-answer require of readiness, and why can a TCP probe look healthy during the load?
 2. How do Triton, Text Generation Inference, and vLLM split live from ready, and which comparison do those checks still leave undone?
@@ -228,7 +228,7 @@ Answer these without opening the lab files. Copy no hash, no token, no quota fig
 
 Public sources are summarized here. Read the primary pages when you need the full argument. This companion prints no example hex from those pages.
 
-- Morning chapter for this day: `Lecture Notes/Week 02/Day 04.md`. The lab remains `Version 02/Week 02/Day 04/Student_Copy`.
+- Morning chapter for this day: `Lecture Notes/Week 02/Day 04.md`. The matching simulation morning is optional practice.
 - Kubernetes probes, images and pull policy, requests and limits, QoS, LimitRange, ResourceQuota, GPU scheduling, device plugins, and Deployments. https://kubernetes.io/docs/concepts/workloads/pods/probes/ https://kubernetes.io/docs/concepts/containers/images/ https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/ https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/ https://kubernetes.io/docs/concepts/policy/limit-range/ https://kubernetes.io/docs/concepts/policy/resource-quotas/ https://kubernetes.io/docs/tasks/manage-gpus/scheduling-gpus/ https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/ https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
 - OCI digests and GKE digest binding for scans and attestations. https://github.com/opencontainers/image-spec/blob/main/descriptor.md https://github.com/opencontainers/image-spec/blob/main/manifest.md https://cloud.google.com/kubernetes-engine/docs/concepts/about-container-images
 - Hugging Face revisions and model cards; MLflow registry handles. https://huggingface.co/docs/huggingface_hub/guides/download https://huggingface.co/docs/hub/model-cards https://mlflow.org/docs/latest/ml/model-registry/workflow/
