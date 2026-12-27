@@ -377,8 +377,6 @@ The [course map](course-map.md) lists the other topics those mornings typically 
 
 ### Review questions
 
-Answer these without opening course lab files. Use Rimal Municipality, public sources, or your own organization. Write no Al-Waha answers.
-
 1. What may enter a coding-assistant prompt when the client allows an assistant, and which three classes stay out?
 2. Why is a paste a copy, and which copy surfaces sit beside the typed prompt?
 3. Why is vendor retention a separate fact from the client rule?
@@ -388,12 +386,6 @@ Answer these without opening course lab files. Use Rimal Municipality, public so
 7. What belongs on the four lines you write before a prompt is typed?
 8. A colleague asks you to paste one applicant row so the assistant can see the shape. What do you do, and why?
 9. A saved reply compiles and prints a token on a log line. What is the status of that reply, and what do you do before submit?
-10. On a deploy morning, what may an assistant see when asked to draft operator steps, and what stays in the credential store?
-11. Why do local transcripts count as copy surfaces?
-12. Which evidence would change a decision to keep a paper out of a prompt?
-13. Which LLM02:2026 copy surfaces sit beside the final answer?
-14. In a health engagement, which class of text stays out of a coding-assistant prompt, and who assigns clinical urgency?
-15. What should an assistant-use note let a later reader see?
 
 ### Transfer prompt
 
@@ -418,12 +410,6 @@ Summaries only. Re-read live pages. Vendor terms date quickly. Saudi pages are b
 - OpenAI data-use page, 13 March 2026, and Enterprise privacy, 8 January 2026. https://openai.com/policies/how-your-data-is-used-to-improve-model-performance/ https://openai.com/enterprise-privacy/
 - Anthropic Claude Code data usage. https://code.claude.com/docs/en/data-usage
 - Cursor Data Use, 3 September 2026. https://cursor.com/data-use
-- OWASP GenAI LLM Top 10 2026 and LLM02:2026. https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/ https://raw.githubusercontent.com/GenAI-Security-Project/GenAI-LLM-Top10/main/2026/final/LLM02_SensitiveInformationDisclosure.md
-- OWASP Secrets Management. https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
-- NCSC and CISA secure AI guidelines, 27 November 2023. https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development
-- NIST AI 600-1, 26 July 2024. https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence
-- Twelve-Factor App, config. https://12factor.net/config
-- SDAIA Generative AI Guidelines for Government, and WHO LMM guidance. Background only. https://sdaia.gov.sa/en/SDAIA/about/Files/GenAIGuidelinesForGovernmentENCompressed.pdf https://www.who.int/publications/i/item/9789240084759
 
 ## 16. Instructor slide spine
 

@@ -310,31 +310,19 @@ Evidence that would change the morning: a version-5 contract that adopts `berth_
 
 Clients often ask for a live figure, a cleaned table, and a vendor dashboard in the same meeting. The constraints that bind the answer are the contract in force, the zone map, the freshness the use actually needs, and the time the producer needs to repair a break.
 
-If a director wants the combined median because last week's pack used one number, report the terminal tiles, the hold reasons, and the unpublished combined figure. Offer the last complete combined picture, labeled with its age, when that older picture is the honest operations view.
+If a director wants the combined median, report the terminal tiles, the hold reasons, and the unpublished combined figure. If a warehouse lead wants silent drops so the job stays green, keep the report and the quarantine. If a vendor says a renamed column is the same field, ask for a contract revision. If a steward wants missing values filled from yesterday, refuse the fill. If a privacy officer wants full row payloads in a shared ticket, keep examples inside the allowed zone. If a vendor offers a quality score with no report, treat the score as a claim.
 
-If a warehouse lead wants the loader to keep dropping bad rows so the job stays green, keep the report and the quarantine. A green job that hid 30 failed calls will train the board to trust a thinner grain.
-
-If a terminal vendor says the renamed column is "the same field," ask for a contract revision with a version pin and an upgrade order. Until that revision is in force, the rename is a schema break.
-
-If a data steward wants missing berths filled from yesterday's assignment so completeness looks high, refuse the fill. Yesterday's berth belongs to a different vessel call.
-
-If a privacy officer wants full row payloads in a shared ticket, keep unexpected examples inside the allowed zone. The shared report carries counts, states, and identifiers the zone allows.
-
-If a model owner wants tonight's features from a late file because training cannot wait, name the lateness, the hold rule, and the leakage risk of mixing clocks. A feature table inherits the pipeline's clocks.
-
-If a vendor offers a quality score with no report, treat the score as a claim. Ask for the checks, the thresholds, the failed counts, and the lineage.
-
-A contract in force, a complete delivery, a report, a freshness measurement, and a lineage hop can reopen publication. A leader's request for a live tile leaves the hold in place.
+A contract in force, a complete delivery, a report, a freshness measurement, and a lineage hop can reopen publication.
 
 ## 10. Where this appears in an FDE engagement
 
 This topic appears whenever a client figure, a feature table, or an assistant answer depends on a delivery the estate produced overnight or on a live feed the estate already runs.
 
-On an integration morning, the work is to subscribe to the feeds in force, pin the schema, ignore unlisted keys, and label a mart read with its clock and grain. T20 adds the pipeline questions that sit beside that integration note. Did today's delivery match the pinned schema? Which required fields were missing, and in which state? Did validation write a report? Is the mart fresh on a named clock? Can lineage walk from the tile to the producer?
+On an integration morning, pin the schema, ignore unlisted keys, and label a mart read with its clock and grain. Ask whether today's delivery matched the pin, which required fields were missing, whether validation wrote a report, and whether lineage can walk from the tile to the producer.
 
-On a data-preparation morning, the work is to clean history, convert calendars, resolve identity, and prepare samples. T20 adds the contract and lineage questions that sit beside that cleaning. Which catalog version was joined, and as of which day? Which feature was available at the decision clock? Which quality report says the history extract met its contract before identity rules ran?
+On a data-preparation morning, ask which catalog version was joined, which feature was available at the decision clock, and which quality report says the history extract met its contract.
 
-On a later operations morning, the same objects return as incidents. A missed night, a schema break, a stale cache, and a silent drop are four different pages in a runbook. T49 and T52 carry observability and incidents in full. T20 supplies the quality objects those pages monitor.
+On a later operations morning, a missed night, a schema break, a stale cache, and a silent drop are four different runbook pages. [T49](T49-observability.md) and [T52](T52-incidents-runbooks.md) carry those pages. This topic supplies the quality objects they monitor.
 
 The running rehearsal client is the fictional Al-Waha Health Cluster. Topics do not solve Al-Waha. When a course day hands you feeds, extracts, catalogs, or history files, open the packet, read the contract pages the day released, and write what those pages actually say. Leave packet answers in the files that hold them.
 
@@ -422,45 +410,31 @@ Open this topic when a course morning needs pipelines, contracts, schema breaks,
 | Week 2 Day 02 | Feeds, schema pins, ignored extra keys, mart clocks, and the difference between a published figure and a system of record. |
 | Week 3 Day 01 | History extracts, catalog lineage, as-of facts, availability time, and the quality of the files identity and labeling work will trust. |
 
-The lecture chapter still comes first. The lab still comes after the lecture. This topic does not unlock a day and does not contain lab answers. Later mornings that meet a nightly file path still use the late-file and completeness habits in this topic. The day's packet holds the partner rule.
+The lecture comes first. The lab follows. This topic does not contain lab answers.
 
 ## 15. Review, transfer, and further reading
 
 ### Review
 
-1. Why is data quality fitness for a named use, and why is accuracy only one dimension?
+1. Why is data quality fitness for a named use?
 2. What does a data contract name that a sample file cannot settle?
-3. What does schema forensics record, and what does it refuse to invent?
-4. How do absent, null, empty, default sentinel, and policy-dropped listed value differ?
-5. Why can a completeness check that counts only nulls overstate completeness?
-6. Which five delivery events must stay named: late file, missed night, empty publication, truncated file, and schema failure?
-7. Why must validation write a report before a load is called successful?
-8. Which clock should a freshness check use, and why can copy time lie?
-9. What does column-level lineage add beside hop-level lineage?
-10. When may a previous complete picture be published, and how must it be labeled?
+3. What does schema forensics record?
+4. How do absent, null, empty, sentinel, and policy-dropped values differ?
+5. Why must validation write a report?
+6. Which delivery events must stay named?
 
 ### Transfer prompt
 
-Think of a nightly file, a warehouse extract, or a dashboard in your own organization. Write eight sentences a colleague could check. Name the producer and the contract in force. Name one required field and the missing-field states you would count. Name the completeness rule and the lateness window. Name one validation check and the report it must write. Name the freshness clock and the stale label. Name the lineage hop from one published field back to the producer. Keep personal data, secrets, and internal hostnames out of any shared prompt. Do not use Al-Waha files.
+Think of a nightly file or a dashboard in your own organization. Name the producer, the contract in force, one required field, the lateness window, one validation check, the freshness clock, and one lineage hop. Keep personal data and secrets out of any shared prompt. Do not use Al-Waha files.
 
 ### Further reading
 
-Public sources are summarized here. Open the primary pages when you need the standard itself. Course laws stay fictional. Saudi public pages are background. Nothing here is legal advice.
+Public sources are summarized here. Nothing here is legal advice.
 
 - Wang and Strong, "Beyond Accuracy: What Data Quality Means to Data Consumers," 1996. https://doi.org/10.1080/07421222.1996.11518099
 - ISO 8000-1:2022, Data quality — Overview. https://www.iso.org/standard/81745.html
 - ISO 8000-8:2015, Information and data quality: Concepts and measuring. https://www.iso.org/standard/60805.html
 - Open Data Contract Standard, Bitol / LF AI & Data. https://bitol.io/odcs/ and https://github.com/bitol-io/open-data-contract-standard
-- JSON Schema. https://json-schema.org/specification
-- Martin Fowler, Tolerant Reader. https://martinfowler.com/bliki/TolerantReader.html
-- Confluent Schema Registry compatibility. https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html
-- Great Expectations. https://docs.greatexpectations.io/docs/home/
-- dbt source freshness. https://docs.getdbt.com/docs/deploy/source-freshness
-- Apache Beam programming guide, arrival estimates and late data. https://beam.apache.org/documentation/programming-guide/
-- OpenLineage. https://openlineage.io/docs/
-- W3C PROV-DM. https://www.w3.org/TR/prov-dm/
-- NDMO Data Management and Personal Data Protection Standards, data-quality domain, as public background. https://sdaia.gov.sa/ndmo/Files/PoliciesEn001.pdf
-- Kimball grain. https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/grain/
 
 ## 16. Instructor slide spine
 
@@ -475,7 +449,7 @@ Eight to fourteen lean slides. One idea each. The topic remains the after-class 
 7. **Validation that reports.** Checks, counts, slices, severity, quarantine. Silent drop changes the grain.
 8. **Freshness.** Named clock, warn, error. Stale pictures stay labeled.
 9. **Lineage.** Hop and column. Delivery identifier, contract version, transform, clock.
-10. **Harban morning.** Three terminals, three actions. Combined median unpublished.
-11. **Refuse list.** Sample as contract, silent fill, green job, live label on a hold, folder path as lineage.
-12. **Artifact.** Contract note plus validation and lineage report. A later engineer can operate both.
-13. **Course lookup.** Week 2 Day 02 and Week 3 Day 01. Packet holds the day's answers.
+10. **Harban morning.** Three terminals, three actions.
+11. **Refuse list.** Sample as contract, silent fill, green job.
+12. **Artifact.** Contract note plus validation and lineage report.
+13. **Course lookup.** Week 2 Day 02 and Week 3 Day 01.

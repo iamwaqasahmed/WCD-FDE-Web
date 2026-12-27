@@ -390,9 +390,6 @@ Summaries only. Job pages date quickly. Re-read live pages. Nothing here is lega
 - Google Cloud FDE and Customer Engineer postings. Snapshots in the Week 1 Day 01 expert companion.
 - Databricks FDE posting. Title-drift exhibit: production language beside billable specification delivery.
 - Scale AI Frontier Agents Engineer posting. Re-read the live page.
-- Bloomberry, 1,000 FDE postings, updated 25 January 2026. https://bloomberry.com/blog/i-analyzed-1000-forward-deployed-engineer-jobs-what-i-learned/
-- Gergely Orosz, The Pragmatic Engineer, FDE title drift, 2025–2026.
-- FDE Council Professional Capability Framework, public draft. https://www.fdecouncil.com/framework/
 
 ## 16. Instructor slide spine
 

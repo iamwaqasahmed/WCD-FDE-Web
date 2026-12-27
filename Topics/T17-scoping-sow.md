@@ -413,14 +413,6 @@ Week 2 Day 05 also typically needs [T41](T41-legacy-feeds.md) and [T61](T61-deli
 5. What does a Volere fit criterion add to a requirement?
 6. Why does an outcome metric need a denominator?
 7. Name four kinds of dependency, and the facts you write for each one.
-8. What can a demo prove, and what must the demo label say it cannot prove?
-9. Why is a demo a different instrument from a smoke test, a suite, an acceptance run, and a stage gate?
-10. A leader asks to include a second site today. Which documents do you read before you change the consumer?
-11. Why can a team sequence inclusion of a site and still refuse to promise a live confirmation there?
-12. How does a statement of work differ from a requirements brief, a design note, a change request, and a readout?
-13. Which evidence would reopen a non-goal, and which evidence would let you believe a date?
-14. On a healthcare client, which sentence in a SOW assigns a decision the assistant must leave with a clinician?
-15. What must a later team be able to start from, without the author in the room?
 
 ### Transfer prompt
 
@@ -443,15 +435,6 @@ Public sources are summarized here. Read the primary pages when you need the ful
 - PMI PMBOK discussion of Define Scope and the project scope statement. https://www.pmi.org/-/media/pmi/documents/public/pdf/pmbok-standards/pmbok-guide-6th-edition-errata-4th-printing.pdf
 - ISO/IEC/IEEE 29148:2018. https://www.iso.org/standard/72089.html
 - IEEE SA catalog page for IEEE/ISO/IEC 29148-2018. https://standards.ieee.org/ieee/29148/6937/
-- ISO/IEC/IEEE DIS 29148. Draft under development. Not in force. https://www.iso.org/standard/94091.html
-- Malte Ubl, "Design Docs at Google." https://www.industrialempathy.com/posts/design-docs-at-google/
-- Volere, "Ten Tests for Requirements." https://www.volere.org/ten-tests-for-requirements/
-- RAND, *The Root Causes of Failure for Artificial Intelligence Projects*, 2024. https://www.rand.org/pubs/research_reports/RRA2680-1.html
-- Working Backwards, on deciding what not to build. https://workingbackwards.com/blog/how-amazons-pr-faq-process-defines-what-not-to-build/
-- NIST SP 800-128. https://csrc.nist.gov/pubs/sp/800/128/upd1/final
-- Hohpe and Woolf, File Transfer. https://www.enterpriseintegrationpatterns.com/patterns/messaging/FileTransferIntegration.html
-- Google SRE, testing for reliability. https://sre.google/sre-book/testing-reliability/
-- [Frameworks](../Lecture%20Notes/frameworks.md), [artifact catalog](../Lecture%20Notes/artifacts.md), [engagement lifecycle](../Lecture%20Notes/00-engagement-lifecycle.md), [writing standard](00-writing-standard.md)
 
 ## 16. Instructor slide spine
 

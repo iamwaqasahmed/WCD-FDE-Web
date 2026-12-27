@@ -252,19 +252,7 @@ The evidence that the reading was sound is reconstructability. A colleague who w
 
 Open this topic before Day 1 if professional technical English is still slow for you. Open it again whenever a morning’s pages mix claims, instructions, drafts, and figures.
 
-| When | Why the reading habit is under load |
-| --- | --- |
-| Before Day 1 | The library and the first packet assume marked claims and defined terms. |
-| Week 1 Day 01 | Arrival is hearing an ask and keeping interview notes reconstructable. |
-| Week 1 Day 02 | Leaders’ numbers need clocks, baselines, and systems of record. |
-| Week 1 Day 05 | A steering readout keeps claims marked and asks for a decision. |
-| Week 2 Day 02 | Feed descriptions and status fields have to be read as contracts. |
-| Week 3 Day 03 | A document that is in force has to be distinguished from a search hit. |
-| Week 3 Day 05 | Requirements have to be readable, testable, and scoped. |
-| Week 4 Day 05 | Handover language has to stay reconstructable for a later reader. |
-| Weeks 5 and 6 | A new client brings new nouns. The sentence kinds stay the same. |
-
-The [course map](course-map.md) lists the core topics each day typically needs. This prep page is the floor under those topics.
+Open it before Day 1, on arrival, on measurement, on readout, and again in Weeks 5 and 6 when a new client brings new nouns. The [course map](course-map.md) lists the core topics each day typically needs. This prep page is the floor under those topics.
 
 ## 15. Review, transfer, and further reading
 
@@ -276,10 +264,6 @@ The [course map](course-map.md) lists the core topics each day typically needs. 
 4. How do *must* and *should* differ in a note you will reuse?
 5. What must stay attached to a percentage before you repeat it?
 6. Why do two disagreeing documents stay two accounts?
-7. What belongs in a reading note so that a later reader can reconstruct the morning?
-8. What evidence would change a reading from claim to fact?
-9. What does a heading fail to carry that the status line and the body carry?
-10. How should a vendor figure from another site be filed?
 
 ### Transfer prompt
 
@@ -293,7 +277,6 @@ Public sources, summarized. Prefer the primary page. Nothing here is legal advic
 - Barbara Minto, *The Pyramid Principle*. Lead with the decision, then the supporting reasons.
 - Rob Fitzpatrick, *The Mom Test*. People answer the question asked.
 - RAND, *The Root Causes of Failure for Artificial Intelligence Projects*, 2024. Practitioner interviews on misunderstanding intent and purpose.
-- [Glossary](glossary.md). [P03](P03-spreadsheet-to-sql.md). [T59](T59-requirements-writing.md).
 
 ## 16. Instructor slide spine
 

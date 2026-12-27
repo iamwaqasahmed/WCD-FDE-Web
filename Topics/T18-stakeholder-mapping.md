@@ -408,7 +408,6 @@ Summaries only. Job pages date quickly. Course laws stay fictional. Public pages
 - DAMA-DMBOK public descriptions of data ownership and stewardship.
 - Palantir, Deployment Strategist day-in-the-life, 8 March 2022. https://blog.palantir.com/a-day-in-the-life-of-a-palantir-deployment-strategist-951cb59a5a96
 - Rob Fitzpatrick, *The Mom Test*. Past instances, used with T13.
-- Nielsen Norman Group, contextual inquiry. Watch the work when the floor is open.
 
 ## 16. Instructor slide spine
 

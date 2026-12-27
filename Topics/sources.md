@@ -24,6 +24,7 @@ Public sources the topics draw from. Summaries only. No article dumps. Job pages
 - Google design docs. Goals, non-goals, alternatives.
 - Michael Nygard, architecture decision records.
 - C4 model.
+- Prosci ADKAR, as a change diagnostic.
 
 ## Approach, agents, and evaluation
 
@@ -31,28 +32,34 @@ Public sources the topics draw from. Summaries only. No article dumps. Job pages
 - OpenAI, *A practical guide to building agents*.
 - Chip Huyen, *AI Engineering*.
 - Google, Rules of Machine Learning.
+- Hyndman and Athanasopoulos, *Forecasting: Principles and Practice*.
 - Lewis et al., RAG. https://arxiv.org/abs/2005.11401
 - Hu et al., LoRA. Dettmers et al., QLoRA.
 - Anthropic, Demystifying evals for AI agents, 9 January 2026.
 - Hamel Husain and Shreya Shankar on product evals.
 - Model Context Protocol specification. https://modelcontextprotocol.io/specification
 
-## Integration, test, and deploy
+## Data, integration, test, and deploy
 
+- Fellegi and Sunter, record linkage.
 - Hohpe and Woolf, *Enterprise Integration Patterns*.
+- Martin Fowler, Tolerant Reader.
 - 12-factor app. https://12factor.net/
-- Google SRE: SLIs, SLOs, SLAs.
+- Google SRE: SLIs, SLOs, SLAs, postmortems, on-call.
 - OpenTelemetry traces, metrics, and logs.
 - FHIR and OpenAPI versioning practice. HL7 v2 as a feed.
 - Kubernetes probes and secrets practice.
+- Azure idempotent consumer. AWS SQS at-least-once. Stripe idempotent requests.
 
 ## Security, privacy, and governance
 
 - OWASP Top 10 for LLM Applications.
 - OWASP Top 10 for Agentic Applications.
+- OWASP RAG Security Cheat Sheet.
 - NIST AI RMF and Generative AI Profile.
 - UK NCSC, prompt injection is not SQL injection.
 - NIST SP 800-145, cloud definitions.
+- ICO DPIA guidance, as background only.
 
 ## Saudi public background
 
@@ -62,3 +69,4 @@ Public institutional facts for context. Not the course's law, and not legal advi
 - SDAIA, NDMO, and published PDPL materials.
 - SDAIA Generative AI Guidelines for Government, as public background.
 - Digital Government Authority bilingual-service context.
+- MOH public pages, as access context only.

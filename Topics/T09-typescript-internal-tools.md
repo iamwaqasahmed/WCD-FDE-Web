@@ -477,36 +477,29 @@ Internal tools sit inside constraints the public internet often ignores.
 
 **Procurement and packages.** A new component library may need a security review the week does not have. Prefer the libraries already in the lockfile. Add a dependency when it removes a real risk, such as a maintained sanitizer the product truly needs. Record the addition.
 
-Judgment is the same decision as section 1, under these constraints: repair or build the smallest honest surface, refuse the rewrite that leaves the lie in place, and name the evidence that would change the call.
+Judgment is the same decision as section 1: repair or build the smallest honest surface, and refuse the rewrite that leaves the lie in place.
 
 ## 10. Where this appears in an FDE engagement
 
 This skill appears whenever a person must see or act on a live operational fact.
 
-**Arrival and discovery.** Operators show you the page they actually use, including the spreadsheet they keep beside it. The spreadsheet is a clue that the page failed a task. Watch the task. Write the claim, the request, and the fact separately.
+**Arrival and discovery.** Operators show the page they actually use, including the spreadsheet beside it. Watch the task.
 
-**Integration weeks.** After sign-in and contracts exist, someone has to consume them. A generated client that nobody's page calls is an unused contract. A console that still reads last month's field names is a broken consumer. The engagement question is whether a named staff user can open the staff surface and finish the read the contract supports.
+**Integration weeks.** A console that still reads last month's field names is a broken consumer. Ask whether a named staff user can finish the read the contract supports.
 
-**Testing and usability.** A page is part of the system under test. Grade the journey on the row the page should have painted. Give a status change words. Week 2 Day 03 is a morning when tests, clocks, and finishable tasks sit together. This topic supplies the page-level floor those checks assume: honest states, a visible clock, named controls, and a fetch that fails in public.
+**Testing and usability.** Grade the journey on the row the page should have painted. Give a status change words.
 
-**Deployment and operations.** A health probe is for engineers. An operator dashboard is for the shift. The dashboard needs the same contract honesty as the console. Later operations topics add latency, error, and tool-failure signals. Those signals still have to land on a page a person can read at 02:00.
+**Deployment and operations.** An operator dashboard needs the same contract honesty as the console. Signals still have to land on a page a person can read at 02:00.
 
-**Security and handover.** Untrusted text, session cookies, and server-side authorisation remain in force through handover. The client keeps the repository, the contract, the freshness rule, and the repair note.
+**Security and handover.** Untrusted text, session cookies, and server-side authorisation remain in force. The client keeps the repository, the contract, the freshness rule, and the repair note.
 
-The running rehearsal in this program is Al-Waha. Open the day's packet for rehearsal facts. Apply the decision here: named user, contract in force, clock, five states, server-owned write.
+The running rehearsal is Al-Waha. Open the day's packet for rehearsal facts.
 
-Questions worth carrying into any engagement, including the rehearsal, without answering them here:
-
-- Which named user opens which surface, and what task must that person finish?
-- Which contract field is the page reading, and does the live JSON still carry that name?
-- Which clock does the figure follow, and is that clock visible?
-- What does the page show when the list is empty, the feed is stale, or the fetch fails?
-- Which writes does the server authorise, and which writes is the page only pretending to control?
-- Which fields may this audience see?
+Carry these questions into any engagement, without answering them here: which user finishes which task; which contract field the page reads; which clock the figure follows; what the page shows when empty, stale, or failed; which writes the server authorises; which fields this audience may see.
 
 ## 11. Failure modes
 
-These failures are generic. They appear on ports, permit desks, insurers, clinic groups, and logistics towers.
+Failures recur.
 
 **The invented figure.** The page prints a typical wait, a default zero, or a hard-coded green state when the field is missing. Operators act on a claim the page manufactured. Fail closed or show missing, with the clock.
 
@@ -538,30 +531,21 @@ These failures are generic. They appear on ports, permit desks, insurers, clinic
 
 **The audience leak.** The status page reuses the console renderer and prints yard notes or personal identifiers. Give that audience a narrower type and a narrower endpoint.
 
-Each failure has evidence that would have caught it: contract beside JSON, screenshot beside clock, named-user task, server log of the write, and a typecheck that includes the fetch path.
+Each failure has evidence that would have caught it: contract beside JSON, clock on the figure, named-user task, and a typecheck of the fetch path.
 
 ## 12. Field checklist
 
 Use this list when you sit down with a console, a status page, or an operator dashboard.
 
-1. Name the user, the task, and the surface.
-2. Name the system of record and the contract path.
-3. Read the contract in force. List required fields and status codes.
-4. Open the live JSON, or the staging JSON, and compare names with the page.
-5. Find the fetch. Confirm `response.ok` is checked before the body is trusted.
-6. Confirm JSON is treated as `unknown` and narrowed, or validated by a schema the types follow.
-7. Confirm the five states: loading, ready, empty, stale, failed.
-8. Confirm every operational figure shows observation time and source, or shows that the clock is missing.
-9. Confirm the freshness rule is written down.
-10. Confirm untrusted text is rendered as text.
-11. Confirm secrets are absent from the browser bundle.
-12. Confirm writes go to the contract method, wait for the response, and are authorised on the server.
-13. Confirm a refused write produces a readable sentence, and that the page state matches the server.
-14. Confirm controls have names, and status updates have words.
-15. Confirm the audience of this surface matches the fields on the page.
-16. Run the typecheck. Run the page against a failed fetch and a renamed field.
-17. Sit with the named user, or write the task so the next person can.
-18. Write the repair note in section 13. Record non-goals, including any rewrite you refused.
+1. Name the user, the task, the surface, and the system of record.
+2. Compare live JSON with the contract in force.
+3. Confirm `response.ok`, `unknown` JSON, and the five page states.
+4. Confirm every figure shows its clock, or shows that the clock is missing.
+5. Confirm untrusted text is rendered as text, and secrets stay off the browser.
+6. Confirm writes are authorised on the server, and a refused write is readable.
+7. Confirm controls have names, status updates have words, and the audience matches the fields.
+8. Run the typecheck, a failed fetch, and a renamed field. Sit with the named user.
+9. Write the repair note. Record non-goals, including any rewrite you refused.
 
 If any of items 4, 6, 7, 8, 11, or 12 fails, the page is not ready for an operator decision.
 
@@ -571,71 +555,39 @@ The learner should be able to produce a **page repair note** a later engineer ca
 
 **Purpose.** Record what was broken, what the contract required, what the page now does, and what remains refused.
 
-**Must contain.**
+**Must contain.** Surface, user, and task. Contract path, method, required fields, and version. Clock and freshness rule. Page states and the sentence each state shows. Trust-boundary notes. Write paths and the server check. Evidence with sensitive values removed. Non-goals and refusals. A rerunnable check list.
 
-- Surface, named user, and named task.
-- Contract path, method, and required fields, with the contract date or version.
-- Clock field and freshness rule.
-- Page states and the sentence each state shows.
-- Trust-boundary notes: what is rendered as text; where secrets live.
-- Write paths, with the server check named.
-- Evidence: live or staging JSON excerpt with sensitive values removed; before and after observations; typecheck result.
-- Non-goals and refusals, each with the evidence that would reopen it.
-- A rerunnable check list: load, empty, stale, failed, and one refused write if the surface writes.
+**Must not claim.** That a compiled type proves the live JSON still matches. That a green tile proves the feed is live. That a hidden button proves the server refused the write. That a staff walkthrough proves the named user finished the task. Al-Waha answers stay in the rehearsal packet.
 
-**Must not claim.**
-
-- That a compiled type proves the live JSON still matches.
-- That a green tile proves the feed is live.
-- That a hidden button proves the server refused the write.
-- That a staff walkthrough proves the named user finished the task.
-- That a guessed figure is acceptable because the meeting is soon.
-- Al-Waha waits, hashes, counts, or page answers. Those stay in the rehearsal packet.
-
-**Handover test.** An engineer who did not write the repair can open the note, find the parser, pause the feed, and see the stale state. A dispatcher can refresh the console and read the observation time without asking the author.
-
-A second, smaller artefact is the **parser or schema** itself, committed beside the page. The note points at it. The types follow it.
+**Handover test.** An engineer who did not write the repair can open the note, find the parser, and see the stale state without asking the author.
 
 ## 14. Course lookup
 
-Open this topic on **Week 2 Day 03**. That morning puts tests that can fail and an experience people can finish on the same desk. A receipt, a status line, and a journey all eventually meet a page or a console. The lecture and the lab remain the day's work. The packet holds the day's waits, switches, and rehearsal answers.
-
-Use the topic on that morning when you need the engineering floor under a finishable surface: fetch against a contract, honest loading and failure, a visible clock, named controls, and status text a person can perceive. Pair it with [T44](T44-software-testing.md) for tests that can fail, [T46](T46-usability-acceptance.md) for specified users, and [T68](T68-operator-interfaces.md) for operator-interface design.
-
-Earlier mornings that already assumed a staff console or a status read still benefit from this floor. Later mornings that add deployment, monitoring dashboards, and handover reuse it. The lookup pointer for this topic remains Week 2 Day 03.
+Open this topic on **Week 2 Day 03**, when tests that can fail and a finishable journey meet a page or a console. Pair it with [T44](T44-software-testing.md), [T46](T46-usability-acceptance.md), and [T68](T68-operator-interfaces.md). The lecture comes first. The lab follows. The packet holds the day's answers.
 
 ## 15. Review, transfer, and further reading
 
 ### Review
 
-1. What decision does this topic train, and what evidence would move you from repair to rewrite?
-2. Why can a TypeScript compile succeed while the live page still reads a missing field?
-3. Why is `unknown` the right type for `response.json()`, and what does a lone `as GateList` skip?
+1. What decision does this topic train?
+2. Why can a compile succeed while the live page still reads a missing field?
+3. Why is `unknown` the right type for `response.json()`?
 4. Why does `fetch` require a separate `response.ok` check?
-5. Name the five page states, and give one operator action that differs between empty and failed.
-6. Which clock belongs on a wait figure, and what should the page do when that clock is missing?
-7. Why do secrets and authorisation stay on the server even when the console hides a button?
-8. What makes operator notes, query strings, retrieved documents, and model text the same kind of input?
-9. What must a status update provide besides a colour change?
-10. What belongs in a page repair note, and what must that note refuse to claim?
+5. Name the five page states.
+6. Which clock belongs on a wait figure?
 
 ### Transfer
 
-Choose a desk you know: a port gate, a municipal permit counter, an insurer's claims intake, a factory crib, a clinic access office. Keep Al-Waha names off the page. Write one page repair note for a console, a status page, or an operator dashboard at that desk. Include the contract fields, the clock, the five states, one refused rewrite or guessed figure, and the check a later engineer can rerun. If you cannot name the system of record, stop and write that gap as the first finding.
+Choose a desk you know. Keep Al-Waha names off the page. Write one page repair note: contract fields, clock, five states, one refused rewrite, and a check a later engineer can rerun.
 
 ### Further reading
 
 Summaries only. Prefer the primary pages. Job pages and vendor defaults date quickly.
 
-- TypeScript Handbook, introduction, everyday types, and narrowing. https://www.typescriptlang.org/docs/handbook/intro.html
-- TypeScript `strict` compiler option. https://www.typescriptlang.org/tsconfig/strict
+- TypeScript Handbook. https://www.typescriptlang.org/docs/handbook/intro.html
 - MDN, Using the Fetch API. https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
-- MDN, Cross-Origin Resource Sharing. https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS
-- MDN, Content Security Policy. https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP
-- Node.js introduction. https://nodejs.org/learn/getting-started/introduction-to-nodejs
-- OWASP Cross Site Scripting Prevention Cheat Sheet. https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html
-- W3C, Understanding WCAG 2.2 success criterion 4.1.3 Status Messages. https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html
-- ISO 9241-11:2018, usability as an outcome of use by specified users. Use the standard itself.
+- OWASP XSS Prevention Cheat Sheet. https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html
+- W3C, WCAG 2.2 Status Messages. https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html
 
 ## 16. Instructor slide spine
 
@@ -647,10 +599,10 @@ Keep slides lean. One idea each. The topic remains the after-class reference.
 4. **Five states.** Loading, ready, empty, stale, failed. Empty and failed are different operator facts.
 5. **Types erase.** TypeScript checks source. Live JSON still needs a runtime gate. `unknown`, then narrow.
 6. **Fetch honestly.** Check `response.ok`. Parse. Map to a state. Show `observed_at` and source.
-7. **North Quay.** Old console reads `wait_minutes`. Contract now says `estimated_wait_minutes`. Two tiles show invented typical waits.
-8. **Tuesday repair.** Parser, clock, five states, Hold through the server, driver page without yard notes, dashboard off the nightly "live" label.
-9. **Trust and authority.** Untrusted text stays text. Secrets stay on the server. The server authorises the write.
+7. **North Quay.** Old console reads `wait_minutes`. Contract now says `estimated_wait_minutes`.
+8. **Tuesday repair.** Parser, clock, five states, Hold through the server.
+9. **Trust and authority.** Untrusted text stays text. Secrets stay on the server.
 10. **Finishable.** Named control, words for status, named user task graded on state.
-11. **Refuse.** Guessed figures, unlabelled cache, secret in the bundle, rewrite-first, assistant on a lying board.
-12. **Artifact.** Page repair note: user, contract, clock, states, evidence, refusals, rerunnable checks.
-13. **Course pointer.** Week 2 Day 03 needs this floor. The packet holds the day's answers.
+11. **Refuse.** Guessed figures, secret in the bundle, rewrite-first.
+12. **Artifact.** Page repair note.
+13. **Course pointer.** Week 2 Day 03. The packet holds the day's answers.

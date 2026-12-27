@@ -1,3 +1,4 @@
+import { lectureByFile, lectureHome, lecturePath } from "./lectures";
 import { topicByFile, topicHome, topicPath } from "./topics";
 import { headingId } from "./lecture-links";
 
@@ -15,12 +16,26 @@ export function topicLink(fromFile: string, href: string): TopicLink {
   if (/^[a-z]+:/i.test(href)) return { kind: "external", href };
 
   const [pathPart, hash] = splitHash(href);
-  const resolved = resolveTopicFile(fromFile, pathPart);
+  const resolved = resolveFrom(fromFile, pathPart);
   if (!resolved) return { kind: "plain" };
-  if (resolved === topicHome.file) return { kind: "internal", href: withHash("/topics", hash) };
-  const page = topicByFile(resolved);
-  if (!page) return { kind: "plain" };
-  return { kind: "internal", href: withHash(topicPath(page.slug), hash) };
+  if (resolved.startsWith("Topics/")) {
+    const topicFile = resolved.slice("Topics/".length);
+    if (topicFile === topicHome.file) return { kind: "internal", href: withHash("/topics", hash) };
+    const page = topicByFile(topicFile);
+    if (!page) return { kind: "plain" };
+    return { kind: "internal", href: withHash(topicPath(page.slug), hash) };
+  }
+  if (resolved.startsWith("Lecture Notes/")) {
+    const lectureFile = resolved.slice("Lecture Notes/".length);
+    if (lectureFile === lectureHome.file) return { kind: "internal", href: withHash("/lectures", hash) };
+    const page = lectureByFile(lectureFile);
+    if (!page) return { kind: "plain" };
+    return { kind: "internal", href: withHash(lecturePath(page.slug), hash) };
+  }
+  if (resolved.startsWith("Version 02/")) {
+    return { kind: "internal", href: "/course" };
+  }
+  return { kind: "plain" };
 }
 
 function splitHash(href: string): [string, string] {
@@ -33,10 +48,10 @@ function withHash(path: string, hash: string): string {
   return hash ? `${path}${hash}` : path;
 }
 
-function resolveTopicFile(fromFile: string, href: string): string | null {
+function resolveFrom(fromFile: string, href: string): string | null {
   const clean = decodeHref(href).replace(/\\/g, "/");
   if (!clean || clean.startsWith("/") || clean.includes("\0")) return null;
-  const stack = fromFile.replace(/\\/g, "/").split("/").slice(0, -1);
+  const stack = ["Topics", ...fromFile.replace(/\\/g, "/").split("/").slice(0, -1)];
   for (const part of clean.split("/")) {
     if (part === "..") {
       if (stack.length === 0) return null;

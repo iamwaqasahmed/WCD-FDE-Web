@@ -370,7 +370,7 @@ The note answers ten questions.
 9. What is refused, and why?
 10. If the page is a posting reading: what do the five questions answer, and is the role the operating model or a nearby role?
 
-A later reader looks for evidence separated from claims, a decision with the refused options, named non-goals, and a source for every number. On a first morning the decision is often a refusal: keep the title as a snapshot, keep the wish as a claim, keep the demo as a conversation, and keep all three success tests.
+A later reader looks for evidence separated from claims, a decision with the refused options, and a source for every number. On a first morning the decision is often a refusal.
 
 A statement of work and a steering readout come later. [T17](T17-scoping-sow.md) and [T60](T60-executive-communication.md) teach those artifacts. Those later pages still have to meet this bar.
 
@@ -380,7 +380,7 @@ Open this topic on **Week 1 Day 01**, when the morning asks what a forward deplo
 
 The [course map](course-map.md) lists the other topics that morning typically needs: [T02](T02-nearby-roles.md), [T03](T03-engagement-lifecycle.md), [T12](T12-coding-assistants.md), [T13](T13-discovery-interviews.md), [T18](T18-stakeholder-mapping.md), [T43](T43-hybrid-environments.md), and [T57](T57-regulation-sign-off.md). The lecture chapter still comes first. The lab still comes after the lecture. This topic stays a lookup. The day's files stay the lab.
 
-Return to this topic on later Fridays, and on Week 4 Day 05, when a readout or a handover is tempted to treat a demo, a happy sponsor, or a shipped feature as the outcome. The three success tests still apply.
+Return to this topic when a readout is tempted to treat a demo or a happy sponsor as the outcome.
 
 ## 15. Review, transfer, and further reading
 
@@ -392,31 +392,12 @@ Return to this topic on later Fridays, and on Week 4 Day 05, when a readout or a
 4. What is the deployment gap, and why does a fluent demo leave the gap open?
 5. What is a gravel road, what is a highway, and what evidence would justify paving?
 6. Why does success need adoption, a moved outcome, and a rerunnable evaluation together?
-7. Walk the five posting questions on a snapshot that uses the title "forward deployed" and then hands delivery to another team.
-8. What did Bloomberry's 1,000-posting analysis report about title drift, and why are those percentages a snapshot?
-9. Give one Naseem example each of a claim, a request, and a fact.
-10. Which Naseem clocks must stay separate until measurement joins them?
-11. What would a rerunnable evaluation contain for a completeness path?
-12. What belongs on a one-page operating-model note?
-13. In a health-cluster engagement, who assigns clinical urgency?
-14. What evidence would change a refusal to treat the sponsor sentence as the plan?
 
 ### Transfer prompt
 
 Think of a real organization you know: a ministry desk, a hospital access office, a port, a municipality, a bank operations floor. Use names from that organization only.
 
-Write one page.
-
-- Copy a sponsor-like sentence you have actually heard, or a close reconstruction marked as reconstruction. Mark it as a claim.
-- Name the client as one organization, and name the users as people.
-- Unpack the sentence into jobs. Name the person who currently does each job.
-- Write draft success tests: adoption, a moved outcome, and a rerunnable evaluation. Mark each as unmeasured if you do not hold the clock.
-- Name one demo that would leave the deployment gap open at that desk.
-- Name one gravel-road path that desk could use, and one highway you would leave for a later month.
-- If you have a 2026 posting to hand, apply the five questions. Date the page. Treat the title as a snapshot.
-- Name one refusal you would write down before any construction started.
-
-Bring the page to a teaching morning.
+Write one page. Mark the sponsor sentence as a claim. Name the users. Unpack the jobs. Write the three success tests, marked unmeasured if you do not hold the clock. Name one refusal before construction. Bring the page to a teaching morning.
 
 ### Further reading
 
@@ -426,17 +407,6 @@ Summaries only. Job pages date quickly. Re-read live pages. Course laws stay fic
 - Palantir FDSE day-in-the-life, 2 November 2020. https://blog.palantir.com/a-day-in-the-life-of-a-palantir-forward-deployed-software-engineer-45ef2de257b1
 - Palantir Deployment Strategist, 8 March 2022. https://blog.palantir.com/a-day-in-the-life-of-a-palantir-deployment-strategist-951cb59a5a96
 - Palantir S-1, 2020. Field observations become platform work. https://www.sec.gov/Archives/edgar/data/1321655/000119312520230013/d904406ds1.htm
-- Bob McGrew, Y Combinator, *The FDE Playbook for AI Startups*, 2025. Gravel road, then highway. https://www.ycombinator.com/library/Mt-the-fde-playbook-for-ai-startups-with-bob-mcgrew
-- OpenAI, *What FDE means at OpenAI*, Colin Jarvis, 22 October 2026. https://openai.com/index/forward-deployed-engineering-means/
-- OpenAI FDE posting, snapshot. https://openai.com/careers/forward-deployed-engineer-(fde)-sf-san-francisco/
-- Anthropic FDE posting, snapshot. https://job-boards.greenhouse.io/anthropic/jobs/5302966008
-- Google Cloud FDE III, Generative AI, snapshot. https://www.google.com/about/careers/applications/jobs/results/127965694384841414-forward-deployed-engineer-iii-generative-ai-google-cloud
-- Google Cloud Customer Engineer, Platform, snapshot. Nearby-role contrast. https://www.google.com/about/careers/applications/jobs/results/117879643737858758-customer-engineer-platform-google-cloud
-- Scale AI Frontier Agents Engineer, snapshot. https://scale.com/careers/4694861005
-- Bloomberry, 1,000 FDE postings, updated 25 January 2026. Treat percentages as a snapshot. https://bloomberry.com/blog/i-analyzed-1000-forward-deployed-engineer-jobs-what-i-learned/
-- RAND RR-A2680-1, 2024. Quote no failure-rate slogan. https://www.rand.org/pubs/research_reports/RRA2680-1.html
-- Vinoo Ganesh, Latent Space, 12 September 2026. Nouns and verbs. https://latent.space/p/forward-deployed-engineer-best-practices/
-- Nabeel Qureshi, *Reflections on Palantir*, 15 October 2024. https://nabeelqu.co/reflections-on-palantir
 
 ## 16. Instructor slide spine
 
@@ -478,29 +448,13 @@ Ask: accountability, path, embed, success, field pattern.
 Nearby roles can be skilled. They are a different job.
 
 **Slide 8 — 2026 snapshots**
-Palantir Dev vs Delta: the original split.
-OpenAI essay, 22 October 2026: deployment gap.
-OpenAI, Anthropic, Google FDE, Scale: production inside the client.
-Bloomberry 1,000 postings: title drift. Percentages are a snapshot.
+Title drift is common. Percentages are a snapshot. Read the work.
 
 **Slide 9 — Naseem Permit Desk**
-Sponsor sentence = claim.
-Queue time and inspection lag = two clocks.
-Certificate issuance stays with a named officer.
-First morning: hear the ask, then stop.
+Sponsor sentence = claim. Two clocks. First morning: hear the ask, then stop.
 
 **Slide 10 — Refuse, then name the evidence**
-Keep the wish as a claim.
-Keep the title as a snapshot.
-Keep the demo as a conversation.
-Name the file, clock, or posting sentence that would change the decision.
+Keep the wish as a claim. Name the file or clock that would change the decision.
 
-**Slide 11 — Healthcare stays operational**
-Patient access: referrals, appointments, reminders, contact center.
-A clinician assigns urgency.
-Emergency wording goes to a human.
-
-**Slide 12 — The artifact**
-One-page operating-model note.
-Client, claim, jobs, users, three tests, gravel road, refusals.
-A later reader acts without the author.
+**Slide 11 — The artifact**
+One-page operating-model note a later reader can use without the author.

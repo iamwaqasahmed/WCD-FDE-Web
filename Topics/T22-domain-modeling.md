@@ -429,9 +429,6 @@ Public sources, summarized. Prefer the primary pages. Product pages date.
 - Palantir, *Object types*, *Properties*, and *Link types* overview pages. https://www.palantir.com/docs/foundry/object-link-types/object-types-overview
 - W3C, *OWL 2 Web Ontology Language Primer*. Classes, individuals, object properties, datatype properties. https://www.w3.org/TR/owl2-primer/
 - W3C, *SKOS Simple Knowledge Organization System Primer*. Concepts and broader, narrower, and related links. https://www.w3.org/TR/skos-primer/
-- HL7 FHIR R5, *Patient*. Demographics of an individual receiving care; records maintained per organization. https://www.hl7.org/fhir/patient.html
-- HL7 FHIR R5, *Encounter* and *Coverage*. Encounter as an interaction; Coverage as subscriber, policyholder, and beneficiary kept apart. https://www.hl7.org/fhir/encounter.html and https://www.hl7.org/fhir/coverage.html
-- ISO 25964 and NISO's overview of thesaurus structure and SKOS alignment. https://www.niso.org/schemas/iso25964
 
 Nearby topics: [T19](T19-systems-of-record.md) for owners and clocks; [T21](T21-identity-resolution.md) for matching after the unit is written; [T20](T20-data-quality-pipelines.md) for grain defects and contracts; [T14](T14-workflow-mapping.md) for the decisions the objects serve; [T39](T39-enterprise-integration.md) for payloads that must name the object they carry.
 

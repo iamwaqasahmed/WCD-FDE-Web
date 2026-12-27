@@ -466,9 +466,6 @@ The [course map](course-map.md) lists the topics each day typically needs. This 
 5. What makes a reproduction strong enough to support a fact?
 6. A supervisor says the new feed sent bad files. Which sentence is the claim, which artifact can become a fact, and what request do you make?
 7. Why is a clean `git status` on your laptop insufficient evidence that production is clean?
-8. What do you refuse to paste into a ticket from a production log?
-9. When reproduction is blocked by zone rules, what can the note still contain?
-10. What evidence would change a decision to revert a hotfix?
 
 ### Transfer prompt
 
@@ -484,10 +481,6 @@ Public sources, summarized on this page. Prefer the primary pages.
 - Git documentation, `git diff`: comparisons among working tree, index, commits, and files on disk. https://git-scm.com/docs/git-diff
 - Git documentation, `git log`: commit history from a starting revision, with path limits. https://git-scm.com/docs/git-log
 - Git documentation, `git branch`: listing and creating branch pointers. https://git-scm.com/docs/git-branch
-- Git documentation, `gitignore`: patterns for intentionally untracked paths. https://git-scm.com/docs/gitignore
-- Chacon and Straub, *Pro Git*, chapters on recording changes and on branches. Snapshots, the staging area, diffs, HEAD, and branches as pointers. https://git-scm.com/book/en/v2
-- IEEE Std 1003.1 / POSIX.1, Shell Command Language: the shell as a command interpreter, expansions, redirection, and exit status. https://pubs.opengroup.org/onlinepubs/9799919799.2024edition/utilities/V3_chap02.html
-- Git documentation, `git switch`: switching and creating branches. https://git-scm.com/docs/git-switch
 
 Command names and default branch names drift slowly. The ideas in the primary pages are stable: confirm here, name the revision, read the diff, preserve the log, reproduce on a copy.
 
