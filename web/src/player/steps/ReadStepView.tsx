@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { ReadStep } from "@/content/types";
+import { useInstructorTick } from "@/components/course/InstructorToggle";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { sliceChapter } from "../chapter";
 import { MarkdownView } from "../MarkdownView";
@@ -13,6 +14,7 @@ import { StepFrame } from "../shell/StepFrame";
 export function ReadStepView({ step, onContinue }: { step: ReadStep; onContinue: () => void }) {
   const [text, setText] = useState<string | null>(null);
   const [error, setError] = useState("");
+  const instructorTick = useInstructorTick();
   const setChapter = useSetChapter();
 
   useEffect(() => {
@@ -34,7 +36,7 @@ export function ReadStepView({ step, onContinue }: { step: ReadStep; onContinue:
     return () => {
       alive = false;
     };
-  }, [step.path, step.part]);
+  }, [step.path, step.part, instructorTick]);
 
   useEffect(() => {
     if (!text) return;

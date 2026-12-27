@@ -1,4 +1,4 @@
-export type StartChoiceId = "ready" | "floor" | "topic" | "book" | "engagement";
+export type StartChoiceId = "ready" | "floor" | "topic" | "story" | "engagement";
 
 export type StartChoice = {
   id: StartChoiceId;
@@ -12,7 +12,7 @@ export const startChoices: StartChoice[] = [
   {
     id: "ready",
     label: "I can already use Python, SQL, and Git.",
-    result: "Start with the profession topic, or open Complete Path if you want the full apprenticeship.",
+    result: "Start with the profession topic, then choose Story or Rehearsal when you want the sequence or the work.",
     href: "/topics/t01",
     action: "Open T01",
   },
@@ -26,22 +26,22 @@ export const startChoices: StartChoice[] = [
   {
     id: "topic",
     label: "I want one topic.",
-    result: "Open the Field Library. Search, or browse a cluster. Any topic can be first.",
+    result: "Open Topics. Search, or browse a cluster. Any topic can be first.",
     href: "/topics",
-    action: "Open the library",
+    action: "Open Topics",
   },
   {
-    id: "book",
-    label: "I want the book.",
-    result: "Read the front matter, then Chapter 1 as a core read. Later chapters stay open.",
-    href: "/book",
-    action: "Open the book",
+    id: "story",
+    label: "I want the story.",
+    result: "Begin the story of one forward deployed engineer, from arrival to handover.",
+    href: "/story",
+    action: "Open Story",
   },
   {
     id: "engagement",
-    label: "I want to do the engagement.",
-    result: "Read the client briefing, then start Day 1 if this machine can run the checks.",
+    label: "I want to do the rehearsal.",
+    result: "Read how the simulated rehearsal works, then continue the twenty days.",
     href: "/simulation",
-    action: "Open the simulation",
+    action: "Open Rehearsal",
   },
 ];

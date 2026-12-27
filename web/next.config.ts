@@ -5,7 +5,10 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/library", destination: "/topics", permanent: false },
+      { source: "/book", destination: "/story", permanent: false },
       { source: "/course", destination: "/simulation", permanent: false },
+      { source: "/path", destination: "/", permanent: false },
+      { source: "/pricing", destination: "/", permanent: false },
     ];
   },
   outputFileTracingIncludes: {

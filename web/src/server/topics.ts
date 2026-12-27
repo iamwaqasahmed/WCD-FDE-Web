@@ -1,6 +1,8 @@
-import { findTopic, topicHome, topicPages, type TopicPage } from "@/content/topics";
+import { findTopic, topicHome, visibleTopics, type TopicPage } from "@/content/topics";
 import { readTopic, topicBody, topicHeading } from "./topic-paths";
-import { hideInstructorSpine, sectionHeadings } from "./markdown-sections";
+import { instructorOn } from "./instructor";
+import { studentTopicText } from "./instructor-copy";
+import { sectionHeadings } from "./markdown-sections";
 import { canOpenLibrary, readEntitlements } from "./entitlements";
 
 export type TopicCard = TopicPage & {
@@ -18,12 +20,15 @@ export type TopicPayload = TopicCard & {
 
 export async function topicCatalog(userId: string | null = null): Promise<TopicCard[]> {
   const owned = await readEntitlements(userId);
-  return topicPages.map((page) => cardFor(page, owned));
+  const instructor = await instructorOn();
+  return visibleTopics(instructor).map((page) => cardFor(page, owned));
 }
 
-export function topicHomePayload(): { heading: string; text: string } {
+export async function topicHomePayload(): Promise<{ heading: string; text: string }> {
   const text = readTopic(topicHome.file);
-  return { heading: topicHeading(text, topicHome.title), text: topicBody(text) };
+  const instructor = await instructorOn();
+  const body = topicBody(text);
+  return { heading: topicHeading(text, topicHome.title), text: instructor ? body : studentTopicText(body) };
 }
 
 export async function topicPayload(
@@ -32,20 +37,23 @@ export async function topicPayload(
 ): Promise<TopicPayload | { error: string; status: number }> {
   const page = findTopic(slug);
   if (!page) return { error: "Unknown topic page.", status: 404 };
+  const instructor = await instructorOn();
+  if (page.instructorOnly && !instructor) return { error: "Unknown topic page.", status: 404 };
   const owned = await readEntitlements(userId);
   const card = cardFor(page, owned);
   if (card.locked) {
-    return { ...card, text: "", headings: [], related: relatedOf(page), ...neighborsOf(page.slug) };
+    return { ...card, text: "", headings: [], related: relatedOf(page, instructor), ...neighborsOf(page.slug, instructor) };
   }
   const raw = readTopic(page.file);
-  const text = hideInstructorSpine(topicBody(raw));
+  const body = topicBody(raw);
+  const text = instructor ? body : studentTopicText(body);
   return {
     ...card,
     heading: topicHeading(raw, page.title),
     text,
     headings: sectionHeadings(text),
-    related: relatedOf(page),
-    ...neighborsOf(page.slug),
+    related: relatedOf(page, instructor),
+    ...neighborsOf(page.slug, instructor),
   };
 }
 
@@ -62,16 +70,17 @@ function cardFor(page: TopicPage, owned: Awaited<ReturnType<typeof readEntitleme
   return { ...page, heading, locked };
 }
 
-function neighborsOf(slug: string): { previous: TopicPage | null; next: TopicPage | null } {
-  const index = topicPages.findIndex((page) => page.slug === slug);
+function neighborsOf(slug: string, instructor: boolean): { previous: TopicPage | null; next: TopicPage | null } {
+  const pages = visibleTopics(instructor);
+  const index = pages.findIndex((page) => page.slug === slug);
   return {
-    previous: index > 0 ? topicPages[index - 1] : null,
-    next: index >= 0 && index < topicPages.length - 1 ? topicPages[index + 1] : null,
+    previous: index > 0 ? pages[index - 1] : null,
+    next: index >= 0 && index < pages.length - 1 ? pages[index + 1] : null,
   };
 }
 
-function relatedOf(page: TopicPage): TopicPage[] {
-  return topicPages
+function relatedOf(page: TopicPage, instructor: boolean): TopicPage[] {
+  return visibleTopics(instructor)
     .filter((item) => item.slug !== page.slug && item.cluster && item.cluster === page.cluster)
     .slice(0, 4);
 }

@@ -25,12 +25,11 @@ export function ProductPage({
           <Fact label="What you can do after" value={product.promise} />
           <Fact label="What it does not promise" value={product.limit} />
           <Fact label="Time" value={product.time} />
-          <Fact label="Free sample" value={product.sample} />
         </dl>
         <div className="mt-8 flex flex-wrap gap-2">
-          <ButtonLink href={product.sampleHref}>Open the sample</ButtonLink>
-          <ButtonLink href="/pricing" variant="quiet">
-            See pricing
+          <ButtonLink href={product.startHref}>{product.startLabel}</ButtonLink>
+          <ButtonLink href={product.href} variant="quiet">
+            Open {product.name}
           </ButtonLink>
         </div>
         {children}

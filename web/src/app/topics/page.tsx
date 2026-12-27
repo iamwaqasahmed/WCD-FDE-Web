@@ -4,7 +4,7 @@ import { getLearner } from "@/lib/learner";
 import { topicCatalog } from "@/server/topics";
 
 export const metadata: Metadata = {
-  title: "Field Library — Forward Deployed Engineering",
+  title: "Topics — Forward Deployed Engineering",
   description: "Independent FDE topics. Open any topic at any time.",
 };
 

@@ -43,10 +43,10 @@ export function LessonRow({
         ) : (
           <>
             <ButtonLink href={`/lectures/${lesson.id}?mode=core`} variant="quiet">
-              Book
+              Story
             </ButtonLink>
             <ButtonLink href="/topics" variant="quiet">
-              Library
+              Topics
             </ButtonLink>
             <ButtonLink
               href={`/lessons/${lesson.id}`}

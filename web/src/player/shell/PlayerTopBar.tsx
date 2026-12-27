@@ -43,10 +43,10 @@ export function PlayerTopBar({
         <StepMenu steps={steps} activeId={activeId} canOpen={canOpen} onChoose={onChoose} />
         <div className="ml-auto flex shrink-0 items-center gap-1.5">
           <ButtonLink href={`/lectures/${lesson.id}?mode=core`} variant="quiet">
-            Book
+            Story
           </ButtonLink>
           <ButtonLink href="/topics" variant="quiet">
-            Library
+            Topics
           </ButtonLink>
           <TypeSize typeSize={typeSize} />
           <Button type="button" variant="quiet" className="lg:hidden" onClick={onOpenOutline}>

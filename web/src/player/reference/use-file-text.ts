@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useInstructorTick } from "@/components/course/InstructorToggle";
 
 export function useFileText(path: string) {
   const [loaded, setLoaded] = useState<{ path: string; text: string; error: string } | null>(null);
+  const instructorTick = useInstructorTick();
 
   useEffect(() => {
     let alive = true;
@@ -22,7 +24,7 @@ export function useFileText(path: string) {
     return () => {
       alive = false;
     };
-  }, [path]);
+  }, [path, instructorTick]);
 
   const current = loaded?.path === path ? loaded : null;
   return {

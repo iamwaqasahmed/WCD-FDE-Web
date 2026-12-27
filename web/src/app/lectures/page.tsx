@@ -4,8 +4,8 @@ import { getLearner } from "@/lib/learner";
 import { lectureCatalog, lectureHomePayload } from "@/server/lectures";
 
 export const metadata: Metadata = {
-  title: "The Book — Forward Deployed Engineering",
-  description: "One sequential argument from arrival to handover.",
+  title: "Story — Forward Deployed Engineering",
+  description: "The story of one forward deployed engineer, from arrival to handover.",
 };
 
 export default async function LecturesPage() {

@@ -1,6 +1,6 @@
-import { topicPages } from "@/content/topics";
+import { visibleTopics } from "@/content/topics";
 import { readTopic, topicBody } from "./topic-paths";
-import { hideInstructorSpine } from "./markdown-sections";
+import { studentTopicText } from "./instructor-copy";
 
 export type TopicSearchHit = {
   slug: string;
@@ -10,14 +10,15 @@ export type TopicSearchHit = {
   snippet: string;
 };
 
-export function searchTopics(query: string, limit = 20): TopicSearchHit[] {
+export function searchTopics(query: string, instructor = false, limit = 20): TopicSearchHit[] {
   const needle = query.trim().toLowerCase();
   if (needle.length < 2) return [];
   const ranked: { score: number; hit: TopicSearchHit }[] = [];
-  for (const page of topicPages) {
+  for (const page of visibleTopics(instructor)) {
     let body = "";
     try {
-      body = hideInstructorSpine(topicBody(readTopic(page.file)));
+      const raw = topicBody(readTopic(page.file));
+      body = instructor ? raw : studentTopicText(raw);
     } catch {
       body = "";
     }

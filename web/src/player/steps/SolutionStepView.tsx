@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useInstructorTick } from "@/components/course/InstructorToggle";
 import { MarkdownView } from "../MarkdownView";
 import { FileButton } from "../shell/FileButton";
 import { usePrimaryAction } from "../shell/PlayerActions";
@@ -14,6 +15,7 @@ export function SolutionStepView({ lessonId, title }: { lessonId: string; title:
   const [text, setText] = useState("");
   const [error, setError] = useState("");
   const [ready, setReady] = useState(false);
+  const instructorTick = useInstructorTick();
 
   useEffect(() => {
     fetch(`/api/solution?lessonId=${lessonId}`)
@@ -24,7 +26,7 @@ export function SolutionStepView({ lessonId, title }: { lessonId: string; title:
         setReady(true);
       })
       .catch((reason: Error) => setError(reason.message));
-  }, [lessonId]);
+  }, [lessonId, instructorTick]);
 
   async function open(file: string) {
     setSelected(file);

@@ -1,6 +1,6 @@
-# The Book
+# Story
 
-This folder is the book for forward deployed engineering. It follows one engagement from arrival to handover. It is a sequential professional argument with case vignettes. It is not a novel, and it does not solve the Al-Waha Simulation.
+This folder is the story of one forward deployed engineer. It follows one engagement from arrival to handover. The current chapters are a sequential professional story with case vignettes. A later pass can turn them into a fuller narrative. They do not solve the Simulated Rehearsal.
 
 The job in this book is **forward deployed engineering**. A forward deployed engineer embeds with one client, discovers what is actually true, chooses the smallest approach that can work, builds and deploys inside the client's constraints, measures quality with evidence, hardens and operates the system, and leaves artifacts the client can run.
 

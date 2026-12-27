@@ -21,7 +21,7 @@ const mono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   title: "Forward Deployed Engineering",
   description:
-    "Self-paced Field Library, Book, and Al-Waha Simulation for people who want to become forward deployed engineers.",
+    "Self-paced Topics, Story, and Simulated Rehearsal for people who want to become forward deployed engineers.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

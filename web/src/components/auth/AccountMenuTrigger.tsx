@@ -12,12 +12,15 @@ export function AccountMenuTrigger({
   return (
     <button
       type="button"
-      className="focus-ring inline-flex min-h-9 max-w-40 items-center gap-1.5 rounded-full bg-pine-mist py-1.5 pr-2.5 pl-3 text-sm font-semibold text-pine"
+      className="focus-ring inline-flex min-h-9 max-w-40 items-center gap-1.5 rounded-full border border-line bg-paper-raised py-1.5 pr-2.5 pl-2 text-sm font-semibold text-ink hover:border-pine/40"
       aria-expanded={open}
       aria-controls={panelId}
       aria-haspopup="menu"
       onClick={onToggle}
     >
+      <span className="grid size-6 place-items-center rounded-full bg-pine-mist text-[0.7rem] font-bold text-pine">
+        {label.slice(0, 1).toUpperCase()}
+      </span>
       <span className="truncate">{label}</span>
       <Chevron open={open} />
     </button>

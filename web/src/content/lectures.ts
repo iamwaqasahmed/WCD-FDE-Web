@@ -1,4 +1,4 @@
-type LectureKind = "front" | "day" | "expert" | "back";
+type LectureKind = "front" | "day" | "expert" | "back" | "plan";
 
 export type LecturePage = {
   slug: string;
@@ -9,14 +9,22 @@ export type LecturePage = {
   week?: number;
   day?: number;
   lessonId?: string;
+  instructorOnly?: boolean;
 };
 
 const front: LecturePage[] = [
   { slug: "preface", file: "00-preface.md", title: "Preface", line: "Why the role exists, and what this book trains.", kind: "front" },
-  { slug: "how-to-use", file: "00-how-to-use.md", title: "How to use this book", line: "The daily rhythm, for the student and the instructor.", kind: "front" },
+  { slug: "how-to-use", file: "00-how-to-use.md", title: "How to use this book", line: "The daily rhythm for a self-paced reader.", kind: "front" },
   { slug: "competency-model", file: "00-competency-model.md", title: "Competency model", line: "The eight competencies the four weeks load.", kind: "front" },
   { slug: "engagement-lifecycle", file: "00-engagement-lifecycle.md", title: "Engagement lifecycle", line: "Arrive, measure, prove, connect, evaluate, harden, and hand over.", kind: "front" },
-  { slug: "writing-standard", file: "00-writing-standard.md", title: "Writing standard", line: "The contract every lecture chapter keeps.", kind: "front" },
+  {
+    slug: "writing-standard",
+    file: "00-writing-standard.md",
+    title: "Writing standard",
+    line: "The contract every lecture chapter keeps.",
+    kind: "front",
+    instructorOnly: true,
+  },
 ];
 
 const days: LecturePage[] = [
@@ -51,14 +59,32 @@ const back: LecturePage[] = [
 
 export const lectureHome = {
   file: "README.md",
-  title: "The Book",
-  line: "One engagement, from arrival to handover.",
+  title: "Story",
+  line: "One forward deployed engineer, from arrival to handover.",
 } as const;
 
-export const lecturePages: LecturePage[] = [...front, ...days, ...back];
+const plans: LecturePage[] = [
+  {
+    slug: "plan-master",
+    file: "depth-plans/00-master-plan.md",
+    title: "Instructor master plan",
+    line: "The instructor brief for the twenty chapters.",
+    kind: "plan",
+    instructorOnly: true,
+  },
+  ...[1, 2, 3, 4].flatMap((week) =>
+    [1, 2, 3, 4, 5].map((day) => plan(week, day)),
+  ),
+];
+
+export const lecturePages: LecturePage[] = [...front, ...days, ...back, ...plans];
 
 export function findLecture(slug: string): LecturePage | undefined {
   return lecturePages.find((page) => page.slug === slug);
+}
+
+export function visibleLectures(instructor: boolean): LecturePage[] {
+  return instructor ? lecturePages : lecturePages.filter((page) => !page.instructorOnly);
 }
 
 export function lectureByFile(file: string): LecturePage | undefined {
@@ -97,6 +123,20 @@ function day(week: number, lesson: number, title: string): LecturePage {
     week,
     day: lesson,
     lessonId,
+  };
+}
+
+function plan(week: number, lesson: number): LecturePage {
+  const pad = (value: number) => String(value).padStart(2, "0");
+  return {
+    slug: `plan-w${pad(week)}-d${pad(lesson)}`,
+    file: `depth-plans/Week ${pad(week)} Day ${pad(lesson)}.md`,
+    title: `Week ${week} Day ${pad(lesson)} instructor plan`,
+    line: `Instructor brief for Week ${week} Day ${pad(lesson)}.`,
+    kind: "plan",
+    week,
+    day: lesson,
+    instructorOnly: true,
   };
 }
 

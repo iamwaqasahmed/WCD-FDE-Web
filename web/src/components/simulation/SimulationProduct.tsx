@@ -12,8 +12,10 @@ import { SimulationPart } from "./SimulationPart";
 
 export function SimulationProduct({
   checksAvailable,
+  instructor,
 }: {
   checksAvailable: boolean;
+  instructor: boolean;
 }) {
   const { begun, continueId, passed, catalog } = useCourseCatalog();
   const total = catalog?.lessons.length ?? 20;
@@ -21,12 +23,12 @@ export function SimulationProduct({
 
   return (
     <div className="min-h-screen bg-paper">
-      <SiteMenu current="simulation" />
+      <SiteMenu current="rehearsal" />
       <main className="mx-auto max-w-7xl px-6 py-10 lg:px-8">
-        <p className="text-xs font-semibold tracking-[0.16em] text-gold uppercase">{products.simulation.name}</p>
-        <h1 className="serif mt-2 max-w-3xl text-4xl text-ink">{products.simulation.job}</h1>
-        <p className="mt-3 max-w-3xl text-lg text-ink-soft">{products.simulation.promise}</p>
-        <p className="mt-2 max-w-3xl text-ink-soft">{products.simulation.limit}</p>
+        <p className="text-xs font-semibold tracking-[0.16em] text-gold uppercase">{products.rehearsal.name}</p>
+        <h1 className="serif mt-2 max-w-3xl text-4xl text-ink">{products.rehearsal.job}</h1>
+        <p className="mt-3 max-w-3xl text-lg text-ink-soft">{products.rehearsal.promise}</p>
+        <p className="mt-2 max-w-3xl text-ink-soft">{products.rehearsal.limit}</p>
         <div
           className={`mt-5 rounded-2xl border px-4 py-3 ${checksAvailable ? "border-line bg-paper-raised" : "border-line bg-gold-soft"}`}
         >
@@ -35,16 +37,16 @@ export function SimulationProduct({
             {checksAvailable ? simulationRuntime.localReady : simulationRuntime.hostedBlocked}
           </p>
         </div>
-        <div className="mt-6 flex flex-wrap gap-2">
-          {checksAvailable ? (
-            <ButtonLink href={continueHref}>{begun ? "Continue the rehearsal" : "Start Day 1"}</ButtonLink>
-          ) : (
-            <ButtonLink href="#client" variant="quiet">
-              Read the free client briefing
-            </ButtonLink>
-          )}
-          <ButtonLink href="/book" variant="quiet">
-            Optional book
+        <p className="mt-5 text-sm font-semibold text-pine tabular-nums">
+          {passed} of {total} rehearsal days complete
+        </p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <ButtonLink href={continueHref}>{begun ? "Continue the rehearsal" : "Start Day 1"}</ButtonLink>
+          <ButtonLink href="#explain" variant="quiet">
+            Read the explanation
+          </ButtonLink>
+          <ButtonLink href="/story" variant="quiet">
+            Optional story
           </ButtonLink>
         </div>
         {passed >= total && total > 0 ? (
@@ -54,21 +56,27 @@ export function SimulationProduct({
             </Link>
           </p>
         ) : null}
-        <section id="client" className="mt-12 max-w-3xl">
-          <h2 className="serif text-3xl text-ink">The client</h2>
+        <section id="explain" className="mt-12 max-w-3xl">
+          <h2 className="serif text-3xl text-ink">How this rehearsal works</h2>
+          <p className="mt-3 text-ink-soft">
+            The client is invented. The files, interviews, and checks behave like that client for twenty mornings. Read
+            the explanation, then continue the rehearsal below. Later days open after the previous day's checks pass.
+          </p>
           {simulationParts.map((part) => (
             <SimulationPart key={part.id} part={part} />
           ))}
         </section>
       </main>
       <CourseHome embedded />
-      <p className="mx-auto max-w-7xl px-6 pb-8 text-sm text-ink-soft lg:px-8">
-        Facilitator notes on how the world is built are not part of the learner path.{" "}
-        <Link href="/simulation/build" className="font-semibold text-pine">
-          How this world is built
-        </Link>
-      </p>
-      <CourseFooter href="/simulation" label="Simulation home" />
+      {instructor ? (
+        <p className="mx-auto max-w-7xl px-6 pb-8 text-sm text-ink-soft lg:px-8">
+          Instructor notes on how the world is built.{" "}
+          <Link href="/simulation/build" className="font-semibold text-pine">
+            How this world is built
+          </Link>
+        </p>
+      ) : null}
+      <CourseFooter href="/simulation" label="Rehearsal home" />
     </div>
   );
 }

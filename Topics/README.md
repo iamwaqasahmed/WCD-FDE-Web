@@ -1,6 +1,6 @@
-# Field Library
+# Topics
 
-This folder is the independent knowledge library for forward deployed engineering. Topics teach the transferable idea a learner can open at any time. The book remains the sequential argument. The simulation remains the place you do the work.
+This folder is the independent topic set for forward deployed engineering. Topics teach the transferable idea a learner can open at any time. The story remains the sequential engagement. The rehearsal remains the place you do the work.
 
 A forward deployed engineer embeds with one client, discovers what is actually true, chooses the smallest approach that can work, builds and deploys inside the client's constraints, measures quality with evidence, hardens and operates the system, and leaves artifacts the client can run. These topics are the professional knowledge that work requires.
 

@@ -20,7 +20,7 @@ export function LectureReader({
 }) {
   return (
     <div className="min-h-screen bg-paper">
-      <SiteMenu current="book" />
+      <SiteMenu current="story" />
       <div className="lg:grid lg:grid-cols-[16rem_minmax(0,1fr)]">
         <LectureRail pages={pages} active={page.slug} />
         <main className="min-w-0">
@@ -52,7 +52,7 @@ export function LectureReader({
           </article>
         </main>
       </div>
-      <CourseFooter href="/lectures" label="The book" />
+      <CourseFooter href="/story" label="Story" />
     </div>
   );
 }
@@ -61,5 +61,6 @@ function kicker(page: LecturePayload): string {
   if (page.kind === "front") return "Front matter";
   if (page.kind === "back") return "Back matter";
   if (page.kind === "expert") return `${page.line} · Optional companion`;
+  if (page.kind === "plan") return "Instructor";
   return page.line;
 }

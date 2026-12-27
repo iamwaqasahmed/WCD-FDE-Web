@@ -19,19 +19,19 @@ export function LecturesHome({
 }) {
   return (
     <div className="min-h-screen bg-paper">
-      <SiteMenu current="book" />
+      <SiteMenu current="story" />
       <div className="lg:grid lg:grid-cols-[16rem_minmax(0,1fr)]">
         <LectureRail pages={pages} active="" />
         <main className="min-w-0">
           <header className="mx-auto max-w-5xl px-6 pt-10 lg:px-10">
-            <p className="text-xs font-semibold tracking-[0.16em] text-gold uppercase">The Book</p>
+            <p className="text-xs font-semibold tracking-[0.16em] text-gold uppercase">Story</p>
             <h1 className="serif mt-2 text-4xl leading-tight text-ink">{heading}</h1>
             <p className="mt-3 max-w-2xl text-lg leading-relaxed text-ink-soft">
-              Read the front matter once. Then read the chapters in order. A core read is 35 to 50 minutes. Expert
-              companions are optional. The simulation is optional practice.
+              Follow one forward deployed engineer from arrival to handover. Read the preface, then the chapters in
+              order. A core read is 35 to 50 minutes. Companions are optional. The rehearsal is optional practice.
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
-              <ButtonLink href={lecturePath("preface")}>Open the preface</ButtonLink>
+              <ButtonLink href={lecturePath("preface")}>Begin the story</ButtonLink>
               <ButtonLink href="/lectures/w01-d01?mode=core" variant="quiet">
                 Core-read Chapter 1
               </ButtonLink>
@@ -43,7 +43,7 @@ export function LecturesHome({
           </div>
         </main>
       </div>
-      <CourseFooter href="/book" label="Book home" />
+      <CourseFooter href="/story" label="Story" />
     </div>
   );
 }
@@ -67,11 +67,13 @@ function MovementLists({ pages }: { pages: LectureCard[] }) {
         </section>
       ))}
       <HomeGroup title="Back matter" pages={pages.filter((page) => page.kind === "back")} />
+      <HomeGroup title="Instructor" pages={pages.filter((page) => page.kind === "plan")} />
     </div>
   );
 }
 
 function HomeGroup({ title, pages }: { title: string; pages: LectureCard[] }) {
+  if (!pages.length) return null;
   return (
     <section>
       <h2 className="serif text-2xl text-ink">{title}</h2>

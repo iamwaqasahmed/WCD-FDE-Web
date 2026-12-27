@@ -8,7 +8,7 @@ export function LectureRail({ pages, active }: { pages: LectureCard[]; active: s
       className="sticky top-[var(--course-bar)] hidden h-[calc(100dvh-var(--course-bar))] overflow-y-auto border-r border-line px-3 py-6 lg:block"
       aria-label="Lecture notes"
     >
-      <p className="px-2 text-xs font-semibold tracking-[0.16em] text-gold uppercase">The Book</p>
+      <p className="px-2 text-xs font-semibold tracking-[0.16em] text-gold uppercase">Story</p>
       <RailGroup label="Front matter" pages={pages.filter((page) => page.kind === "front")} active={active} />
       {[1, 2, 3, 4].map((week) => (
         <RailGroup
@@ -19,11 +19,13 @@ export function LectureRail({ pages, active }: { pages: LectureCard[]; active: s
         />
       ))}
       <RailGroup label="Back matter" pages={pages.filter((page) => page.kind === "back")} active={active} />
+      <RailGroup label="Instructor" pages={pages.filter((page) => page.kind === "plan")} active={active} />
     </nav>
   );
 }
 
 function RailGroup({ label, pages, active }: { label: string; pages: LectureCard[]; active: string }) {
+  if (!pages.length) return null;
   return (
     <div className="mt-5">
       <p className="px-2 text-xs font-semibold text-ink-soft">{label}</p>

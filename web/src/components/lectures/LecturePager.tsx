@@ -22,7 +22,7 @@ export function LecturePager({
         </ButtonLink>
       ) : (
         <ButtonLink href="/lectures" variant="quiet">
-          The book
+          Story
         </ButtonLink>
       )}
       <div className="flex flex-wrap items-center gap-2">
@@ -34,7 +34,7 @@ export function LecturePager({
         {next ? (
           <ButtonLink href={lecturePath(next.slug)}>Next: {lectureMenuLabel(next)}</ButtonLink>
         ) : (
-          <ButtonLink href="/book">Book home</ButtonLink>
+          <ButtonLink href="/story">Story home</ButtonLink>
         )}
       </div>
     </div>

@@ -8,7 +8,7 @@ export function TopicRail({ pages, active }: { pages: TopicCard[]; active: strin
       className="sticky top-[var(--course-bar)] hidden h-[calc(100dvh-var(--course-bar))] overflow-y-auto border-r border-line px-3 py-6 lg:block"
       aria-label="Topics"
     >
-      <p className="px-2 text-xs font-semibold tracking-[0.16em] text-gold uppercase">Field Library</p>
+      <p className="px-2 text-xs font-semibold tracking-[0.16em] text-gold uppercase">Topics</p>
       <RailGroup label="Front matter" pages={pages.filter((page) => page.kind === "front")} active={active} />
       {topicClusters.map((cluster) => (
         <RailGroup

@@ -18,7 +18,7 @@ export function CourseHome({ embedded = false }: { embedded?: boolean }) {
     document.getElementById(id)?.scrollIntoView();
   }, [catalog]);
 
-  if (!catalog) return <CourseHomeSkeleton />;
+  if (!catalog) return <CourseHomeSkeleton embedded={embedded} />;
 
   const startedSet = new Set(started);
 
@@ -33,9 +33,9 @@ export function CourseHome({ embedded = false }: { embedded?: boolean }) {
             Days unlock in order. Finish today&apos;s checks to open tomorrow. Each morning already contains its own
             lesson. The matching chapter in{" "}
             <Link href={lecturesPath} className="font-semibold text-pine underline decoration-pine/30 underline-offset-4">
-              the book
+              the story
             </Link>{" "}
-            is optional judgment. Library topics are optional lookup.
+            is optional judgment. Topics are optional lookup.
           </p>
         </header>
         {catalog.modules.length === 0 ? (

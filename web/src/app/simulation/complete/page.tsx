@@ -30,12 +30,9 @@ export default function SimulationCompletePage() {
           you still cannot decide.
         </p>
         <div className="mt-6 flex flex-wrap gap-2">
-          <ButtonLink href="/book">Open the book</ButtonLink>
+          <ButtonLink href="/story">Open the story</ButtonLink>
           <ButtonLink href="/topics" variant="quiet">
-            Open the library
-          </ButtonLink>
-          <ButtonLink href="/path" variant="quiet">
-            Complete Path
+            Open Topics
           </ButtonLink>
         </div>
       </main>

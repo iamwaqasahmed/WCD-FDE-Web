@@ -10,19 +10,19 @@ import { TopicSearch } from "./TopicSearch";
 export function TopicsHome({ pages }: { pages: TopicCard[] }) {
   return (
     <div className="min-h-screen bg-paper">
-      <SiteMenu current="library" />
+      <SiteMenu current="topics" />
       <main className="mx-auto max-w-5xl px-6 py-10 lg:px-10">
-        <p className="text-xs font-semibold tracking-[0.16em] text-gold uppercase">Field Library</p>
+        <p className="text-xs font-semibold tracking-[0.16em] text-gold uppercase">Topics</p>
         <h1 className="serif mt-2 text-4xl leading-tight text-ink">Open any topic</h1>
         <p className="mt-3 max-w-2xl text-lg leading-relaxed text-ink-soft">
-          Search, follow a path, or browse a cluster. Topics stay open. A skim is 15 to 20 minutes. Full study is 60 to
-          90 minutes.
+          Search, follow a path, or browse a cluster. Every topic is open to a guest and to a signed-in learner. A skim
+          is 15 to 20 minutes. Full study is 60 to 90 minutes.
         </p>
         <div className="mt-6">
           <TopicSearch />
         </div>
         <div className="mt-6 flex flex-wrap gap-2">
-          <ButtonLink href={topicPath("t01")}>Free sample: T01</ButtonLink>
+          <ButtonLink href={topicPath("t01")}>Open T01</ButtonLink>
           <ButtonLink href={topicPath("p01")} variant="quiet">
             Need the floor? Open P01
           </ButtonLink>
@@ -89,7 +89,7 @@ function HomeGroup({ title, pages }: { title: string; pages: TopicCard[] }) {
                 </span>
                 <span className="mt-0.5 block text-sm text-ink-soft">{page.line}</span>
               </span>
-              {page.locked ? <span className="text-sm font-semibold text-lock">Sample only</span> : null}
+              null
             </Link>
           </li>
         ))}

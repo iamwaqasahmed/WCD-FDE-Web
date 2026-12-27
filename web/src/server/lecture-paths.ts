@@ -23,7 +23,7 @@ function resolveLecturePath(rel: string): string | null {
   const abs = path.resolve(lectureNotesRoot, normalized);
   if (!inside(lectureNotesRoot, abs)) return null;
   const parts = path.relative(lectureNotesRoot, abs).split(path.sep);
-  if (parts[0] === "depth-plans") return null;
+  if (parts[0] === "depth-plans" && !isDepthPlan(parts)) return null;
   if (path.extname(abs).toLowerCase() !== ".md") return null;
   return abs;
 }
@@ -34,14 +34,19 @@ export function readLecture(rel: string, limit = 400_000): string {
   const stat = fs.statSync(abs);
   if (!stat.isFile()) throw new Error("Not a file.");
   if (stat.size > limit) throw new Error("This lecture page is too large to open here.");
-  return fs.readFileSync(abs, "utf8");
+  return fs.readFileSync(abs, "utf8").replace(/^\uFEFF/, "");
 }
 
 export function lectureHeading(text: string, fallback: string): string {
-  const match = text.match(/^#\s+(.+)$/m);
+  const match = text.replace(/^\uFEFF/, "").match(/^#\s+(.+)$/m);
   return match?.[1]?.trim() || fallback;
 }
 
 export function lectureBody(text: string): string {
-  return text.replace(/^#\s+.+\n+/, "");
+  return text.replace(/^\uFEFF/, "").replace(/^#\s+.+\n+/, "");
+}
+
+function isDepthPlan(parts: string[]): boolean {
+  if (parts.length !== 2) return false;
+  return parts[1] === "00-master-plan.md" || /^Week 0[1-4] Day 0[1-5]\.md$/.test(parts[1] ?? "");
 }

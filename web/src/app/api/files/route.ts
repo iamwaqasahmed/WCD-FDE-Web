@@ -1,5 +1,6 @@
 import { requireApiUser } from "@/lib/session";
 import { packetList, readAllowed } from "@/server/course";
+import { instructorOn } from "@/server/instructor";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -16,7 +17,7 @@ export async function GET(request: Request) {
     return Response.json(result);
   }
   const rel = url.searchParams.get("path") ?? "";
-  const result = readAllowed(rel);
+  const result = readAllowed(rel, await instructorOn());
   if ("status" in result) return Response.json({ error: result.error }, { status: result.status });
   return Response.json(result);
 }

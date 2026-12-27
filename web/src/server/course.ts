@@ -5,6 +5,7 @@ import { modules } from "@/content/course";
 import { findLesson, isUnlocked, lessons, nextLessonId } from "@/content/lessons";
 import type { CatalogLesson, LessonManifest, LessonPayload, StepOutline } from "@/content/types";
 import { hostedReadOnly } from "./hosted";
+import { studentCourseText } from "./instructor-copy";
 import { isWorkPath } from "./ids";
 import { clearPass, hasPassed, passedIds, writePass } from "./pass-store";
 import { runCheck, runInterview, runPrepare, runSteering } from "./python";
@@ -51,10 +52,6 @@ export async function lessonPayload(
 ): Promise<LessonPayload | { error: string; status: number }> {
   const lesson = findLesson(id);
   if (!lesson) return { error: "Unknown day.", status: 404 };
-  const { canOpenSimulation, readEntitlements } = await import("./entitlements");
-  if (!canOpenSimulation(await readEntitlements(userId))) {
-    return { error: "The simulation is outside the free sample.", status: 403 };
-  }
   const passed = await passedIds(userId);
   const unlocked = isUnlocked(id, passed);
   return {
@@ -156,12 +153,13 @@ export async function showSteering(userId: string, id: string) {
   return { ok: result.code === 0, output: result.output.trim() };
 }
 
-export function readAllowed(rel: string): { text: string } | { error: string; status: number } {
+export function readAllowed(rel: string, instructor = false): { text: string } | { error: string; status: number } {
   const abs = resolveRepoPath(rel);
   if (!abs || !isStudentReadable(abs)) return { error: "That file stays closed.", status: 403 };
   if (!fs.existsSync(abs)) return { error: "That file is not on disk yet.", status: 404 };
   try {
-    return { text: readText(abs) };
+    const text = readText(abs);
+    return { text: instructor || !rel.endsWith(".md") ? text : studentCourseText(text) };
   } catch (error) {
     return { error: error instanceof Error ? error.message : "Could not read that file.", status: 400 };
   }
@@ -202,24 +200,28 @@ export async function writeWork(userId: string, id: string, file: string, conten
   return { ok: true };
 }
 
-export async function solutionList(userId: string, id: string) {
+export async function solutionList(userId: string, id: string, instructor = false) {
   const lesson = findLesson(id);
   if (!lesson) return { error: "Unknown day.", status: 404 };
   if (!(await hasPassed(userId, id))) return { error: "The solution opens after the checks pass.", status: 403 };
   const root = path.join(studentDir(lesson.module, lesson.lesson), "..", "Solution_Copy");
   return {
-    files: listFiles(path.resolve(root)).filter((file) => file.endsWith(".md") && !file.startsWith("work/")),
+    files: listFiles(path.resolve(root)).filter(
+      (file) => file.endsWith(".md") && !file.startsWith("work/") && (instructor || !/trainer\.md$/i.test(file)),
+    ),
   };
 }
 
-export async function readSolution(userId: string, id: string, file: string) {
+export async function readSolution(userId: string, id: string, file: string, instructor = false) {
   const lesson = findLesson(id);
   if (!lesson) return { error: "Unknown day.", status: 404 };
   if (!(await hasPassed(userId, id))) return { error: "The solution opens after the checks pass.", status: 403 };
+  if (!instructor && /trainer\.md$/i.test(file)) return { error: "That file stays closed.", status: 403 };
   const abs = solutionFile(lesson.module, lesson.lesson, file);
   if (!abs || !fs.existsSync(abs)) return { error: "That file stays closed.", status: 403 };
   try {
-    return { text: readText(abs) };
+    const text = readText(abs);
+    return { text: instructor ? text : studentCourseText(text) };
   } catch (error) {
     return { error: error instanceof Error ? error.message : "Could not read that file.", status: 400 };
   }

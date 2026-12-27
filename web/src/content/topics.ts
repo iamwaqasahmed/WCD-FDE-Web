@@ -8,11 +8,19 @@ export type TopicPage = {
   kind: TopicKind;
   cluster?: string;
   id?: string;
+  instructorOnly?: boolean;
 };
 
 const front: TopicPage[] = [
-  { slug: "how-to-use", file: "00-how-to-use.md", title: "How to use this library", line: "Student lookup, instructor presentation, and the self-paced path.", kind: "front" },
-  { slug: "writing-standard", file: "00-writing-standard.md", title: "Writing standard", line: "The contract every topic keeps.", kind: "front" },
+  { slug: "how-to-use", file: "00-how-to-use.md", title: "How to use this library", line: "Lookup, transfer, and the self-paced path.", kind: "front" },
+  {
+    slug: "writing-standard",
+    file: "00-writing-standard.md",
+    title: "Writing standard",
+    line: "The contract every topic keeps.",
+    kind: "front",
+    instructorOnly: true,
+  },
   { slug: "catalog", file: "00-catalog.md", title: "Catalog", line: "Every topic, cluster, and file.", kind: "front" },
   { slug: "course-map", file: "course-map.md", title: "Course map", line: "Which topics each course day typically needs.", kind: "front" },
 ];
@@ -116,7 +124,7 @@ const back: TopicPage[] = [
 
 export const topicHome = {
   file: "README.md",
-  title: "Field Library",
+  title: "Topics",
   line: "Independent topics. Open any topic at any time.",
 } as const;
 
@@ -138,6 +146,10 @@ export const topicClusters = [
 
 export function findTopic(slug: string): TopicPage | undefined {
   return topicPages.find((page) => page.slug === slug);
+}
+
+export function visibleTopics(instructor: boolean): TopicPage[] {
+  return instructor ? topicPages : topicPages.filter((page) => !page.instructorOnly);
 }
 
 export function topicByFile(file: string): TopicPage | undefined {

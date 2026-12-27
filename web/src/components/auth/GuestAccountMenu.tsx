@@ -29,9 +29,10 @@ function GuestAccountPanel({ id, onContinue }: { id: string; onContinue: () => v
       aria-label="Guest account"
       className="absolute top-[calc(100%+0.5rem)] right-0 z-30 w-72 rounded-2xl border border-line bg-paper-raised p-3 shadow-quiet"
     >
-      <p className="px-1 text-sm font-semibold text-ink">Continuing as a guest</p>
+      <p className="px-1 text-sm font-semibold text-ink">Guest mode</p>
       <p className="mt-1 px-1 text-sm leading-relaxed text-ink-soft">
-        Your place stays in this browser. Create an account to keep it on another device.
+        Topics, Story, and Simulated Rehearsal are open. Your place stays in this browser. Create an account to keep it
+        on another device.
       </p>
       <div className="mt-3 grid gap-2">
         <Button type="button" role="menuitem" className="w-full" onClick={onContinue}>

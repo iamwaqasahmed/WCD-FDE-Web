@@ -4,10 +4,10 @@ This folder holds three independent products, plus the site that presents them.
 
 | Folder | What it is |
 |---|---|
-| [Topics](Topics/README.md) | The Field Library. Independent topics. Always open. |
-| [Lecture Notes](<Lecture Notes/README.md>) | The Book. Twenty professional chapters, from arrival to handover. |
-| [Version 02](<Version 02/README.md>) | The Al-Waha Simulation. Four weeks, twenty days, the case, the practice packs, and the simulated world the checks read. |
-| [web](web/README.md) | The self-paced site. Library, book, simulation, Complete Path, and pricing. |
+| [Topics](Topics/README.md) | Independent topics. Always open. |
+| [Lecture Notes](<Lecture Notes/README.md>) | The Story. Twenty professional chapters, from arrival to handover. |
+| [Version 02](<Version 02/README.md>) | The Simulated Rehearsal. Four weeks, twenty days, the case, the practice packs, and the simulated world the checks read. |
+| [web](web/README.md) | The self-paced site. Topics, Story, and Simulated Rehearsal. |
 | [PRODUCTS.md](PRODUCTS.md) | The product contract: job, promise, and limit for each offer. |
 
 Nothing in Version 02 is a real patient's record, a real facility, or a protocol for care.

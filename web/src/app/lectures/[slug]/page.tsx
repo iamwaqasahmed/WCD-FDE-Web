@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const page = findLecture(slug);
   return {
-    title: page ? `${page.title} — The Book` : "The Book — Forward Deployed Engineering",
+    title: page ? `${page.title} — Story` : "Story — Forward Deployed Engineering",
   };
 }
 
