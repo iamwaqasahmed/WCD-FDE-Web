@@ -36,7 +36,6 @@ export function InstructorToggle() {
         <span className={`block h-3 w-3 rounded-full bg-paper-raised transition-transform ${on ? "translate-x-3" : ""}`} />
       </span>
       <span className="hidden sm:inline">{on ? "Instructor on" : "Instructor"}</span>
-      <span className="sm:hidden">Instructor</span>
     </button>
   );
 }

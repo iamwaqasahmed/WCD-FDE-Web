@@ -17,6 +17,7 @@ web/node_modules/
 web/course-mirror/
 web/lecture-mirror/
 web/topic-mirror/
+web/story-mirror/
 
 .env
 .env.*

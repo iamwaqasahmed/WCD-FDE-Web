@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { RehearsalFrame } from "@/components/simulation/RehearsalFrame";
 import { DayTopics } from "@/components/topics/DayTopics";
 import { stepIsOpen } from "@/content/step-open";
 import type { LessonPayload, Step } from "@/content/types";
@@ -8,22 +9,20 @@ import { completedSteps, currentStep, focusStep, loadProgress, markStep } from "
 import { ReferenceProvider } from "./reference/context";
 import { ReferenceSlot } from "./reference/ReferencePane";
 import { HoldingPage } from "./shell/HoldingPage";
+import { LessonPane } from "./shell/LessonPane";
+import { courseDay } from "./shell/place";
 import { ForwardProvider, PlayerActionProvider, PlayerActions } from "./shell/PlayerActions";
 import { PlayerSkeleton } from "./shell/PlayerSkeleton";
-import { PlayerTopBar } from "./shell/PlayerTopBar";
+import { PlayerTools } from "./shell/PlayerTopBar";
 import { StepBody } from "./shell/StepBody";
-import { hidesOutline, isWideStep, kindLabel } from "./shell/step-meta";
-import { StepsSheet } from "./shell/StepsSheet";
+import { isWideStep, kindLabel } from "./shell/step-meta";
 import { useTypeSize } from "./shell/use-type-size";
-import { LessonRail } from "./shell/LessonRail";
 
 export function LessonPlayer({ lessonId }: { lessonId: string }) {
   const [lesson, setLesson] = useState<LessonPayload | null>(null);
   const [error, setError] = useState("");
   const [activeId, setActiveId] = useState<string | null>(null);
   const [done, setDone] = useState<string[]>([]);
-  const [sheet, setSheet] = useState(false);
-  const [pin, setPin] = useState<{ kind: string; open: boolean } | null>(null);
   const typeSize = useTypeSize();
   const stageRef = useRef<HTMLElement>(null);
 
@@ -96,7 +95,6 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
   function choose(step: Step) {
     setActiveId(step.id);
     void focusStep(lessonId, step.id);
-    setSheet(false);
   }
 
   function complete(step: Step) {
@@ -112,7 +110,6 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
   const next = index >= 0 ? lesson.steps[index + 1] : null;
   const forward = next ? `Next: ${kindLabel(next.kind)}` : "Continue";
   const kind = active?.kind ?? "read";
-  const outlined = pin?.kind === kind ? pin.open : !hidesOutline(kind);
 
   function goBack() {
     if (!previous || !canOpen(previous)) return;
@@ -121,71 +118,70 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
 
   return (
     <ReferenceProvider lessonId={lessonId} stepId={active?.id ?? null} onContinue={() => { if (active) complete(active); }}>
-      <div className="player-shell flex h-dvh flex-col overflow-hidden bg-paper" data-type={typeSize.step}>
-        <PlayerTopBar
-          lesson={lesson}
-          activeId={active?.id ?? null}
-          steps={lesson.steps}
-          canOpen={canOpen}
-          onChoose={choose}
-          outlined={outlined}
-          onToggleOutline={() => setPin({ kind, open: !outlined })}
-          onOpenOutline={() => setSheet(true)}
-          typeSize={typeSize}
-        />
-        <PlayerActionProvider>
-          <ForwardProvider label={forward}>
-            <ReferenceSlot outlined={outlined} wide={isWideStep(kind)}>
-              {outlined ? (
-                <LessonRail
-                  title={lesson.title}
-                  steps={lesson.steps}
-                  activeId={active?.id ?? null}
-                  done={done}
-                  canOpen={canOpen}
-                  onChoose={choose}
-                />
-              ) : null}
-              <div className="@container flex min-h-0 min-w-0 flex-col">
-                <main ref={stageRef} className="player-stage min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto px-6 py-8 lg:px-10 lg:py-10">
-                  <DayTopics lessonId={lesson.id} />
-                  {active ? (
-                    <div key={active.id} className="step-enter w-full">
-                      <StepBody
-                        lesson={lesson}
-                        step={active}
-                        onContinue={() => complete(active)}
-                        onPassed={() => {
-                          complete(active);
-                          load(null).catch(() => undefined);
-                        }}
-                        onOpenWork={() => {
-                          const work = lesson.steps.find((item) => item.kind === "work");
-                          if (work) choose(work);
-                        }}
-                      />
-                    </div>
-                  ) : null}
-                </main>
-                <PlayerActions onBack={goBack} backDisabled={!previous || !canOpen(previous)} />
+      <div className="player-shell h-dvh overflow-hidden" data-type={typeSize.step}>
+        <RehearsalFrame
+          place="day"
+          week={lesson.module}
+          activeId={lesson.id}
+          fill
+          paneLabel="This morning"
+          paneRailLabel="Day"
+          tools={<PlayerTools typeSize={typeSize} />}
+          pane={
+            <LessonPane
+              lessonId={lesson.id}
+              title={lesson.title}
+              steps={lesson.steps}
+              activeId={active?.id ?? null}
+              done={done}
+              canOpen={canOpen}
+              onChoose={choose}
+            />
+          }
+        >
+          <PlayerActionProvider>
+            <ForwardProvider label={forward}>
+              <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+                <ReferenceSlot outlined={false} wide={isWideStep(kind)}>
+                  <div className="@container flex min-h-0 min-w-0 flex-1 flex-col">
+                    <main
+                      ref={stageRef}
+                      className="player-stage min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto px-6 py-8 lg:px-10 lg:py-10"
+                    >
+                      <p className="mb-4 text-sm font-semibold text-ink">
+                        Week {lesson.module}
+                        <span className="font-normal text-ink-soft"> · </span>
+                        Day {courseDay(lesson.module, lesson.lesson)}
+                        <span className="font-normal text-ink-soft"> · </span>
+                        {lesson.title}
+                      </p>
+                      <DayTopics lessonId={lesson.id} />
+                      {active ? (
+                        <div key={active.id} className="step-enter w-full">
+                          <StepBody
+                            lesson={lesson}
+                            step={active}
+                            onContinue={() => complete(active)}
+                            onPassed={() => {
+                              complete(active);
+                              load(null).catch(() => undefined);
+                            }}
+                            onOpenWork={() => {
+                              const work = lesson.steps.find((item) => item.kind === "work");
+                              if (work) choose(work);
+                            }}
+                          />
+                        </div>
+                      ) : null}
+                    </main>
+                    <PlayerActions onBack={goBack} backDisabled={!previous || !canOpen(previous)} />
+                  </div>
+                </ReferenceSlot>
               </div>
-            </ReferenceSlot>
-          </ForwardProvider>
-        </PlayerActionProvider>
+            </ForwardProvider>
+          </PlayerActionProvider>
+        </RehearsalFrame>
       </div>
-      {sheet ? (
-        <StepsSheet onClose={() => setSheet(false)}>
-          <LessonRail
-            title={lesson.title}
-            steps={lesson.steps}
-            activeId={active?.id ?? null}
-            done={done}
-            canOpen={canOpen}
-            onChoose={choose}
-            dock={false}
-          />
-        </StepsSheet>
-      ) : null}
     </ReferenceProvider>
   );
 }

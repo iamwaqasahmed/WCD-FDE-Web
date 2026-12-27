@@ -3,14 +3,21 @@ import { Skeleton } from "@/components/ui/Skeleton";
 export function PlayerSkeleton() {
   return (
     <div className="player-shell flex h-dvh flex-col overflow-hidden bg-paper" aria-hidden>
-      <div className="course-nav px-6">
-        <div className="mx-auto flex h-[var(--course-bar)] max-w-7xl items-center justify-between">
+      <div className="course-nav px-5">
+        <div className="flex h-[var(--site-bar)] items-center justify-between">
           <Skeleton className="h-5 w-24" />
           <Skeleton className="h-8 w-32" />
         </div>
       </div>
-      <div className="grid min-h-0 flex-1 lg:grid-cols-[18rem_minmax(0,1fr)]">
-        <div className="course-menu hidden content-start gap-1 p-3 lg:grid">
+      <div className="product-bar px-5">
+        <div className="flex h-[var(--product-bar)] items-center gap-2">
+          <Skeleton className="h-7 w-16" />
+          <Skeleton className="h-7 w-24" />
+          <Skeleton className="h-7 w-16" />
+        </div>
+      </div>
+      <div className="grid min-h-0 flex-1 lg:grid-cols-[17.5rem_minmax(0,1fr)]">
+        <div className="nav-pane hidden content-start gap-1 p-3 lg:grid">
           <Skeleton className="h-12" />
           <Skeleton className="h-12" />
           <Skeleton className="h-12" />

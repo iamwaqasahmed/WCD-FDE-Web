@@ -25,8 +25,14 @@ export function LessonRail({
       className={dock ? "course-menu hidden min-h-0 flex-col overflow-y-auto px-3 py-4 lg:flex" : "flex min-h-0 flex-col"}
       aria-label="Lessons"
     >
-      <p className="mb-1 px-2 text-xs font-semibold tracking-[0.16em] text-pine uppercase">Lessons</p>
-      <p className="mb-3 px-2 text-sm font-semibold text-ink">{title}</p>
+      {dock ? (
+        <>
+          <p className="mb-1 px-2 text-xs font-semibold tracking-[0.16em] text-pine uppercase">Lessons</p>
+          <p className="mb-3 px-2 text-sm font-semibold text-ink">{title}</p>
+        </>
+      ) : (
+        <p className="mb-2 px-2 text-sm font-semibold text-ink">{title}</p>
+      )}
       <StepRail
         steps={steps}
         activeId={activeId}

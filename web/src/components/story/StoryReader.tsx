@@ -1,16 +1,18 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { CourseFooter } from "@/components/course/CourseFooter";
-import { SiteMenu } from "@/components/course/SiteMenu";
+import { CourseFrame } from "@/components/nav/CourseFrame";
+import { storyNavItems } from "@/components/nav/story-nav";
 import { ButtonLink } from "@/components/ui/Button";
 import { storyPath } from "@/content/story";
-import type { BookProgress, StoryTheme, StoryTypeSize } from "@/server/book-progress";
+import type { BookProgress } from "@/server/book-progress";
 import type { StoryPayload } from "@/server/story";
 import { StoryBlocks } from "./StoryBlocks";
 import { StoryDisclosure } from "./StoryDisclosure";
 import { StoryMarkdown } from "./StoryMarkdown";
+import { StoryPane } from "./StoryPane";
+import { StoryReadingTools } from "./StoryReadingTools";
 
 export function StoryReader({ page }: { page: StoryPayload }) {
   const [progress, setProgress] = useState<BookProgress | null>(null);
@@ -77,34 +79,26 @@ export function StoryReader({ page }: { page: StoryPayload }) {
   );
 
   return (
-    <div className="story-shell min-h-screen" data-theme={theme} data-type={typeSize}>
-      <SiteMenu current="story" />
-      <div className="lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
-        <aside className="hidden border-r border-line px-5 py-8 lg:block">
-          <p className="text-xs font-semibold tracking-[0.16em] text-gold uppercase">Live Before Ramadan</p>
-          <nav className="mt-4 grid gap-2" aria-label="Story contents">
-            <Link href="/story" className="text-sm text-ink-soft hover:text-ink">
-              Opening
-            </Link>
-            {contents.map((label) => (
-              <a key={label} href={`#${slugify(label)}`} className="text-sm text-pine hover:underline">
-                {label}
-              </a>
-            ))}
-          </nav>
-        </aside>
+    <CourseFrame
+      section="story"
+      productLabel="Story"
+      items={storyNavItems(page.movement.slug)}
+      pane={<StoryPane active={page.movement.slug} headings={contents} />}
+      paneLabel="Live Before Ramadan"
+      paneRailLabel="Story"
+      footer={<CourseFooter href="/story" label="Story" />}
+    >
+      <div className="story-shell min-h-full" data-theme={theme} data-type={typeSize}>
         <main className="min-w-0">
           <header className="mx-auto max-w-3xl px-6 pt-10">
             <p className="text-xs font-semibold tracking-[0.16em] text-gold uppercase">Live Before Ramadan</p>
             <h1 className="serif mt-2 text-4xl leading-tight text-ink">{page.movement.title}</h1>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <ThemeButton current={theme} value="paper" onPick={(value) => save({ theme: value })} />
-              <ThemeButton current={theme} value="sepia" onPick={(value) => save({ theme: value })} />
-              <ThemeButton current={theme} value="night" onPick={(value) => save({ theme: value })} />
-              <TypeButton current={typeSize} value="s" onPick={(value) => save({ typeSize: value })} />
-              <TypeButton current={typeSize} value="m" onPick={(value) => save({ typeSize: value })} />
-              <TypeButton current={typeSize} value="l" onPick={(value) => save({ typeSize: value })} />
-            </div>
+            <StoryReadingTools
+              theme={theme}
+              typeSize={typeSize}
+              onTheme={(value) => save({ theme: value })}
+              onTypeSize={(value) => save({ typeSize: value })}
+            />
             {page.recap ? <p className="story-recap mt-6">{page.recap}</p> : null}
           </header>
           <article className="story-read mx-auto max-w-3xl px-6 py-8">
@@ -138,58 +132,6 @@ export function StoryReader({ page }: { page: StoryPayload }) {
           </article>
         </main>
       </div>
-      <CourseFooter href="/story" label="Story" />
-    </div>
+    </CourseFrame>
   );
-}
-
-function ThemeButton({
-  current,
-  value,
-  onPick,
-}: {
-  current: StoryTheme;
-  value: StoryTheme;
-  onPick: (value: StoryTheme) => void;
-}) {
-  return (
-    <button
-      type="button"
-      className={`focus-ring rounded-full border px-3 py-1 text-sm ${
-        current === value ? "border-pine bg-pine-mist" : "border-line"
-      }`}
-      onClick={() => onPick(value)}
-    >
-      {value}
-    </button>
-  );
-}
-
-function TypeButton({
-  current,
-  value,
-  onPick,
-}: {
-  current: StoryTypeSize;
-  value: StoryTypeSize;
-  onPick: (value: StoryTypeSize) => void;
-}) {
-  return (
-    <button
-      type="button"
-      className={`focus-ring rounded-full border px-3 py-1 text-sm ${
-        current === value ? "border-pine bg-pine-mist" : "border-line"
-      }`}
-      onClick={() => onPick(value)}
-    >
-      {value === "s" ? "Smaller" : value === "l" ? "Larger" : "Type"}
-    </button>
-  );
-}
-
-function slugify(label: string): string {
-  return label
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
 }

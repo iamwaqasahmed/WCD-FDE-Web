@@ -12,7 +12,8 @@ export function AccountMenuTrigger({
   return (
     <button
       type="button"
-      className="focus-ring inline-flex min-h-9 max-w-40 items-center gap-1.5 rounded-full border border-line bg-paper-raised py-1.5 pr-2.5 pl-2 text-sm font-semibold text-ink hover:border-pine/40"
+      className="focus-ring inline-flex min-h-9 max-w-40 items-center gap-1.5 rounded-full border border-line bg-paper-raised py-1.5 pr-2 pl-2 text-sm font-semibold text-ink hover:border-pine/40 sm:pr-2.5"
+      aria-label={label}
       aria-expanded={open}
       aria-controls={panelId}
       aria-haspopup="menu"
@@ -21,8 +22,10 @@ export function AccountMenuTrigger({
       <span className="grid size-6 place-items-center rounded-full bg-pine-mist text-[0.7rem] font-bold text-pine">
         {label.slice(0, 1).toUpperCase()}
       </span>
-      <span className="truncate">{label}</span>
-      <Chevron open={open} />
+      <span className="hidden truncate sm:inline">{label}</span>
+      <span className="hidden sm:inline">
+        <Chevron open={open} />
+      </span>
     </button>
   );
 }

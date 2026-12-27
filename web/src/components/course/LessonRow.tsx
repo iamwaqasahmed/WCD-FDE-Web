@@ -42,12 +42,6 @@ export function LessonRow({
           </p>
         ) : (
           <>
-            <ButtonLink href="/story" variant="quiet">
-              Story
-            </ButtonLink>
-            <ButtonLink href="/topics" variant="quiet">
-              Topics
-            </ButtonLink>
             <ButtonLink
               href={`/lessons/${lesson.id}`}
               variant={current && !lesson.passed ? "primary" : "quiet"}

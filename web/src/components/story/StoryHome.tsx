@@ -1,14 +1,15 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { CourseFooter } from "@/components/course/CourseFooter";
-import { SiteMenu } from "@/components/course/SiteMenu";
+import { CourseFrame } from "@/components/nav/CourseFrame";
+import { storyNavItems } from "@/components/nav/story-nav";
 import { ButtonLink } from "@/components/ui/Button";
 import { storyPath, storyStartSlug } from "@/content/story";
 import type { StoryHomePayload } from "@/server/story";
 import type { BookProgress } from "@/server/book-progress";
 import { StoryMarkdown } from "./StoryMarkdown";
+import { StoryPane } from "./StoryPane";
 
 export function StoryHome({ home }: { home: StoryHomePayload }) {
   const [progress, setProgress] = useState<BookProgress | null>(null);
@@ -25,8 +26,15 @@ export function StoryHome({ home }: { home: StoryHomePayload }) {
     : null;
 
   return (
-    <div className="story-shell min-h-screen" data-theme="paper">
-      <SiteMenu current="story" />
+    <CourseFrame
+      section="story"
+      productLabel="Story"
+      items={storyNavItems()}
+      pane={<StoryPane />}
+      paneLabel="Live Before Ramadan"
+      paneRailLabel="Story"
+      footer={<CourseFooter href="/story" label="Story" />}
+    >
       <main className="mx-auto max-w-3xl px-6 py-12 lg:px-8">
         <p className="text-xs font-semibold tracking-[0.16em] text-gold uppercase">Story</p>
         <h1 className="serif mt-2 text-4xl leading-tight text-ink sm:text-5xl">{home.title}</h1>
@@ -46,24 +54,7 @@ export function StoryHome({ home }: { home: StoryHomePayload }) {
         <div className="mt-10">
           <StoryMarkdown text={home.opening} />
         </div>
-        <nav className="mt-12" aria-label="Story contents">
-          <h2 className="serif text-2xl text-ink">The engagement</h2>
-          <ol className="mt-4 grid gap-2">
-            {home.movements.map((movement) => (
-              <li key={movement.slug}>
-                <Link
-                  href={storyPath(movement.slug)}
-                  className="focus-ring block rounded-xl border border-line bg-paper-raised px-4 py-3 hover:border-pine/30"
-                >
-                  <span className="block font-semibold text-ink">{movement.title}</span>
-                  <span className="mt-0.5 block text-sm text-ink-soft">{movement.line}</span>
-                </Link>
-              </li>
-            ))}
-          </ol>
-        </nav>
       </main>
-      <CourseFooter href="/story" label="Story" />
-    </div>
+    </CourseFrame>
   );
 }

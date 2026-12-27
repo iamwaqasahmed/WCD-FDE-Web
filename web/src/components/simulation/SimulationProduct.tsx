@@ -1,13 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { CourseFooter } from "@/components/course/CourseFooter";
 import { CourseHome } from "@/components/course/CourseHome";
-import { SiteMenu } from "@/components/course/SiteMenu";
-import { useCourseCatalog } from "@/components/course/use-catalog";
 import { ButtonLink } from "@/components/ui/Button";
 import { products, simulationRuntime } from "@/content/products";
 import { learnerChapters } from "./chapters";
+import { RehearsalFrame } from "./RehearsalFrame";
+import { useCourseCatalog } from "@/components/course/use-catalog";
 
 export function SimulationProduct({
   checksAvailable,
@@ -21,8 +20,7 @@ export function SimulationProduct({
   const continueHref = continueId ? `/lessons/${continueId}` : "/lessons/w01-d01";
 
   return (
-    <div className="min-h-screen bg-paper">
-      <SiteMenu current="rehearsal" />
+    <RehearsalFrame place="home">
       <main className="mx-auto max-w-7xl px-6 py-10 lg:px-8">
         <p className="text-xs font-semibold tracking-[0.16em] text-gold uppercase">{products.rehearsal.name}</p>
         <h1 className="serif mt-2 max-w-3xl text-4xl text-ink">{products.rehearsal.job}</h1>
@@ -88,7 +86,6 @@ export function SimulationProduct({
           </Link>
         </p>
       ) : null}
-      <CourseFooter href="/simulation" label="Rehearsal home" />
-    </div>
+    </RehearsalFrame>
   );
 }

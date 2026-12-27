@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { CourseFooter } from "@/components/course/CourseFooter";
-import { SiteMenu } from "@/components/course/SiteMenu";
+import { RehearsalFrame } from "@/components/simulation/RehearsalFrame";
 import { ButtonLink } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
@@ -10,8 +9,7 @@ export const metadata: Metadata = {
 
 export default function SimulationCompletePage() {
   return (
-    <div className="min-h-screen bg-paper">
-      <SiteMenu current="simulation" />
+    <RehearsalFrame place="home">
       <main className="mx-auto max-w-3xl px-6 py-12 lg:px-8">
         <p className="text-xs font-semibold tracking-[0.16em] text-gold uppercase">Al-Waha Simulation</p>
         <h1 className="serif mt-2 text-4xl text-ink">Twenty mornings, one engagement</h1>
@@ -36,7 +34,6 @@ export default function SimulationCompletePage() {
           </ButtonLink>
         </div>
       </main>
-      <CourseFooter href="/simulation" label="Simulation home" />
-    </div>
+    </RehearsalFrame>
   );
 }

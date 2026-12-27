@@ -26,7 +26,7 @@ export function ModuleSection({
   return (
     <article
       id={`week-${module.number}`}
-      className={`scroll-mt-20 overflow-hidden rounded-2xl border bg-paper-raised shadow-quiet ${
+      className={`scroll-mt-[calc(var(--chrome)+0.75rem)] overflow-hidden rounded-2xl border bg-paper-raised shadow-quiet ${
         standing === "here" ? "border-pine/35" : standing === "done" ? "border-pine/25" : "border-line"
       }`}
       aria-labelledby={`week-${module.number}-title`}

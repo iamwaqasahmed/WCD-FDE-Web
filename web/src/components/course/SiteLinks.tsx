@@ -2,9 +2,9 @@ import Link from "next/link";
 import { simulationPath, storyPath, topicsPath, type SiteSection } from "@/content/routes";
 
 const links = [
-  { id: "topics", href: topicsPath, label: "Topics" },
-  { id: "story", href: storyPath, label: "Story" },
-  { id: "rehearsal", href: simulationPath, label: "Simulated Rehearsal" },
+  { id: "topics", href: topicsPath, label: "Topics", short: "Topics" },
+  { id: "story", href: storyPath, label: "Story", short: "Story" },
+  { id: "rehearsal", href: simulationPath, label: "Simulated Rehearsal", short: "Rehearsal" },
 ] as const;
 
 export function SiteLinks({
@@ -28,10 +28,12 @@ export function SiteLinks({
         <Link
           key={link.id}
           href={link.href}
+          aria-label={link.label}
           aria-current={active === link.id ? "page" : undefined}
-          className={`focus-ring inline-flex min-h-9 items-center rounded-full px-2.5 ${face(active === link.id)}`}
+          className={`focus-ring inline-flex min-h-9 shrink-0 items-center rounded-full px-2.5 whitespace-nowrap ${face(active === link.id)}`}
         >
-          {link.label}
+          <span className="md:hidden">{link.short}</span>
+          <span className="hidden md:inline">{link.label}</span>
         </Link>
       ))}
     </nav>

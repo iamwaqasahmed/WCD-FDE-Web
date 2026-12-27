@@ -57,7 +57,10 @@
 }
 
 :root {
-  --course-bar: 3.25rem;
+  --site-bar: 3.25rem;
+  --product-bar: 2.75rem;
+  --course-bar: var(--site-bar);
+  --chrome: var(--site-bar);
 
   /* Aliases for the paper editor. Older call sites still read these names. */
   --color-desk: var(--color-editor);
@@ -69,11 +72,10 @@
   --color-desk-fail: var(--color-clay);
 }
 
-@media (max-width: 767px) {
-  :root {
-    --course-bar: 5.75rem;
-  }
+.course-frame {
+  --chrome: calc(var(--site-bar) + var(--product-bar));
 }
+
 
 .course-hero,
 .player-chrome,
@@ -89,14 +91,48 @@
 
 .course-nav {
   border-bottom: 1px solid var(--color-line);
-  background: rgb(255 253 248 / 0.92);
+  background: rgb(255 253 248 / 0.94);
   backdrop-filter: blur(14px);
+}
+
+.product-bar {
+  border-bottom: 1px solid var(--color-line);
+  background: rgb(247 244 238 / 0.96);
+  backdrop-filter: blur(14px);
+}
+
+.product-bar-scroller {
+  scrollbar-width: none;
+}
+
+.product-bar-scroller::-webkit-scrollbar {
+  display: none;
 }
 
 .course-menu {
   border-right: 1px solid var(--color-line);
   background:
     linear-gradient(180deg, rgb(229 246 238) 0%, rgb(247 244 238 / 0.55) 22rem, var(--color-paper-raised) 100%);
+}
+
+.nav-pane {
+  border-right: 1px solid var(--color-line);
+  background: var(--color-paper-raised);
+}
+
+.nav-pane-rail {
+  border-right: 1px solid var(--color-line);
+  background: var(--color-paper-2);
+}
+
+@media (min-width: 1024px) {
+  html[data-nav-pane="closed"] .nav-pane-dock {
+    display: none;
+  }
+
+  html[data-nav-pane="closed"] .nav-pane-rail {
+    display: flex;
+  }
 }
 
 .editor-well textarea::selection {
@@ -660,6 +696,22 @@ body {
 .story-shell[data-theme="night"] .text-ink-soft,
 .story-shell[data-theme="night"] .story-recap {
   color: #c5d2cb;
+}
+
+.story-shell[data-theme="night"] .story-reading-tools button {
+  border-color: #3d4a44;
+  background: #24302b;
+  color: #e7eee9;
+}
+
+.story-shell[data-theme="night"] .story-reading-tools button[aria-pressed="true"] {
+  border-color: #7dcea0;
+  background: #1d3b30;
+  color: #d8f3e6;
+}
+
+.story-shell[data-theme="sepia"] .story-reading-tools button {
+  background: #f7f0e2;
 }
 
 .story-read {

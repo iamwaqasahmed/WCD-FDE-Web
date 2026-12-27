@@ -28,6 +28,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${sans.className} ${serif.variable} ${mono.variable} antialiased`} suppressHydrationWarning>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'try{if(localStorage.getItem("fde-nav-pane")==="closed")document.documentElement.dataset.navPane="closed"}catch(e){}',
+          }}
+        />
         {children}
       </body>
     </html>

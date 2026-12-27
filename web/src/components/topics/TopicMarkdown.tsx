@@ -22,6 +22,7 @@ export function TopicMarkdown({ text, from }: { text: string; from: string }) {
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{
+          h1: () => null,
           h2: ({ children }) => <h2 id={headingId(textOf(children))}>{children}</h2>,
           h3: ({ children }) => <h3 id={headingId(textOf(children))}>{children}</h3>,
           a: ({ href, children }) => (
