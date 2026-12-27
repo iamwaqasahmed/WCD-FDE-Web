@@ -5,10 +5,10 @@ import type { useTypeSize } from "./use-type-size";
 
 export function PlayerTools({ typeSize }: { typeSize: ReturnType<typeof useTypeSize> }) {
   return (
-    <div className="hidden items-center sm:flex" role="group" aria-label="Reading size">
+    <div className="flex items-center" role="group" aria-label="Reading size">
       <button
         type="button"
-        className="focus-ring min-h-9 rounded-full px-2 text-sm text-ink disabled:opacity-40"
+        className="focus-ring min-h-11 rounded-full px-2 text-sm text-ink disabled:opacity-40"
         disabled={typeSize.step === 0}
         onClick={typeSize.smaller}
       >
@@ -17,7 +17,7 @@ export function PlayerTools({ typeSize }: { typeSize: ReturnType<typeof useTypeS
       </button>
       <button
         type="button"
-        className="focus-ring min-h-9 rounded-full px-2 text-base text-ink disabled:opacity-40"
+        className="focus-ring min-h-11 rounded-full px-2 text-base text-ink disabled:opacity-40"
         disabled={typeSize.step === 2}
         onClick={typeSize.larger}
       >
@@ -39,7 +39,7 @@ export function PlayerTopBar({
 export function OutlineButton({ onClick }: { onClick: () => void }) {
   return (
     <Button type="button" variant="quiet" className="lg:hidden" onClick={onClick}>
-      Outline
+      Contents
     </Button>
   );
 }

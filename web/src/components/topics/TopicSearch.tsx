@@ -34,19 +34,17 @@ export function TopicSearch() {
         value={query}
         onChange={(event) => setQuery(event.target.value)}
         placeholder="RAG, identity resolution, handover…"
-        className="focus-ring mt-2 w-full rounded-xl border border-line bg-paper-raised px-4 py-3 text-ink"
+        className="focus-ring mt-2 min-h-11 w-full rounded-xl border border-line bg-paper-raised px-4 py-3 text-base text-ink"
       />
       {hits.length > 0 ? (
-        <ul className="mt-3 grid gap-2">
+        <ul className="mt-3 divide-y divide-line border-y border-line">
           {hits.map((hit) => (
-            <li key={hit.slug}>
-              <Link href={topicPath(hit.slug)} className="focus-ring block rounded-xl border border-line bg-paper-raised px-4 py-3">
-                <span className="font-semibold text-ink">
-                  {hit.id ? `${hit.id} ` : ""}
-                  {hit.title}
-                </span>
-                <span className="mt-1 block text-sm text-ink-soft">{hit.snippet}</span>
+            <li key={hit.slug} className="py-3">
+              <Link href={topicPath(hit.slug)} className="focus-ring font-semibold text-pine hover:underline">
+                {hit.id ? `${hit.id} ` : ""}
+                {hit.title}
               </Link>
+              <span className="mt-1 block text-sm text-ink-soft">{hit.snippet}</span>
             </li>
           ))}
         </ul>

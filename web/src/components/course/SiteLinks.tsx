@@ -23,14 +23,14 @@ export function SiteLinks({
           ? "rehearsal"
           : current;
   return (
-    <nav className={`flex min-w-0 items-center gap-0.5 overflow-x-auto text-sm font-medium ${className}`} aria-label="Site">
+    <nav className={`flex min-w-0 items-center gap-0.5 text-sm font-medium ${className}`} aria-label="Site">
       {links.map((link) => (
         <Link
           key={link.id}
           href={link.href}
           aria-label={link.label}
           aria-current={active === link.id ? "page" : undefined}
-          className={`focus-ring inline-flex min-h-9 shrink-0 items-center rounded-full px-2.5 whitespace-nowrap ${face(active === link.id)}`}
+          className={`focus-ring inline-flex min-h-11 shrink-0 items-center rounded-full px-2.5 whitespace-nowrap ${face(active === link.id)}`}
         >
           <span className="md:hidden">{link.short}</span>
           <span className="hidden md:inline">{link.label}</span>

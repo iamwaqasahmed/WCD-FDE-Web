@@ -76,7 +76,7 @@ function Choice({
       type="button"
       aria-pressed={pressed}
       aria-label={ariaLabel}
-      className={`focus-ring min-h-9 rounded-full border px-3 py-1 text-sm font-semibold ${
+      className={`focus-ring min-h-11 rounded-full border px-3 py-1 text-sm font-semibold ${
         pressed ? "border-pine bg-pine-mist text-pine" : "border-line bg-paper-raised text-ink"
       }`}
       onClick={onClick}

@@ -23,10 +23,10 @@ export function PaneItem({
     : disabled
       ? "text-lock"
       : "text-ink hover:bg-paper-2";
-  const className = `focus-ring flex min-h-10 w-full items-start gap-2 rounded-lg px-2 py-1.5 text-left ${face}`;
+  const className = `focus-ring flex min-h-11 w-full items-start gap-2 rounded-lg px-2 py-2 text-left ${face}`;
   const body = (
     <>
-      {mark ? <span className="mt-0.5 w-7 shrink-0 text-xs font-bold tabular-nums text-ink-soft">{mark}</span> : null}
+      {mark ? <span className="mt-0.5 w-8 shrink-0 text-xs font-bold tabular-nums text-ink-soft">{mark}</span> : null}
       <span className="min-w-0">
         <span className={`block text-sm leading-snug ${current ? "font-semibold" : "font-medium"}`}>{title}</span>
         {detail ? <span className="mt-0.5 block text-xs leading-snug text-ink-soft">{detail}</span> : null}

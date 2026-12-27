@@ -12,7 +12,7 @@ const variants = {
 };
 
 const base =
-  "inline-flex min-h-9 cursor-pointer items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-[color,background-color,border-color] duration-200 ease-out disabled:cursor-not-allowed";
+  "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-[color,background-color,border-color] duration-200 ease-out disabled:cursor-not-allowed";
 
 export function Button({
   variant = "primary",

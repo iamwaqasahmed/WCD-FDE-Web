@@ -17,19 +17,25 @@ export function HoldingPage({
   const gate = tone === "gate";
   return (
     <RehearsalFrame place="day">
-      <div className="flex min-h-[calc(100dvh-var(--chrome))] items-center justify-center px-6 py-10 lg:px-12">
-        <div className="rise max-w-lg rounded-2xl border border-line bg-paper-raised p-8 shadow-quiet">
+      <div className="flex min-h-[calc(100dvh-var(--chrome))] items-center justify-center px-5 py-10">
+        <div className="max-w-lg">
           {gate ? (
-            <span className="flex size-11 items-center justify-center rounded-xl bg-lock-wash text-lock">
+            <span className="flex size-11 items-center justify-center rounded-lg bg-lock-wash text-lock">
               <LockMark className="size-5" />
             </span>
           ) : null}
-          {eyebrow ? <p className="text-xs font-semibold tracking-[0.16em] text-gold uppercase">{eyebrow}</p> : null}
+          {eyebrow ? <p className="mt-3 text-xs font-semibold tracking-[0.14em] text-gold uppercase">{eyebrow}</p> : null}
           <h1 className="serif mt-2 text-3xl leading-tight text-ink sm:text-4xl">{title}</h1>
           <p className={`mt-4 leading-relaxed ${tone === "clay" ? "text-clay" : "text-ink-soft"}`}>{body}</p>
-          <ButtonLink href={coursePath} className="mt-8">
-            Back to the simulation
-          </ButtonLink>
+          <p className="mt-3 text-sm text-ink-soft">
+            Topics and Story stay open. You can also read How it works while this day is closed.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-2">
+            <ButtonLink href={coursePath}>Back to the rehearsal</ButtonLink>
+            <ButtonLink href="/simulation/explain" variant="quiet">
+              How it works
+            </ButtonLink>
+          </div>
         </div>
       </div>
     </RehearsalFrame>

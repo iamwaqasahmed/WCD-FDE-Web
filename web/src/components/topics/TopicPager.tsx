@@ -16,7 +16,7 @@ export function TopicPager({
       {related.length > 0 ? (
         <div className="mb-5">
           <p className="text-sm font-semibold text-ink">Related topics</p>
-          <ul className="mt-2 flex flex-wrap gap-2">
+          <ul className="mt-2 grid gap-1">
             {related.map((topic) => (
               <li key={topic.slug}>
                 <Link href={topicPath(topic.slug)} className="text-sm font-semibold text-pine hover:underline">
@@ -27,22 +27,20 @@ export function TopicPager({
           </ul>
         </div>
       ) : null}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-col-reverse gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
         {previous ? (
           <ButtonLink href={topicPath(previous.slug)} variant="quiet">
-            Previous in catalog
+            Previous: {topicMenuLabel(previous)}
           </ButtonLink>
         ) : (
           <ButtonLink href="/topics" variant="quiet">
-            The library
+            Topics
           </ButtonLink>
         )}
         {next ? (
-          <ButtonLink href={topicPath(next.slug)} variant="quiet">
-            Next in catalog
-          </ButtonLink>
+          <ButtonLink href={topicPath(next.slug)}>{`Next: ${topicMenuLabel(next)}`}</ButtonLink>
         ) : (
-          <ButtonLink href="/topics">Back to library</ButtonLink>
+          <ButtonLink href="/topics">Back to Topics</ButtonLink>
         )}
       </div>
     </div>

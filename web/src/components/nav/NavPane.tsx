@@ -24,13 +24,13 @@ export function NavPane({
   return (
     <>
       <aside
-        className={`nav-pane-rail hidden ${open ? "" : "lg:flex"} ${height} w-11 flex-col items-center py-3`}
+        className={`nav-pane-rail hidden ${open ? "" : "lg:flex"} ${height} w-12 flex-col items-center py-3`}
         aria-label={label}
         aria-hidden={open}
       >
         <button
           type="button"
-          className="focus-ring flex min-h-8 w-9 flex-col items-center justify-center rounded-lg px-0.5 text-[0.62rem] font-semibold tracking-[0.08em] text-ink uppercase hover:bg-paper-raised"
+          className="focus-ring flex min-h-11 w-10 flex-col items-center justify-center rounded-lg px-0.5 text-xs font-semibold text-ink hover:bg-paper-raised"
           aria-label={`Open ${label}`}
           onClick={onExpand}
         >
@@ -41,7 +41,7 @@ export function NavPane({
         </p>
       </aside>
       <aside
-        className={`nav-pane nav-pane-dock hidden min-h-0 lg:flex ${height} w-[17.5rem] flex-col`}
+        className={`nav-pane nav-pane-dock hidden min-h-0 lg:flex ${height} w-[18rem] flex-col`}
         aria-label={label}
         aria-hidden={!open}
       >
@@ -49,7 +49,7 @@ export function NavPane({
           <p className="truncate text-xs font-semibold tracking-[0.14em] text-gold uppercase">{label}</p>
           <button
             type="button"
-            className="focus-ring flex size-8 items-center justify-center rounded-lg text-ink-soft hover:bg-paper-2 hover:text-ink"
+            className="focus-ring flex size-11 items-center justify-center rounded-lg text-ink-soft hover:bg-paper-2 hover:text-ink"
             aria-label={`Close ${label}`}
             onClick={onClose}
           >
@@ -76,26 +76,31 @@ export function NavSheet({
       if (event.key === "Escape") onClose();
     }
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previous;
+    };
   }, [onClose]);
 
   return (
     <div className="fixed inset-0 z-40 lg:hidden">
       <button type="button" className="fade-in absolute inset-0 bg-ink/45" aria-label={`Close ${label}`} onClick={onClose} />
       <aside
-        className="nav-pane sheet-in absolute inset-y-0 left-0 flex w-[min(20rem,88vw)] flex-col shadow-quiet"
+        className="nav-pane sheet-in absolute inset-x-0 bottom-0 flex max-h-[88dvh] flex-col rounded-t-2xl shadow-quiet"
         role="dialog"
         aria-modal="true"
         aria-label={label}
       >
         <div className="flex items-center justify-between border-b border-line px-4 py-3">
           <p className="font-semibold text-ink">{label}</p>
-          <button type="button" className="focus-ring rounded-full px-3 py-1.5 text-sm font-semibold text-pine" onClick={onClose}>
+          <button type="button" className="focus-ring min-h-11 rounded-full px-3 text-sm font-semibold text-pine" onClick={onClose}>
             Close
           </button>
         </div>
         <div
-          className="min-h-0 flex-1 overflow-y-auto px-2 py-3"
+          className="min-h-0 flex-1 overflow-y-auto px-2 py-3 pb-[max(1rem,env(safe-area-inset-bottom))]"
           onClick={(event) => {
             const target = event.target as HTMLElement;
             if (target.closest("a, button")) onClose();

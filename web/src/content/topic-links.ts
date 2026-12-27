@@ -27,8 +27,11 @@ export function topicLink(fromFile: string, href: string): TopicLink {
   if (resolved.startsWith("Lecture Notes/")) {
     return { kind: "internal", href: "/story" };
   }
+  if (resolved.startsWith("Version 02/learning/") || resolved.startsWith("Version 02/case/")) {
+    return { kind: "internal", href: "/simulation/explain" };
+  }
   if (resolved.startsWith("Version 02/")) {
-    return { kind: "internal", href: "/course" };
+    return { kind: "internal", href: "/simulation" };
   }
   return { kind: "plain" };
 }

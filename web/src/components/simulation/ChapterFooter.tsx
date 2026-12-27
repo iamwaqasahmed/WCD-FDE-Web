@@ -19,7 +19,7 @@ export function ChapterFooter({
   const next = index >= 0 && index < chapters.length - 1 ? chapters[index + 1] : null;
 
   return (
-    <div className="mt-12 flex items-center justify-between gap-3 border-t border-line pt-5">
+    <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
       <Button type="button" variant="quiet" disabled={!previous} onClick={() => previous && onSelect(previous.id)}>
         Back
       </Button>

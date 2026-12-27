@@ -23,7 +23,7 @@ export function LessonRail({
   return (
     <nav
       className={dock ? "course-menu hidden min-h-0 flex-col overflow-y-auto px-3 py-4 lg:flex" : "flex min-h-0 flex-col"}
-      aria-label="Lessons"
+      aria-label="This morning"
     >
       {dock ? (
         <>

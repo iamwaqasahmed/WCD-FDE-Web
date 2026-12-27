@@ -12,7 +12,7 @@ export function AccountMenuTrigger({
   return (
     <button
       type="button"
-      className="focus-ring inline-flex min-h-9 max-w-40 items-center gap-1.5 rounded-full border border-line bg-paper-raised py-1.5 pr-2 pl-2 text-sm font-semibold text-ink hover:border-pine/40 sm:pr-2.5"
+      className="focus-ring inline-flex min-h-11 max-w-40 items-center gap-1.5 rounded-full border border-line bg-paper-raised py-1.5 pr-2 pl-2 text-sm font-semibold text-ink hover:border-pine/40 sm:pr-2.5"
       aria-label={label}
       aria-expanded={open}
       aria-controls={panelId}

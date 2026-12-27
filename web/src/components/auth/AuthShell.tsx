@@ -16,7 +16,7 @@ export function AuthShell({
       <header className="course-nav sticky top-0 z-20">
         <div className="mx-auto flex h-[var(--course-bar)] max-w-7xl items-center px-6 lg:px-8">
           <Link href={overviewPath} className="focus-ring serif rounded-lg text-lg leading-none text-pine">
-            Al-Waha
+            FDE
           </Link>
         </div>
       </header>

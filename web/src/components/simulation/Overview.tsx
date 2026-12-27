@@ -29,9 +29,7 @@ const beats = [
 export function Overview() {
   return (
     <div className="max-w-3xl">
-      <p className="text-xs font-semibold tracking-[0.16em] text-gold uppercase">The rehearsal</p>
-      <h2 className="serif mt-2 text-3xl leading-tight text-ink">A rehearsal for being placed with one client</h2>
-      <p className="mt-4 text-lg leading-relaxed text-ink-soft">
+      <p className="text-lg leading-relaxed text-ink-soft">
         Weeks 5 and 6 of this program are a real client. Weeks 1 to 4 are the rehearsal, so the course generates a client you can meet on a laptop: no real patient record, and no real hospital outage. The client is the Al-Waha Health Cluster, a fictional health system in Saudi Arabia. The work is patient access.
       </p>
       <p className="mt-4 leading-relaxed text-ink-soft">

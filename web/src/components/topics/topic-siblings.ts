@@ -1,4 +1,21 @@
+import { topicClusters } from "@/content/topics";
 import type { TopicCard } from "@/server/topics";
+
+export type TopicGroup = { label: string; pages: TopicCard[] };
+
+export function topicGroups(pages: TopicCard[]): TopicGroup[] {
+  const groups: TopicGroup[] = [
+    { label: "Front matter", pages: pages.filter((page) => page.kind === "front") },
+    ...topicClusters.map((cluster) => ({
+      label: cluster,
+      pages: pages.filter((page) => page.kind === "core" && page.cluster === cluster),
+    })),
+    { label: "Prep", pages: pages.filter((page) => page.kind === "prep") },
+    { label: "Context", pages: pages.filter((page) => page.kind === "context") },
+    { label: "Back matter", pages: pages.filter((page) => page.kind === "back") },
+  ];
+  return groups.filter((group) => group.pages.length > 0);
+}
 
 export function topicSiblings(pages: TopicCard[], active?: string): { label: string; pages: TopicCard[] } {
   const current = pages.find((page) => page.slug === active);

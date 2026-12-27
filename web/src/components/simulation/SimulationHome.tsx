@@ -2,9 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { useCourseCatalog } from "@/components/course/use-catalog";
-import { rehearsalChapterItems } from "@/components/nav/rehearsal-nav";
+import { PageIntro } from "@/components/read/PageIntro";
 import { ChapterFooter } from "./ChapterFooter";
 import { isChapter, visibleChapters, type ChapterId } from "./chapters";
+import { ExplainPane } from "./ExplainPane";
 import { RehearsalFrame } from "./RehearsalFrame";
 import { SimulationRecord } from "./SimulationRecord";
 
@@ -41,19 +42,20 @@ export function SimulationHome({ instructor }: { instructor: boolean }) {
   return (
     <RehearsalFrame
       place="explain"
-      secondary={rehearsalChapterItems({ chapters, active: current.id, onSelect: select })}
-      secondaryLabel="How it works"
+      pane={<ExplainPane chapters={chapters} active={current.id} onSelect={select} />}
+      paneLabel="Contents"
+      paneRailLabel="Manual"
     >
-      <main className="min-w-0">
-        <header className="mx-auto max-w-5xl px-6 pt-10 lg:px-10">
-          <p className="text-xs font-semibold tracking-[0.16em] text-gold uppercase">
-            Chapter {String(index + 1).padStart(2, "0")} of {chapters.length}
-          </p>
-          <h1 className="serif mt-2 text-4xl leading-tight text-ink">{current.label}</h1>
-          <p className="mt-3 max-w-2xl text-lg leading-relaxed text-ink-soft">{current.line}</p>
-        </header>
+      <main className="min-w-0 pb-16">
+        <div className="read-page">
+          <PageIntro
+            kicker={`Simulation manual · Chapter ${String(index + 1).padStart(2, "0")} of ${chapters.length}`}
+            title={current.label}
+            dek={current.line}
+          />
+        </div>
         <SimulationRecord chapter={current.id} />
-        <div className="mx-auto max-w-5xl px-6 pb-16 lg:px-10">
+        <div className="read-page">
           <ChapterFooter
             chapters={chapters}
             active={current.id}

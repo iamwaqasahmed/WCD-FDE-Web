@@ -95,7 +95,7 @@ function StoryBlockView({
     if (!pointers.length) return null;
     return (
       <aside className="story-topics">
-        <p>If you want the idea named:</p>
+        <p>Optional topics this sitting uses. The story still stands if you skip them.</p>
         <ul>
           {pointers.map((topic) => (
             <li key={topic.slug}>

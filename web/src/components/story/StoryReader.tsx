@@ -3,9 +3,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { CourseFooter } from "@/components/course/CourseFooter";
 import { CourseFrame } from "@/components/nav/CourseFrame";
-import { storyNavItems } from "@/components/nav/story-nav";
+import { OnThisPage } from "@/components/read/OnThisPage";
 import { ButtonLink } from "@/components/ui/Button";
-import { storyPath } from "@/content/story";
+import { storyMovements, storyPath } from "@/content/story";
 import type { BookProgress } from "@/server/book-progress";
 import type { StoryPayload } from "@/server/story";
 import { StoryBlocks } from "./StoryBlocks";
@@ -18,6 +18,8 @@ export function StoryReader({ page }: { page: StoryPayload }) {
   const [progress, setProgress] = useState<BookProgress | null>(null);
   const theme = progress?.theme ?? "paper";
   const typeSize = progress?.typeSize ?? "m";
+  const index = storyMovements.findIndex((item) => item.slug === page.movement.slug);
+  const sitting = index >= 0 ? index + 1 : 1;
 
   useEffect(() => {
     void fetch("/api/book-progress")
@@ -72,7 +74,10 @@ export function StoryReader({ page }: { page: StoryPayload }) {
     () =>
       page.blocks.flatMap((block) =>
         block.kind === "prose"
-          ? [...block.text.matchAll(/^##\s+(.+)$/gm)].map((match) => match[1]?.trim() ?? "")
+          ? [...block.text.matchAll(/^##\s+(.+)$/gm)].map((match) => {
+              const label = match[1]?.trim() ?? "";
+              return { id: slugify(label), label };
+            })
           : [],
       ),
     [page.blocks],
@@ -81,18 +86,21 @@ export function StoryReader({ page }: { page: StoryPayload }) {
   return (
     <CourseFrame
       section="story"
-      productLabel="Story"
-      items={storyNavItems(page.movement.slug)}
-      pane={contents.length ? <StoryPane headings={contents} /> : undefined}
-      paneLabel="In this sitting"
-      paneRailLabel="Sitting"
+      place={`Story · Sitting ${String(sitting).padStart(2, "0")} of 12`}
+      pane={<StoryPane active={page.movement.slug} />}
+      paneLabel="Contents"
+      paneRailLabel="Story"
       footer={<CourseFooter href="/story" label="Story" />}
     >
       <div className="story-shell min-h-full" data-theme={theme} data-type={typeSize}>
-        <main className="min-w-0">
-          <header className="mx-auto max-w-3xl px-6 pt-10">
-            <p className="text-xs font-semibold tracking-[0.16em] text-gold uppercase">Live Before Ramadan</p>
-            <h1 className="serif mt-2 text-4xl leading-tight text-ink">{page.movement.title}</h1>
+        <main className="read-page pb-16">
+          <header className="read-intro">
+            <p className="text-xs font-semibold tracking-[0.14em] text-gold uppercase">
+              Live Before Ramadan · Sitting {String(sitting).padStart(2, "0")} of 12
+            </p>
+            <h1 className="serif mt-2 text-[1.85rem] leading-tight text-ink sm:text-4xl">{page.movement.title}</h1>
+            <p className="mt-3 text-lg leading-relaxed text-ink-soft">{page.movement.line}</p>
+            <p className="mt-2 text-sm text-ink-soft">A sitting is 12 to 20 minutes.</p>
             <StoryReadingTools
               theme={theme}
               typeSize={typeSize}
@@ -100,8 +108,9 @@ export function StoryReader({ page }: { page: StoryPayload }) {
               onTypeSize={(value) => save({ typeSize: value })}
             />
             {page.recap ? <p className="story-recap mt-6">{page.recap}</p> : null}
+            <OnThisPage headings={contents} />
           </header>
-          <article className="story-read mx-auto max-w-3xl px-6 py-8">
+          <article className="story-read py-8">
             <StoryBlocks
               blocks={page.blocks}
               page={page}
@@ -113,7 +122,7 @@ export function StoryReader({ page }: { page: StoryPayload }) {
                 <StoryMarkdown text={page.notebook} />
               </StoryDisclosure>
             ) : null}
-            <div className="mt-10 flex flex-wrap gap-2">
+            <div className="mt-10 flex flex-col-reverse gap-2 sm:flex-row sm:flex-wrap">
               {page.previous ? (
                 <ButtonLink href={storyPath(page.previous.slug)} variant="quiet">
                   {page.previous.title}
@@ -126,7 +135,7 @@ export function StoryReader({ page }: { page: StoryPayload }) {
               {page.next ? (
                 <ButtonLink href={storyPath(page.next.slug)}>{page.next.title}</ButtonLink>
               ) : (
-                <ButtonLink href="/story">The engagement</ButtonLink>
+                <ButtonLink href="/story">Back to the opening</ButtonLink>
               )}
             </div>
           </article>
@@ -134,4 +143,11 @@ export function StoryReader({ page }: { page: StoryPayload }) {
       </div>
     </CourseFrame>
   );
+}
+
+function slugify(label: string): string {
+  return label
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 }

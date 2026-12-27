@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 export default function SimulationCompletePage() {
   return (
     <RehearsalFrame place="home">
-      <main className="mx-auto max-w-3xl px-6 py-12 lg:px-8">
-        <p className="text-xs font-semibold tracking-[0.16em] text-gold uppercase">Al-Waha Simulation</p>
+      <main className="read-page py-12">
+        <p className="text-xs font-semibold tracking-[0.14em] text-gold uppercase">Simulated Rehearsal</p>
         <h1 className="serif mt-2 text-4xl text-ink">Twenty mornings, one engagement</h1>
         <p className="mt-3 text-lg text-ink-soft">
           You practiced discovery, measurement, a thin slice, integration, evaluation, hardening, and handover against

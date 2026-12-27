@@ -1,14 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { CourseFooter } from "@/components/course/CourseFooter";
 import { CourseFrame } from "@/components/nav/CourseFrame";
-import { storyNavItems } from "@/components/nav/story-nav";
+import { PageIntro } from "@/components/read/PageIntro";
 import { ButtonLink } from "@/components/ui/Button";
+import { products } from "@/content/products";
 import { storyPath, storyStartSlug } from "@/content/story";
 import type { StoryHomePayload } from "@/server/story";
 import type { BookProgress } from "@/server/book-progress";
 import { StoryMarkdown } from "./StoryMarkdown";
+import { StoryPane } from "./StoryPane";
 
 export function StoryHome({ home }: { home: StoryHomePayload }) {
   const [progress, setProgress] = useState<BookProgress | null>(null);
@@ -27,15 +30,20 @@ export function StoryHome({ home }: { home: StoryHomePayload }) {
   return (
     <CourseFrame
       section="story"
-      productLabel="Story"
-      items={storyNavItems()}
+      place="Story"
+      pane={<StoryPane />}
+      paneLabel="Contents"
+      paneRailLabel="Story"
       footer={<CourseFooter href="/story" label="Story" />}
     >
-      <main className="mx-auto max-w-3xl px-6 py-12 lg:px-8">
-        <p className="text-xs font-semibold tracking-[0.16em] text-gold uppercase">Story</p>
-        <h1 className="serif mt-2 text-4xl leading-tight text-ink sm:text-5xl">{home.title}</h1>
-        <p className="mt-3 text-lg text-ink-soft">{home.subtitle}</p>
-        <p className="mt-2 text-ink-soft">Open a sitting from the bar above, or begin with the opening.</p>
+      <main className="read-page pb-16">
+        <PageIntro
+          kicker="Story"
+          title={home.title}
+          dek={home.subtitle}
+          meta={products.story.time}
+        />
+        <p className="mt-3 text-ink-soft">{products.story.limit}</p>
         <div className="mt-6 flex flex-wrap gap-2">
           {continueSlug ? (
             <ButtonLink href={storyPath(continueSlug)}>Continue reading</ButtonLink>
@@ -48,7 +56,20 @@ export function StoryHome({ home }: { home: StoryHomePayload }) {
             </ButtonLink>
           ) : null}
         </div>
-        <div className="mt-10">
+        <section className="mt-12">
+          <h2 className="serif text-2xl text-ink">Twelve sittings</h2>
+          <ol className="mt-4 divide-y divide-line border-y border-line">
+            {home.movements.map((movement, index) => (
+              <li key={movement.slug} className="py-4">
+                <Link href={storyPath(movement.slug)} className="focus-ring font-semibold text-pine hover:underline">
+                  {String(index + 1).padStart(2, "0")} · {movement.title}
+                </Link>
+                <p className="mt-1 text-sm text-ink-soft">{movement.line}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+        <div className="story-prose mt-12">
           <StoryMarkdown text={home.opening} />
         </div>
       </main>

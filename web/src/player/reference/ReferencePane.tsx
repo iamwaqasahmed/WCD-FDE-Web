@@ -90,13 +90,13 @@ export function ReferencePane({ docked, width }: { docked: boolean; width: numbe
     >
       <header className="shrink-0 border-b border-line bg-paper-raised/95">
         <div className="flex items-center gap-2 px-3 py-2 lg:hidden">
-          <button type="button" className="focus-ring rounded-md text-sm font-semibold text-pine" onClick={previous ? back : close}>
+          <button type="button" className="focus-ring min-h-11 rounded-md px-1 text-sm font-semibold text-pine" onClick={previous ? back : close}>
             ← {previous ? runningHead(previous.file) : chapter}
           </button>
         </div>
         <div className="flex min-w-0 items-center gap-1 px-2 py-1.5 sm:px-3">
           {previous ? (
-            <button type="button" className="focus-ring hidden min-h-9 shrink-0 rounded-full px-3 text-sm font-semibold text-pine lg:inline" onClick={back}>
+            <button type="button" className="focus-ring hidden min-h-11 shrink-0 rounded-full px-3 text-sm font-semibold text-pine lg:inline" onClick={back}>
               Back
             </button>
           ) : null}
@@ -106,7 +106,7 @@ export function ReferencePane({ docked, width }: { docked: boolean; width: numbe
             <span className="ml-2 hidden text-ink-soft sm:inline">· {kindLabel(file.kind, file.path, model.chapterPath)}</span>
           </p>
           <FindBox rootRef={bodyRef} seed={searchTerm(file.cue)} filePath={file.path} ready={fileReady} />
-          <button type="button" className="focus-ring hidden min-h-9 shrink-0 rounded-full px-3 text-sm font-semibold text-ink-soft hover:text-ink lg:inline" onClick={close}>
+          <button type="button" className="focus-ring hidden min-h-11 shrink-0 rounded-full px-3 text-sm font-semibold text-ink-soft hover:text-ink lg:inline" onClick={close}>
             Close
           </button>
         </div>

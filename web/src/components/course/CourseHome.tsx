@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
-import { lecturesPath } from "@/content/routes";
 import { CourseHomeSkeleton } from "./CourseHomeSkeleton";
 import { ModuleSection } from "./ModuleSection";
 import { SiteMenu } from "./SiteMenu";
@@ -25,23 +24,27 @@ export function CourseHome({ embedded = false }: { embedded?: boolean }) {
   return (
     <>
       {embedded ? null : <SiteMenu current="simulation" />}
-      <main id="curriculum" className="mx-auto max-w-7xl scroll-mt-20 px-6 py-10 lg:px-8 lg:py-12">
-        <header className="mb-8 max-w-2xl">
-          <p className="text-xs font-semibold tracking-[0.16em] text-gold uppercase">Twenty mornings</p>
-          <h2 className="serif mt-2 text-4xl leading-tight text-ink">Do the engagement, one day at a time</h2>
-          <p className="mt-3 text-lg leading-relaxed text-ink-soft">
-            Days unlock in order. Finish today&apos;s checks to open tomorrow. Each morning already contains its own
-            lesson. The matching chapter in{" "}
-            <Link href={lecturesPath} className="font-semibold text-pine underline decoration-pine/30 underline-offset-4">
-              the story
-            </Link>{" "}
-            is optional judgment. Topics are optional lookup.
-          </p>
-        </header>
+      <main id="curriculum" className="read-page scroll-mt-20 pb-12">
+        {embedded ? (
+          <p className="mb-8 text-xs font-semibold tracking-[0.14em] text-gold uppercase">The twenty mornings</p>
+        ) : (
+          <header className="mb-8">
+            <p className="text-xs font-semibold tracking-[0.14em] text-gold uppercase">Twenty mornings</p>
+            <h2 className="serif mt-2 text-3xl leading-tight text-ink">Do the engagement, one day at a time</h2>
+            <p className="mt-3 text-lg leading-relaxed text-ink-soft">
+              Days unlock in order. Finish today&apos;s checks to open tomorrow. Each morning already contains its own
+              lesson. The matching sitting in{" "}
+              <Link href="/story" className="font-semibold text-pine underline decoration-pine/30 underline-offset-4">
+                the story
+              </Link>{" "}
+              is optional judgment. Topics are optional lookup.
+            </p>
+          </header>
+        )}
         {catalog.modules.length === 0 ? (
           <p className="text-ink-soft">The simulation did not open.</p>
         ) : (
-          <div className="stagger grid gap-6">
+          <div className="grid gap-10">
             {catalog.modules.map((module) => (
               <ModuleSection
                 key={module.number}

@@ -28,7 +28,7 @@ export function InstructorToggle() {
       aria-label={on ? "Instructor mode on" : "Instructor mode off"}
       suppressHydrationWarning
       onClick={toggle}
-      className={`focus-ring inline-flex min-h-9 items-center gap-2 rounded-full border px-2.5 text-sm font-semibold ${
+      className={`focus-ring inline-flex min-h-11 items-center gap-2 rounded-full border px-2.5 text-sm font-semibold ${
         on ? "border-pine bg-pine text-on-pine" : "border-line bg-paper-raised text-ink-soft hover:border-pine/40 hover:text-ink"
       }`}
     >

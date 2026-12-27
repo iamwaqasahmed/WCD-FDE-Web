@@ -31,7 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           dangerouslySetInnerHTML={{
             __html:
-              'try{document.documentElement.dataset.navPane=localStorage.getItem("fde-nav-pane")==="open"?"open":"closed"}catch(e){document.documentElement.dataset.navPane="closed"}',
+              'try{document.documentElement.dataset.navPane=localStorage.getItem("fde-nav-pane")==="closed"?"closed":"open"}catch(e){document.documentElement.dataset.navPane="open"}',
           }}
         />
         {children}

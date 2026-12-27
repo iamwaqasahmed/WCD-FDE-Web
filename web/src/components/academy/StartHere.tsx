@@ -13,20 +13,18 @@ export function StartHere() {
   return (
     <div className="min-h-screen bg-paper">
       <SiteMenu current="overview" />
-      <main className="mx-auto max-w-3xl px-6 py-12 lg:px-8">
-        <p className="text-xs font-semibold tracking-[0.16em] text-gold uppercase">Start here</p>
+      <main className="mx-auto max-w-3xl px-5 py-10 sm:px-8">
+        <p className="text-xs font-semibold tracking-[0.14em] text-gold uppercase">Start here</p>
         <h1 className="serif mt-2 text-4xl text-ink">Who are you, and what do you want?</h1>
-        <p className="mt-3 text-lg text-ink-soft">
-          This does not lock anything. It only recommends a first page.
-        </p>
-        <div className="mt-8 grid gap-3">
+        <p className="mt-3 text-lg text-ink-soft">This does not lock anything. It only recommends a first page.</p>
+        <div className="mt-8 divide-y divide-line border-y border-line">
           {startChoices.map((item) => (
             <button
               key={item.id}
               type="button"
               onClick={() => setChoice(item.id)}
-              className={`focus-ring rounded-2xl border px-4 py-4 text-left ${
-                choice === item.id ? "border-pine bg-pine-mist" : "border-line bg-paper-raised hover:border-pine/30"
+              className={`focus-ring flex min-h-14 w-full items-center px-1 py-4 text-left ${
+                choice === item.id ? "bg-pine-mist" : "hover:bg-paper-2"
               }`}
             >
               <span className="font-semibold text-ink">{item.label}</span>
@@ -34,7 +32,7 @@ export function StartHere() {
           ))}
         </div>
         {selected ? (
-          <div className="mt-8 rounded-2xl border border-line bg-paper-raised px-5 py-5">
+          <div className="mt-8">
             <p className="text-ink">{selected.result}</p>
             <ButtonLink href={selected.href} className="mt-4">
               {selected.action}

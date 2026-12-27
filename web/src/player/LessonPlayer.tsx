@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { DayPlayerPane } from "@/components/simulation/DayContents";
 import { RehearsalFrame } from "@/components/simulation/RehearsalFrame";
 import { DayTopics } from "@/components/topics/DayTopics";
 import { stepIsOpen } from "@/content/step-open";
@@ -9,7 +10,6 @@ import { completedSteps, currentStep, focusStep, loadProgress, markStep } from "
 import { ReferenceProvider } from "./reference/context";
 import { ReferenceSlot } from "./reference/ReferencePane";
 import { HoldingPage } from "./shell/HoldingPage";
-import { LessonPane } from "./shell/LessonPane";
 import { courseDay } from "./shell/place";
 import { ForwardProvider, PlayerActionProvider, PlayerActions } from "./shell/PlayerActions";
 import { PlayerSkeleton } from "./shell/PlayerSkeleton";
@@ -77,7 +77,7 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
       <HoldingPage
         eyebrow={lesson.release}
         title={lesson.title}
-        body="This day stays closed until the previous day's checks pass. Each day builds on the last, and it opens as soon as that work is done."
+        body="This day stays closed until the previous day's checks pass. Each morning uses the last morning's work. Continue the open day, or read How it works."
         tone="gate"
       />
     );
@@ -124,13 +124,12 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
           week={lesson.module}
           activeId={lesson.id}
           fill
-          paneLabel="This morning"
+          paneLabel="Contents"
           paneRailLabel="Day"
           tools={<PlayerTools typeSize={typeSize} />}
           pane={
-            <LessonPane
-              title={lesson.title}
-              steps={lesson.steps}
+            <DayPlayerPane
+              lesson={lesson}
               activeId={active?.id ?? null}
               done={done}
               canOpen={canOpen}
@@ -145,7 +144,7 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
                   <div className="@container flex min-h-0 min-w-0 flex-1 flex-col">
                     <main
                       ref={stageRef}
-                      className="player-stage min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto px-6 py-8 lg:px-10 lg:py-10"
+                      className="player-stage min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto px-4 py-6 sm:px-6 sm:py-8 lg:px-10 lg:py-10"
                     >
                       <p className="mb-4 text-sm font-semibold text-ink">
                         Week {lesson.module}
@@ -153,10 +152,15 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
                         Day {courseDay(lesson.module, lesson.lesson)}
                         <span className="font-normal text-ink-soft"> · </span>
                         {lesson.title}
+                        {active ? (
+                          <>
+                            <span className="font-normal text-ink-soft"> · </span>
+                            Step {index + 1} of {lesson.steps.length}
+                          </>
+                        ) : null}
                       </p>
-                      <DayTopics lessonId={lesson.id} />
                       {active ? (
-                        <div key={active.id} className="step-enter w-full">
+                        <div key={active.id} className="w-full">
                           <StepBody
                             lesson={lesson}
                             step={active}
@@ -172,6 +176,7 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
                           />
                         </div>
                       ) : null}
+                      <DayTopics lessonId={lesson.id} />
                     </main>
                     <PlayerActions onBack={goBack} backDisabled={!previous || !canOpen(previous)} />
                   </div>

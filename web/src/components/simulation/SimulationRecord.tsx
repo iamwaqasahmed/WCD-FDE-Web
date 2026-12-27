@@ -10,7 +10,7 @@ import { WorldRecord } from "./WorldRecord";
 
 export function SimulationRecord({ chapter }: { chapter: ChapterId }) {
   return (
-    <article className="world-record mx-auto min-w-0 max-w-5xl px-6 lg:px-10">
+    <article className="world-record read-page min-w-0">
       <div id={`panel-${chapter}`} className="sim-panel min-w-0 pt-8">
         {chapter === "overview" ? <Overview /> : null}
         {chapter === "client"

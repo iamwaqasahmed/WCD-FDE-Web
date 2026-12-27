@@ -63,7 +63,7 @@ function SyllabusRow({
       <Mark done={done} closed={gated && !open} current={current} />
     </>
   );
-  const className = `grid grid-cols-[1.25rem_5.25rem_minmax(0,1fr)_auto] items-start gap-x-2 rounded-lg px-2 py-1.5 ${face}`;
+  const className = `grid min-h-11 grid-cols-[1.25rem_5.25rem_minmax(0,1fr)_auto] items-start gap-x-2 rounded-lg px-2 py-2 ${face}`;
 
   return (
     <li>

@@ -39,8 +39,8 @@ export function StepRail({
                 aria-label={compact ? name : undefined}
                 title={compact ? step.title : undefined}
                 onClick={() => onChoose(step)}
-                className={`${active ? "focus-ring-light" : "focus-ring"} flex w-full items-start gap-2 rounded-lg text-left transition-colors duration-200 ease-out disabled:cursor-not-allowed ${
-                  compact ? "justify-center px-0 py-1" : "px-2 py-1.5"
+                className={`${active ? "focus-ring-light" : "focus-ring"} flex min-h-11 w-full items-start gap-2 rounded-lg text-left transition-colors duration-200 ease-out disabled:cursor-not-allowed ${
+                  compact ? "justify-center px-0 py-1" : "px-2 py-2"
                 } ${itemFace(active, open)}`}
               >
                 <StepIndex index={index} active={active} finished={finished} open={open} />

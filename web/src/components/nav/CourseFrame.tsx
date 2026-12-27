@@ -4,17 +4,13 @@ import { cloneElement, isValidElement, useEffect, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { SiteMenu } from "@/components/course/SiteMenu";
 import type { SiteSection } from "@/content/routes";
-import type { ProductNavItem } from "./nav-types";
 import { NavPane, NavSheet } from "./NavPane";
 import { ProductBar } from "./ProductBar";
 import { usePane } from "./use-pane";
 
 export function CourseFrame({
   section,
-  productLabel,
-  items,
-  secondary,
-  secondaryLabel,
+  place,
   pane,
   paneLabel = "Contents",
   paneRailLabel,
@@ -24,10 +20,7 @@ export function CourseFrame({
   children,
 }: {
   section: SiteSection;
-  productLabel?: string;
-  items?: ProductNavItem[];
-  secondary?: ProductNavItem[];
-  secondaryLabel?: string;
+  place: string;
   pane?: ReactNode;
   paneLabel?: string;
   paneRailLabel?: string;
@@ -38,9 +31,7 @@ export function CourseFrame({
 }) {
   const nav = usePane();
   const pathname = usePathname();
-  const hasBar = Boolean(items?.length);
   const hasPane = Boolean(pane);
-  const rows = secondary?.length ? "2" : "1";
 
   useEffect(() => {
     nav.closeSheet();
@@ -49,21 +40,16 @@ export function CourseFrame({
   return (
     <div
       className={`course-frame bg-paper ${fill ? "flex h-full min-h-dvh flex-col overflow-hidden" : "min-h-screen"}`}
-      data-rows={hasBar ? rows : undefined}
+      data-rows="1"
     >
       <SiteMenu current={section} />
-      {hasBar ? (
-        <ProductBar
-          label={productLabel ?? "Product"}
-          items={items ?? []}
-          secondary={secondary}
-          secondaryLabel={secondaryLabel}
-          tools={tools}
-          paneOpen={nav.open}
-          onOpenPane={hasPane ? nav.openSheet : undefined}
-          onExpandPane={hasPane ? nav.expand : undefined}
-        />
-      ) : null}
+      <ProductBar
+        place={place}
+        tools={tools}
+        paneOpen={nav.open}
+        onOpenPane={hasPane ? nav.openSheet : undefined}
+        onExpandPane={hasPane ? nav.expand : undefined}
+      />
       <div className={`flex min-h-0 ${fill ? "flex-1 overflow-hidden" : ""}`}>
         {hasPane ? (
           <NavPane

@@ -1,12 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { CourseFooter } from "@/components/course/CourseFooter";
 import { SiteMenu } from "@/components/course/SiteMenu";
 import { useCourseCatalog } from "@/components/course/use-catalog";
 import { ButtonLink } from "@/components/ui/Button";
-import { products, professionLine, siteName } from "@/content/products";
+import { productList, professionLine, siteName } from "@/content/products";
 import { startPath } from "@/content/routes";
-import { ProductCard } from "./ProductCard";
 
 export function AcademyHome() {
   const { begun, continueId } = useCourseCatalog();
@@ -15,45 +15,54 @@ export function AcademyHome() {
   return (
     <div className="min-h-screen bg-paper">
       <SiteMenu current="overview" />
-      <section className="course-hero text-paper">
-        <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8 lg:py-16">
-          <p className="text-sm font-semibold text-gold-bright">Self-paced · Guest or signed in · {siteName}</p>
-          <h1 className="serif mt-4 max-w-3xl text-4xl leading-[1.05] tracking-tight text-on-pine sm:text-5xl">
-            Become a forward deployed engineer
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-on-pine-body">{professionLine}</p>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-on-pine-body">
-            Three ways to learn. Topics you can open in any order. A novel you follow from the first sentence to the
-            last handover. A simulated rehearsal you continue day by day. Everything is open while this site is in
-            testing.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-2">
-            <ButtonLink href={startPath} variant="light">
-              Start here
+      <main className="mx-auto max-w-3xl px-5 py-10 sm:px-8 sm:py-14">
+        <p className="text-xs font-semibold tracking-[0.14em] text-gold uppercase">Self-paced · Guest or signed in</p>
+        <h1 className="serif mt-3 text-4xl leading-[1.08] tracking-tight text-ink sm:text-5xl">
+          Become a forward deployed engineer
+        </h1>
+        <p className="mt-4 text-lg leading-relaxed text-ink-soft">{professionLine}</p>
+        <p className="mt-3 text-ink-soft">
+          Three ways to learn. Topics you can open in any order. A novel you follow from the first sentence to the last
+          handover. A simulated rehearsal you continue day by day. A guest can begin now. An account keeps the same place
+          on another device.
+        </p>
+        <div className="mt-6 flex flex-wrap gap-2">
+          <ButtonLink href={startPath}>Start here</ButtonLink>
+          {begun ? (
+            <ButtonLink href={continueHref} variant="quiet">
+              Continue the rehearsal
             </ButtonLink>
-            {begun ? (
-              <ButtonLink href={continueHref} variant="inverse">
-                Continue the rehearsal
-              </ButtonLink>
-            ) : null}
-          </div>
+          ) : null}
         </div>
-      </section>
-      <main className="mx-auto grid max-w-7xl gap-6 px-6 py-12 lg:grid-cols-3 lg:px-8">
-        <ProductCard product={products.topics} />
-        <ProductCard product={products.story} />
-        <ProductCard product={products.rehearsal} />
+        <ol className="mt-12 divide-y divide-line border-y border-line">
+          {productList.map((product, index) => (
+            <li key={product.id} className="py-6">
+              <p className="text-xs font-semibold tracking-[0.14em] text-gold uppercase">
+                {String(index + 1).padStart(2, "0")} · {product.name}
+              </p>
+              <h2 className="serif mt-2 text-2xl text-ink">{product.job}</h2>
+              <p className="mt-2 text-ink-soft">{product.promise}</p>
+              <p className="mt-2 text-sm text-ink-soft">{product.limit}</p>
+              <p className="mt-2 text-sm text-ink">{product.time}</p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <ButtonLink href={product.href}>Open {product.name}</ButtonLink>
+                <ButtonLink href={product.startHref} variant="quiet">
+                  {product.startLabel}
+                </ButtonLink>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-10 text-ink-soft">
+          Use Topics to look something up. Use Story to follow one engagement. Use Simulated Rehearsal to do the twenty
+          days. None of the three replaces the others. {siteName} keeps them side by side.
+        </p>
+        <p className="mt-4">
+          <Link href={startPath} className="font-semibold text-pine hover:underline">
+            Not sure where to begin? Start here
+          </Link>
+        </p>
       </main>
-      <section className="border-t border-line bg-paper-2/70">
-        <div className="mx-auto max-w-7xl px-6 py-10 lg:px-8">
-          <h2 className="serif text-3xl text-ink">Three products, one profession</h2>
-          <p className="mt-3 max-w-3xl text-ink-soft">
-            Use Topics to look something up. Use Story to follow one engagement from the first morning to handover. Use
-            Simulated Rehearsal to read how the world works and then do the twenty days. A guest can open all three. An
-            account keeps the same place across browsers.
-          </p>
-        </div>
-      </section>
       <CourseFooter href={startPath} label="Start here" />
     </div>
   );

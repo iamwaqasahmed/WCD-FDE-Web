@@ -4,22 +4,16 @@ import type { ReactNode } from "react";
 import { CourseFooter } from "@/components/course/CourseFooter";
 import { useCourseCatalog } from "@/components/course/use-catalog";
 import { CourseFrame } from "@/components/nav/CourseFrame";
-import {
-  rehearsalDayItems,
-  rehearsalNavItems,
-  type RehearsalPlace,
-} from "@/components/nav/rehearsal-nav";
-import type { ProductNavItem } from "@/components/nav/nav-types";
+import type { RehearsalPlace } from "@/components/nav/rehearsal-nav";
+import { RehearsalPane } from "./RehearsalPane";
 
 export function RehearsalFrame({
   place,
   week,
   activeId,
   pane,
-  paneLabel = "This morning",
-  paneRailLabel = "Day",
-  secondary,
-  secondaryLabel,
+  paneLabel = "Contents",
+  paneRailLabel = "Contents",
   tools,
   fill,
   footer = true,
@@ -31,27 +25,26 @@ export function RehearsalFrame({
   pane?: ReactNode;
   paneLabel?: string;
   paneRailLabel?: string;
-  secondary?: ProductNavItem[];
-  secondaryLabel?: string;
   tools?: ReactNode;
   fill?: boolean;
   footer?: boolean;
   children: ReactNode;
 }) {
   const { catalog } = useCourseCatalog();
-  const dayRow =
-    place === "day" && week
-      ? rehearsalDayItems({ week, activeId, lessons: catalog?.lessons ?? [] })
-      : undefined;
+  const defaultPane = pane ? null : (
+    <RehearsalPane
+      modules={catalog?.modules ?? []}
+      lessons={catalog?.lessons ?? []}
+      activeId={activeId}
+      explain={place === "explain"}
+    />
+  );
 
   return (
     <CourseFrame
       section="rehearsal"
-      productLabel="Simulated Rehearsal"
-      items={rehearsalNavItems({ place, week, lessons: catalog?.lessons })}
-      secondary={secondary ?? dayRow}
-      secondaryLabel={secondaryLabel ?? (dayRow ? "Days this week" : undefined)}
-      pane={pane}
+      place={placeLabel(place, week, catalog?.lessons.find((lesson) => lesson.id === activeId)?.lesson)}
+      pane={pane ?? defaultPane}
       paneLabel={paneLabel}
       paneRailLabel={paneRailLabel}
       tools={tools}
@@ -61,4 +54,11 @@ export function RehearsalFrame({
       {children}
     </CourseFrame>
   );
+}
+
+function placeLabel(place: RehearsalPlace, week?: number, day?: number): string {
+  if (place === "explain") return "Simulated Rehearsal · How it works";
+  if (place === "day" && week && day) return `Week ${week} · Day ${day}`;
+  if (place === "day" && week) return `Simulated Rehearsal · Week ${week}`;
+  return "Simulated Rehearsal";
 }

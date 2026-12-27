@@ -108,10 +108,10 @@ export function FindBox({
             setIndex(0);
           }}
           onKeyDown={onKey}
-          className="focus-ring w-28 rounded-md border border-line bg-white px-2 py-1 text-sm text-ink sm:w-36"
+          className="focus-ring min-h-11 w-28 rounded-md border border-line bg-white px-2 py-1 text-sm text-ink sm:w-36"
         />
       ) : (
-        <button type="button" className="focus-ring rounded-md px-2 py-1 text-sm text-ink-soft hover:text-ink" onClick={() => setOpen(true)}>
+        <button type="button" className="focus-ring min-h-11 rounded-md px-2 py-1 text-sm text-ink-soft hover:text-ink" onClick={() => setOpen(true)}>
           Find
         </button>
       )}

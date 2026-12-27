@@ -50,7 +50,7 @@ export function PlayerActions({ onBack, backDisabled }: { onBack: () => void; ba
   const primary = useContext(ReadPrimary);
   const forward = useContext(ForwardLabel);
   return (
-    <div className="sticky bottom-0 z-20 flex shrink-0 items-center justify-between gap-3 border-t border-line bg-paper px-6 py-3 lg:px-10">
+    <div className="sticky bottom-0 z-20 flex shrink-0 items-center justify-between gap-3 border-t border-line bg-paper px-4 py-3 sm:px-6 lg:px-10">
       <Button type="button" variant="quiet" disabled={backDisabled} onClick={onBack}>
         Back
       </Button>
