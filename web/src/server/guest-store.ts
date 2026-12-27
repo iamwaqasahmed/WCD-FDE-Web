@@ -45,8 +45,8 @@ export async function claimGuestProgress(userId: string, guestId: string): Promi
     [userId, guestId],
   );
   await query(
-    `INSERT INTO book_progress (user_id, last_slug, completed_slugs, mode, updated_at)
-     SELECT $1, last_slug, completed_slugs, mode, NOW() FROM book_progress WHERE user_id = $2
+    `INSERT INTO book_progress (user_id, last_slug, last_heading, completed_slugs, choices, theme, type_size, mode, updated_at)
+     SELECT $1, last_slug, last_heading, completed_slugs, choices, theme, type_size, mode, NOW() FROM book_progress WHERE user_id = $2
      ON CONFLICT (user_id) DO NOTHING`,
     [userId, guestId],
   );

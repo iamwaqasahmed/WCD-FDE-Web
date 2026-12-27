@@ -8,9 +8,9 @@ Job: open any topic a forward deployed engineer must know.
 
 ## Story
 
-Job: follow one forward deployed engineer from arrival to handover.
+Job: read *Live Before Ramadan*, one forward deployed engineer from the first sentence to the last handover.
 
-The current chapters are a sequential professional story with case vignettes. A later pass can turn them into a fuller narrative.
+The Story is a continuous novel. It is independent of the Simulated Rehearsal.
 
 ## Simulated Rehearsal
 

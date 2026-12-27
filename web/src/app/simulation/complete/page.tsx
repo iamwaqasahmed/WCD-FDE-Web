@@ -26,8 +26,8 @@ export default function SimulationCompletePage() {
           <li>You left artifacts a later reader can use.</li>
         </ul>
         <p className="mt-6 text-ink-soft">
-          Next: reread the matching book chapters, transfer the method to your own organization, or open a library topic
-          you still cannot decide.
+          Next: read the Story if you want one engagement told in full, transfer the method to your own organization, or
+          open a topic you still cannot decide.
         </p>
         <div className="mt-6 flex flex-wrap gap-2">
           <ButtonLink href="/story">Open the story</ButtonLink>

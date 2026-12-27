@@ -1,6 +1,6 @@
 # Course site
 
-The self-paced site for three products: Topics in [Topics](../Topics/README.md), Story in [Lecture Notes](../Lecture%20Notes/README.md), and Simulated Rehearsal in [Version 02](../Version%2002/README.md). This folder is the site.
+The self-paced site for three products: Topics in [Topics](../Topics/README.md), Story in [Story](../Story/README.md), and Simulated Rehearsal in [Version 02](../Version%2002/README.md). This folder is the site.
 
 You need Python 3.12 or newer, Node.js, and Docker for the local database.
 
@@ -23,7 +23,7 @@ Copy `.env.example` to `.env.development.local` if that file is missing, and set
 
 A guest can open Topics, Story, and Simulated Rehearsal. Sign in to keep the same place across browsers. The rehearsal requires local Python 3.12. Hosted Vercel cannot run interviews or checks.
 
-The site reads `../Version 02`, `../Lecture Notes`, and `../Topics`. Week 1 Day 1 is Arrival (`w01-d01`). Each later simulation day stays locked until the previous day's checks pass. Book chapters and library topics stay open. The Check button runs only the commands named for that day.
+The site reads `../Version 02`, `../Story`, and `../Topics`. Week 1 Day 1 is Arrival (`w01-d01`). Each later simulation day stays locked until the previous day's checks pass. The Story and library topics stay open. The Check button runs only the commands named for that day.
 
 Day 1's setup chapter builds the practice world the checks read. Until that build has been run, a check says to build `rel-w1d1` first.
 

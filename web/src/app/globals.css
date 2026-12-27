@@ -639,3 +639,124 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+.story-shell[data-theme="sepia"] {
+  background: #f3ead7;
+  color: #2b2418;
+}
+
+.story-shell[data-theme="night"] {
+  background: #1b211e;
+  color: #e7eee9;
+}
+
+.story-shell[data-theme="night"] .text-ink,
+.story-shell[data-theme="night"] .serif,
+.story-shell[data-theme="night"] h1,
+.story-shell[data-theme="night"] h2 {
+  color: #e7eee9;
+}
+
+.story-shell[data-theme="night"] .text-ink-soft,
+.story-shell[data-theme="night"] .story-recap {
+  color: #c5d2cb;
+}
+
+.story-read {
+  max-width: 65ch;
+}
+
+.story-prose {
+  color: inherit;
+  font-family: var(--font-fraunces), "Fraunces", serif;
+  font-size: 1.2rem;
+  line-height: 1.7;
+}
+
+.story-shell[data-type="s"] .story-prose {
+  font-size: 1.05rem;
+}
+
+.story-shell[data-type="l"] .story-prose {
+  font-size: 1.35rem;
+}
+
+.story-prose p,
+.story-prose li {
+  margin-top: 1rem;
+}
+
+.story-prose h2,
+.story-prose h3 {
+  font-family: var(--font-fraunces), "Fraunces", serif;
+  font-weight: 520;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-top: 2rem;
+}
+
+.story-prose h2 {
+  font-size: 1.7rem;
+}
+
+.story-prose blockquote {
+  margin-top: 1.25rem;
+  border-left: 3px solid var(--color-gold);
+  padding-left: 1rem;
+  color: var(--color-ink-soft);
+}
+
+.story-recap {
+  color: var(--color-ink-soft);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.story-disclosure {
+  margin-top: 0.65rem;
+  margin-bottom: 0.85rem;
+}
+
+.story-disclosure-toggle {
+  color: var(--color-pine);
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.story-disclosure-body {
+  margin-top: 0.75rem;
+  border: 1px solid var(--color-line);
+  background: var(--color-paper-raised);
+  border-radius: 0.9rem;
+  padding: 1rem 1.1rem;
+}
+
+.story-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.story-choice {
+  margin-top: 1.5rem;
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  padding: 1rem 1.1rem;
+}
+
+.story-choice legend {
+  font-weight: 650;
+}
+
+.story-topics {
+  margin-top: 1.75rem;
+  color: var(--color-ink-soft);
+  font-size: 0.95rem;
+}
+
+.story-topics a {
+  color: var(--color-pine);
+  font-weight: 650;
+}

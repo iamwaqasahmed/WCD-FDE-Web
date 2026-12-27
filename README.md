@@ -5,7 +5,8 @@ This folder holds three independent products, plus the site that presents them.
 | Folder | What it is |
 |---|---|
 | [Topics](Topics/README.md) | Independent topics. Always open. |
-| [Lecture Notes](<Lecture Notes/README.md>) | The Story. Twenty professional chapters, from arrival to handover. |
+| [Story](Story/README.md) | The Story. *Live Before Ramadan*, one forward deployed engineer from the first sentence to the last handover. |
+| [Lecture Notes](<Lecture Notes/README.md>) | Archived former Story chapters. Not the student Story. |
 | [Version 02](<Version 02/README.md>) | The Simulated Rehearsal. Four weeks, twenty days, the case, the practice packs, and the simulated world the checks read. |
 | [web](web/README.md) | The self-paced site. Topics, Story, and Simulated Rehearsal. |
 | [PRODUCTS.md](PRODUCTS.md) | The product contract: job, promise, and limit for each offer. |
@@ -32,7 +33,7 @@ Start at [Version 02](<Version 02/README.md>). That page is the reading order. L
 
 ## The site
 
-The site reads Version 02, Lecture Notes, and Topics. It does not keep a second copy of the chapters. Library topics stay open. Book chapters stay open. Simulation days stay locked until the previous day's checks pass. The Check step runs only the commands named for that day. A guest place stays in this browser. A signed-in account keeps its own place, saved work, and pass records.
+The site reads Version 02, Story, and Topics. It does not keep a second copy of the chapters. Library topics stay open. Book chapters stay open. Simulation days stay locked until the previous day's checks pass. The Check step runs only the commands named for that day. A guest place stays in this browser. A signed-in account keeps its own place, saved work, and pass records.
 
 The simulation currently requires local Python 3.12. Hosted checks do not run on Vercel. Do not sell Simulation or Complete Path as browser-only products while that remains true.
 

@@ -6,6 +6,8 @@ const source = path.resolve(webRoot, "..", "Version 02");
 const target = path.join(webRoot, "course-mirror");
 const lectureSource = path.resolve(webRoot, "..", "Lecture Notes");
 const lectureTarget = path.join(webRoot, "lecture-mirror");
+const storySource = path.resolve(webRoot, "..", "Story");
+const storyTarget = path.join(webRoot, "story-mirror");
 const topicSource = path.resolve(webRoot, "..", "Topics");
 const topicTarget = path.join(webRoot, "topic-mirror");
 const include = ["Week 01", "Week 02", "Week 03", "Week 04", "case", "learning", "data"];
@@ -82,6 +84,30 @@ function mirrorTopics() {
   console.log("Mirrored the topics into web/topic-mirror.");
 }
 
+function mirrorStory() {
+  if (!fs.existsSync(storySource)) {
+    const ready = fs.existsSync(storyTarget) && fs.readdirSync(storyTarget).length > 0;
+    if (ready) {
+      console.log("Story mirror is already in the project.");
+      return;
+    }
+    console.error("Story was not found beside the web folder, and there is no story mirror to deploy.");
+    process.exit(1);
+  }
+
+  fs.rmSync(storyTarget, { recursive: true, force: true });
+  fs.mkdirSync(storyTarget, { recursive: true });
+  for (const entry of fs.readdirSync(storySource, { withFileTypes: true })) {
+    if (!skip(path.join(storySource, entry.name))) continue;
+    fs.cpSync(path.join(storySource, entry.name), path.join(storyTarget, entry.name), {
+      recursive: true,
+      filter: skip,
+    });
+  }
+  console.log("Mirrored the story into web/story-mirror.");
+}
+
 mirrorCourse();
 mirrorLectures();
 mirrorTopics();
+mirrorStory();

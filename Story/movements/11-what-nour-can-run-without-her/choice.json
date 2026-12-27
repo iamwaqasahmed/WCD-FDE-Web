@@ -1,0 +1,8 @@
+{
+  "id": "proposal-open",
+  "prompt": "How do you open the proposal?",
+  "options": [
+    { "id": "measured", "label": "Open with the measured access problems." },
+    { "id": "urgency", "label": "Open with urgency sorting, the loudest wish." }
+  ]
+}

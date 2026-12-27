@@ -1,0 +1,8 @@
+{
+  "id": "steering-readout",
+  "prompt": "Noura asks for a tour. What do you put on the table?",
+  "options": [
+    { "id": "decision", "label": "The score, the refused options, and the open gate." },
+    { "id": "tour", "label": "The fluent path, so the room can see it work." }
+  ]
+}

@@ -33,7 +33,7 @@ export const startChoices: StartChoice[] = [
   {
     id: "story",
     label: "I want the story.",
-    result: "Begin the story of one forward deployed engineer, from arrival to handover.",
+    result: "Begin Live Before Ramadan, one forward deployed engineer from the first sentence to the last handover.",
     href: "/story",
     action: "Open Story",
   },

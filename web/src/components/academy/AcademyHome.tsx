@@ -23,8 +23,9 @@ export function AcademyHome() {
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-on-pine-body">{professionLine}</p>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-on-pine-body">
-            Three ways to learn. Topics you can open in any order. A story you follow from arrival to handover. A
-            simulated rehearsal you continue day by day. Everything is open while this site is in testing.
+            Three ways to learn. Topics you can open in any order. A novel you follow from the first sentence to the
+            last handover. A simulated rehearsal you continue day by day. Everything is open while this site is in
+            testing.
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
             <ButtonLink href={startPath} variant="light">

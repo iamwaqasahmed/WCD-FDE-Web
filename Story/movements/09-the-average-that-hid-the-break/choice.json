@@ -1,0 +1,8 @@
+{
+  "id": "readout-open",
+  "prompt": "How do you open the readout?",
+  "options": [
+    { "id": "failures", "label": "Open with the named failures." },
+    { "id": "vote", "label": "Open with the workshop vote." }
+  ]
+}

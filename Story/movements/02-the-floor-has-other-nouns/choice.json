@@ -1,0 +1,8 @@
+{
+  "id": "interview-order",
+  "prompt": "The morning is short. Where do you spend it?",
+  "options": [
+    { "id": "maha", "label": "Sit with Maha on the contact-center floor." },
+    { "id": "karim", "label": "Stay with Karim and finish the zone sketch." }
+  ]
+}

@@ -22,6 +22,7 @@ export const config = {
     "/topics/:path*",
     "/book",
     "/story",
+    "/story/:path*",
     "/simulation",
     "/simulation/:path*",
     "/path",

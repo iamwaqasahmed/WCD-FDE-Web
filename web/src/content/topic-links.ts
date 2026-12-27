@@ -1,4 +1,3 @@
-import { lectureByFile, lectureHome, lecturePath } from "./lectures";
 import { topicByFile, topicHome, topicPath } from "./topics";
 import { headingId } from "./lecture-links";
 
@@ -26,11 +25,7 @@ export function topicLink(fromFile: string, href: string): TopicLink {
     return { kind: "internal", href: withHash(topicPath(page.slug), hash) };
   }
   if (resolved.startsWith("Lecture Notes/")) {
-    const lectureFile = resolved.slice("Lecture Notes/".length);
-    if (lectureFile === lectureHome.file) return { kind: "internal", href: withHash("/lectures", hash) };
-    const page = lectureByFile(lectureFile);
-    if (!page) return { kind: "plain" };
-    return { kind: "internal", href: withHash(lecturePath(page.slug), hash) };
+    return { kind: "internal", href: "/story" };
   }
   if (resolved.startsWith("Version 02/")) {
     return { kind: "internal", href: "/course" };
