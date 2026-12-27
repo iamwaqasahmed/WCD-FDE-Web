@@ -50,7 +50,7 @@ function DayMark({ lesson, current }: { lesson: CatalogLesson; current: boolean 
   const face = lesson.locked
     ? "border border-line bg-lock-wash text-lock"
     : lesson.passed
-      ? "bg-pine text-on-pine"
+      ? "bg-pine-fill text-on-pine"
       : current
         ? "bg-paper-raised text-pine ring-2 ring-pine"
         : "border border-line bg-paper-raised text-ink";

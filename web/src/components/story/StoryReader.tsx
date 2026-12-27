@@ -12,12 +12,9 @@ import { StoryBlocks } from "./StoryBlocks";
 import { StoryDisclosure } from "./StoryDisclosure";
 import { StoryMarkdown } from "./StoryMarkdown";
 import { StoryPane } from "./StoryPane";
-import { StoryReadingTools } from "./StoryReadingTools";
 
 export function StoryReader({ page }: { page: StoryPayload }) {
   const [progress, setProgress] = useState<BookProgress | null>(null);
-  const theme = progress?.theme ?? "paper";
-  const typeSize = progress?.typeSize ?? "m";
   const index = storyMovements.findIndex((item) => item.slug === page.movement.slug);
   const sitting = index >= 0 ? index + 1 : 1;
 
@@ -92,7 +89,7 @@ export function StoryReader({ page }: { page: StoryPayload }) {
       paneRailLabel="Story"
       footer={<CourseFooter href="/story" label="Story" />}
     >
-      <div className="story-shell min-h-full" data-theme={theme} data-type={typeSize}>
+      <div className="story-shell min-h-full">
         <main className="read-page pb-16">
           <header className="read-intro">
             <p className="text-xs font-semibold tracking-[0.14em] text-gold uppercase">
@@ -101,12 +98,6 @@ export function StoryReader({ page }: { page: StoryPayload }) {
             <h1 className="serif mt-2 text-[1.85rem] leading-tight text-ink sm:text-4xl">{page.movement.title}</h1>
             <p className="mt-3 text-lg leading-relaxed text-ink-soft">{page.movement.line}</p>
             <p className="mt-2 text-sm text-ink-soft">A sitting is 12 to 20 minutes.</p>
-            <StoryReadingTools
-              theme={theme}
-              typeSize={typeSize}
-              onTheme={(value) => save({ theme: value })}
-              onTypeSize={(value) => save({ typeSize: value })}
-            />
             {page.recap ? <p className="story-recap mt-6">{page.recap}</p> : null}
             <OnThisPage headings={contents} />
           </header>

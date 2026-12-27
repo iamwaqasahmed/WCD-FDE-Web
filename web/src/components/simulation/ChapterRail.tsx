@@ -24,7 +24,7 @@ export function ChapterRail({
                 aria-current={current ? "page" : undefined}
                 onClick={() => onSelect(chapter.id)}
                 className={`focus-ring flex min-h-11 w-full items-start gap-2 rounded-xl px-2 py-2 text-left ${
-                  current ? "bg-pine text-on-pine" : "text-ink hover:bg-paper-2"
+                  current ? "bg-pine-fill text-on-pine" : "text-ink hover:bg-paper-2"
                 }`}
               >
                 <span className={`mt-0.5 w-6 shrink-0 text-xs font-bold tabular-nums ${current ? "text-on-pine" : "text-ink-soft"}`}>

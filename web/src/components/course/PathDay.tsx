@@ -32,7 +32,7 @@ export function PathDay({ lesson }: { lesson: CatalogLesson }) {
 function DayMark({ lesson }: { lesson: CatalogLesson }) {
   if (lesson.passed) {
     return (
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-pine text-on-pine">
+      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-pine-fill text-on-pine">
         <CheckMark className="size-4" />
         <span className="sr-only">Passed</span>
       </span>

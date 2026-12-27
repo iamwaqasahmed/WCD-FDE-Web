@@ -6,6 +6,7 @@ import { PageIntro } from "@/components/read/PageIntro";
 import { ChapterFooter } from "./ChapterFooter";
 import { isChapter, visibleChapters, type ChapterId } from "./chapters";
 import { ExplainPane } from "./ExplainPane";
+import { HowSimulationWorks } from "./HowSimulationWorks";
 import { RehearsalFrame } from "./RehearsalFrame";
 import { SimulationRecord } from "./SimulationRecord";
 
@@ -54,6 +55,11 @@ export function SimulationHome({ instructor }: { instructor: boolean }) {
             dek={current.line}
           />
         </div>
+        {current.id === "overview" ? (
+          <div className="read-page">
+            <HowSimulationWorks showManualLink={false} />
+          </div>
+        ) : null}
         <SimulationRecord chapter={current.id} />
         <div className="read-page">
           <ChapterFooter

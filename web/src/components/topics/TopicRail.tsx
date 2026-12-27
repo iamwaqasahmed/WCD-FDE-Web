@@ -37,7 +37,7 @@ function RailGroup({ label, pages, active }: { label: string; pages: TopicCard[]
               href={topicPath(page.slug)}
               aria-current={page.slug === active ? "page" : undefined}
               className={`focus-ring flex min-h-11 w-full items-start rounded-xl px-2 py-2 text-sm ${
-                page.slug === active ? "bg-pine text-on-pine" : "text-ink hover:bg-paper-2"
+                page.slug === active ? "bg-pine-fill text-on-pine" : "text-ink hover:bg-paper-2"
               }`}
             >
               {topicMenuLabel(page)}

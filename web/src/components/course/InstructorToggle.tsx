@@ -29,7 +29,7 @@ export function InstructorToggle() {
       suppressHydrationWarning
       onClick={toggle}
       className={`focus-ring inline-flex min-h-11 items-center gap-2 rounded-full border px-2.5 text-sm font-semibold ${
-        on ? "border-pine bg-pine text-on-pine" : "border-line bg-paper-raised text-ink-soft hover:border-pine/40 hover:text-ink"
+        on ? "border-pine-fill bg-pine-fill text-on-pine" : "border-line bg-paper-raised text-ink-soft hover:border-pine/40 hover:text-ink"
       }`}
     >
       <span aria-hidden="true" className={`h-4 w-7 rounded-full p-0.5 ${on ? "bg-on-pine/25" : "bg-line"}`}>

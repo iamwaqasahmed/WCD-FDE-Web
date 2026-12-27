@@ -41,7 +41,7 @@ function RailGroup({ label, pages, active }: { label: string; pages: LectureCard
 }
 
 function RailLink({ page, current }: { page: LectureCard; current: boolean }) {
-  const face = current ? "bg-pine text-on-pine" : "text-ink hover:bg-paper-2";
+  const face = current ? "bg-pine-fill text-on-pine" : "text-ink hover:bg-paper-2";
   return (
     <Link
       href={lecturePath(page.slug)}

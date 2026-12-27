@@ -41,7 +41,7 @@ export function InterviewConversation({
               key={item.id}
               type="button"
               onClick={() => onPersona(item.id)}
-              className={`focus-ring rounded-xl border px-3 py-3 text-left ${selected ? "border-pine/40 bg-white shadow-quiet" : "border-line hover:border-pine/30"}`}
+              className={`focus-ring rounded-xl border px-3 py-3 text-left ${selected ? "border-pine/40 bg-paper-raised shadow-quiet" : "border-line hover:border-pine/30"}`}
             >
               <span className="block font-semibold">{item.name}</span>
               <span className="mt-0.5 block text-sm text-ink-soft">{item.role}</span>

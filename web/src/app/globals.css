@@ -16,12 +16,21 @@
   --color-paper-raised: #fffdf8;
   /* Hairline borders on paper. */
   --color-line: #ddd4c4;
-  /* Primary button, current day, passed day. */
+  /* Links and current labels. */
   --color-pine: #0e6b52;
+  /* Filled buttons, current chips, passed marks. */
+  --color-pine-fill: #0e6b52;
+  /* Hover on filled pine. Darker, so the label still clears. */
+  --color-pine-fill-deep: #0b3f32;
   /* Gradient stop on pine chrome. Not a label color. */
   --color-pine-raise: #0e4d3c;
-  /* Hover on pine buttons. Darker, so the label still clears. */
+  /* Hover on pine links. */
   --color-pine-deep: #0b3f32;
+  /* Text on a gold mark. */
+  --color-on-gold: #0b3f32;
+  /* Always-dark terminal well. */
+  --color-terminal: #13211c;
+  --color-on-terminal: #f7f4ee;
   /* Wash behind the current day only. */
   --color-pine-mist: #e5f6ee;
   /* A failed check. */
@@ -62,6 +71,7 @@
   --product-sub: 2.5rem;
   --course-bar: var(--site-bar);
   --chrome: var(--site-bar);
+  --content-zoom: 1;
 
   /* Aliases for the paper editor. Older call sites still read these names. */
   --color-desk: var(--color-editor);
@@ -71,6 +81,12 @@
   --color-desk-pass: var(--color-pine);
   --color-desk-hint: var(--color-gold);
   --color-desk-fail: var(--color-clay);
+}
+
+@media (max-width: 639px) {
+  :root {
+    --site-bar: 6.35rem;
+  }
 }
 
 .course-frame {
@@ -116,6 +132,53 @@
   border-right: 1px solid var(--color-line);
   background:
     linear-gradient(180deg, rgb(229 246 238) 0%, rgb(247 244 238 / 0.55) 22rem, var(--color-paper-raised) 100%);
+}
+
+html[data-theme="night"] {
+  color-scheme: dark;
+  --color-ink: #e7eee9;
+  --color-ink-soft: #c5d2cb;
+  --color-paper: #1b211e;
+  --color-paper-2: #24302b;
+  --color-paper-raised: #222b27;
+  --color-line: #3d4a44;
+  --color-pine: #7dcea0;
+  --color-pine-fill: #1f6b52;
+  --color-pine-fill-deep: #185743;
+  --color-pine-deep: #9ad4b4;
+  --color-pine-mist: #1d3b30;
+  --color-clay: #e08a7a;
+  --color-clay-soft: #3a2420;
+  --color-gold: #f2c56a;
+  --color-gold-soft: #3a3220;
+  --color-lock: #b0aaa2;
+  --color-lock-wash: #2a2f2c;
+  --color-editor: #161c19;
+  --color-editor-muted: #b7c4bd;
+  --color-editor-line: #3d4a44;
+  --color-editor-select: #1d3b30;
+  --shadow-quiet: 0 1px 1px rgb(0 0 0 / 0.25), 0 16px 36px rgb(0 0 0 / 0.28);
+}
+
+html[data-theme="night"] .course-menu {
+  background:
+    linear-gradient(180deg, rgb(29 59 48) 0%, rgb(27 33 30 / 0.55) 22rem, var(--color-paper-raised) 100%);
+}
+
+html[data-type="0"] {
+  --content-zoom: 0.92;
+}
+
+html[data-type="2"] {
+  --content-zoom: 1.14;
+}
+
+html[data-type="3"] {
+  --content-zoom: 1.28;
+}
+
+main {
+  zoom: var(--content-zoom);
 }
 
 .nav-pane {
@@ -204,6 +267,22 @@ html {
 
 ::-webkit-scrollbar-thumb:hover {
   background-color: rgb(14 107 82 / 0.62);
+}
+
+html[data-theme="night"] {
+  scrollbar-color: rgb(231 238 233 / 0.38) transparent;
+}
+
+html[data-theme="night"] * {
+  scrollbar-color: rgb(231 238 233 / 0.38) transparent;
+}
+
+html[data-theme="night"] ::-webkit-scrollbar-thumb {
+  background-color: rgb(231 238 233 / 0.28);
+}
+
+html[data-theme="night"] ::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(125 206 160 / 0.7);
 }
 
 .scroll-on-ink {

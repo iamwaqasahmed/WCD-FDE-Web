@@ -5,6 +5,7 @@ import { CourseHome } from "@/components/course/CourseHome";
 import { PageIntro } from "@/components/read/PageIntro";
 import { ButtonLink } from "@/components/ui/Button";
 import { products, simulationRuntime } from "@/content/products";
+import { HowSimulationWorks } from "./HowSimulationWorks";
 import { RehearsalFrame } from "./RehearsalFrame";
 import { useCourseCatalog } from "@/components/course/use-catalog";
 
@@ -54,10 +55,7 @@ export function SimulationProduct({
             </Link>
           </p>
         ) : null}
-        <p className="mt-8 text-ink-soft">
-          Read How it works if you want the world before Day 1. The twenty mornings are listed below and in Contents.
-          Days unlock in order.
-        </p>
+        <HowSimulationWorks />
       </main>
       <CourseHome embedded />
       {instructor ? (

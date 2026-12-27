@@ -67,8 +67,8 @@ export function StepRail({
 }
 
 function itemFace(active: boolean, open: boolean): string {
-  if (active) return "bg-pine text-paper shadow-sm";
-  if (open) return "text-ink hover:bg-white/80";
+  if (active) return "bg-pine-fill text-on-pine shadow-sm";
+  if (open) return "text-ink hover:bg-paper-raised/80";
   return "text-lock";
 }
 
@@ -85,11 +85,11 @@ function StepIndex({
 }) {
   const number = String(index + 1).padStart(2, "0");
   const face = active
-    ? "bg-gold-bright text-pine-deep"
+    ? "bg-gold-bright text-on-gold"
     : finished
-      ? "bg-pine text-paper"
+      ? "bg-pine-fill text-on-pine"
       : open
-        ? "bg-white text-pine ring-1 ring-pine/20"
+        ? "bg-paper-raised text-pine ring-1 ring-pine/20"
         : "bg-lock-wash text-lock";
   return (
     <span className={`mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-md text-[0.65rem] font-bold tabular-nums ${face}`}>

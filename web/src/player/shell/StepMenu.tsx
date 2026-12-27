@@ -65,7 +65,7 @@ export function StepMenu({
                   disabled={!allowed}
                   aria-current={current ? "step" : undefined}
                   className={`focus-ring flex min-h-9 w-full items-center gap-2 rounded-xl px-2.5 text-left text-sm ${
-                    current ? "bg-pine text-on-pine" : allowed ? "hover:bg-paper-2" : "text-lock"
+                    current ? "bg-pine-fill text-on-pine" : allowed ? "hover:bg-paper-2" : "text-lock"
                   }`}
                   onClick={() => {
                     if (!allowed) return;

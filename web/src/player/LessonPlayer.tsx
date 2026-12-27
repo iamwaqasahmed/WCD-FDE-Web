@@ -13,17 +13,14 @@ import { HoldingPage } from "./shell/HoldingPage";
 import { courseDay } from "./shell/place";
 import { ForwardProvider, PlayerActionProvider, PlayerActions } from "./shell/PlayerActions";
 import { PlayerSkeleton } from "./shell/PlayerSkeleton";
-import { PlayerTools } from "./shell/PlayerTopBar";
 import { StepBody } from "./shell/StepBody";
 import { isWideStep, kindLabel } from "./shell/step-meta";
-import { useTypeSize } from "./shell/use-type-size";
 
 export function LessonPlayer({ lessonId }: { lessonId: string }) {
   const [lesson, setLesson] = useState<LessonPayload | null>(null);
   const [error, setError] = useState("");
   const [activeId, setActiveId] = useState<string | null>(null);
   const [done, setDone] = useState<string[]>([]);
-  const typeSize = useTypeSize();
   const stageRef = useRef<HTMLElement>(null);
 
   const load = useCallback((requested: string | null) => {
@@ -118,7 +115,7 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
 
   return (
     <ReferenceProvider lessonId={lessonId} stepId={active?.id ?? null} onContinue={() => { if (active) complete(active); }}>
-      <div className="player-shell h-dvh overflow-hidden" data-type={typeSize.step}>
+      <div className="player-shell h-dvh overflow-hidden">
         <RehearsalFrame
           place="day"
           week={lesson.module}
@@ -126,7 +123,6 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
           fill
           paneLabel="Contents"
           paneRailLabel="Day"
-          tools={<PlayerTools typeSize={typeSize} />}
           pane={
             <DayPlayerPane
               lesson={lesson}

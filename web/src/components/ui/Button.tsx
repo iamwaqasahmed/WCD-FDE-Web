@@ -3,7 +3,7 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 
 const variants = {
   primary:
-    "focus-ring bg-pine text-on-pine hover:bg-pine-deep disabled:bg-lock-wash disabled:text-lock disabled:opacity-100",
+    "focus-ring bg-pine-fill text-on-pine hover:bg-pine-fill-deep disabled:bg-lock-wash disabled:text-lock disabled:opacity-100",
   quiet:
     "focus-ring border border-line bg-paper-raised text-ink hover:border-pine/40 hover:bg-paper-2 disabled:text-lock disabled:opacity-100",
   light: "focus-ring-light bg-paper-raised text-pine hover:bg-paper-2 disabled:text-lock disabled:opacity-100",

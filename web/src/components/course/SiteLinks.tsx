@@ -30,7 +30,7 @@ export function SiteLinks({
           href={link.href}
           aria-label={link.label}
           aria-current={active === link.id ? "page" : undefined}
-          className={`focus-ring inline-flex min-h-11 shrink-0 items-center rounded-full px-2.5 whitespace-nowrap ${face(active === link.id)}`}
+          className={`focus-ring inline-flex min-h-11 shrink-0 items-center rounded-full px-2 whitespace-nowrap sm:px-2.5 ${face(active === link.id)}`}
         >
           <span className="md:hidden">{link.short}</span>
           <span className="hidden md:inline">{link.label}</span>

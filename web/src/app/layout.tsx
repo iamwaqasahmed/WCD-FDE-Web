@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, IBM_Plex_Mono, Source_Sans_3 } from "next/font/google";
+import { appearanceBoot } from "@/lib/appearance";
 import "./globals.css";
 
 const sans = Source_Sans_3({
@@ -31,7 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           dangerouslySetInnerHTML={{
             __html:
-              'try{document.documentElement.dataset.navPane=localStorage.getItem("fde-nav-pane")==="closed"?"closed":"open"}catch(e){document.documentElement.dataset.navPane="open"}',
+              `try{document.documentElement.dataset.navPane=localStorage.getItem("fde-nav-pane")==="closed"?"closed":"open"}catch(e){document.documentElement.dataset.navPane="open"}${appearanceBoot}`,
           }}
         />
         {children}

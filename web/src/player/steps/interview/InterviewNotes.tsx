@@ -20,7 +20,7 @@ export function InterviewNotes({
       </p>
       <div className="mt-4 grid gap-3">
         {rows.map((row, index) => (
-          <div key={index} className="grid gap-2 rounded-xl border border-line bg-white p-3">
+          <div key={index} className="grid gap-2 rounded-xl border border-line bg-paper-raised p-3">
             <TextInput aria-label="Who" value={row.who} onChange={(event) => onChange(index, { who: event.target.value })} />
             <TextInput
               aria-label="Their words"

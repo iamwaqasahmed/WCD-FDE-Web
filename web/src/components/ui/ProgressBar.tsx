@@ -20,7 +20,7 @@ export function ProgressBar({
   const pct = safeMax === 0 ? 0 : Math.round((current / safeMax) * 100);
   const radius = rounded ? "rounded-full" : "";
   const track = tone === "chrome" ? "bg-white/20" : "bg-paper-2";
-  const fill = tone === "chrome" ? "bg-gold-bright" : "bg-pine";
+  const fill = tone === "chrome" ? "bg-gold-bright" : "bg-pine-fill";
 
   return (
     <div
