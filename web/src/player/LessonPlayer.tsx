@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { DayTopics } from "@/components/topics/DayTopics";
 import { stepIsOpen } from "@/content/step-open";
 import type { LessonPayload, Step } from "@/content/types";
 import { completedSteps, currentStep, focusStep, loadProgress, markStep } from "./progress-store";
@@ -147,6 +148,7 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
               ) : null}
               <div className="@container flex min-h-0 min-w-0 flex-col">
                 <main ref={stageRef} className="player-stage min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto px-6 py-8 lg:px-10 lg:py-10">
+                  <DayTopics lessonId={lesson.id} />
                   {active ? (
                     <div key={active.id} className="step-enter w-full">
                       <StepBody

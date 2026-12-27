@@ -6,6 +6,8 @@ const source = path.resolve(webRoot, "..", "Version 02");
 const target = path.join(webRoot, "course-mirror");
 const lectureSource = path.resolve(webRoot, "..", "Lecture Notes");
 const lectureTarget = path.join(webRoot, "lecture-mirror");
+const topicSource = path.resolve(webRoot, "..", "Topics");
+const topicTarget = path.join(webRoot, "topic-mirror");
 const include = ["Week 01", "Week 02", "Week 03", "Week 04", "case", "learning", "data"];
 
 function skip(src) {
@@ -57,5 +59,29 @@ function mirrorLectures() {
   console.log("Mirrored the lecture notes into web/lecture-mirror.");
 }
 
+function mirrorTopics() {
+  if (!fs.existsSync(topicSource)) {
+    const ready = fs.existsSync(topicTarget) && fs.readdirSync(topicTarget).length > 0;
+    if (ready) {
+      console.log("Topic mirror is already in the project.");
+      return;
+    }
+    console.error("Topics was not found beside the web folder, and there is no topic mirror to deploy.");
+    process.exit(1);
+  }
+
+  fs.rmSync(topicTarget, { recursive: true, force: true });
+  fs.mkdirSync(topicTarget, { recursive: true });
+  for (const entry of fs.readdirSync(topicSource, { withFileTypes: true })) {
+    if (!skip(path.join(topicSource, entry.name))) continue;
+    fs.cpSync(path.join(topicSource, entry.name), path.join(topicTarget, entry.name), {
+      recursive: true,
+      filter: skip,
+    });
+  }
+  console.log("Mirrored the topics into web/topic-mirror.");
+}
+
 mirrorCourse();
 mirrorLectures();
+mirrorTopics();

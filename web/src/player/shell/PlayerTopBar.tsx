@@ -45,6 +45,9 @@ export function PlayerTopBar({
           <ButtonLink href={`/lectures/${lesson.id}`} variant="quiet">
             Notes
           </ButtonLink>
+          <ButtonLink href="/topics" variant="quiet">
+            Topics
+          </ButtonLink>
           <TypeSize typeSize={typeSize} />
           <Button type="button" variant="quiet" className="lg:hidden" onClick={onOpenOutline}>
             Outline

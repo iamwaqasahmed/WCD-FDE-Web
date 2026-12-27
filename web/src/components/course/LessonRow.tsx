@@ -45,6 +45,9 @@ export function LessonRow({
             <ButtonLink href={`/lectures/${lesson.id}`} variant="quiet">
               Notes
             </ButtonLink>
+            <ButtonLink href="/topics" variant="quiet">
+              Topics
+            </ButtonLink>
             <ButtonLink
               href={`/lessons/${lesson.id}`}
               variant={current && !lesson.passed ? "primary" : "quiet"}

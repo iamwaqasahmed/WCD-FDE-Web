@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
     "/api/steering": ["./course-mirror/**/*"],
     "/lectures": ["./lecture-mirror/**/*"],
     "/lectures/[slug]": ["./lecture-mirror/**/*"],
+    "/topics": ["./topic-mirror/**/*"],
+    "/topics/[slug]": ["./topic-mirror/**/*"],
   },
 };
 

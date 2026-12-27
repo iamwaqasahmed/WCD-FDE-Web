@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { courseTagline } from "@/content/course-marketing";
-import { lecturesPath, simulationPath } from "@/content/routes";
+import { lecturesPath, simulationPath, topicsPath } from "@/content/routes";
 
 export function CourseHero() {
   return (
@@ -21,7 +21,11 @@ export function CourseHero() {
         <Link href={lecturesPath} className="focus-ring-light font-semibold text-gold-bright">
           The lecture notes
         </Link>{" "}
-        are the chapter you read before each lab.
+        are the chapter you read before each lab.{" "}
+        <Link href={topicsPath} className="focus-ring-light font-semibold text-gold-bright">
+          Topics
+        </Link>{" "}
+        are the independent library you can open at any time.
       </p>
     </div>
   );

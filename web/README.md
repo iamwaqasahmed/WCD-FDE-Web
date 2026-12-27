@@ -1,6 +1,6 @@
 # Course site
 
-The self-paced player for [Version 02](../Version%2002/README.md), and the reader for [Lecture Notes](../Lecture%20Notes/README.md). The chapters, the work folders, and the checker stay in Version 02. The lecture book stays in Lecture Notes. This folder is the site.
+The self-paced player for [Version 02](../Version%2002/README.md), the reader for [Lecture Notes](../Lecture%20Notes/README.md), and the reader for [Topics](../Topics/README.md). The chapters, the work folders, and the checker stay in Version 02. The lecture book stays in Lecture Notes. The topic library stays in Topics. This folder is the site.
 
 You need Python 3.12 or newer, Node.js, and Docker for the local database.
 
@@ -23,7 +23,7 @@ Copy `.env.example` to `.env.development.local` if that file is missing, and set
 
 You can open the course and the lecture notes as a guest. A guest place stays in this browser. Sign up to keep that place with an account.
 
-The site reads `../Version 02` and `../Lecture Notes`. Week 1 Day 1 is Arrival (`w01-d01`). Each later day stays locked until the previous day's checks pass. The matching lecture chapter stays locked with that day. The Check button runs only the commands named for that day. Open **Lectures** in the site menu, or **Notes** on a day, to read the chapter before the lab.
+The site reads `../Version 02`, `../Lecture Notes`, and `../Topics`. Week 1 Day 1 is Arrival (`w01-d01`). Each later day stays locked until the previous day's checks pass. The matching lecture chapter stays locked with that day. Topics stay open. The Check button runs only the commands named for that day. Open **Lectures** in the site menu, or **Notes** on a day, to read the chapter before the lab. Open **Topics** when a day uses an idea you want at working depth.
 
 Day 1's setup chapter builds the practice world the checks read. Until that build has been run, a check says to build `rel-w1d1` first.
 

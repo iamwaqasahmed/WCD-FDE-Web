@@ -1,5 +1,6 @@
 import { CourseFooter } from "@/components/course/CourseFooter";
 import { SiteMenu } from "@/components/course/SiteMenu";
+import { DayTopics } from "@/components/topics/DayTopics";
 import type { LectureCard, LecturePayload } from "@/server/lectures";
 import { LectureLock } from "./LectureLock";
 import { LectureMarkdown } from "./LectureMarkdown";
@@ -23,6 +24,7 @@ export function LectureReader({ page, pages }: { page: LecturePayload; pages: Le
             {page.kind === "day" || page.kind === "expert" ? null : (
               <p className="mt-3 max-w-2xl text-lg leading-relaxed text-ink-soft">{page.line}</p>
             )}
+            {page.lessonId ? <DayTopics lessonId={page.lessonId} /> : null}
           </header>
           <article className="mx-auto max-w-5xl px-6 py-8 lg:px-10">
             {page.locked ? <LectureLock page={page} /> : <LectureMarkdown text={page.text} from={page.file} />}

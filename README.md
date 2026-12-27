@@ -6,7 +6,8 @@ This folder has three parts.
 |---|---|
 | [Version 02](<Version 02/README.md>) | The course. Four weeks, twenty days, the case, the practice packs, and the simulated world the checks read. |
 | [Lecture Notes](<Lecture Notes/README.md>) | The lecture book. Twenty professional chapters, read before each day's lab. The notes teach forward deployed engineering judgment. They do not replace the simulation, and they do not contain lab answers. |
-| [web](web/README.md) | The self-paced site. It plays those days in the browser, shows the lecture notes, and runs the same checks. |
+| [Topics](Topics/README.md) | The independent topic library. Always open. Lookup during a day, self-paced study, and instructor presentations. |
+| [web](web/README.md) | The self-paced site. It plays those days in the browser, shows the lecture notes and topics, and runs the same checks. |
 
 Nothing in Version 02 is a real patient's record, a real facility, or a protocol for care.
 

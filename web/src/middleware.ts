@@ -18,6 +18,8 @@ export const config = {
     "/lessons/:path*",
     "/lectures",
     "/lectures/:path*",
+    "/topics",
+    "/topics/:path*",
     "/api/catalog",
     "/api/progress",
     "/api/lessons/:path*",
