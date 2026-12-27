@@ -65,6 +65,8 @@ This competency is under load on every Friday readout, and especially on Week 4 
 
 An elite FDE is trusted with a high-priority client problem, ships a working path, and leaves the client able to run it. The engineer notices the workaround the analyst no longer sees. The engineer refuses a custom feature when a configuration change solves the real need. The engineer writes the rough path without pretending it is the platform, then helps decide what should be generalized and what should be thrown away. The engineer can brief an executive in outcome language and a staff engineer in failure-mode language. After the engagement, the next customer starts further along.
 
+The 2026 operating-model test is the same test in current language. Who remains accountable after the meeting ends? Does the work run from discovery through production inside the client's systems? Is success adoption and a path the client can run? Does field learning go home? A 2026 title that fails those questions is a nearby role, even when the posting uses the two words.
+
 ## What junior FDE work gets wrong
 
 Junior work often arrives with opinions before learning the environment. It takes the requested solution as the problem. It overbuilds a durable system for a one-time cleanup, or underbuilds a temporary script that becomes critical. It retreats into code when a meeting gets tense. It measures success by features shipped. It treats a happy sponsor as the outcome. It fails to send a usable signal home. A Slack complaint is not a product input.

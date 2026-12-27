@@ -30,7 +30,9 @@ Every day chapter uses this spine:
 14. Bridge into that day's `Student_Copy`
 15. Chapter review, transfer prompt, and further reading
 
-Target length is 8,000 to 11,000 words per day chapter. Front matter is shorter. The book should read as one engagement. A chapter at this length still teaches a decision. Extra words belong in mechanisms, worked parallel-case evidence, failure modes, and cited public practice. They do not belong in lab steps or Al-Waha answers.
+Target length is 8,000 to 11,000 words per morning day chapter. Each day also has an expert companion of 4,000 to 7,000 words. Front matter is shorter. The book should read as one engagement. A morning chapter at this length still teaches a decision. Extra words belong in mechanisms, worked parallel-case evidence, failure modes, and cited public practice. They do not belong in lab steps or Al-Waha answers.
+
+The morning chapter is the pre-lab lecture. Deepen it by replacement: cut restated slogans, and spend the recovered words on the day's missing mechanisms. Do not append a second lecture onto a chapter that is already near 11,000 words. The companion carries the remaining 2024–2026 mechanisms, optional tangents, and primary URLs. The companion stays student-safe. It does not do the lab.
 
 ## Parallel-case rule
 
@@ -76,4 +78,4 @@ A chapter is not done if it is a vocabulary list. It must teach a decision: what
 
 ## Modular files
 
-One chapter per day. Front matter and back matter stay in their own files. Do not collapse the book into one document.
+One morning chapter per day, and one expert companion per day. Front matter and back matter stay in their own files. Do not collapse the book into one document. Instructor depth plans stay in `depth-plans/` and stay off the student site.

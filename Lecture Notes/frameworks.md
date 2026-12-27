@@ -79,6 +79,26 @@ Reconstruct the incident from traces, spans, tool failures, latency, errors, and
 
 When a dependency fails, decide what still works. A status read may still be possible when booking is not. A circuit breaker stops the booking path from waiting out a partner timeout. A partner timeout is not a site failure. Failover moves new traffic to a healthy replica. In-flight approvals must survive the move. A purchase that cannot arrive before the deadline loses to a rental that can.
 
+## One person is not one row
+
+A row, an identifier, a cluster, and an enterprise identifier stay four objects. A shared phone or household identifier opens an inspection. It does not close a merge. A false merge is usually worse than a missed link. Calendar, guideline, and classification stay named before a sample is shared.
+
+## Classify, minimize, scan, then share
+
+Scan before sharing. Identifying fields stay in the private zone. Minimization asks whether this purpose needs the field to leave. A synthetic filename is not a privacy proof.
+
+## Grade state, not sentences
+
+A journey that greps a cheerful booking phrase is a golden-file prose test. The booking row is the semantic grade. A citation mark is not support. The store, the in-force document, and the approval state decide.
+
+## Metric before family
+
+Name the unit, the clock, the success event, the slice, and the rival before choosing a family. A score without a named metric is a decoration. Accuracy, MAE, and containment answer different questions.
+
+## Metric with a denominator
+
+A success metric names numerator, denominator, window, clock, and source. A hoped-for reduction with no offered-call denominator is a claim.
+
 ## Handoff with a summary and an owner
 
 A transfer without context forces the person to start again. The receiving agent needs a short summary: why the person called, what was already tried, what remains, and what must happen next. An empty summary is a refused handoff. After the FDE leaves, the client holds the system, the runbooks, the residual risks, and a named owner for each claimed benefit. "Call the original builder" is not an operating model.

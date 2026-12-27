@@ -36,7 +36,7 @@ Across artifacts, reviewers look for five things: evidence separated from claims
 
 **Purpose:** A diagnostic of which family fits each problem, and why.
 
-**Must contain:** problem; family; measured or claimed size, labeled as such; citation; system of record; reason the family fits; blocked work marked as blocked.
+**Must contain:** problem; family; measured or claimed size, labeled as such; named metric; citation; system of record; reason the family fits; blocked work marked as blocked.
 
 **Must not claim:** a sponsor money figure as a measurement. Do not assign a model to a workflow problem. Do not leave blocked work unmarked.
 
@@ -108,7 +108,7 @@ Across artifacts, reviewers look for five things: evidence separated from claims
 
 **Purpose:** A brief a later team can start from.
 
-**Must contain:** observed problem; outcome and metric; functional and non-functional needs; interfaces; non-goals; open gates; acceptance criteria; sources.
+**Must contain:** observed problem; outcome and metric; functional and non-functional needs; interfaces; non-goals; open gates; fit criteria; two-way traces; acceptance criteria; sources.
 
 **Must not claim:** the sponsor sentence as the plan. Do not leave triage in scope. Do not treat a workshop vote as the value model.
 
@@ -120,7 +120,7 @@ Across artifacts, reviewers look for five things: evidence separated from claims
 
 **Purpose:** Let someone else run the system.
 
-**Must contain:** owners; what "working" means; monitoring and runbooks; dependencies and degraded modes; access without secrets; change and rollback; incident path; clinical-safety owner; go-live gate; known limits.
+**Must contain:** owners; RACI with one Accountable person; what "working" means; monitoring and runbook pointers; dependencies and degraded modes; access without secrets; change and rollback; incident path; clinical-safety owner; go-live gate; known limits.
 
 **Must not claim:** "contact the team" as the incident path. Do not leave the clinical-safety cell empty.
 
@@ -156,11 +156,121 @@ Across artifacts, reviewers look for five things: evidence separated from claims
 
 **Purpose:** A decision request.
 
-**Must contain:** the client; the ranking and its dependencies; the roadmap; the plan; success metrics the team measured; adoption, including phone-only patients; value counted once; residual risks; the ask.
+**Must contain:** the client; the ranking and its dependencies; the roadmap; the plan; success metrics with denominators; adoption, including phone-only patients; value counted once; residual risks; the ask.
 
 **Must not claim:** the sponsor's opening wish as the plan. Do not start the roadmap with a non-goal. Do not count the same calls twice. Do not invent a survey count the file does not hold.
 
 **Traceability:** after the first page, the reader can state the ask, the cost, and what will not be done.
+
+## Workflow note
+
+**First appears:** Week 1 Day 03.
+
+**Purpose:** The known path a later engineer can run.
+
+**Must contain:** start event; human step; replay rule; clock documents; criteria version; tools used; fault path; durable wait; non-goals.
+
+**Must not claim:** a letter as a command. Do not leave the wait in process memory.
+
+## Agent note
+
+**First appears:** Week 1 Day 04.
+
+**Purpose:** The tool, wait, and privilege design.
+
+**Must contain:** tools; refusals; durable wait; privilege boundary; versions.
+
+**Must not claim:** a theatrical tool sequence as the design. Do not treat a catalog flag as policy.
+
+## Token-flow note and sign-in states
+
+**First appears:** Week 2 Day 01.
+
+**Purpose:** Who signed in, what the session row holds, and what booking still waits for.
+
+**Must contain:** identity artifacts kept distinct; session row facts; authorization inputs; degrade-in-public sentences.
+
+**Must not claim:** a decoded token as a login. Do not name a service token as a person.
+
+## Integration note
+
+**First appears:** Week 2 Day 02.
+
+**Purpose:** How feeds, clocks, and owners actually connect.
+
+**Must contain:** owner; delivery mode; registry pin; trusted fields; acknowledgement meaning; inbox key; replay; poison or invalid path; compensation; notice content; channel limits; zone crossings; stored copies; mart clock and grain; non-goals.
+
+**Must not claim:** a dashboard as the system of record. Do not treat a change-data row as a business event.
+
+## Definition of done and usability notes
+
+**First appears:** Week 2 Day 03.
+
+**Purpose:** A suite that can fail, and tasks a named user can finish.
+
+**Must contain:** case clock; named fault; suite before usability sign-off; specified user; specified goal; finished or unfinished, including false completion.
+
+**Must not claim:** a green suite that cannot go red. Do not treat a staff walkthrough as the patient task.
+
+## Who-counts note, classification note, and sample sheet
+
+**First appears:** Week 3 Day 01.
+
+**Purpose:** Identity, labels, synthetic sample, and sharing.
+
+**Must contain:** unit of a person; refused household links; calendar named; guideline version; scan; withheld fields; recommended and forbidden uses.
+
+**Must not claim:** a row count as a person count. Do not export identifying history because a partner asked.
+
+## Revised approach memo and residency note
+
+**First appears:** Week 3 Day 02.
+
+**Purpose:** Form adaptation versus retrieval, inside the ruling.
+
+**Must contain:** leftover failure named; prompt baseline; registered adapter identity; quota and price as gates; copies on the residency map.
+
+**Must not claim:** a lookalike name as the register row. Do not store changing hours in weights.
+
+## Refusal note and audience table
+
+**First appears:** Week 3 Day 03.
+
+**Purpose:** Citation as authorization.
+
+**Must contain:** in-force rule; audience; version bind; abstention; snapshot plus feed.
+
+**Must not claim:** a search hit as a citation. Do not cite a document the asker may not see.
+
+## Workshop notes
+
+**First appears:** Week 3 Day 04.
+
+**Purpose:** Evidence beside a vote.
+
+**Must contain:** seats; quotations apart from interpretation; claims versus facts; ranking method; value model; triage out of scope.
+
+**Must not claim:** a vote as the plan.
+
+## Failover note and trade-off paragraph
+
+**First appears:** Week 4 Day 04.
+
+**Purpose:** Two separate decisions: survive the drill, and meet the date.
+
+**Must contain:** remaining capacity; store reachability; serving identity; partner breaker; degraded path. Trade-off: date, residency, then TCO.
+
+**Must not claim:** a restart as failover. Do not mix the drill result with a purchase preference.
+
+## Knowledge-transfer package
+
+**First appears:** Week 4 Day 05.
+
+**Purpose:** The recipient can apply the knowledge.
+
+**Must contain:** role-based pages; supervised start, stop, restore, and escalate; access without secrets.
+
+**Must not claim:** a document dump as transfer.
 
 ## Cross-cutting weaknesses
 

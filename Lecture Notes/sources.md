@@ -9,8 +9,11 @@ Public sources the chapters draw from. Summaries only. No article dumps. Job pag
 - Palantir S-1, 2020. FDEs identify research and development opportunities; developers put those observations into platforms rather than hard-wiring bespoke applications.
 - Bob McGrew, Y Combinator talk on the FDE playbook. Fill the gap between the product and the customer. Gravel road, then highway. Do not use this model if every customer can be treated the same.
 - OpenAI FDE role descriptions. Discovery through production. Success as adoption, workflow impact, and eval-driven feedback.
+- OpenAI, "What FDE means at OpenAI," Colin Jarvis, 22 October 2026. Deployment gap; start with the outcome; a demo is not production; the next customer starts further ahead. https://openai.com/index/forward-deployed-engineering-means/
 - Anthropic Applied AI / FDE postings. Ship applications inside customer constraints; codify patterns back to product and engineering.
+- Google Cloud GenAI FDE versus Platform Customer Engineer postings. Embedded builder versus pre-sales fit and handover.
 - Scale AI frontier-agent FDE postings. Production agents inside customer security boundaries.
+- Databricks FDE posting. Production language plus billable, specification-led services. Title drift exhibit.
 - Gergely Orosz, Pragmatic Engineer, on FDE demand and title drift. Treat 2026 postings as snapshots.
 - Latent Space and Vinoo Ganesh on FDE practice: nouns and verbs, watching the work, sending field learning home.
 - Nabeel Qureshi, "Reflections on Palantir." Onsite work captures tacit knowledge. Early Palantir could look like services. Not a hagiography.
@@ -23,7 +26,9 @@ Public sources the chapters draw from. Summaries only. No article dumps. Job pag
 - Barbara Minto, Pyramid Principle. Answer first.
 - Amazon Working Backwards / PR-FAQ. Decide what not to do.
 - PMI stage-gate language. A gate is a decision at a phase boundary.
-- ISO/IEC/IEEE 29148. Requirements that are necessary, measurable, and verifiable.
+- ISO/IEC/IEEE 29148:2018. Requirements that are necessary, measurable, and verifiable. As of late 2026 the 2018 edition remains the published standard. A successor draft is not in force.
+- Volere fit criterion. A requirement without a measurement cannot close acceptance.
+- Mike Cohn on user stories as pointers, not requirements.
 - Google design docs. Goals, non-goals, alternatives.
 - Michael Nygard, architecture decision records. One decision, context, consequences.
 - C4 model. Diagrams that stand alone.
@@ -42,7 +47,9 @@ Public sources the chapters draw from. Summaries only. No article dumps. Job pag
 - Lewis et al., RAG. Parametric plus non-parametric memory; provenance. https://arxiv.org/abs/2005.11401
 - Robertson and Zaragoza, BM25 and Beyond. https://doi.org/10.1561/1500000019
 - Cormack, Clarke, and Büttcher, reciprocal rank fusion, SIGIR 2009. https://doi.org/10.1145/1571941.1572114
-- Anthropic, Introducing Contextual Retrieval, 19 September 2024. https://www.anthropic.com/news/contextual-retrieval
+- Anthropic, Introducing Contextual Retrieval, 19 September 2024. https://www.anthropic.com/research/contextual-retrieval
+- Anthropic, Demystifying evals for AI agents, 9 January 2026. Task, trial, transcript, outcome. https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+- NIST AI RMF Map playbook. Purpose, users, setting, constraints, non-AI alternatives. https://airc.nist.gov/airmf-resources/playbook/map/
 - Hamel Husain and Shreya Shankar on product evals, error analysis, and judges. Look at the traces. https://hamel.dev/blog/posts/evals-faq/
 - Eugene Yan on task-specific LLM evals. https://eugeneyan.com/writing/evals/
 - Wilson, 1927, and Newcombe, 1998, on intervals for a proportion.
@@ -59,7 +66,8 @@ Public sources the chapters draw from. Summaries only. No article dumps. Job pag
 
 ## Integration, test, and deploy
 
-- Hohpe and Woolf, *Enterprise Integration Patterns*. Dead letter channel. Tolerant reader. https://www.enterpriseintegrationpatterns.com/
+- Hohpe and Woolf, *Enterprise Integration Patterns*. Dead letter channel, invalid message channel, event versus document message. https://www.enterpriseintegrationpatterns.com/
+- Martin Fowler, Tolerant Reader, 2011. Keep unused fields; fail on a missing required fact. Daigneau is the neighbouring service-design source. Tolerant reader is not a Hohpe and Woolf pattern name. https://martinfowler.com/bliki/TolerantReader.html
 - Garcia-Molina and Salem, sagas. Compensation undoes a business effect.
 - Azure idempotent consumer. https://learn.microsoft.com/en-us/azure/architecture/patterns/idempotent-consumer
 - AWS SQS at-least-once delivery and dead-letter queues. https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html
@@ -67,15 +75,22 @@ Public sources the chapters draw from. Summaries only. No article dumps. Job pag
 - Martin Fowler on non-determinism in tests. Pin the clock. Do not sleep.
 - Pact contract testing. https://docs.pact.io/
 - 12-factor app: config, build/release/run, logs. https://12factor.net/
-- Kubernetes probes, pod security, image digests, secrets practice, resource quotas. https://kubernetes.io/docs/concepts/policy/resource-quotas/
+- Kubernetes probes, pod security, image digests, pull policy, requests versus limits, GPU scheduling, secrets practice, resource quotas. https://kubernetes.io/docs/concepts/policy/resource-quotas/
+- NIST SP 800-145. Private cloud as exclusive organizational use. https://csrc.nist.gov/pubs/sp/800/145/final
+- SLSA, CISA SBOM, Sigstore. Inventory, signature, and provenance as three claims.
 - NIST SP 800-190, container security. OWASP Docker and secrets cheat sheets.
 - Google SRE: SLIs/SLOs/SLAs, launch checklist, production readiness, smoke tests, postmortems, on-call. https://sre.google/sre-book/service-level-objectives/
-- OpenTelemetry traces and generative-AI conventions. Default capture is metadata. https://opentelemetry.io/docs/concepts/signals/traces/
+- OpenTelemetry traces, metrics, and logs. Default GenAI capture is metadata. https://opentelemetry.io/docs/concepts/signals/traces/
+- OpenTelemetry generative-AI conventions, current home. https://github.com/open-telemetry/semantic-conventions-genai
 - FHIR and OpenAPI versioning practice. Ignore unknown fields. Fail on removed required fields. HL7 v2 as a feed.
 
 ## Security, privacy, and governance
 
-- OWASP Top 10 for LLM Applications 2025. Cite 2025 in this book. OWASP published a 2026 list; rankings moved. Do not treat 2025 numbers as eternal. https://genai.owasp.org/llm-top-10/
+- OWASP Top 10 for LLM Applications 2025. Cite 2025 as the course map. OWASP published a 2026 list; rankings moved. Do not treat 2025 numbers as eternal. https://genai.owasp.org/llm-top-10/
+- OWASP Top 10 for Agentic Applications 2026. ASI01–ASI10. Teach mitigations, not scenarios. https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
+- OWASP Top 10 2025, A01 Broken Access Control and A07 Authentication Failures. https://owasp.org/Top10/2025/
+- ISO/IEC 42001. Organizational AI management system. Background only. https://www.iso.org/standard/42001
+- SFDA MDS-G010. Intended use decides whether AI/ML is a medical device. Background only.
 - OWASP RAG Security Cheat Sheet. Access control travels with every chunk. https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html
 - UK NCSC, "Prompt injection is not SQL injection," 8 December 2025. The model is a confusable deputy. Deterministic controls sit outside the model. https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection
 - NIST AI RMF 1.0 and NIST AI 600-1, Generative AI Profile. Govern, Map, Measure, Manage. https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10
@@ -92,7 +107,8 @@ These are public institutional facts for context. They are not the course's law,
 - Vision 2030; National Transformation Program; Health Sector Transformation Program.
 - SDAIA, NDMO, NCAI, NIC. National Strategy for Data and AI.
 - NDMO National Data Management and Personal Data Protection Standards.
-- Personal Data Protection Law and Implementing Regulation, as published by SDAIA.
+- Personal Data Protection Law and Implementing Regulation, as published by SDAIA. Use the Implementing Regulation PDF that opens: https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulationPersonalDataProtectionLaw.pdf
+- SDAIA Generative AI Guidelines for Government. Public-classified data only. Background only.
 - SDAIA AI Ethics Principles and Generative AI Guidelines for Government.
 - Digital Government Authority policies on bilingual Arabic and English service.
 - MOH public pages for Sehhaty and Seha Virtual Hospital, as access context only.

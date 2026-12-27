@@ -6,7 +6,7 @@ The twenty days are one engagement. New files arrive each morning. A choice that
 
 ### 1. Arrive and earn access
 
-Week 1 Day 01. Hear the ask. File a least-privilege access request. Keep secrets and patient text out of coding-assistant prompts. Interview people who live with the work. Stop at the gate you are actually in. You are not building yet.
+Week 1 Day 01. Hear the ask. Unpack the product sentence into jobs. File a least-privilege access request. Keep secrets and patient text out of coding-assistant prompts. Interview people who live with the work. Stop at the gate you are actually in. You are not building yet. The expert companion for that day holds the 2026 posting catalog and the coding-assistant data-handling matrix.
 
 ### 2. Measure and choose
 
@@ -38,7 +38,7 @@ Week 4 Days 01 to 04. Guardrails, deletion across stores, the DPIA, and the brea
 
 ### 9. Hand over and propose
 
-Week 4 Day 05. Connect the contact center, the warehouse, and HR. A handoff needs a summary. Late leave is an operational event. The warehouse clock is not the booking date. Phone-only patients need a channel. Count each saving once. Leave an operations plan the client can run. Propose. The rehearsal client is still Al-Waha. Weeks 5 and 6 are a different client.
+Week 4 Day 05. Connect the contact center, the warehouse, and HR. A handoff needs a summary. Late leave is an operational event. The warehouse clock is not the booking date. Phone-only patients need a channel. Count each saving once. Leave an operations plan the client can run. Propose. The rehearsal client is still Al-Waha. Weeks 5 and 6 are a different client. The same lifecycle applies. The expert companion for that day holds the profession close, the metric denominators, and the handover bar.
 
 ## Stage gates
 

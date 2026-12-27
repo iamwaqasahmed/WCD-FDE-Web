@@ -6,10 +6,11 @@ These notes are written to be read before the lab. They teach the idea of the da
 
 On each teaching morning:
 
-1. Read that day's lecture chapter. Aim for thirty-five to fifty minutes. If a chapter needs longer, read the vignette, the mental model, the decision rules, and the parallel-case example first, then return to the rest after the lab.
-2. Keep a short private note of the decision you expect to have to make. Do not write the Al-Waha answer. You do not have it yet.
-3. Open that day's `Student_Copy`. Read `00-background.md`, then follow the numbered chapters.
-4. After the checks pass, return to the lecture chapter's review questions and transfer prompt. The transfer prompt is about your own organization, not about Al-Waha.
+1. Read that day's morning lecture chapter. Aim for thirty-five to fifty minutes. If a chapter needs longer, read the vignette, the mental model, the decision rules, and the parallel-case example first, then return to the rest after the lab.
+2. After the morning chapter, or after the lab, open that day's expert companion if you want the remaining mechanisms, the 2024–2026 sources, and the self-paced defense questions. The companion is optional for the morning lecture. It is not a substitute for the lab, and it does not contain Al-Waha answers.
+3. Keep a short private note of the decision you expect to have to make. Do not write the Al-Waha answer. You do not have it yet.
+4. Open that day's `Student_Copy`. Read `00-background.md`, then follow the numbered chapters.
+5. After the checks pass, return to the lecture chapter's review questions and transfer prompt. The transfer prompt is about your own organization, not about Al-Waha. Then use the companion review questions to defend the day's professional claims without opening the lab files again.
 
 Do not open `Solution_Copy` until that day's finish chapter says the day is done. Do not open facilitator folders. The lecture notes are written so that a student who has not done the lab can still discover the day's constraints.
 
@@ -17,7 +18,7 @@ The [glossary](glossary.md) is a lookup. The [frameworks](frameworks.md) page is
 
 ## For the instructor
 
-Lecture from the day's chapter. The headings are the lecture spine:
+Lecture from the day's morning chapter. The companion is after-class depth, not a second morning lecture. The headings of the morning chapter are the lecture spine:
 
 1. Field vignette
 2. Why this day exists

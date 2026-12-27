@@ -1,5 +1,5 @@
 import { ButtonLink } from "@/components/ui/Button";
-import { lecturePath, type LecturePage } from "@/content/lectures";
+import { lectureMenuLabel, lecturePath, type LecturePage } from "@/content/lectures";
 
 export function LecturePager({
   previous,
@@ -30,7 +30,7 @@ export function LecturePager({
           </ButtonLink>
         ) : null}
         {next ? (
-          <ButtonLink href={lecturePath(next.slug)}>Next: {next.kind === "day" ? next.line : next.title}</ButtonLink>
+          <ButtonLink href={lecturePath(next.slug)}>Next: {lectureMenuLabel(next)}</ButtonLink>
         ) : (
           <ButtonLink href="/course">The course</ButtonLink>
         )}

@@ -3,7 +3,7 @@ import { CourseFooter } from "@/components/course/CourseFooter";
 import { SiteMenu } from "@/components/course/SiteMenu";
 import { ButtonLink } from "@/components/ui/Button";
 import { LockMark } from "@/components/ui/marks";
-import { lecturePath } from "@/content/lectures";
+import { isWeekLecture, lecturePath } from "@/content/lectures";
 import type { LectureCard } from "@/server/lectures";
 import { LectureMarkdown } from "./LectureMarkdown";
 import { LectureRail } from "./LectureRail";
@@ -29,7 +29,7 @@ export function LecturesHome({
             <p className="text-xs font-semibold tracking-[0.16em] text-gold uppercase">The lecture book</p>
             <h1 className="serif mt-2 text-4xl leading-tight text-ink">{heading}</h1>
             <p className="mt-3 max-w-2xl text-lg leading-relaxed text-ink-soft">
-              Read the front matter once. Then, each morning, read that day&apos;s chapter before you open the lab.
+              Read the front matter once. Then, each morning, read that day&apos;s chapter before you open the lab. The expert companion is the after-class defense.
             </p>
             {firstOpen ? (
               <ButtonLink href={lecturePath(firstOpen.slug)} className="mt-5">
@@ -56,7 +56,7 @@ function HomeLists({ pages }: { pages: LectureCard[] }) {
         <HomeGroup
           key={week}
           title={`Week ${week}`}
-          pages={pages.filter((page) => page.kind === "day" && page.week === week)}
+          pages={pages.filter((page) => isWeekLecture(page) && page.week === week)}
         />
       ))}
       <HomeGroup title="Back matter" pages={pages.filter((page) => page.kind === "back")} />

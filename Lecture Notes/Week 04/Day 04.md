@@ -1,47 +1,49 @@
 # Week 4 Day 04 — Survive a site failure, a partner timeout, and a real date
 
-Read this chapter before you open `Version 02/Week 04/Day 04/Student_Copy`. The lecture teaches the ideas of the day.
+Read this chapter before you open `Version 02/Week 04/Day 04/Student_Copy`. The lecture teaches the ideas of the day. It does not do the lab.
+
+The client of the rehearsal remains the fictional Al-Waha Health Cluster. Nothing in this book is a real patient's record, a real facility, or a protocol for care. A clinician assigns urgency. Emergency wording is handed to a human. The assistant does not triage, diagnose, or advise on care.
 
 ## 1. Field vignette
 
-The operations room at Marwah Private Clinics is quiet until the booking screen stops moving. Marwah is a fictional clinic group. It runs outpatient booking for two hospitals and a network of neighborhood clinics. Patient data is processed on the group's own private cloud. That cloud has two sites, which the operators call site-west and site-east. A language model sits behind a booking assistant. An insurer, which the group calls Coverline, answers eligibility questions before a slot is offered. A coordinator queue holds approvals that have already started and are waiting for a person.
+The operations room at Marwah Private Clinics is quiet until the booking screen stops moving. Marwah is a fictional clinic group. It runs outpatient booking for two hospitals and a network of neighborhood clinics. Patient data is processed on the group's own private cloud, with two sites the operators call site-west and site-east. A language model sits behind a booking assistant. An insurer, Coverline, answers eligibility questions before a slot is offered. A coordinator queue holds approvals that have already started.
 
-On the morning of a planned drill, site-west is taken down. The drill is meant to prove that the second site can carry the service. What the operators actually see is a spinner. The booking path is waiting on Coverline. Coverline is slow this morning. The path waits until the partner timeout, then fails. Patients who only wanted to know whether a referral was still pending cannot get an answer either, because the same screen treats every request as a booking, and every booking as a call to the insurer. Status questions sit behind those waits. The contact-center agent who takes the overflow calls has the same empty screen.
+On the morning of a planned drill, site-west is taken down. The operators see a spinner. The booking path is waiting on Coverline, which is slow this morning. Status questions sit behind those waits, because the same screen treats every request as a booking. The contact-center agent who takes the overflow calls has the same empty screen.
 
-A coordinator had two approvals in flight when site-west died. Those approvals were held in the memory of the process that the drill killed. After the restart, the coordinator cannot find them. One patient is offered a slot that another patient already holds. The second site is healthy and idle. The balancer never listed it, so new traffic still names the killed site. The model copy on the second site carries an identity that nobody registered. Finance, asked later, says a graphics-processor purchase takes a long lead time. The group's published hours change sits on a date that the purchase cannot meet. The room still talks as if buying hardware is the recovery plan.
+A coordinator had two approvals in flight when site-west died. Those approvals lived in the memory of the killed process. After the restart, the coordinator cannot find them. One patient is offered a slot that another patient already holds. Site-east is healthy and idle. The balancer never listed it. A replacement process on site-east is still loading weights, and liveness restarts it before it can take work. The model copy that does come up carries an identity nobody registered. Finance says a graphics-processor purchase takes a long lead time. The published hours change sits on a date that the purchase cannot meet.
 
-The first recovery the room attempts is a restart of the killed process. The process comes back on a site that the drill still holds down. The coordinator queue remains empty. A second attempt sends the booking path to a rented public accelerator "until Coverline recovers." Patient letters would then leave the private cloud. A third attempt marks both sites down because Coverline is slow, which treats a partner wait as a site death. Each of those attempts answers a different event with the wrong recovery.
+The first recovery restarts the killed process on a site the drill still holds down. The coordinator queue remains empty. A second attempt sends booking to a rented public accelerator until Coverline recovers, which would take patient letters off the private cloud. A third attempt marks both sites down because Coverline is slow: readiness had been written to check the insurer. A fourth attempt hedges the booking write and creates two holds for one patient.
 
-The failure has three separate events mixed into one incident. A site died. A partner timed out. A purchase cannot arrive before a real date. Treating them as one outage produces the wrong recovery. Site death needs a move of new traffic onto a healthy replica, a resume of durable work, and a check that the serving identity matches the register. Partner timeout needs a stop on calling the insurer, a fallback that the design already named, and a patient sentence that still tells the truth. A purchase that misses the published date needs a procurement decision against that date, against residency, and against cost. This chapter teaches how to separate those events, how to keep a booking path from waiting out a partner timeout, how to keep in-flight work when a process dies, and how a deadline can make renting the winning choice.
+The combined morning then grows. Site-east carries the live desk that two sites used to share. Coverline is still slow. Booking workers wait, retry, and wait again. Status reads share that pool. A colleague cites a disruption budget as proof the site cannot die. The budget limited a planned drain. Another colleague says the workflow store is reachable from site-east. Asynchronous copies of the last approvals had not yet arrived.
+
+The failure has three separate events mixed into one incident. A site died. A partner timed out. A purchase cannot arrive before a real date. Treating them as one outage produces the wrong recovery. Site death needs a move of new traffic onto a healthy replica, a resume of durable work that the surviving site can reach and that is current enough, and a check that the serving identity matches the register row. Partner timeout needs a stop on calling the insurer, a fallback that the design already named, and a patient sentence that still tells the truth. A purchase that misses the published date needs a procurement decision against that date, against residency, and against total cost of ownership. This chapter teaches how to separate those events, how to keep a booking path from waiting out a partner, how to keep in-flight work when a process dies, and how a deadline can make renting the winning choice.
 
 ## 2. Why this day exists in an FDE engagement
 
-Week 4 is the movement in which the assistant is hardened, watched, and made able to survive failure. Day 1 put guardrails, deletion across stores, a privacy assessment, and a breach clock in place. Day 2 reconstructed an incident from telemetry and kept cached clinic hours honest when a circular changed. Day 3 held chat latency while a batch ran, and priced capacity at today's external rate.
+Week 4 hardens, watches, and makes the assistant able to survive failure. Day 1 put guardrails, deletion, a privacy assessment, and a breach clock in place. Day 2 reconstructed an incident and kept cached hours honest. Day 3 held chat latency while a batch ran, and priced capacity at today's external rate.
 
-Day 4 asks what happens when the place the service runs dies, when a partner the service calls dies, and when a purchase cannot meet the date the client already published. Those three questions look similar in a status meeting. They need different designs.
+Day 4 asks what happens when the place the service runs dies, when a partner dies, and when a purchase cannot meet the published date. Those questions look similar in a status meeting. They need different designs.
 
-A forward deployed engineer is judged by whether the client can keep a working path when something fails. The client will later ask what the patient still sees, who resumes a pending approval, which replica is serving, and whether the capacity plan can be live before the hours change. Those answers have to stand without the author in the room.
+A forward deployed engineer is judged by whether the client can keep a working path when something fails: what the patient still sees, who resumes a pending approval, which replica is serving, whether that replica is the registered model, and whether capacity can be live before the hours change.
 
-Day 3 already used the quota the client holds today. Day 4 asks whether more capacity can exist before the published date. Hardware is a conversation with a clock. The clock is the date in force.
+Day 3 used the quota the client holds today. Day 4 asks whether more capacity can exist before the published date. A yearly sheet that assumes the hardware is already present does not answer time-to-capacity.
 
-The day's artifacts are a failover note and a trade-off paragraph. They stay separate decisions. Operations cannot follow a page that mixes a drill result with a purchase preference. Finance cannot approve a page that never names the deadline.
+The artifacts are a failover note and a trade-off paragraph. They stay separate decisions. A claim stays a claim until a file or a drill supports it. "The second site is ready" is a claim until the drill names the serving replica.
 
-A claim stays a claim until a file or a measurement supports it. A leader who says the second site is ready has made a claim. A drill that shows which site is serving is closer to a fact. A finance sentence about lead time stays a claim until the finance file and the finance interview support it.
-
-The engagement already has a private-cloud deployment, a health probe, a registered model identity, a coordinator hold, a status read, and a rule that a timeout leaves the booking unmade. Day 4 adds survival of those properties across process death, partner slowness, and a real date.
+The engagement already has a private-cloud deployment, a health probe, a registered model identity, a coordinator hold, a status read, and a rule that a timeout leaves the booking unmade. Day 4 adds survival of those properties, plus the mechanisms that keep a combined morning from becoming a cascade.
 
 ## 3. Learning objectives
 
 By the end of this chapter you should be able to do the following.
 
 1. Distinguish a replica, a site, a pod, a partner, and a model as different things that can fail, and name the recovery that belongs to each.
-2. Explain failover as a timed sequence: detect the dead copy, move new traffic to a healthy replica, resume durable work, and confirm the serving identity, inside a time the drill names.
-3. Separate recovery time from recovery point: restoring chat while dropping pending approvals meets neither the coordinator's need nor a serious recovery-point target.
-4. Explain why an in-flight approval belongs in a workflow store that the surviving site can reach, and why rebuilding from a dead process drops that work.
-5. Describe a circuit breaker as the switch that stops a booking path from waiting out a partner timeout, and distinguish timeout, retry, bulkhead, and fallback as separate tools around that switch.
-6. State that a partner timeout is a separate event from a site failure, and choose a different recovery for each, including on a morning that holds both.
-7. Design graceful degradation with a capability matrix: name what still works when the model is down, keep a status read available when booking cannot proceed, and keep a bilingual sentence the patient can use.
-8. Compare rent and buy against three gates in order: time-to-capacity, residency and ownership, then cost. Explain why a deadline can make renting win, and why a later purchase can still be the later-year plan.
+2. Explain failover as a timed sequence: detect the dead copy, move new traffic to a healthy replica, resume durable work, and confirm that the serving identity is the register row, inside a time the drill names.
+3. Separate maximum tolerable downtime, recovery time, and recovery point. Restoring chat while dropping pending approvals meets neither the coordinator's need nor a serious recovery-point target. Asynchronous replication lag is the floor of achievable recovery point.
+4. Explain why an in-flight approval belongs in a workflow store that the surviving site can reach and that is current enough, and why rebuilding from a dead process drops that work.
+5. Describe a circuit breaker as the switch that stops a booking path from waiting out a partner, and distinguish timeout, retry, jitter, retry budget, deadline propagation, bulkhead, hedging, and fallback as separate tools around that switch.
+6. State that a partner timeout is a separate event from a site failure, keep readiness from checking the partner, and choose a different recovery for each, including on a morning that holds both.
+7. Design graceful degradation with a capability matrix: name what still works when the model is down, keep a status read available when booking cannot proceed, refuse a hedged booking write, and keep a bilingual sentence the patient can use.
+8. Compare rent and buy against three gates in order: time-to-capacity, residency and ownership, then cost. Explain why a deadline can make renting win, why a yearly sheet is not total cost of ownership, and why a later purchase can still be the later-year plan.
 9. Write a failover note and a trade-off paragraph that an operator and an architect can use without the author.
 
 These objectives are about judgment. They are the supportive ideas for the lab. They leave the day's files, measurements, and written answers for the lab itself.
@@ -50,7 +52,7 @@ These objectives are about judgment. They are the supportive ideas for the lab. 
 
 You should already be able to use the course frames: claim, request, and fact; in-force document beats a wish; clinical urgency stays with a clinician; zone and residency; smallest approach that can work; tool result beats a fluent sentence; system of record beats a dashboard; degrade safely.
 
-You should already know the Al-Waha facts that earlier days released. The cluster's private cloud is the deployment target, and patient data may be processed there. Week 2 left a private-cloud URL, a health probe, and a deployment note. Week 2 Day 5 left a booking at Ain queued for a nightly file. Week 4 Day 2 left a board for latency, errors, and tool failures, and a cache that drops when the Ramadan circular changes. Week 4 Day 3 left the registered adapters on one process, chat inside its latency while the batch runs, and a capacity table at today's external price. Week 1 already taught that a timeout leaves the booking unmade, that a workflow can stop for a coordinator, and that a patient can ask for status.
+You should already know the Al-Waha facts that earlier days released. The cluster's private cloud is the deployment target, and patient data may be processed there. Week 2 left a private-cloud URL, a health probe, and a deployment note. Week 2 Day 4 already named startup, readiness, and liveness, and required the probe to report the registered identity. Week 2 Day 5 left a booking at Ain queued for a nightly file. Week 4 Day 2 left a board for latency, errors, and tool failures, and a cache that drops when the Ramadan circular changes. Week 4 Day 3 left the registered adapters on one process, chat inside its latency while the batch runs, a capacity table at today's external price, and a cold start that is capacity only after weights have loaded. Week 1 already taught that a timeout leaves the booking unmade, that a workflow can stop for a coordinator, that a patient can ask for status, and that retries need a bound, a delay with jitter, and a cap at one layer.
 
 Today's background already says the site drill is open. You leave with two replicas, traffic on site-b after site-a dies, the breaker open on insure, and a rent-versus-buy draft that meets 8 February. A booking path that waits on insurance, or a purchase that cannot arrive before Ramadan, is not done.
 
@@ -60,142 +62,177 @@ This chapter leaves the lab steps to the Student Copy. Commands, paste blocks, a
 
 Hold the objects of the morning separately. Collapsing them produces the wrong recovery.
 
-A **replica** is an interchangeable serving copy of the service. Replicas are fungible when they serve the same registered identity and read durable state from outside process memory. A **site** is a failure domain: a place whose death can take every process on that place with it. Two sites can each hold a replica. A **pod**, or serving process, is the disposable worker. The drill kills a process. The site is the failure domain that process sat in. Collapsing replica, site, and pod produces a restart of the dead worker as if that restart were a site recovery.
+A **replica** is an interchangeable serving copy. It is fungible when it serves the same registered identity and reads durable state from outside process memory. A language-model replica is fungible only after weights have loaded, adapters are attached, identity matches the register row, and remaining accelerator capacity can carry the live desk. A **site** is a failure domain. A **pod**, or serving process, is the disposable worker. The drill kills a process. The site is the failure domain that process sat in.
 
-A **balancer** is the membership list plus the health rule. It must know both replicas. New traffic goes to a replica that is ready to take work now. A healthy idle second site is a membership failure. The copy is up. The route never listed it.
+A **balancer** is the membership list plus the health rule. A healthy idle second site is a membership failure. **Topology** is placement across failure domains. Two replicas on one site share one death.
 
-**Health for traffic** is readiness: can this copy take new work now. **Liveness** is a different question: should this copy be restarted. A partner outage must leave a healthy site marked ready. A liveness rule that restarts sites because a partner is slow turns a partner event into a site event.
+**Startup** asks whether a process that must load weights has finished that load. **Readiness** asks whether this copy can take new work now. **Liveness** asks whether this copy should be restarted. Readiness stays on the replica, the store, and the register row. Readiness must not check the partner.
 
-A **partner** is an outside system the booking path calls. An insurer that answers eligibility is a partner. Partner health answers a different question from site health: should we still call this dependency. When the partner is down, the recovery is to stop calling it. Site failover is the recovery for a dead site.
+A **partner** is an outside system the booking path calls. Partner health asks whether the path should still call that dependency. A **circuit breaker** is the switch on that partner. Closed still calls. Open leaves the partner uncalled. Half-open allows a later trial. After open, the client still needs a **fallback**.
 
-A **circuit breaker** is the switch on that failing partner. Closed means the path still calls and still waits, subject to a timeout. Open means the partner is left uncalled and the caller returns at once. Half-open means a later trial call is allowed through to see whether the partner has recovered. After open, the client still needs a **fallback**: the remaining action the design already named.
+A **timeout** bounds one outbound wait. A **retry** is a second attempt after a transient fault. **Jitter** is a random delay so callers do not wake together. A **retry budget** caps retries. **Deadline propagation** carries remaining time onto later calls. **Hedging** sends a second copy of a slow request. Hedging on a booking write is refused. A **bulkhead** splits pools so one dependency cannot consume another path's workers.
 
-A **timeout** is the bound on one outbound wait. A **retry** is a second attempt after a transient fault. A **bulkhead** is a pool split so that waits on one dependency cannot consume the workers that another path needs. These four tools sit beside the breaker. They are distinct.
+A **model** is the language model behind some replies. **Graceful degradation** names remaining work when a dependency is down. Identity after failover is the register row.
 
-A **model** is the language model the assistant uses for some replies. When the model is down, some work can still proceed. A status read that already has its text in a system of record can still return that text. **Graceful degradation** is the planned reduction that names remaining work.
+An **in-flight approval** lives in a **workflow store**. The coordinator queue is a view of that store. The surviving site must reach that store, and the store must be current enough. **Replication lag** is the delay before an asynchronous copy holds the last write, and that lag is the floor of achievable recovery point.
 
-An **in-flight approval** is a pending approval that was already started. It lives in a **workflow store**, which is the system of record for a hold that already started. The coordinator queue is a view of that store. The pod executes the next step. A process restart that cannot see the store has lost the coordinator's work.
+A **deadline** is a procurement clock. Time-to-capacity, then residency, then cost. A yearly sheet is not total cost of ownership.
 
-A **deadline** is a procurement clock. Time-to-capacity is whether a route can be live before that clock. Residency is whether patient data stays in the allowed zone while that route runs. Cost is the later comparison, after the first two gates have been passed.
-
-The mental model is a map of failure classes.
+**Maximum tolerable downtime (MTD)** is the business ceiling. **Recovery time objective (RTO)** sits below MTD. **Recovery point objective (RPO)** is tolerable loss of durable work. A **pod disruption budget** limits voluntary disruption and cannot stop a site death. A **chaos drill** is a bounded experiment: hypothesis, blast radius, abort condition, and a remaining patient path.
 
 | What failed | What it is | First recovery |
 | --- | --- | --- |
-| One private-cloud site | A failure domain the service runs in | Fail over new traffic to the healthy replica; resume the store; confirm identity |
-| A partner such as an insurer | An outside dependency | Open the breaker; keep the booking path off the partner; use the named fallback |
-| The language model | A serving dependency | Degrade: keep the reads that the system of record can still answer |
+| One private-cloud site | A failure domain the service runs in | Fail over new traffic to the healthy replica; resume a store that is reachable and current enough; confirm the register row |
+| A partner such as an insurer | An outside dependency | Open the breaker; keep the booking path off the partner; use the named fallback; leave site readiness alone |
+| The language model | A serving dependency | Degrade: keep the reads that the system of record can still answer; keep identity on the register row |
 | A process that held approvals in memory | Local state on a disposable worker | Resume the same identifiers from the workflow store |
-| A purchase that misses the date | A procurement lead time | Choose the route that can be live before the date, inside the allowed zone |
-
-A second table keeps a combined morning honest.
+| A purchase that misses the date | A procurement lead time | Choose the route that can be live before the date, inside the allowed zone, then compare total cost of ownership |
 
 | Event on the same morning | Health question | Recovery |
 | --- | --- | --- |
 | Site killed by the drill | Can this replica take traffic | Move new traffic; resume durable work; confirm identity and remaining capacity |
-| Partner slow or silent | Should we still call this dependency | Timeout the call; open the breaker; fall back; keep status on its own pool |
-| Model unavailable | Can a remaining read still be answered from a system of record | Degrade by request kind; keep bilingual sentences; hand emergency wording to a human |
-| Purchase unable to meet the date | Can this route be live before the published clock | Apply time-to-capacity, then residency, then cost |
+| Partner slow or silent | Should we still call this dependency | Bound the call; open the breaker; fall back; keep status on its own pool; keep readiness off the partner |
+| Model unavailable, or still loading weights | Can a remaining read still be answered from a system of record, and is the serving identity the register row | Hold traffic until startup succeeds; degrade by request kind; keep bilingual sentences; hand emergency wording to a human |
+| Purchase unable to meet the date | Can this route be live before the published clock | Apply time-to-capacity, then residency, then total cost of ownership |
 
-A site recovery applied to a partner timeout still waits on the insurer. A partner recovery applied to a site death leaves traffic on a killed replica. A missed purchase date treated as an outage produces an incident note. The breaker protects the sites from a partner wait.
+A site recovery applied to a partner timeout still waits on the insurer. A partner recovery applied to a site death leaves traffic on a killed replica. A missed purchase date treated as an outage produces an incident note. The breaker protects the sites from a partner wait. Readiness that checks the partner undoes that protection.
 
-The morning sequence is: classify; if a site died, detect, withdraw, send new traffic, resume the store, confirm identity and remaining capacity; if a partner is failing, bound the wait, open the breaker, and take the fallback; degrade the patient view; separately, compare rent and buy against the date.
+The morning sequence is: classify; if a site died, detect, withdraw, send new traffic, resume a store that is reachable and current enough, confirm the register row and remaining capacity; if a partner is failing, bound the wait, propagate the remaining deadline, retry only inside the budget and with jitter, open the breaker, and take the fallback; refuse hedging on booking writes; degrade the patient view; separately, compare rent and buy against the date.
 
 ## 6. Decision rules and heuristics
 
 Use these rules when a client mixes a drill, a partner outage, and a procurement conversation in the same morning.
 
-**Classify before you recover.** Ask what died: a site, a partner, a model, a process, or a date. Write the class in one sentence. If the sentence names two classes, split the incident. Two classes need two recoveries. A combined morning still has two recoveries, applied in a named order.
+**Classify before you recover.** Name the class: site, partner, model, process, or date. Two classes need two recoveries, applied in a named order.
 
-**Place both replicas before you trust a drill.** A service that only ever ran on one site cannot fail over. The balancer needs both replicas listed. A design that places only the killed site will keep sending traffic to a site that is down. A healthy idle second site is evidence that membership failed.
+**Place both replicas on different sites before you trust a drill.** A healthy idle second site is a membership failure. Two copies on one site are a topology failure.
 
-**Use readiness for traffic.** Send new work to a replica that can take work now. A partner that is slow is a reason to stop calling that partner. It is a weak reason to mark a healthy site down. Keep liveness for a process that should be restarted.
+**Hold traffic until weights have loaded.** A startup probe holds readiness and liveness until that load finishes. After failover, a replacement process on the surviving site has the same duty.
 
-**Send new traffic to a replica that is still healthy.** After the killed site is down, the serving site is the other replica. A route that still points at the dead site has failed to fail over, even if the second site is up. In-flight requests on the killed process may fail. The failover note has to say which of those two things happened: the in-flight request, and the new request.
+**Use readiness for traffic, and keep the partner off that probe.** A slow partner is a reason to stop calling that partner. A readiness rule that checks the insurer withdraws healthy sites.
 
-**Confirm remaining capacity after the move.** Day 3 already treated the live desk as a load that needs a reserve. After one site dies, the surviving site has to carry the live desk. A route that moved onto a site that cannot carry that desk is a missed recovery, even if the membership list looks correct.
+**Send new traffic to a replica that is still healthy.** In-flight requests on the killed process may fail. The failover note has to say which of those two things happened.
 
-**Resume in-flight approvals from the workflow store.** Pending work that was already started keeps its identifier. The store is the system of record for that hold. The pod is a worker. Resume is idempotent: the same identifier, the same pending status, and no second hold for a patient who already had one. Confirm that the surviving site can reach the store. Compute failover with the store still only on the dead site recovers the chat process and loses the coordinator's work.
+**Confirm remaining capacity after the move.** After one site dies, the surviving site has to carry the live desk. A language-model replica that cannot hold that desk is a missed recovery.
 
-**Keep the registered model identity on the serving site.** The serving replica advertises the model the register already holds. An extra identifier that the register does not hold stays off. The habit is identity: the serving site matches the register.
+**Resume in-flight approvals from a workflow store that is reachable and current enough.** Resume is idempotent: the same identifier, the same pending status, and no second hold. A store left on the dead site, or a lagging copy, loses this morning's holds.
 
-**Bound every partner call, then open the breaker when the partner is likely to fail.** A timeout stops one wait. A retry helps a transient blip. A breaker stops calling a partner that is likely to fail. Retry through an open breaker recreates the wait. After open, send the booking to the rules worker the design already named. Eligibility that cannot be confirmed waits for a person. A timeout still leaves the booking unmade. Week 1 already taught that rule. Day 4 adds that the path should stop waiting.
+**Keep the registered model identity on the serving site.** Identity after failover is the register row.
 
-**Keep status reads off the booking wait pool.** A bulkhead isolates the workers that status needs from the workers that booking uses to call a partner. If partner waits occupy every worker, status queues behind booking even when the clinic record can still answer.
+**Bound every partner call, propagate the remaining deadline, and retry only inside a budget with jitter.** Nested retries multiply. Cap retries at one layer. Retry through an open breaker recreates the wait. After open, send the booking to the rules worker. A timeout still leaves the booking unmade.
 
-**Degrade by naming what still works, using a capability matrix.** Write request kind, dependency down, remaining action, patient sentence, and human step. Fail closed on an unsafe write. Fail useful on a read the system of record can still answer. Model-down, partner-down, and site-down produce different remaining work. One empty error for all three is the failure. Drill the unused degraded path, or it will not work on the morning it is needed.
+**Refuse hedging on booking writes.** A hedged booking write can create two holds. Booking writes stay single, idempotent, and keyed.
 
-**Compare rent and buy through three gates, in order.** First, time-to-capacity: can the route be live before the published date. Second, residency and ownership: does patient data stay in the allowed zone, and who operates the capacity. Third, cost. A cheaper purchase that misses the date fails the first gate. A rented accelerator that would process patient data outside the private zone fails the second gate even if it meets the date. Write the deadline first. Write the purchase lead time from the finance file and the finance interview. Lead time starts when the purchase can start. Buying remains available for a later date a later purchase can meet.
+**Keep status reads off the booking wait pool.** If partner waits occupy every worker, status queues behind booking even when the clinic record can still answer.
+
+**Degrade by naming what still works, using a capability matrix.** Fail closed on an unsafe write. Fail useful on a read the system of record can still answer. Drill the unused path.
+
+**Treat MTD as the ceiling, RTO as the engineering target, and lag as the RPO floor.** Asynchronous replication lag is the best RPO the surviving copy can honestly claim.
+
+**Read a disruption budget as a limit on voluntary work.** It can slow a planned drain. It cannot stop a site death.
+
+**Run chaos as a bounded drill.** Name the hypothesis, the blast radius, the abort condition, and the remaining patient path. A slide that says the second site is ready is a claim.
+
+**Compare rent and buy through three gates, in order.** Time-to-capacity, then residency and ownership, then total cost of ownership. A yearly sheet is not that cost. Write the deadline first, and the purchase lead time from finance. Buying remains available for a later date a later purchase can meet.
 
 **Bill each hospital its own share when the files give shares.** A cluster-wide backlog billed in full to every hospital is a claim about money that the share file does not support. A hospital that still receives a nightly file does not gain a live slot API because someone billed it a share.
 
-**Write the failover note and the trade-off paragraph as separate decisions.** The failover note is about sites, approvals, the breaker, and the patient. The trade-off paragraph is about rent, buy, residency, and the deadline. Mixing them produces a page that operations cannot follow and finance cannot approve.
+**Write the failover note and the trade-off paragraph as separate decisions.** The failover note is about sites, approvals, the breaker, identity, and the patient. The trade-off paragraph is about rent, buy, residency, total cost of ownership, and the deadline.
 
-**Keep clinical urgency with a clinician, including during degradation.** A degraded booking path still leaves urgency with a clinician. Emergency wording still goes to a human. A spinner is an operational failure.
+**Keep clinical urgency with a clinician, including during degradation.** Emergency wording still goes to a human. A spinner is an operational failure.
 
 **Keep residency in force during failover.** Patient data processed on the private cloud stays on the private cloud when traffic moves from one site to the other. The external model remains for content the cluster has classed as public.
 
-Evidence that would change these decisions is concrete. A drill that shows the second replica serving inside the named budget turns a readiness claim into a fact. A store the surviving site cannot reach turns a resume plan into a redesign. A partner that answers inside the timeout keeps the breaker closed. A sourced lead time that lands on or before the deadline reopens the buy route, provided residency and cost still hold.
+Evidence that would change these decisions is concrete. A drill that shows the second replica serving inside the named budget turns a readiness claim into a fact. A store the surviving site cannot reach, or a store whose lag exceeds the recovery-point need, turns a resume plan into a redesign. A partner that answers inside the timeout keeps the breaker closed. A sourced lead time that lands on or before the deadline reopens the buy route, provided residency and total cost of ownership still hold. A register row that matches the serving site turns an identity claim into a fact.
 
 ## 7. Technical foundations
 
 This section defines the terms, states the decision each term serves, and names the failure that follows if the term is ignored.
 
-### Replicas, sites, pods, and health
+### Replicas, sites, pods, and probes
 
 A **replica** is a running copy that can take traffic. Replicas are interchangeable when they present the same registered identity, speak the same contract, and read durable state from outside process memory. Kubernetes documents a ReplicaSet as a stable set of identical pods, and a Service as the front that lets clients treat those pods as fungible. See https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/ and https://kubernetes.io/docs/concepts/services-networking/service/.
 
-A **site** is a failure domain. Power, network, storage, or a drill can remove every process on that site together. Two replicas on one site share that domain. Two replicas on two sites give a second place to run. Active-active and warm standby are background patterns mapped to recovery objectives. See https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_disaster_recovery.html and https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html. This day's drill is narrower: both replicas placed, one site killed, new traffic on the healthy copy.
+A **site** is a failure domain. Power, network, storage, or a drill can remove every process on that site together. Topology spread constraints place copies across named domains. See https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/. This day's drill is narrower: both replicas placed, one site killed, new traffic on the healthy copy.
 
-A **pod**, or serving process, is the disposable worker. See https://kubernetes.io/docs/concepts/workloads/pods/. Twelve-factor processes are stateless: durable data lives in a backing service, and a restart wipes local memory. See https://12factor.net/processes. A restart of the killed process on the same dead site has treated a failure domain as a worker.
+A **pod**, or serving process, is the disposable worker. See https://kubernetes.io/docs/concepts/workloads/pods/. Twelve-factor processes are stateless. See https://12factor.net/processes. A restart of the killed process on the same dead site has treated a failure domain as a worker.
 
-**Readiness** asks whether this copy can take new work now. A copy still loading weights, attaching to the store, or warming a cache is unready, and the balancer withholds traffic. **Liveness** asks whether this copy should be restarted. Kubernetes documents both probes and warns that a careless liveness rule can cascade. See https://kubernetes.io/docs/concepts/workloads/pods/probes/. After a site kill, the surviving copy has to be ready, and the probe has to report the registered identity. A partner outage must leave a healthy site marked ready. Ignored, the result is a healthy idle second site, or a restart that never moves traffic.
+A language-model replica is heavier than a typical web replica. The process must place an accelerator, load base weights, attach the registered adapters, and pass a probe before it can answer. Day 3 named that wait as a cold start. Treating the second site as a fungible web replica that can take traffic the moment a process exists sends patients to a copy that cannot yet serve, or whose identity has not been checked.
 
-### Balancer and load
+**Startup** verifies that the application has started. When a startup probe is configured, Kubernetes holds liveness and readiness until startup succeeds, so a process can load weights, open files, or warm a cache. If startup fails past its tolerance, the kubelet kills the container and the restart policy applies. See https://kubernetes.io/docs/concepts/workloads/pods/probes/. Week 2 Day 4 already named this probe. Day 4 uses that hold so a slow load after failover is a designed wait, and so liveness does not restart a process that is still initializing. After a site kill the surviving copy may already be warm. A replacement started during failback still has the load.
 
-A **balancer** holds membership and applies a health rule. Google's writing on datacenter load balancing sends work only to healthy interchangeable backends. See https://sre.google/sre-book/load-balancing-datacenter/. A copy that is healthy and absent from the list receives nothing. A copy that is listed and unready should receive nothing.
+**Readiness** asks whether this copy can take new work now. A copy still loading weights, attaching to the store, or warming a cache is unready, and the balancer withholds traffic. Kubernetes documentation also notes that a readiness probe can check required backends. On this morning that pattern is the wrong health domain for the insurer. Site readiness asks whether this replica can take new work. Partner health asks whether the path should still call the insurer. A readiness rule that fails because the insurer is slow withdraws healthy sites and turns a partner wait into a site event. **Liveness** asks whether this copy should be restarted. Kubernetes warns that a careless liveness rule can cascade: remaining replicas take more work, and client requests fail. After a site kill, the surviving copy has to be ready, and the probe has to report the registered identity. A partner outage must leave a healthy site marked ready.
 
-New traffic goes to a replica that is still healthy. Requests that were on the killed process may fail. New requests should land on the healthy replica. The failover note has to say which of those two things happened.
+### Balancer, topology, disruption budgets, and load
 
-After one site dies, remaining capacity is a Day 3 fact. The surviving site has to carry the live desk. A route moved onto a site whose quota cannot hold that desk has completed a membership change and missed the recovery. See https://sre.google/sre-book/handling-overload/. Day 4 adds: which replica is serving, and can that replica carry the desk.
+A **balancer** holds membership and applies a health rule. See https://sre.google/sre-book/load-balancing-datacenter/. A copy absent from the list receives nothing. A listed unready copy should receive nothing. In-flight requests on the killed process may fail. New requests land on the healthy replica.
 
-### Failover, RTO, RPO, and the drill
+**Topology** places copies across failure domains. Both copies on one site die together.
 
-**Failover** is the movement of new traffic after a site dies. It is a timed sequence: detect that the copy is gone; decide that the other copy should serve; withdraw the dead copy from membership; send new traffic to the healthy replica; resume durable work from the store; confirm that the serving identity matches the register; confirm that the patient path still has its remaining work.
+A **pod disruption budget (PDB)** limits voluntary disruptions such as a drain. It applies to API-initiated eviction and cannot prevent involuntary loss. See https://kubernetes.io/docs/concepts/workloads/pods/disruptions/ and https://kubernetes.io/docs/tasks/run-application/configure-pdb/. It cannot stop a site death.
 
-A **budget** is the time that movement must finish inside. The drill file names the budget. The lecture leaves that figure in the file. A failover that eventually works, after the budget has passed, is a missed failover. An on-call engineer needs the detection, the moment the second site started serving, and the budget the file named.
+After one site dies, the surviving site has to carry the live desk. See https://sre.google/sre-book/handling-overload/. Day 4 adds which replica is serving, whether it is the register row, and whether it can carry the desk.
 
-**Recovery time objective (RTO)** is the maximum acceptable time between interruption and restored service. **Recovery point objective (RPO)** is the maximum acceptable loss of durable work. AWS Well-Architected asks teams to define both from business impact and treats them as independent. See https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp01.html. Google Cloud maps the same pair onto infrastructure outage. See https://docs.cloud.google.com/architecture/disaster-recovery. NIST SP 800-34 places RTO and RPO inside contingency planning. See https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final.
+### Failover, MTD, RTO, RPO, the DR ladder, lag, and the drill
 
-On this morning, RTO is the clock on restoring the patient path. RPO is the clock on durable work. A site move that restores chat and drops pending approvals has restored a screen and lost the coordinator's holds. The failover note has to say that approvals resumed, with the same identifiers, from the store.
+**Failover** is a timed sequence: detect that the copy is gone; withdraw the dead copy; send new traffic to the healthy replica; resume durable work from a store that is reachable and current enough; confirm that the serving identity is the register row; confirm remaining patient work.
 
-**Failback** is a later, controlled return to the original site. Automatic failback onto a flapping site is a second incident. **Split-brain** is two sites both believing they are primary, which can double-offer a slot. The drill's serving site is one named replica.
+A **budget** is the time that movement must finish inside. The drill file names the budget. The lecture leaves that figure in the file.
 
-A drill is proof. Failover stays unproven until the secondary site actually serves. See https://google.github.io/building-secure-and-reliable-systems/raw/ch16.html and https://docs.cloud.google.com/architecture/framework/reliability/perform-testing-for-recovery-from-failures. See also https://sre.google/sre-book/embracing-risk/ and https://sre.google/sre-book/testing-reliability/. A slide that says the second site is ready is a claim. Serving is watched through latency, traffic, errors, and saturation. See https://sre.google/sre-book/monitoring-distributed-systems/. A site drill adds which replica is serving after the kill.
+**Maximum tolerable downtime (MTD)** is the total time the system owner will accept for a business-process outage. NIST SP 800-34 places MTD, RTO, and RPO inside contingency planning. See https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final. **RTO** is the maximum time a system resource can remain unavailable before there is an unacceptable impact on the supported process and on the MTD. RTO sits below MTD. **RPO** is the point in time, prior to a disruption, to which process data must be recovered. AWS and Google Cloud treat the two objectives as independent, and Google Cloud notes that asynchronous replication trades write latency for a risk of data loss. See https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp01.html and https://docs.cloud.google.com/architecture/disaster-recovery.
+
+The disaster-recovery ladder is the set of strategies that meet those objectives at rising cost and falling recovery time.
+
+| Strategy | What is already running on the second site | Recovery character |
+| --- | --- | --- |
+| Backup and restore | Data copies; compute rebuilt after the event | Longest recovery time; recovery point set by the last backup |
+| Pilot light | Core data and replication on; compute off until needed | Medium recovery time; compute still has to start and load |
+| Warm standby | A scaled-down but complete stack, always on | Short recovery time; remaining capacity still has to scale |
+| Multi-site active-active | Both sites serving | Shortest recovery time; write conflicts have to be designed |
+
+This day's drill sits on the warm-standby or active-active rungs: both replicas placed, one site killed, new traffic on the healthy copy. A backup-and-restore plan cannot meet a patient-access RTO that assumes the second site is already serving. A pilot-light plan still has to start compute and load weights, which is a Day 3 cold start on the recovery clock. Choosing a rung is a trade between recovery time, recovery point, and cost. A more stringent rung than the objectives need spends money the deadline conversation will later have to defend. A cheaper rung than the objectives need fails the patient path on the morning of the drill.
+
+**Asynchronous replication lag** is the delay before the surviving copy holds the last write, and that lag is the floor of achievable RPO. Store topology for the rehearsal client stays in the lab files.
+
+On this morning, RTO clocks the patient path, RPO clocks durable work, and MTD sits above RTO. Chat restored while approvals are dropped has lost the coordinator's holds.
+
+**Failback** is a later controlled return. Automatic failback onto a flapping site is a second incident. **Split-brain** can double-offer a slot. The drill's serving site is one named replica.
+
+Failover stays unproven until the secondary site actually serves. See https://google.github.io/building-secure-and-reliable-systems/raw/ch16.html.
+
+**Chaos engineering** experiments on a system to build confidence under turbulent conditions. See https://principlesofchaos.org/. On this morning the useful form is a bounded drill: one named site killed, a remaining patient path watched, an abort condition, and a record of which replica served. A named classroom fault is one controlled break with an expected red light. Both need a bound.
+
+A site drill adds which replica is serving, whether weight load finished, and whether the store is current enough. See https://sre.google/sre-book/monitoring-distributed-systems/.
 
 ### Workflow store and in-flight work
 
-Week 1 already used a workflow that stops for a coordinator. An approval waiting for that coordinator is in flight, with an identifier, a status, and a store. A **hold** is a short reservation. Losing the identifier and offering the slot again is a compensation failure: a second patient can be offered the same slot.
+Week 1 already used a workflow that stops for a coordinator. A **hold** is a short reservation. Losing the identifier and offering the slot again can offer the same slot to a second patient.
 
-Sticky sessions, which pin a visitor to one process because that process holds the session in memory, fail on restart. Approvals in pod memory are the same mistake. See https://12factor.net/processes. The **workflow store** is the system of record for a hold that already started. The coordinator queue is a view of that store. After failover, the identifiers in the store and the identifiers the coordinator sees have to match.
+Approvals in pod memory fail on restart, as sticky sessions do. See https://12factor.net/processes. The **workflow store** is the system of record for a hold that already started. The coordinator queue is a view of that store.
 
-**Resume** is idempotent: the same identifier, the same pending status, and no second hold for a patient who already had one. Temporal documents durable execution as progress that survives a worker crash. See https://docs.temporal.io/durable-execution and https://docs.temporal.io/encyclopedia/event-history. AWS Step Functions keep workflow history and can wait on a human approval. See https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html. Those products are illustrations. The course object remains the workflow store.
+**Resume** is idempotent: the same identifier, the same pending status, and no second hold. Temporal and Step Functions illustrate durable execution. See https://docs.temporal.io/durable-execution and https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html. The course object remains the workflow store.
 
-The store must be reachable from the surviving site. Compute failover with the store still only on the dead site recovers a chat process and recovers no pending approval. Store topology for the rehearsal client stays in the lab files and the architect interview.
+The store must be reachable from the surviving site, and current enough. Reachable is the first question. Current enough is the second. If the store replicates asynchronously, the surviving site may be missing the last approvals even though a connection succeeds. Replication lag is then the RPO floor for coordinator work. Compute failover with the store still only on the dead site recovers a chat process and recovers no pending approval. Compute failover onto a lagging copy can resume an older queue and miss the holds that started shortly before the kill. See https://dl.acm.org/doi/10.1145/38714.38742 and https://sre.google/sre-book/data-processing-pipelines/.
 
-Day 4 adds survival of the Week 1 coordinator stop across process death. See https://dl.acm.org/doi/10.1145/38714.38742, https://sre.google/sre-book/data-processing-pipelines/, and https://sre.google/workbook/data-processing/.
+### Timeouts, retries, jitter, retry budgets, deadlines, and hedging
 
-### Timeouts, retries, and bulkheads
+A **timeout** is a bound on one outbound wait. Waiters consume threads, connections, and memory until the bound fires. See https://pragprog.com/titles/mnee2/release-it-second-edition/ and https://learn.microsoft.com/en-us/azure/architecture/best-practices/transient-faults.
 
-A **timeout** is a bound on one outbound wait. Nygard's *Release It!* treats timeouts at integration points as a stability requirement: waiters consume threads, connections, and memory until the bound fires. See https://pragprog.com/titles/mnee2/release-it-second-edition/ and https://learn.microsoft.com/en-us/azure/architecture/best-practices/transient-faults.
+A **retry** is a second attempt after a transient fault. See https://learn.microsoft.com/en-us/azure/architecture/patterns/retry. A booking write retried without an idempotency key can create two holds.
 
-A **retry** is a second attempt after a fault that may be transient. See https://learn.microsoft.com/en-us/azure/architecture/patterns/retry. Retry helps a blip. Retry against a partner that is likely to stay down adds load and occupies the caller. Retry needs a bound, a delay, and an idempotent operation. A booking write retried without an idempotency key can create two holds.
+**Jitter** is a random delay on that retry wait, so callers that failed together do not retry together. See https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/. Google SRE writing asks for randomized backoff, a cap on retries per request, and a split between retriable and non-retriable errors. See https://sre.google/sre-book/addressing-cascading-failures/.
+
+**Nested retry multiplication** is the product of retries across layers. If the assistant, the booking worker, and the partner client each retry, one patient action becomes many partner calls. Cap retries at one layer. Azure retry guidance makes the same point: a lower layer should often fail fast so the higher layer can apply one policy.
+
+A **retry budget** is a cap on retries, per request or across a process. When the budget is spent, further retries are refused and the request fails. Google SRE writing treats that cap as the difference between some dropped queries and a global cascade. The lecture prints no retry count. The professional rule is that retries are finite, jittered, and spent from a budget.
+
+A **deadline** is the point in time past which the caller is unwilling to wait. **Deadline propagation** carries remaining time onto each later call. See https://grpc.io/docs/guides/deadlines/. Without propagation, a partner call can wait longer than the patient request still has.
+
+**Hedging** sends a second copy of a slow request to another replica, then cancels the loser. See https://research.google/pubs/the-tail-at-scale/. Hedging can help a status read. Hedging on a booking write is refused, because two in-flight writes can create two holds.
 
 Timeout, retry, and breaker are different tools. A timeout ends one wait. A retry tries again. A breaker refuses to start the call. Retry through an open breaker recreates the wait. See https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker.
 
-A **bulkhead** isolates pools so that one dependency cannot exhaust the caller. See https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead. Partner waits must leave a pool that status reads can still use. If booking and status share one unbounded pool, a slow insurer queues status behind booking.
-
-Nygard also names fail-fast and shed-load. Google SRE cascading-failure writing treats deadlines, load shedding, and degraded results as the same family of protections. See https://sre.google/sre-book/addressing-cascading-failures/ and https://learn.microsoft.com/en-us/azure/architecture/guide/design-principles/self-healing.
+A **bulkhead** isolates pools so that one dependency cannot exhaust the caller. See https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead. Partner waits must leave a pool that status reads can still use.
 
 ### Circuit breaker, Fowler and Nygard
 
@@ -205,13 +242,17 @@ Martin Fowler's circuit-breaker note, dated 6 March 2014, is the primary short s
 
 Nygard's second edition treats the breaker as fail-fast, beside timeouts, bulkheads, and shed-load. See https://pragprog.com/titles/mnee2/release-it-second-edition/. Azure adds monitoring, manual override, and the duty to handle the exception the open breaker returns. See https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker.
 
-The day's graded decision remains the **open** state: the booking path leaves the insurer uncalled and does not wait out the timeout. Half-open is professional context for later recovery of the partner path. Operations also need a manual trip and a manual reset.
+The day's graded decision remains the **open** state: the booking path leaves the insurer uncalled and does not wait out the timeout. Half-open is professional context for later recovery of the partner path. After open, booking goes to the rules worker already named. Eligibility that cannot be confirmed waits for a person. A timeout still leaves the booking unmade. The breaker is aimed at one partner. Opening it leaves the sites where they are, and leaves readiness where it is: the sites stay ready, and the partner stays uncalled.
 
-Trip evidence is a run of timeouts, connection failures, or a failure rate over a window. After open, booking goes to the rules worker already named. Eligibility that cannot be confirmed waits for a person. A timeout still leaves the booking unmade. An open breaker with no fallback returns an empty failure. The breaker is aimed at one partner. Opening it leaves the sites where they are.
+### Cascading failure after a site kill, a partner wait, and retries
+
+A **cascading failure** grows by positive feedback. One site fails, the remaining site takes the extra load, and useful work falls. See https://sre.google/sre-book/addressing-cascading-failures/.
+
+On this morning the chain is specific. The drill kills one site. The surviving site takes the live desk. The partner is slow. Booking workers wait. Nested retries without jitter or a budget multiply the waits. Status on the same pool queues. Health checks fail. Liveness restarts slow processes. Readiness that checks the partner withdraws the surviving site. The recoveries stay separate: fail over the site, stop the partner wait, cap the retries, keep status on its own pool, keep readiness on the site, and keep liveness off a process still loading weights. Failover alone can carry the partner wait onto the surviving site.
 
 ### Graceful degradation
 
-**Graceful degradation** is a planned reduction in capability that keeps a useful service. Google SRE describes it as doing less work, or cheaper work, so remaining capacity still produces a useful result. The unused degraded path must be exercised. See https://sre.google/sre-book/addressing-cascading-failures/, https://sre.google/sre-book/handling-overload/, and https://google.github.io/building-secure-and-reliable-systems/raw/ch08.
+**Graceful degradation** is a planned reduction in capability that keeps a useful service. Google SRE describes it as doing less work, or cheaper work, so remaining capacity still produces a useful result. The unused degraded path must be exercised. See https://sre.google/sre-book/addressing-cascading-failures/ and https://sre.google/sre-book/handling-overload/.
 
 A **capability matrix** is the working form of that plan. Each row is a request kind. Columns name the dependency that is down, the remaining action, the patient sentence, and the human step.
 
@@ -219,97 +260,89 @@ A **capability matrix** is the working form of that plan. Each row is a request 
 | --- | --- | --- | --- | --- |
 | Status of a referral or booking | Language model | Return the text already held in the system of record | The clinic-record sentence, in the language of the request | None, unless the patient uses emergency wording |
 | Status of a referral or booking | Partner insurer | Return the same clinic-record text; status can proceed without eligibility | The same remaining sentence | None, unless emergency wording appears |
-| Booking that needs eligibility | Partner insurer, breaker open | Keep the partner uncalled; send the booking to the rules worker | A usable sentence that a hold or a queue is in place | Coordinator or eligibility clerk when confirmation needs a person |
+| Booking that needs eligibility | Partner insurer, breaker open | Keep the partner uncalled; send the booking to the rules worker; refuse a hedged second write | A usable sentence that a hold or a queue is in place | Coordinator or eligibility clerk when confirmation needs a person |
 | Booking write that would be unsafe | Required store or identity unavailable | Refuse the write | A sentence that the booking cannot complete now | Contact-center agent if the patient is on the phone |
 | Any request with emergency wording | Any dependency | Hand the wording to a human | A sentence that a person will take the conversation | Clinician or designated human path |
 | Hours or public leaflet question | Language model, cache or retrieval still up | Answer from the in-force cached or retrieved text | The published hours or leaflet sentence | None |
 
 Fail closed on an unsafe write. Fail useful on a read the system of record can still answer. Week 1 fail-closed meant that a timeout leaves the booking unmade. An empty body on a status read is the weak sense: the whole patient reply becomes an error even when the clinic record can still answer.
 
-Status is a read of a referral or a booking that already has text in a system of record. When the model is down, that read can still return its text. If the partner breaker is open, booking leaves the partner uncalled and goes to the rules worker, with a usable sentence.
+Model-down, partner-down, and site-down produce different remaining work. Degraded replies still use Arabic or English sentences in the language the patient used. See https://dga.gov.sa/sites/default/files/2024-03/Digital%20Government%20Policies%20-%20V2.0.pdf as regional background. Course laws stay fictional.
 
-Model-down, partner-down, and site-down produce different remaining work. One empty error for all three is the failure. Degraded replies still use Arabic or English sentences in the language the patient used. See https://dga.gov.sa/sites/default/files/2024-03/Digital%20Government%20Policies%20-%20V2.0.pdf as regional background. Course laws stay fictional.
-
-The contact-center agent needs the same remaining reads. Cached hours that still show the old times after the circular changed were Day 2's failure. WHO keeps humans in control of care decisions. See https://www.who.int/publications/i/item/9789240029200. NIST AI RMF Manage asks for monitoring, incident response, and recovery. See https://airc.nist.gov/airmf-resources/airmf/5-sec-core/ and https://airc.nist.gov/airmf-resources/playbook/manage/. Urgency stays with a clinician.
+The contact-center agent needs the same remaining reads. WHO keeps humans in control of care decisions. See https://www.who.int/publications/i/item/9789240029200. NIST AI RMF Manage asks for monitoring, incident response, and recovery. See https://airc.nist.gov/airmf-resources/airmf/5-sec-core/. Urgency stays with a clinician.
 
 ### Partner timeout versus site failure
 
 A **timeout** is a wait that ended without an answer. Week 1 already ruled that a timeout leaves the booking unmade. Day 4 adds the classification. A partner wait and a killed site are different events, and each can leave the other object healthy.
 
-Two probes, two health domains. Site health answers whether this replica can take traffic. Partner health answers whether the path should still call this dependency.
+Two probes, two health domains. Site health answers whether this replica can take traffic. Partner health answers whether the path should still call this dependency. Readiness belongs to the first domain. The breaker belongs to the second.
 
 | What actually failed | Weak classification | Wrong recovery | What remains broken |
 | --- | --- | --- | --- |
-| Partner timeout | Treated as a third site | Fail over healthy sites | Booking still waits on the insurer |
+| Partner timeout | Treated as a third site | Fail over healthy sites, or fail readiness because the partner is slow | Booking still waits on the insurer, or healthy sites leave membership |
 | Site death | Treated as a partner | Open the breaker | Traffic stays on the killed replica |
-| Model down | Treated as site death | Fail over or restart sites | Remaining reads still return an empty body |
+| Model down, or still loading | Treated as site death | Fail over or restart sites; skip the startup hold | Remaining reads still return an empty body, or traffic hits an unconfirmed replica |
 | Purchase misses the date | Treated as an outage | Incident note | The desk still lacks capacity on the published day |
 
-A partner wait occupies workers on healthy sites. Status queues behind booking. The breaker protects the sites from the partner. Failover leaves that wait in place, and can carry the cascade onto the surviving site.
+The two events can happen on the same morning. Combined-morning order is: classify; fail over sites; resume a store that is reachable and current enough; open the breaker; degrade the patient view; then write the trade-off as a separate decision. The released lab sequence is the same judgment: drill, replicas, failover, breaker, patient view, trade-off.
 
-The two events can happen on the same morning. Combined-morning order is: classify; fail over sites; resume the store; open the breaker; degrade the patient view; then write the trade-off as a separate decision. The released lab sequence is the same judgment: drill, replicas, failover, breaker, patient view, trade-off. Day 4 stops the wait, and treats that stop as a partner recovery.
-
-### Rent versus buy against a date
+### Rent versus buy against a date, and total cost of ownership
 
 **Buy** means a purchase with a lead time. **Rent** means capacity that can be in place without that lead time. **Lead time** starts when the purchase can start. The **deadline** is the date the capacity must meet. Three gates apply, in order.
 
 **Time-to-capacity** is the first gate. If the purchase lead time lands after the deadline, the purchase misses. Renting wins that comparison when renting can be live on or before the deadline. A cheaper yearly sheet assumes the hardware is present. Day 3 already priced today's quota. Day 4 asks whether more capacity can exist before the published date.
 
-**Residency and ownership** is the second gate. A rented accelerator that would process patient data outside the private zone fails this gate even if it meets the date. Ownership asks who operates the capacity and whether patient data stays on the private cloud.
+**Residency and ownership** is the second gate. A rented accelerator that would process patient data outside the private zone fails this gate even if it meets the date.
 
-**Cost** is the third gate. Buying wins when the purchase arrives on time and still meets cost, quota, and ownership constraints. Utilization and residual value belong to a later-year sheet. A deadline can make renting win even when buying looks cheaper on a yearly sheet.
+**Cost** is the third gate. **Total cost of ownership (TCO)** is a comprehensive assessment of cost over time. FinOps terminology includes hardware and software acquisition, management and support, communications, end-user expenses, labor, the opportunity cost of downtime, and training. See https://www.finops.org/assets/terminology/. A yearly sheet that divides a purchase price by a number of years is not TCO. It omits labor, support, downtime, residual value, power, and the cost of operating inside the allowed zone. Buying wins when the purchase arrives on time and still meets TCO, quota, and ownership constraints. Utilization and residual value belong to a later-year TCO sheet. They do not repair a missed hours change. A deadline can make renting win even when buying looks cheaper on a yearly sheet. Cost compared before the first two gates have been passed can make a late purchase look like the adult choice.
 
-Finance files and the finance interview hold the client figures. Public GPU essays that quote street prices and week counts stay out of this chapter. Purchase lead time and rental time-to-capacity are different clocks. Buying remains available for a later date a later purchase can meet.
+Finance files and the finance interview hold the client figures. Public GPU essays that quote street prices and week counts stay out of this chapter. Buying remains available for a later date a later purchase can meet.
 
 The trade-off paragraph follows an architecture-decision shape: context, decision, refused option, consequences. See https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions.
 
-### Serving identity after failover
+### Serving identity after failover, and multi-site language-model replicas
 
-Week 2 already required a health probe that reports the registered model identity. After failover, the serving site has the same duty. The **register** is the list of models the cluster allows. An extra identifier that appeared on the second site stays off until it is registered. A replica is fungible only if it serves that registered identity. The lecture prints no identity value. The lab reads the register and the serving site.
+Week 2 already required a health probe that reports the registered model identity. After failover, the serving site has the same duty. The **register** is the list of models the cluster allows. Identity after failover is the register row. An extra identifier that appeared on the second site stays off until it is registered. The lecture prints no identity value. The lab reads the register and the serving site.
+
+A multi-site language-model replica is not a fungible web replica. A web replica can often take traffic after a process starts and a cheap health check succeeds. A language-model replica needs the accelerator, the loaded weights, the attached adapters, a startup hold until that load finishes, a readiness check that stays on the replica, remaining capacity for the live desk, and an identity that matches the register row. The key-value cache of a live generation is local to that process. A second site does not inherit that cache by being listed on the balancer. Two copies on two sites that load different weights, or that skip the register check, are two services. Failover onto the second copy without that check can restore a screen and change the model the patient is speaking to. The failover note records the identity check against the register row. It does not treat an unregistered copy as extra capacity.
 
 ## 8. Worked example on the parallel case
 
 Return to Marwah Private Clinics. The facts below are invented for this parallel case.
 
-Marwah's private cloud has site-west and site-east. On a normal morning both replicas sit behind the balancer. New traffic is split across healthy replicas. Each replica serves the registered model identity the group already published. The booking assistant can read referral status from the clinic record. A booking that needs eligibility calls Coverline. A coordinator approval, once started, is written to the workflow store with an identifier and a pending status. The store is reachable from both sites. Status reads use a worker pool that booking's Coverline calls cannot exhaust.
+Marwah's private cloud has site-west and site-east. On a normal morning both replicas sit behind the balancer, one copy on each site. Each replica serves the registered model identity. A startup probe holds traffic until weights and adapters have loaded. Readiness asks whether that replica can take work, reach the workflow store, and match the register row. Readiness does not ask Coverline. Status can be read from the clinic record. A booking that needs eligibility calls Coverline, with a timeout, the remaining patient deadline, and retries capped at one layer, with jitter and a retry budget. Approvals live in the workflow store. Replication is asynchronous, and the invented recovery-point need is that a hold written before a kill is visible on the surviving copy. Status uses its own worker pool. Booking writes are single and idempotent.
 
-The drill kills site-west. Site-east remains up. The first Marwah design places only site-west. After the kill, the balancer still sends traffic to site-west. Patients see timeouts. Site-east is healthy and idle. The recovery starts by placing both replicas, then sending new traffic to site-east. In-flight requests that were on the killed process fail. New requests land on site-east. The failover note records that site-west is down and site-east is serving, and it records whether the movement finished inside the invented drill budget of two minutes. The note also records that site-east still has enough remaining capacity for the live desk. A later failback to site-west waits until site-west is stably healthy. Automatic failback is refused.
+The drill kills site-west. The first Marwah design places both processes on that one site. After the kill, traffic still names site-west. Site-east is healthy and idle. The recovery places both replicas on the two sites and sends new traffic to site-east. In-flight requests on the killed process fail. New requests land on site-east. The failover note records the killed site, the serving site, whether the move finished inside the invented drill budget the Marwah file names, and remaining capacity for the live desk. A replacement process stays unready until startup succeeds. Failback waits until site-west is stably healthy. A disruption budget is corrected as a limit on a planned drain, not a shield against the drill.
 
-Two coordinator approvals were pending when site-west died. Their identifiers were `apr-west-1` and `apr-west-2` in this invented case. They lived in the workflow store. The first Marwah restart rebuilt the coordinator queue from the dead process and found nothing. The filled design resumes those two identifiers from the store. The coordinator sees the same pending work. No new hold is invented for a patient who already had one. The surviving site can reach the store. A design that had left the store only on site-west would have moved chat and lost both approvals, which would miss the invented recovery-point need even if chat returned inside the two-minute window.
+Two coordinator approvals were pending: `apr-west-1` and `apr-west-2` in this invented case. They lived in the workflow store. The first restart rebuilt the queue from the dead process and found nothing. The filled design resumes those identifiers from a store that is reachable and current enough. A store left only on site-west, or a lagging copy, would miss the invented recovery-point need even if chat returned inside the drill budget.
 
-Coverline is slow on the same morning. The first booking path calls Coverline and waits until the partner timeout. The wait occupies the booking workers. Status questions sit behind those waits. The filled design classifies Coverline as a partner. Each Coverline call has a timeout. A single slow answer may be retried once if the fault looks transient and the write is idempotent. When timeouts repeat, the breaker opens. The booking path does not call Coverline. Retry through the open breaker is refused. The booking goes to the rules worker. Eligibility that cannot be confirmed is held for a person. Status reads continue on their own pool and still return clinic-record text. After a later interval the breaker may half-open and send one trial call. That trial is operations context. The morning's patient path stays on the fallback while the breaker is open. Operations can trip or reset the breaker by hand if Coverline announces maintenance.
+Coverline is slow on the same morning. The first path waits, occupies booking workers, and lets nested retries multiply one patient action. The filled design classifies Coverline as a partner, bounds the call, retries only inside the budget with jitter, then opens the breaker. Booking leaves Coverline uncalled and goes to the rules worker. Status continues on its own pool. A hedged booking write is refused. Readiness on site-east stays true while Coverline is slow. The first design had marked both sites unready because readiness checked the insurer.
 
-The language model on site-east is down for a later slice of the drill. A patient asks whether a referral is still pending. The status row already has its text in the clinic record. The filled design returns that text. A second patient asks to book. The booking does not wait on Coverline. It goes to the rules worker. The patient reply is a usable sentence in Arabic or English, matching the language of the request. Emergency wording is handed to a human. The contact-center agent uses the same status read. The unused degraded path had been drilled the week before, so the empty-body habit from the first design does not return.
+When the language model on site-east is down, a status read still returns clinic-record text. A booking goes to the rules worker. The patient reply is a usable Arabic or English sentence. Emergency wording goes to a human. The unregistered model copy on site-east stays off. Identity after failover is the register row.
 
-The model copy that someone started on site-east carries an identity the register does not hold. The filled design leaves that copy off. The serving replica matches the register. The failover note records the identity check without treating an unregistered copy as extra capacity.
+Finance is asked about capacity for a published hours change, an invented deadline for this parallel case. The invented finance note says a GPU purchase started on the day of the drill cannot be live before that change, and that rented capacity inside Marwah's private cloud can. The trade-off writes the deadline, the sourced lead time, residency, then total cost of ownership. It refuses a late purchase and a rented public accelerator that would leave the private cloud. A yearly sheet is recorded as a yearly sheet. Buying remains available for a later date a later purchase can meet.
 
-Finance at Marwah is asked about capacity for a published hours change on 19 March, an invented date for this parallel case. The invented finance note says a GPU purchase started on the day of the drill needs eleven weeks, and that rented capacity inside Marwah's private cloud can be live in four days. The trade-off paragraph writes the deadline first, then the purchase lead time with its source, then the residency gate, then cost. The rent route meets 19 March and keeps patient data on the private cloud. The paragraph refuses a purchase that cannot be live in time. It also refuses a rented public accelerator that would take patient letters off the private cloud, even though that route could meet the date. Buying remains available later, once a purchase started on a later day can meet a later date. Utilization on a later-year sheet is recorded as a later question.
+Marwah also has two hospitals with different shares of a waiting backlog. The first capacity sheet billed the full backlog to each hospital. The filled sheet bills each hospital its own share. One neighborhood clinic still receives appointments through a nightly file. Billing it a share leaves that nightly-file constraint in place.
 
-Marwah also has two hospitals with different shares of a waiting backlog. Hospital Qamar holds forty percent of the invented backlog. Hospital Layl holds sixty percent. The first capacity sheet billed the full backlog to each hospital. The filled sheet bills each hospital its own share. One neighborhood clinic still receives appointments through a nightly file. Billing it a share leaves that nightly-file constraint in place.
-
-The Marwah failover note, written to the professional bar, would contain six movements: both replicas named; the drill result, with the killed site and the serving site, inside the invented budget; remaining capacity on the serving site; approvals resumed from the workflow store with the same identifiers; Coverline named as a partner, with the breaker open, no retry through open, and the booking path leaving it uncalled; and the patient view, with status still working, booking kept off the insurer, bilingual sentences, and emergency wording on the human path. The trade-off paragraph would contain rent, buy, the deadline, the sourced lead time, the residency gate, cost, and the hospital shares, each with a source. Those Marwah sentences are a parallel-case illustration. They answer Marwah. They leave the rehearsal client's files unread.
+The Marwah failover note, written to the professional bar, would contain seven movements: both replicas named, on two sites; the drill result, with the killed site and the serving site, inside the invented budget; remaining capacity on the serving site, after weight load; approvals resumed from a workflow store that was reachable and current enough, with the same identifiers; Coverline named as a partner, with the breaker open, no retry through open, no hedged booking write, and the booking path leaving it uncalled; the patient view, with status still working, booking kept off the insurer, bilingual sentences, and emergency wording on the human path; and the identity check against the register row. The note would also say that readiness stayed off Coverline, and that the disruption budget was not treated as a site shield. The trade-off paragraph would contain rent, buy, the deadline, the sourced lead time, the residency gate, total cost of ownership, and the hospital shares, each with a source. Those Marwah sentences are a parallel-case illustration. They answer Marwah. They leave the rehearsal client's files unread.
 
 ## 9. Judgment under client constraints
 
-A client rarely presents Day 4 as a clean list of failure classes. The architect may say the second site is ready. Finance may say buying is the serious option. The contact center may say patients are waiting. Each sentence is a claim until a file or a drill supports it.
+A client rarely presents Day 4 as a clean list of failure classes. "The second site is ready," "buying is the serious option," and "patients are waiting" are claims until a file or a drill supports them.
 
-The enterprise architect is the person who can say which site is the second private-cloud site, where in-flight approvals live, whether the store is reachable from the surviving site, and whether the insurer is a partner. Interview notes keep their words apart from your interpretation. If the architect says approvals live in the workflow store, that sentence is a fact you can point at after the interview. If the architect says the second site is ready, that sentence stays a claim until the drill names the serving replica.
+The enterprise architect can say which site is the second private-cloud site, where in-flight approvals live, whether the store is reachable and current enough, and whether the insurer is a partner. Interview notes keep quotations apart from interpretation. "The second site is ready" stays a claim until the drill names the serving replica. A disruption budget protects voluntary drains, and the drill shows what happens when the site itself dies.
 
-Finance is the person who can say the purchase lead time and whether a purchase started on this release meets the deadline. The notes record the lead time and the rent route as their words. The lab files and the interview hold the figure. A trade-off paragraph that invents a lead time has left the evidence. Buying as seriousness is a preference. Unread lead time is the missing fact. The date in force is the constraint the preference has to meet.
+Finance can say the purchase lead time and whether a purchase started on this release meets the deadline. The lab files and the interview hold the figure. A yearly sheet offered as total cost of ownership is an incomplete cost.
 
-Ramadan hours are an operating constraint. The cluster publishes clinic times for Ramadan, and those times differ from the rest of the year. The Day 4 deadline sits on 8 February, before those hours. A purchase that cannot arrive before then leaves the service without the capacity the hours change assumes. The constraint is operational. The lecture leaves the Ramadan start date in the client's calendar files.
+Ramadan hours are an operating constraint. The cluster publishes clinic times for Ramadan, and those times differ from the rest of the year. The Day 4 deadline sits on 8 February, before those hours. A purchase that cannot arrive before then leaves the service without the capacity the hours change assumes. The lecture leaves the Ramadan start date in the client's calendar files.
 
-Saudi bilingual service is an operating constraint. Patient sentences may need to work in Arabic and English. A degraded reply still has to be usable in the language the patient used. Phone-only access is an operating constraint for later adoption work. On Day 4 the narrower point is that a patient who can only reach the service by phone still depends on a contact-center agent whose tools survive the drill. If status reads fail closed when the model is down, the agent has nothing honest to say.
+Saudi bilingual service is an operating constraint. Degraded replies still have to work in Arabic or English, in the language the patient used. A phone-only patient depends on a contact-center agent whose tools survive the drill. If status reads fail closed when the model is down, the agent has nothing honest to say. A clinician assigns urgency. Emergency wording goes to a human.
 
-Clinical safety stays in force during an outage. A clinician assigns urgency. The assistant leaves that decision with the clinician. Emergency wording still goes to a human. A degraded path that starts sorting urgency because the model is unavailable has left the safety constraint.
+Patient data stays on the private cloud during failover. The external model remains for public-classed content. A scramble that sends a status read to the external model because the private-cloud model is down has left the zone. A rented accelerator that meets the date and leaves the private zone fails the second procurement gate.
 
-Zone and residency stay in force during failover. Patient data processed on the private cloud stays on the private cloud when traffic moves from one site to the other. The external model remains for content the cluster has classed as public. A scramble that sends a status read to the external model because the private-cloud model is down has left the zone. A rented accelerator that meets the date and processes patient data outside the private zone has failed the second procurement gate.
+Ain remains on the nightly-file constraint after the drill. Hospital shares stay in the files. The lecture prints no share figure and no hospital identifier.
 
-A hospital that still runs on a nightly file remains on that constraint after failover. A second private-cloud site that is serving does not create a live API at a site whose scheduler only drops a file. Week 2 Day 5 already left that booking queued. Ain remains on the nightly-file constraint after the drill.
-
-Hospital shares, when the files give them, stay with the files. The lecture prints no share figure and no hospital identifier. A cluster-wide backlog billed in full to every hospital is a claim the share file can refute. The lab is where those figures are read.
-
-The architect's claim, the finance lead time, the bilingual sentence, the clinician's urgency, the residency rule, and the nightly-file hospital are constraints on the same morning. The failover note records the operational recoveries. The trade-off paragraph records the date, the sourced lead time, and the refused route.
+The failover note records the operational recoveries. The trade-off paragraph records the date, the sourced lead time, total cost of ownership, and the refused route.
 
 ## 10. How this appears in Al-Waha
 
@@ -321,8 +354,9 @@ Ask yourself, and then answer from the day's files and the lab:
 
 - After site-a dies, which replica should receive new traffic, and what evidence shows that it is serving?
 - Where do in-flight approvals live, and what happens to them if the design rebuilds from the process the drill killed?
-- Can the surviving site reach the store that holds those approvals?
+- Can the surviving site reach the store that holds those approvals, and is that store current enough after the kill?
 - Is insure a site, or a partner, and what should the booking path do while the breaker is open?
+- Should readiness on a healthy site check insure?
 - What still works when the model is down?
 - Why can a deadline make renting win?
 - Which date must the rent-versus-buy draft meet, and which operating hours sit after that date?
@@ -332,6 +366,8 @@ Ask yourself, and then answer from the day's files and the lab:
 - What should a patient still be able to do, in Arabic or English, while a dependency is down?
 - Who assigns clinical urgency if a patient uses emergency wording during the drill?
 - After failover, what must remain true of the serving model identity?
+- If a replacement process on the surviving site is still loading weights, what should readiness and liveness do?
+- If booking writes were hedged onto a second replica, what could a patient be offered twice?
 
 Write the failover note and the trade-off paragraph from the files. Copy figures only from a named source. Leave the Al-Waha trade-off paragraph for the lab. The two knowledge questions remain lab work: what still works when the model is down, and why renting wins the deadline.
 
@@ -339,68 +375,78 @@ Write the failover note and the trade-off paragraph from the files. Copy figures
 
 Weak work on a day like this fails in ordinary ways. The list below is generic.
 
-**One incident name for three failures.** The engineer writes "the cloud is down" and applies one recovery. The partner stays on the booking path. The purchase date stays unexamined.
+**One incident name for three failures.** One recovery is applied. The partner stays on the booking path. The purchase date stays unexamined.
 
-**Failover as a hope.** The second site exists on a slide. The balancer still names the killed site. The drill is skipped because the slide looks complete.
+**Failover as a hope.** The second site exists on a slide. The balancer still names the killed site.
 
-**Replica, site, and pod collapsed.** The engineer restarts the killed process and calls the restart a failover. Traffic still names the dead site. The second site stays idle.
+**Replica, site, and pod collapsed.** The killed process is restarted and the restart is called a failover.
 
-**Liveness aimed at a partner.** A probe restarts healthy sites because the insurer is slow. The partner event becomes a site event. Remaining capacity falls while the partner is still the real failure.
+**Two copies on one site.** The drill kills both. The second process was never a second site.
 
-**Approvals in process memory.** The coordinator queue looks fine until the process dies. After the restart, the engineer recreates holds by hand and loses the original identifiers.
+**Liveness aimed at a partner, or at a load.** Healthy sites restart because the insurer is slow, or a process still loading weights is restarted.
 
-**Store left on the dead site.** Chat returns on the surviving site. The coordinator queue is empty because the store never failed over. Recovery time looks acceptable. Recovery point has already been missed.
+**Readiness that checks the partner.** Healthy sites leave membership because the insurer is slow.
 
-**Waiting as caution.** The booking path waits on the insurer because a timeout feels safer than a rules worker. Patients wait. Other requests queue. The timeout still leaves the booking unmade.
+**Approvals in process memory.** The coordinator queue looks fine until the process dies.
 
-**Retry through an open breaker.** The breaker trips, and the client retries anyway. The wait returns. The partner receives load while it is trying to recover. Status queues behind the retries.
+**Store left on the dead site, or reachable and stale.** Chat returns. This morning's holds are missing.
 
-**Status and booking on one pool.** Partner waits occupy every worker. A status read that the clinic record can answer sits behind those waits.
+**Waiting as caution.** The booking path waits on the insurer. The timeout still leaves the booking unmade.
 
-**Failing closed on every request.** Status reads that the system of record can answer become empty errors because the model is down. The contact-center agent inherits the empty body.
+**Retry through an open breaker.** The wait returns. Status queues behind the retries.
 
-**Degraded path never drilled.** The matrix exists in a design note. The morning of the outage is the first time the remaining sentence is generated. The path fails.
+**Nested retries without jitter or a budget.** One patient action becomes a herd of partner calls on a site already carrying the live desk.
 
-**Buying as seriousness.** A purchase is treated as the adult choice. The lead time is unread. The deadline is treated as a wish.
+**A later layer invents a longer deadline.** Workers stay occupied after the patient request has given up.
 
-**Rented capacity that leaves the zone.** A rental meets the date and processes patient data outside the private cloud. Time-to-capacity passed. Residency failed.
+**Hedged booking writes.** Two holds appear. One slot can be offered twice.
 
-**Identity forgotten after the move.** The second site serves an unregistered model. The serving site after failover no longer matches the register.
+**Status and booking on one pool.** A status read sits behind partner waits.
 
-**Failback flap.** The original site returns briefly, traffic moves back, and the site dies again. The second incident was optional.
+**Failing closed on every request.** Status reads become empty errors because the model is down.
 
-**Split-brain writes.** Both sites accept bookings after a partial failure. One slot is offered twice.
+**Degraded path never drilled.** The remaining sentence is generated for the first time during the outage.
 
-**A cluster figure billed to every hospital.** Finance receives a sheet that charges the full backlog to each hospital. The share file is unused.
+**A disruption budget treated as a site shield.** The budget limited a planned drain. The site still died.
 
-**A failover note that needs the author.** The note says the drill went well. It does not name the replicas, the serving site, the store, the partner, or the patient view.
+**Chaos without a bound.** The drill kills more than the named site, or continues after the remaining path has failed.
 
-**A trade-off paragraph that is a preference.** The paragraph says renting is more flexible. It does not name the deadline, the lead time, the residency gate, or the source.
+**Buying as seriousness.** The lead time is unread. A yearly sheet is treated as total cost of ownership.
 
-**Clinical work during an outage.** The degraded path starts sorting urgency because the model is unavailable. Urgency stays with a clinician.
+**Rented capacity that leaves the zone.** Time-to-capacity passed. Residency failed.
 
-**Residency forgotten in the scramble.** A status read is sent to the external model because the private-cloud model is down. Patient data leaves the zone the cluster allows.
+**Identity forgotten after the move.** The serving site no longer matches the register row.
+
+**Failback flap, or split-brain writes.** Traffic returns to a flapping site, or both sites offer one slot twice.
+
+**A cluster figure billed to every hospital.** The share file is unused.
+
+**A failover note or trade-off paragraph that needs the author.** The serving site, the store, the partner, the deadline, or the refused route is missing.
+
+**Clinical work, or residency, forgotten during an outage.** Urgency stays with a clinician. Patient data stays in the allowed zone.
 
 ## 12. Field checklist
 
 Use this list on a client site. It is a habit list for the ideas of the day.
 
 1. Name the failure class: site, partner, model, process state, or date. Split a sentence that names two classes.
-2. Confirm both replicas are placed and that readiness is known for each. Keep a partner outage from marking a healthy site down.
+2. Confirm both replicas are placed on different sites, and that readiness is known for each. Keep a partner outage from marking a healthy site down. Hold traffic until weights have loaded.
 3. After a site kill, confirm new traffic is on the healthy replica, inside the budget the drill file names.
 4. Confirm remaining capacity on the serving site can still carry the live desk.
-5. Confirm the workflow store is reachable from the serving site, and that in-flight approvals resume with the same identifiers.
-6. Confirm the serving site matches the register. Leave an unregistered model off.
-7. Confirm the partner is classified as a partner. Bound the call. Open the breaker. Refuse retry through open. Keep status on its own pool.
+5. Confirm the workflow store is reachable from the serving site, current enough for the recovery-point need, and that in-flight approvals resume with the same identifiers.
+6. Confirm the serving site matches the register row. Leave an unregistered model off.
+7. Confirm the partner is classified as a partner. Bound the call. Propagate the remaining deadline. Retry only inside the budget, with jitter, at one layer. Open the breaker. Refuse retry through open. Refuse hedging on booking writes. Keep status on its own pool.
 8. Name what still works when the model is down, using a capability matrix. Keep those reads available. Drill the unused path.
 9. Confirm degraded sentences in the patient's language. Keep emergency wording on the human path. Leave urgency with a clinician.
 10. Keep patient data on the private cloud during failover, and after any rented route is chosen.
-11. Read the purchase lead time from finance. Read the deadline from the date in force. Apply time-to-capacity, then residency, then cost.
+11. Read the purchase lead time from finance. Read the deadline from the date in force. Apply time-to-capacity, then residency, then total cost of ownership.
 12. Bill each hospital its own share when shares exist.
 13. Keep a nightly-file hospital on its nightly-file constraint.
-14. Write the failover note so an on-call engineer can follow it.
-15. Write the trade-off paragraph so finance and architecture can see the refused route.
-16. Mark every number as said, counted, or measured, and cite the file.
+14. Treat a disruption budget as a limit on voluntary drains. Do not cite it as a shield against site death.
+15. Run the drill as a bounded experiment: named site, remaining patient path, abort condition.
+16. Write the failover note so an on-call engineer can follow it.
+17. Write the trade-off paragraph so finance and architecture can see the refused route.
+18. Mark every number as said, counted, or measured, and cite the file.
 
 ## 13. Artifact standard
 
@@ -410,11 +456,11 @@ Day 4 produces two written pieces: a failover note, and a trade-off paragraph. T
 
 **Purpose.** Tell operations what happened in the drill and what the service does now.
 
-**Must contain.** The two replicas. The drill result, naming the killed site and the serving site. Whether new traffic moved inside the budget the file names. Remaining capacity on the serving site. The place in-flight approvals resume from, and confirmation that the surviving site can reach that store. The partner, the breaker, and the fact that the booking path does not call the partner while the breaker is open. The patient view: what still works, what a booking does while the partner is down, and the language of the remaining sentence. The identity check against the register.
+**Must contain.** The two replicas, on two sites. The drill result, naming the killed site and the serving site. Whether new traffic moved inside the budget the file names. Remaining capacity on the serving site, after weight load. The place in-flight approvals resume from, confirmation that the surviving site can reach that store, and confirmation that the store was current enough. The partner, the breaker, and the fact that the booking path does not call the partner while the breaker is open. The patient view: what still works, what a booking does while the partner is down, and the language of the remaining sentence. The identity check against the register row.
 
-**Must not claim.** That the drill succeeded, with no serving site named. That the insurer is a site. That approvals were recovered from the dead process. That the patient reply failed closed when a status read could still return. A budget or a timeout copied onto the page without a source. An unregistered model treated as extra serving capacity.
+**Must not claim.** That the drill succeeded, with no serving site named. That the insurer is a site. That approvals were recovered from the dead process. That a reachable store was therefore current. That the patient reply failed closed when a status read could still return. A budget or a timeout copied onto the page without a source. An unregistered model treated as extra serving capacity. A disruption budget treated as proof that the site could not die.
 
-**Traceability.** A later reader can match the note to the drill, the store, the breaker, and the patient path. The note can be followed without the author.
+**Traceability.** A later reader can match the note to the drill, the store, the breaker, the register row, and the patient path. The note can be followed without the author.
 
 A strong failover note is a short operations page with named parts. It separates in-flight requests that failed with the killed process from new requests that landed on the healthy replica.
 
@@ -422,9 +468,9 @@ A strong failover note is a short operations page with named parts. It separates
 
 **Purpose.** Record the rent-versus-buy decision against a real date.
 
-**Must contain.** The deadline, including that it sits before the published hours change. The buy route and the purchase lead time, with a source. The rent route and whether it meets the deadline. The residency and ownership gate. Cost, after the first two gates. The hospital split, if the day's files give shares. The refused option, and what would change the decision, such as a purchase that can arrive on time, or a rented route that can stay inside the allowed zone.
+**Must contain.** The deadline, including that it sits before the published hours change. The buy route and the purchase lead time, with a source. The rent route and whether it meets the deadline. The residency and ownership gate. Cost, after the first two gates, read as total cost of ownership rather than as a yearly sheet alone. The hospital split, if the day's files give shares. The refused option, and what would change the decision, such as a purchase that can arrive on time, or a rented route that can stay inside the allowed zone.
 
-**Must not claim.** A preference with no date. A lead time or a price with no source. A purchase that cannot arrive before the hours change, described as the plan. One backlog figure billed to every hospital when the files give shares. A rented path that meets the date and leaves the allowed zone, described as acceptable.
+**Must not claim.** A preference with no date. A lead time or a price with no source. A purchase that cannot arrive before the hours change, described as the plan. One backlog figure billed to every hospital when the files give shares. A rented path that meets the date and leaves the allowed zone, described as acceptable. A yearly sheet described as total cost of ownership.
 
 **Traceability.** Finance can see the lead time. Architecture can see the date and the residency gate. A later reader can see why the refused route lost.
 
@@ -440,28 +486,31 @@ Today you read the drop, run the drill demo, and interview the enterprise archit
 
 The Student Copy walks those steps. Stay inside that folder. Keep solution material closed until the finish chapter says the day is done.
 
-Carry three questions into the lab. What is a site, and what is a partner? Where does pending work live when a process dies? Which route can be live before the named deadline?
+Carry three questions into the lab. What is a site, and what is a partner? Where does pending work live when a process dies, and can the surviving site reach a current enough copy? Which route can be live before the named deadline?
 
 ## 15. Chapter review, transfer prompt, and further reading
 
 ### Review
 
 1. What is the difference between a replica, a site, and a pod, and why does collapsing them produce the wrong recovery?
-2. Why does a balancer need both replicas placed before a drill can prove failover?
-3. Why do in-flight approvals belong in a workflow store that the surviving site can reach?
-4. What is the difference between recovery time and recovery point when chat returns and a pending approval is dropped?
-5. What does an open circuit breaker change on the booking path, and how do timeout, retry, bulkhead, and fallback sit beside that switch?
-6. Why is a partner timeout a separate event from a site failure, including on a morning that holds both?
-7. What is graceful degradation, and why can a status read survive a model outage when a booking write may still be refused?
-8. Why can a deadline make renting win even when buying looks cheaper on a yearly sheet, and which two gates come before cost?
-9. What must a failover note contain so an on-call engineer can act, and what must a trade-off paragraph contain so finance can see the refused route?
-10. Who assigns clinical urgency during a drill?
-11. Why is retry through an open breaker a return of the wait the breaker was built to stop?
-12. Why is a timeout, a breaker, and a site failover three different tools on one morning?
+2. Why does a balancer need both replicas placed on different sites before a drill can prove failover?
+3. Why does a language-model replica need a startup hold, and why must readiness stay off the partner?
+4. Why do in-flight approvals belong in a workflow store that the surviving site can reach and that is current enough?
+5. What is the difference among MTD, RTO, and RPO when chat returns and a pending approval is dropped, and why is asynchronous replication lag the RPO floor?
+6. What does an open circuit breaker change on the booking path, and how do timeout, retry, jitter, retry budget, deadline propagation, bulkhead, hedging, and fallback sit beside that switch?
+7. Why is a partner timeout a separate event from a site failure, including on a morning that holds both, and how can those events plus retries become a cascade?
+8. What is graceful degradation, and why can a status read survive a model outage when a booking write may still be refused, including a hedged write?
+9. Why can a deadline make renting win even when buying looks cheaper on a yearly sheet, which two gates come before cost, and why is a yearly sheet not total cost of ownership?
+10. What must a failover note contain so an on-call engineer can act, and what must a trade-off paragraph contain so finance can see the refused route?
+11. Who assigns clinical urgency during a drill?
+12. Why is retry through an open breaker a return of the wait the breaker was built to stop?
+13. Why is a timeout, a breaker, and a site failover three different tools on one morning?
+14. Why can a pod disruption budget limit a planned drain and still fail to stop a site death?
+15. Why is identity after failover the register row, and why is a multi-site language-model replica not a fungible web replica?
 
 ### Transfer prompt
 
-Think of a service your own organization runs. Name one site or region that could die, one partner the service waits on, and one date a purchase would have to meet. Write six sentences: which replica would take new traffic; where in-flight work is stored, and whether the surviving site can reach that store; what the breaker would stop calling, and what fallback would run; what a user could still do if the model were down; whether remaining capacity on the surviving site could carry the live desk; and whether rent or buy would meet the date inside the allowed zone. Use your organization's names. Mark any figure you do not hold as unknown.
+Think of a service your own organization runs. Name one site or region that could die, one partner the service waits on, and one date a purchase would have to meet. Write eight sentences: which replica would take new traffic; where in-flight work is stored, and whether the surviving site can reach a current enough copy; what the breaker would stop calling, and what fallback would run; what a user could still do if the model were down; whether remaining capacity on the surviving site could carry the live desk; whether a replacement process would be held unready until it had loaded; whether rent or buy would meet the date inside the allowed zone, and whether the cost comparison used total cost of ownership; and whether identity after the move would still match the register. Use your organization's names. Mark any figure you do not hold as unknown.
 
 ### Further reading
 
@@ -470,12 +519,17 @@ Public sources, summarized. They are background for the ideas. They are outside 
 - Martin Fowler, "CircuitBreaker," 6 March 2014. Hang, cascade, trip, half-open, operations reset, fallback. https://martinfowler.com/bliki/CircuitBreaker.html
 - Michael Nygard, *Release It!*, second edition. Timeouts, breaker, bulkheads, fail-fast, shed load. https://pragprog.com/titles/mnee2/release-it-second-edition/
 - Azure circuit breaker, bulkhead, retry, and transient faults. https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead https://learn.microsoft.com/en-us/azure/architecture/patterns/retry https://learn.microsoft.com/en-us/azure/architecture/best-practices/transient-faults
-- Google SRE: monitoring, cascading failures, overload, datacenter load balancing. https://sre.google/sre-book/monitoring-distributed-systems/ https://sre.google/sre-book/addressing-cascading-failures/ https://sre.google/sre-book/handling-overload/ https://sre.google/sre-book/load-balancing-datacenter/
+- Google SRE: monitoring, cascading failures, overload, datacenter load balancing. Retries, jitter, retry budgets, deadline propagation. https://sre.google/sre-book/monitoring-distributed-systems/ https://sre.google/sre-book/addressing-cascading-failures/ https://sre.google/sre-book/handling-overload/ https://sre.google/sre-book/load-balancing-datacenter/
+- AWS Architecture Blog, exponential backoff and jitter. https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/
+- gRPC deadlines and deadline propagation. https://grpc.io/docs/guides/deadlines/
+- Dean and Barroso, "The Tail at Scale," 2013. Hedged requests as a tail-latency technique. https://research.google/pubs/the-tail-at-scale/
 - *Building Secure and Reliable Systems*, disaster recovery. Failover unproven until the secondary serves. https://google.github.io/building-secure-and-reliable-systems/raw/ch16.html
-- Kubernetes pods, ReplicaSets, Services, probes. https://kubernetes.io/docs/concepts/workloads/pods/ https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/ https://kubernetes.io/docs/concepts/services-networking/service/ https://kubernetes.io/docs/concepts/workloads/pods/probes/
+- Kubernetes pods, ReplicaSets, Services, probes, disruptions, disruption budgets, topology spread. https://kubernetes.io/docs/concepts/workloads/pods/ https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/ https://kubernetes.io/docs/concepts/services-networking/service/ https://kubernetes.io/docs/concepts/workloads/pods/probes/ https://kubernetes.io/docs/concepts/workloads/pods/disruptions/ https://kubernetes.io/docs/tasks/run-application/configure-pdb/ https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/
 - Twelve-Factor processes. https://12factor.net/processes
 - Temporal durable execution; AWS Step Functions. https://docs.temporal.io/durable-execution https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html
-- AWS REL13-BP01; Google Cloud disaster recovery and recovery testing; NIST SP 800-34. https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp01.html https://docs.cloud.google.com/architecture/disaster-recovery https://docs.cloud.google.com/architecture/framework/reliability/perform-testing-for-recovery-from-failures https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+- AWS REL13-BP01 and recovery strategies; Google Cloud disaster recovery and recovery testing; NIST SP 800-34. https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13-bp01.html https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_disaster_recovery.html https://docs.cloud.google.com/architecture/disaster-recovery https://docs.cloud.google.com/architecture/framework/reliability/perform-testing-for-recovery-from-failures https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+- Principles of Chaos Engineering. Bounded experiments, steady state, blast radius. https://principlesofchaos.org/
+- FinOps terminology, total cost of ownership. https://www.finops.org/assets/terminology/
 - Garcia-Molina and Salem, Sagas. https://dl.acm.org/doi/10.1145/38714.38742
 - Nygard, architecture decision records. https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions
 - NIST AI RMF Manage; WHO AI for health; DGA bilingual policies as regional background. https://airc.nist.gov/airmf-resources/airmf/5-sec-core/ https://airc.nist.gov/airmf-resources/playbook/manage/ https://www.who.int/publications/i/item/9789240029200 https://dga.gov.sa/sites/default/files/2024-03/Digital%20Government%20Policies%20-%20V2.0.pdf

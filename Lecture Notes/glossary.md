@@ -14,6 +14,11 @@ A lookup for words this book uses. Course words keep the meanings in [the concep
 | Outcome ownership | Done means the client's operation has changed, not that software was delivered. |
 | Gravel road and highway | The FDE ships a rough working path for this client. Product engineering later generalizes the path that other clients also need. |
 | Field pattern | A reusable lesson sent back from a deployment so the next engagement starts further ahead. |
+| Deployment gap | The distance between a model that looks capable and a working path inside a client's constraints. |
+| Jobs-to-be-done | The jobs people are trying to get done in a situation. A product name is usually a proposed hire for those jobs. |
+| Nouns and verbs | The floor's own names for objects and actions. Collect them. Do not copy only the sponsor's vocabulary. |
+| NIST Map | Day-one context work: intended purpose, users, setting, constraints, and whether a non-AI path exists. Map is not a stage gate. |
+| Coding-assistant plan type | Personal or consumer versus organization or enterprise. Training use, retention, and the client rule are three separate facts. |
 
 ## Discovery and evidence
 
@@ -43,6 +48,9 @@ A lookup for words this book uses. Course words keep the meanings in [the concep
 | Workflow | Orchestration of models and tools through predefined code paths. |
 | Forecast | A future count from a time series. The seasonal naive line is the usual baseline. |
 | Blocked | A named person already owns the decision. Do not build it. |
+| Accuracy / precision / recall / F1 | Classification metrics. Accuracy is a coarse indicator. On an imbalanced desk, report precision, recall, and the dummy majority line beside it. |
+| MAE / MASE / pinball | Forecast errors. MAE is the readable error for one series. MASE scales that error by a naive rival. Pinball scores a quantile forecast. |
+| Leakage checklist | Desk questions about split type, duplicates, grouping, training-only preprocessing, feature legitimacy, time order, and hard cases. |
 
 ## Reliability and agents
 
@@ -70,6 +78,14 @@ A lookup for words this book uses. Course words keep the meanings in [the concep
 | Complete mediation | Every access is checked. A catalog flag or a fluent reply is not that check. |
 | Least agency | The smallest set of tools, permissions, and autonomy that still lets the named human decide. |
 | Excessive agency | Damage from extra functions, extra permissions, or extra autonomy. |
+| ReAct | A loop of thought, proposed action, application execution, and observation. A thought does not write the store. |
+| Constrained decoding | The sampler is restricted to tokens that keep the output inside a schema. Shape is not truth. |
+| Lethal trifecta | Private data, untrusted content, and an outbound channel held together in one session. |
+| Dual LLM | A quarantined reader of untrusted text holds no write tools. A privileged planner never sees the untrusted text. A controller mediates. |
+| pass@k / pass^k | At least one success in k trials, versus all k trials succeeding. A customer-facing assistant cares about consistency. |
+| C4 container | An application or a data store. Not a Docker container. Docker belongs on a deployment diagram. |
+| ADR | Architecture decision record. One decision, status, context, consequences. A design note answers why this design won. |
+| MECE | Mutually exclusive, collectively exhaustive. Supporting readout reasons do not overlap, and together they cover the decision. |
 
 ## Identity, data, and retrieval
 
@@ -99,6 +115,22 @@ A lookup for words this book uses. Course words keep the meanings in [the concep
 | Wilson interval | An interval for a proportion that stays inside `[0, 1]` and is preferred on a small slice. An empty slice invents no rate. |
 | Model register | The system of record for serving. A row names identity, hash, base, zone, and status. An alias or a slide is not that row. |
 | NF4 | The 4-bit storage type QLoRA commonly uses. Compute still happens in a higher type. |
+| PKCE | Proof Key for Code Exchange. The code-binding check on an authorization-code flow. |
+| BFF | Backend for Frontend. Tokens stay on the server. The browser holds a session cookie. |
+| CapabilityStatement | The FHIR document returned from `/metadata`. It sits beside OpenAPI when both exist. |
+| Referential matching | A record checked against an external authoritative source. Households and reused local numbers still exist after that check. |
+| Datasheet | A sheet a later reader can apply: purpose, composition, guideline version, withheld fields, recommended uses, forbidden uses. |
+| MAMA | Model–Annotate–Model–Annotate. The inner loop that revises the guideline on a small slice before training. |
+| Proxy access | A caregiver path for a person who relies on someone else. Relationship is not authorisation. |
+| AIS | Accessible Information Standard. Communication support for patients and for carers who themselves have those needs. Not consent. |
+| Membership inference | Inferring whether a known record was in the source. A synthetic filename is not a privacy proof. |
+| Point-in-time / availability time | A feature is legal only if it was available at the decision clock. Event time is not availability time. |
+| Late chunking | Embed the long text first, then pool inside chunk boundaries. Finding is not citing. |
+| Filtered ANN | Apply the eligibility filter before ranking. A post-filter can empty a patient page. |
+| Fit criterion | The measurement that lets a later reader decide whether a solution meets the requirement. |
+| Two-way traceability | Backward to the source, and forward to the story, check, gate, and readout line. |
+| User story | A pointer to a conversation and to the requirement that conversation must produce. |
+| MoSCoW | Must, Should, Could, Won't this time. A priority label. Not the value model. |
 
 ## Deploy, operate, hand over
 
@@ -106,8 +138,34 @@ A lookup for words this book uses. Course words keep the meanings in [the concep
 | --- | --- |
 | Probe | A health check. Readiness withholds traffic until the replica can serve the approved artifact. |
 | Hash / digest | Immutable content identity. A tag can move. A hash should not. |
+| Image digest | Content identity of the packaged program. Distinct from a registry revision and from a registered model hash. |
+| Load, then answer | An inference endpoint loads weights, then answers. Readiness stays failed during that load. |
+| SBOM / signature / SLSA | Inventory, a digest-bound signer claim, and build provenance. Three claims. None reports which weights the replica loaded. |
+| Pull policy | Whether a restart re-resolves a tag or reuses a cached bundle. |
 | Case clock | The pinned time the rehearsal uses. A wall-clock sleep does not follow it. |
 | Fixture | Controlled input, such as a recorded model reply. |
+| Raw-body verification | Verify a webhook signature on the bytes that arrived, before parse. |
+| ADT / SIU | HL7 patient-administration events, versus scheduling events. A cancelled clinic session is scheduling. |
+| Poison / invalid message | A notice that will not succeed on retry, versus a notice that makes no sense to the receiver. Dead letter is the store. |
+| Grain | What one fact-table row represents. Declare it before quoting a wait figure. |
+| Golden file / semantic assert | Compare stored output with later output, versus check meaning or state. |
+| Regression eval / capability eval | Protect what already works, versus ask what the system can do. |
+| Named fault | One controlled break, with an expected red light. Not chaos engineering. |
+| Status message | A success, wait, progress, or error line that assistive technology can present without taking focus. |
+| Eventual consistency / inconsistency window | After an update, observers may disagree until every observer is guaranteed to see the last value. |
+| Prefill / decode | Prefill reads the prompt and produces the first token. Decode produces later tokens one step at a time. |
+| PagedAttention | KV stored in fixed-size blocks that need not be contiguous. |
+| Prefix cache | Engine reuse of a shared token prefix. The model still runs. |
+| Goodput | The request rate that still meets the latency objectives. |
+| Jitter | Random delay on retries so callers do not synchronize into a herd. |
+| MTD | Maximum tolerable downtime. The business ceiling. RTO must be shorter than MTD. |
+| Replication lag | Asynchronous delay to the surviving copy. The floor of achievable RPO. |
+| PDB | Pod disruption budget. Limits voluntary disruption. Does not stop a site death. |
+| TCO | Total cost of ownership: acquisition, labor, support, downtime, residual value. A yearly sheet is not TCO. |
+| CTI / screen pop | Computer-telephony integration, and the context the receiving agent sees. |
+| RACI | Responsible, Accountable, Consulted, Informed. One Accountable person per row. |
+| Denominator | The valid-event count under a success metric. A metric without a denominator is a slogan. |
+| G4 | Cluster go-live approval. A gathering can discuss it. The approval is a separate act. |
 | Trace / span | Telemetry of one request and its steps. Tool failures are read from spans. OpenTelemetry is the public vocabulary many platforms share. |
 | Shadow traffic | A copy of live requests sent to a candidate. The patient reply stays the registered reply. |
 | Drift | The thing being served no longer matches the world. |

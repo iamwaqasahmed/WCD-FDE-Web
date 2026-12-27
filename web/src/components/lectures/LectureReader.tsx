@@ -20,7 +20,7 @@ export function LectureReader({ page, pages }: { page: LecturePayload; pages: Le
               <LectureMenu pages={pages} active={page.slug} />
             </div>
             <h1 className="serif mt-2 text-4xl leading-tight text-ink">{page.heading}</h1>
-            {page.kind === "day" ? null : (
+            {page.kind === "day" || page.kind === "expert" ? null : (
               <p className="mt-3 max-w-2xl text-lg leading-relaxed text-ink-soft">{page.line}</p>
             )}
           </header>
@@ -38,5 +38,6 @@ export function LectureReader({ page, pages }: { page: LecturePayload; pages: Le
 function kicker(page: LecturePayload): string {
   if (page.kind === "front") return "Front matter";
   if (page.kind === "back") return "Back matter";
+  if (page.kind === "expert") return `Week ${page.week} · Day ${String(page.day).padStart(2, "0")} · Expert companion`;
   return `Week ${page.week} · Day ${String(page.day).padStart(2, "0")}`;
 }

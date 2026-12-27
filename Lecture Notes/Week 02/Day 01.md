@@ -14,7 +14,7 @@ The same morning the identity office published levels of assurance. A patient co
 
 The records notice and the OpenAPI file were the facts of the morning. The sponsor's wish that booking continue through Monday clinic was a request. The team treated those two kinds of sentence as different objects, which Week 1 Day 01 had already named as claim, request, and fact.
 
-The team left the old field name out of the client. They read the notice and the new spec. They generated a client from the current spec. They taught the client to ignore fields it did not know, and to fail when a required field the current spec still named was missing. The new optional field was ignored. The application had no use for it yet, and it had no residency rule that would allow storing it. They wrote the sign-in states and the token flow. A patient token opened the patient chat. A staff token opened the staff console. A service identity already existed for an integration job. That identity was refused as a patient sign-in. Status continued to use the Week 1 status tool, now reading the live records service through the generated client. Booking waited. A message that asked to book received a sentence that booking was a later day.
+The team left the old field name out of the client. They read the notice, the new OpenAPI file, and the CapabilityStatement that sat beside it. They generated a client from the current spec. They taught the client to ignore fields it did not know, and to fail when a required field the current spec still named was missing. The new optional field was ignored. The application had no use for it yet, and it had no residency rule that would allow storing it. They wrote the sign-in states and the token flow. The browser application signed in through a backend-for-frontend, so identity-service tokens stayed off the browser. A patient token opened the patient chat. A staff token opened the staff console. A service identity already existed for an integration job. That identity was refused as a patient sign-in. Status continued to use the Week 1 status tool, now reading the live records service through the generated client. Booking waited. A message that asked to book received a readable sentence that booking was a later day, and that status could still answer.
 
 The sprint replan put the generated client before any booking work. The token-flow note said who presents which token, where the session row lives, and which actions wait for a stronger check. The dropped field had a name on Cedar Ridge. This chapter uses that parallel case in full. Al-Waha appears later as questions. The Al-Waha field that disappeared, and the Al-Waha level that may book, stay in the day's files for you to read.
 
@@ -32,16 +32,16 @@ After the token is accepted, a third question remains. What does the application
 
 Communication still matters. The sprint replan is a decision about order. The token-flow note is a decision about who may do what.
 
-The day also keeps a degrade-safely habit from the frameworks page. Status may continue on the Week 1 tool. Booking waits because the interface, the client, and the assurance rule have yet to become a single path the team can defend. Later Week 2 mornings will bring feeds. A generated client that can read Monday's record, and a session that names who asked, are the ground those feeds stand on.
+Status may continue on the Week 1 tool. Booking waits until the interface, the client, and the assurance rule can be shown together. Later mornings bring feeds. A generated client and an honest session are the ground those feeds stand on.
 
 ## 3. Learning objectives
 
 After this chapter you should be able to do the following.
 
-1. Separate sign-in from authorization, and give one example of a person who is signed in and still refused.
+1. Separate sign-in from authorization. Give one example of a person who is signed in and still refused, and name the three authorization inputs: role, assurance, and record ownership.
 2. Distinguish identity-proofing strength from authentication strength, using NIST's names, while treating the cluster identity note as the rule in force. Explain why booking may need a stronger check than a status question.
-3. Distinguish an ID token, an access token, and a session. Describe a token as proof a person or a system presents, and a session as the signed-in visit the application remembers.
-4. Explain why a service token, including a SMART backend token, leaves a patient unsigned-in, and why that token is a different object from the assistant's session row.
+3. Distinguish an ID token, an access token, and a session. Explain why a public client uses PKCE, why a confidential client can keep a credential, and why a BFF keeps tokens off the browser.
+4. Explain why a service token, including a SMART backend token, leaves a patient unsigned-in, and why that token is a different object from the assistant's session row. Name SMART's three identity kinds: patient, user, and system.
 5. Generate a client from the current OpenAPI spec, and refuse to type a removed field name back into the application.
 6. Apply two consumer rules on a FHIR or OpenAPI version change: ignore unknown ordinary fields, and fail when a required field the current spec still names is missing. Explain why a generated client can still be a brittle reader if it rejects unknown fields.
 7. Keep a status question on the existing status tool when that tool still answers, and let booking wait.
@@ -52,13 +52,13 @@ After this chapter you should be able to do the following.
 
 This chapter assumes Week 1 is finished at the level of ideas.
 
-You arrived, measured, and chose approaches. You built an intake workflow that stops for a coordinator. You ran a self-service proof in which a patient could ask for status and book a slot, inside the medical director's rules. A return could not leave without a coordinator. On Day 5 you scored the proof and answered steering. A timeout left the slot unbooked. Two patients offered one slot produced one booking. Clinicians own urgency. The assistant leaves triage with a clinician.
+Week 1 left a scored proof: intake that stops for a coordinator, a self-service path that could answer status and book inside the medical director's rules, and a Day 5 readout. A timeout left the slot unbooked. Two patients offered one slot produced one booking. Clinicians own urgency.
 
 You also know the three zones. Hospital data centers hold older systems. The private cloud is where patient data may be processed, and where Week 2 will eventually deploy. The public-cloud model is for content classed as public. Today you leave deployment for a later morning.
 
 You need the frames: claim, request, and fact; an in-force document beats a wish; a tool result beats a fluent sentence; the system of record beats a dashboard; degrade safely; clinical urgency stays with a clinician.
 
-Today's student background, already released, says what this morning is. `his-wadi` publishes a new spec. Levels of assurance arrive with it. You leave with a patient and a coordinator who can open the assistant, a session row in the application database, and a status question that still uses the Week 1 tool. Booking waits. You hold all five parts of the job. You read the FHIR notice and the new `his-wadi` spec. You sequence the sprint so the generated client comes before any booking. You write the sign-in states and the token flow. You generate the client, sign in the patient and the coordinator, and answer one status question with the Week 1 status tool. You answer two questions from the files: which assurance level may book, and where the session row lives.
+Today's student background, already released, says what this morning is. `his-wadi` publishes a new spec. Levels of assurance arrive with it. You leave with a patient and a coordinator who can open the assistant, a session row in the application database, and a status question that still uses the Week 1 tool. Booking waits. You answer two questions from the files: which assurance level may book, and where the session row lives.
 
 This chapter leaves the lab steps in that day's `Student_Copy`. It leaves generator commands, page clicks, and check sentences there as well. Read this chapter for the judgment. Then open the lab.
 
@@ -70,13 +70,13 @@ The first picture is **two questions in a row**. **Sign-in**, also called authen
 
 The second picture is **strength of check, on two NIST axes**. A **level of assurance**, in this course's everyday language, is how strongly the organization has checked the person. NIST SP 800-63-4 splits that phrase. **Identity proofing** asks whether the organization has bound this account to a real person. **Authentication** asks whether the person now presenting proof controls the authenticators bound to that account. A one-time code is an authentication event. A check against a civil identifier is a proofing-shaped event. Booking may need a stronger check than status. The identity note in force is the place that sentence lives. Invent no shorter rule. Map no cluster level onto a NIST number unless the identity office has published that mapping.
 
-The third picture is **proof presented**. A **token** is the proof a person or a system presents. An **ID token** asserts that an end-user authenticated to a client. An **access token** authorizes a client to call a resource server. A **service token** is proof for a system. A decoded token reveals claims. Validation checks signature, issuer, audience, and expiry before any claim is trusted.
+The third picture is **proof presented**. A **token** is the proof a person or a system presents. An **ID token** asserts that an end-user authenticated to a client. An **access token** authorizes a client to call a resource server. A **service token** is proof for a system. A **public client** cannot keep a secret. A **confidential client** can. **PKCE** binds an authorization code to the client that started the sign-in. A decoded token reveals claims. Validation checks signature, issuer, audience, and expiry before any claim is trusted.
 
-The fourth picture is **memory of a successful sign-in**. A **session** is the signed-in visit. After the token checks pass, the application writes a **session row**. The browser may hold a **session cookie** so the next request can find that row. Session id and subject are two facts. The subject is the stable id of the person. The session id groups the visit. The records system holds the referral. The application database holds the session.
+The fourth picture is **memory of a successful sign-in**. A **session** is the signed-in visit. After the token checks pass, the application writes a **session row**. A **Backend for Frontend**, or BFF, keeps identity-service tokens on the server. The browser holds a **session cookie** so the next request can find that row. Session id and subject are two facts. The subject is the stable id of the person. The session id groups the visit. The records system holds the referral. The application database holds the session.
 
 The fifth picture is **the hospital neighbour**. SMART on FHIR authorizes FHIR applications. A user-facing SMART app may receive an access token so it can call a FHIR API. A SMART backend service authenticates as itself. That path signs a system in. An EHR **launch context** is memory of which patient or encounter was in view when the app launched. Today's session is the sign-in visit of this assistant. This day adds no second protocol.
 
-The sixth picture is **the spec as the contract, read with two consumer rules**. **OpenAPI** describes an HTTP interface. **FHIR** is a standard shape for health records. A **generated client** is code produced from the current spec. If the new spec adds an ordinary field the client does not know, the client **ignores the unknown field** and continues. If a required field the current spec still names is missing, the client **fails** the read. Tolerance without that honesty invents records. Honesty without tolerance crashes on additive change. A **modifier** changes the meaning of the rest of the resource. An unexpected modifier is a reason to stop the read when the client cannot process it safely.
+The sixth picture is **the spec as the contract, read with two consumer rules**. **OpenAPI** describes an HTTP interface. **FHIR** is a standard shape for health records. A **CapabilityStatement**, returned from `/metadata`, sits beside OpenAPI when both exist. A **generated client** is code produced from the current spec. If the new spec adds an ordinary field the client does not know, the client **ignores the unknown field** and continues. If a required field the current spec still names is missing, the client **fails** the read. Tolerance without that honesty invents records. Honesty without tolerance crashes on additive change. A **modifier** changes the meaning of the rest of the resource. An unexpected modifier is a reason to stop the read when the client cannot process it safely.
 
 The seventh picture is **order of work**. A **sprint replan** is a new order after a fact has changed. Generate the client before anyone books. Keep status on the tool that still answers. Let booking wait until identity, the current spec, and the assurance rule can be shown together.
 
@@ -98,7 +98,7 @@ The seventh picture is **order of work**. A **sprint replan** is a new order aft
 
 **Record role and assurance on the session from the validated token and the identity note.** Chat text is untrusted input. A confident sentence leaves the session's assurance unchanged.
 
-**Authorize every request from the session row. Deny by default.** Server-side code makes the access decision. The model leaves authorization with the application.
+**Authorize every request from the session row. Deny by default.** Authorization uses role, assurance, and record ownership. Server-side code makes the access decision. The model leaves authorization with the application.
 
 **A patient token and a staff token name different people.** A patient who opens the console is refused. A coordinator who opens the chat is refused. An unsigned visitor is refused. Typing another identifier into chat creates no new right.
 
@@ -110,9 +110,9 @@ The seventh picture is **order of work**. A **sprint replan** is a new order aft
 
 **Status may continue on the Week 1 tool.** The reply has to match the tool result from the system of record.
 
-**Booking waits when the path is unfinished.** A booking request receives a refusal that says booking is a later day. Read the identity note. The level that opens the chat and the level that may book are two facts the note may separate. Step-up, when the note requires a stronger check, is a new authentication event.
+**Booking waits when the path is unfinished.** A booking request receives a readable sentence that booking is a later day, and that status can still answer. Read the identity note. The level that opens the chat and the level that may book are two facts the note may separate. Step-up, when the note requires a stronger check, is a new authentication event. RFC 9470 is the OAuth challenge a resource server can return when the current authentication is too weak or too old.
 
-**Degrade in public.** Tell the user what still works. Status can answer. Booking waits.
+**Degrade in public.** Tell the user what still works, in a readable sentence. Status can answer. Booking waits.
 
 **Clinical urgency stays with a clinician.** A red-flag phrase still hands off to a human.
 
@@ -126,13 +126,13 @@ This section is the working knowledge a practitioner needs before sitting with a
 
 **Authentication**, or sign-in, verifies that a party is who it claims to be. The party presents a credential or a token. The application checks that proof against the identity service named in the documents in force. A successful check answers who this party is, and how strongly that claim was checked. The next question remains open: which actions may proceed.
 
-**Authorization** is that next question. Given this identity, this role, this assurance level, and this record, may this action proceed. OWASP's authorization guidance states the distinction in NIST language: authentication verifies identity; authorization verifies that a requested action is approved for that entity. A signed-in user is often unauthorized for some of the actions the application can technically perform.
+**Authorization** is that next question. It uses three inputs: role, assurance, and record ownership. OWASP's authorization guidance states the distinction in NIST language: authentication verifies identity; authorization verifies that a requested action is approved for that entity. A signed-in user is often unauthorized for some of the actions the application can technically perform.
 
-OWASP asks for deny-by-default. Except for resources the design has named as public, refuse. A route that nobody remembered to protect is a missing control. Force-browsing to a staff path as a patient is the same class of failure as a missing check on a write API. Access control belongs in trusted server-side code. A hidden button is a user-interface choice. A role name in browser storage is a claim the browser can edit. A model sentence that says the user may book is a fluent claim. The application still has to decide.
+OWASP asks for deny-by-default. Except for resources the design has named as public, refuse. Access control belongs in trusted server-side code. A hidden button is a user-interface choice. A role name in browser storage is a claim the browser can edit. A model sentence that says the user may book is a fluent claim. The application still has to decide. OWASP Top 10 2025 still places Broken Access Control at A01 and Authentication Failures at A07. OWASP ASVS 5.0, published in May 2025, is the verification standard a hospital architect may cite for authentication, session, authorization, tokens, and OAuth clients.
 
-Authorization is evaluated on every request, from the session row. A check that ran at sign-in and then went silent leaves later requests unguarded. Role and assurance are different inputs. A coordinator role can open a console. A patient role can open a chat. Neither role, by itself, answers whether a booking may proceed. Assurance is recorded on the session at sign-in. A later action reads the session.
+Authorization is evaluated on every request, from the session row. Role, assurance, and record ownership are different inputs. A coordinator role can open a console. A patient role can open a chat. Neither role, by itself, answers whether a booking may proceed. Assurance is recorded on the session at sign-in. Record ownership still applies after sign-in. A signed-in patient may ask for the status of a referral that belongs to that patient, under the cluster's rules. Typing another identifier into chat creates no right to fetch that record. The day's files name the cluster's own object rules.
 
-Object-level authorization still applies after sign-in. A signed-in patient may ask for the status of a referral that belongs to that patient, under the cluster's rules. Typing another identifier into chat creates no right to fetch that record. The day's files name the cluster's own object rules. This chapter teaches the principle.
+A refusal is a readable sentence. It names what was refused, and it names what still works. A blank page, a stack trace, or a silent redirect leaves the person unable to tell a closed booking path from a broken application. Color alone is not the refusal.
 
 Two failures are common. Teams celebrate a successful login and then treat every signed-in user as allowed to do every action. Or the team builds roles and never checks that a session exists, so an unsigned request reaches a record.
 
@@ -142,15 +142,15 @@ NIST's Digital Identity Guidelines, SP 800-63-4, final in 2025, supersede SP 800
 
 The suite has four volumes. SP 800-63-4 is the overview. SP 800-63A-4 is identity proofing. SP 800-63B-4 is authentication, including sessions. SP 800-63C-4 is federation. Organizations select an assurance level for each function they use.
 
-**Identity assurance level**, or IAL, is the robustness of identity proofing. Proofing binds a digital account to a real person: collect evidence, check that the evidence is genuine, and check that the applicant is the person the evidence names. IAL1 supports the real-world existence of the claimed identity and some association of the applicant with that identity. IAL2 adds more evidence and a more rigorous validation and verification. IAL3 adds attended proofing by a trained representative and at least one biometric. A check against a civil identifier is a proofing-shaped event. The student copy already forbids typing that identifier. The identity note may name it as something a level is checked against. You leave it untyped.
+**Identity assurance level**, or IAL, is the robustness of identity proofing. Proofing binds a digital account to a real person. IAL1 supports real-world existence of the claimed identity. IAL2 adds more evidence and a more rigorous validation. IAL3 adds attended proofing and at least one biometric. A check against a civil identifier is a proofing-shaped event. The student copy already forbids typing that identifier. You leave it untyped. Nafath, Saudi Arabia's national digital-identity service, is public background of that kind. It is not the cluster identity note, and this chapter maps no Al-Waha level onto a Nafath factor.
 
-**Authentication assurance level**, or AAL, is the robustness of the authentication process and of the binding between an authenticator and a subscriber account. AAL1 provides basic confidence, with single-factor or multi-factor authentication. AAL2 requires two distinct authentication factors. AAL3 requires a phishing-resistant public-key authenticator with a non-exportable key. A one-time code is an authenticator event. Whether a given one-time code meets a given AAL depends on the authenticator type, the channel, and the rest of the 800-63B rules. This chapter leaves Cedar Ridge levels, and Al-Waha levels, uncertified as NIST AALs. The identity note names what a one-time code is allowed to open.
+**Authentication assurance level**, or AAL, is the robustness of the authentication process and of the binding between an authenticator and a subscriber account. AAL1 is basic confidence. AAL2 requires two distinct factors. AAL3 requires a phishing-resistant public-key authenticator with a non-exportable key. Passkeys, built on WebAuthn, are a public example of that authenticator family. They remain fenced background. This morning's lab does not add a passkey path. A one-time code is an authenticator event. This chapter leaves Cedar Ridge levels, and Al-Waha levels, uncertified as NIST AALs. The identity note names what a one-time code is allowed to open.
 
 **Federation assurance level**, or FAL, is the robustness of the process that carries authentication and attributes from an identity provider to a relying party. OpenID Connect is a federation protocol in this sense. The assistant is a relying party. Token checks are how the relying party refuses a forged or foreign assertion. FAL1 protects against forged assertions. Higher FALs add further protection of the assertion.
 
 IAL, AAL, and FAL can be chosen separately. A service can require modest proofing and stronger authentication, or the reverse, depending on impact. That is why a single everyday "level of assurance" number can hide two different checks. The cluster note may still publish one ladder. Read that ladder. Leave NIST numbers off the Al-Waha pages unless the identity note itself uses them.
 
-SP 800-63B-4 also defines **step-up authentication**. When a session was authenticated at one AAL and a higher AAL is required, the authentication process may raise the session's AAL. Status of a referral the patient already has a right to ask about may sit at a lower strength. Booking, cancellation, and other writes are the usual candidates for a stronger check. The mapping is a client rule. Read the note.
+SP 800-63B-4 also defines **step-up authentication**. When a session was authenticated at one AAL and a higher AAL is required, the authentication process may raise the session's AAL. RFC 9470 lets a resource server challenge a client when the authentication behind the current access token is too weak or too old, and lets the client ask the authorization server for a stronger or more recent event. Status of a referral the patient already has a right to ask about may sit at a lower strength. Booking, cancellation, and other writes are the usual candidates for a stronger check. The mapping is a client rule. Read the note.
 
 This morning's identity note is a sign-in file. Week 1 used the word identity for a waitlist problem: one person stored as two. Sign-in identity names who is asking. Waitlist identity names whether two rows are the same person. Week 3 Day 01 will return to record linkage.
 
@@ -160,9 +160,9 @@ A **token**, in this morning's course language, is the proof a person or a syste
 
 An **ID token**, in OpenID Connect, contains claims about the authentication of an end-user. It is represented as a JSON Web Token. Required claims include issuer (`iss`), subject (`sub`), audience (`aud`), expiry (`exp`), and issued-at (`iat`). Optional claims include nonce, `acr`, `amr`, and `auth_time`. The ID token is for the relying party. Using it as a bearer credential at a records API is a category error.
 
-An **access token**, in OAuth 2.0, is a credential the client presents to a resource server. RFC 6749 defines the grant types. The authorization-code grant is the user-facing path. The client-credentials grant is the path on which the client acts as itself. SMART App Launch uses the first family. SMART Backend Services uses the second. A **refresh token**, when issued, obtains a new access token. This morning's lecture leaves refresh flows to a later design.
+An **access token**, in OAuth 2.0, is a credential the client presents to a resource server. RFC 6749 still defines the published OAuth 2.0 grants. OAuth 2.1 remains a labelled IETF draft: work in progress, not a published RFC. It consolidates later practice, including required PKCE and the retirement of the implicit and password grants. The authorization-code grant is the user-facing path. **PKCE**, Proof Key for Code Exchange, binds that code exchange to the client that started the sign-in. RFC 9700, the OAuth 2.0 security best current practice, requires PKCE for public clients, recommends it for confidential clients, and forbids the resource-owner password grant. The client-credentials grant is the path on which the client acts as itself. SMART App Launch uses the first family. SMART Backend Services uses the second. A **refresh token**, when issued, obtains a new access token. This morning's lecture leaves refresh flows to a later design.
 
-A **session cookie** is a different artifact from either identity-service token. It is the application's handle for the session row. The sign-in path sets it. OWASP prefers cookies with the Secure, HttpOnly, and SameSite attributes, and prefers that sign-out invalidates the server-side session. Deleting the cookie from the browser leaves a stolen copy of the session identifier usable until the server invalidates the row.
+A **confidential client** can keep a credential the authorization server issued to it. A **public client**, such as a browser-only application, cannot. A **session cookie** is a different artifact from either identity-service token. It is the application's handle for the session row. A **Backend for Frontend**, or BFF, keeps identity-service tokens on the server; the browser holds only that cookie. RFC 10017, OAuth 2.0 for Browser-Based Applications, prefers that BFF pattern so tokens stay off the browser. The sign-in path sets the cookie. OWASP prefers cookies with the Secure, HttpOnly, and SameSite attributes, and prefers that sign-out invalidates the server-side session. Deleting the cookie from the browser leaves a stolen copy of the session identifier usable until the server invalidates the row.
 
 JWT, RFC 7519, is a compact claims format. Anyone who holds a JWT can decode it. Decoding reveals claims. Validation checks those claims. RFC 8725 asks the relying party to choose the allowed algorithms, to bind keys to the issuer, and to validate audience when one issuer serves more than one relying party. This chapter teaches those defensive checks. It leaves forgery and bypass methods out of the notes.
 
@@ -186,20 +186,7 @@ Discovery comes first. OpenID Connect Discovery 1.0 publishes a metadata documen
 
 Checking a token "against the issuer and the token endpoint" means the application trusts tokens issued through the identity service named in the spec. Tokens typed into a form, or copied from a teammate's message, fail that trust. The professional check still inspects the token itself.
 
-OpenID Connect Core section 3.1.3.7 is the primary check list for an ID token. Summarized for this course:
-
-1. If the token is encrypted, decrypt it with the keys agreed at registration.
-2. The issuer identifier, typically obtained during discovery, must exactly match the `iss` claim.
-3. The `aud` claim must contain the client's `client_id`. Extra untrusted audiences are a reason to reject.
-4. If `azp` is present, extensions may require it to equal the client id.
-5. Signature validation uses the issuer's keys. A token received by direct TLS communication with the token endpoint may use TLS server validation in place of the signature check. All other ID tokens must have the signature validated.
-6. The algorithm should be the registered algorithm, commonly RS256. RFC 8725 asks the caller to pick the allowed algorithms.
-7. Current time must be before `exp`.
-8. `iat` may be used to reject tokens issued too far from now.
-9. If a nonce was sent, the ID token must carry the same nonce, and the client should check for replay.
-10. If `acr` was requested, the client should check that the asserted value is appropriate.
-
-Validate the signature with the issuer's keys, unless the identity design in force documents a direct token-endpoint exchange and the TLS check that replaces it. The lab's own shell is the lab's business. The lecture teaches the professional check.
+OpenID Connect Core section 3.1.3.7 is the primary check list for an ID token. Summarized: decrypt if encrypted; match `iss` to the discovered issuer; require `aud` to contain the client id; validate the signature with the issuer's keys, unless a documented direct token-endpoint exchange uses TLS server validation instead; pick the allowed algorithm, commonly RS256; reject after `exp`; check nonce when the flow sent one; check `acr` when it was requested. RFC 8725 asks the caller to pick the allowed algorithms. The lab's own shell is the lab's business. The lecture teaches the professional check.
 
 OIDC Core section 3.1.3.8 treats access-token validation as a separate job. The assistant, on this morning, is a relying party for person sign-in. It writes a session after the person token checks pass. Records-API authorization stays with the path the current records spec and the lab actually use. This day adds no second protocol. SAML, a hospital smart-card stack, or SMART App Launch may exist in the estate. Name them as neighbours.
 
@@ -209,7 +196,7 @@ SMART on FHIR is the public OAuth pattern for FHIR applications. It is backgroun
 
 SMART App Launch 2.2 describes two authorization patterns. A user-facing app launches from an EHR or portal session, or as a standalone app. The app receives an authorization code and exchanges it at the token endpoint for an access token, a lifetime, and granted scopes. If `openid` was requested, an ID token may accompany the access token and must be validated according to OpenID Connect. Launch context, such as the patient in view, may also return. The app then calls the FHIR API with the access token.
 
-SMART scopes are authorization language. A scope such as `user/Encounter.rs` is a permission on an access token. It is a different object from a session row. SMART also warns applications to treat bearer tokens with care. A backend service that receives a FHIR reference to a different resource server should leave that access token unforwarded.
+SMART identity kinds follow the scope prefix. `patient/` scopes act for a selected patient. `user/` scopes act for the signed-in person. `system/` scopes act for a backend with no person in the loop. When `openid` and `fhirUser` are granted, `fhirUser` names a Patient, Practitioner, PractitionerRole, RelatedPerson, or Person. A SMART scope is a permission on an access token. It is a different object from a session row. SMART also warns applications to treat bearer tokens with care. A backend service that receives a FHIR reference to a different resource server should leave that access token unforwarded.
 
 SMART Backend Services is the headless pattern. The client authenticates as a confidential client, often with a private-key JWT, and uses the client-credentials grant. The access token is short-lived. Refresh tokens should stay unissued. Requested scopes are `system/` scopes. That path signs a system in. Using it to open a patient chat mixes a machine with a person.
 
@@ -219,69 +206,55 @@ Four collisions of the word **session** belong on this morning, because later da
 
 ### Service identity is a system path
 
-RFC 6749 client credentials exist so a confidential client can obtain an access token with no resource owner present. Microsoft, Google, and SMART document this as server-to-server or backend access. A service token leaves a patient unsigned-in. The service identity may have its own path, scopes, and audit subject. The person path and the service path use different session rows, or the service path uses no person session at all. A configuration file that already contains a service credential is a temptation. Week 4 later reuses the same idea: a service id leaves the staff console closed.
+RFC 6749 client credentials exist so a confidential client can obtain an access token with no resource owner present. A public client cannot take that path, because it cannot keep the credential the grant requires. A service token leaves a patient unsigned-in. The service identity may have its own path, scopes, and audit subject. The person path and the service path use different session rows, or the service path uses no person session at all. A configuration file that already contains a service credential is a temptation. Week 4 later reuses the same idea: a service id leaves the staff console closed.
 
 ### FHIR versioning, ignore-unknown, and the modifier exception
 
-**FHIR**, Fast Healthcare Interoperability Resources, is a standard shape for health records as resources such as Patient, Appointment, and ServiceRequest. Hospitals publish FHIR through HTTP APIs, often described with OpenAPI or with FHIR CapabilityStatements. Version change is ordinary.
+**FHIR**, Fast Healthcare Interoperability Resources, is a standard shape for health records as resources such as Patient, Appointment, and ServiceRequest. Hospitals publish FHIR through HTTP APIs. OpenAPI describes the HTTP contract. A **CapabilityStatement**, returned from `GET [base]/metadata`, sits beside that OpenAPI file when both exist: it names the FHIR version, resources, interactions, and whether the server ignores unknown elements. Version change is ordinary.
 
 Three different "version 2" ideas must stay apart. A hospital's published record shape is a fact about that hospital's notice and spec. Public HL7 FHIR releases include R4, R4B, and R5. **HL7 v2** is the older pipe-delimited messaging standard, due on a later morning as a feed. A web search for "FHIR version 2" can land on that messaging standard. Read the hospital notice for the hospital's version name.
 
-HL7's version-management policy distinguishes Draft, Trial Use, Normative, Informative, and Deprecated content. Normative content is locked under inter-version compatibility rules. Trial Use content may still change incompatibly. A hospital's published profile can be stricter than the base resource. Ignoring unexpected elements improves the odds of reading a later instance.
+HL7's version-management policy distinguishes Draft, Trial Use, Normative, Informative, and Deprecated content. A hospital's published profile can be stricter than the base resource.
 
-The JSON representation pages for FHIR R4 and R5 say that unknown properties may appear once applications trade with later versions. Applications **MAY** choose to ignore unknown properties in order to foster forwards compatibility, and they **MAY** also choose to reject them. Ignore-unknown is therefore a declared consumer policy. It is ordinary interoperability practice. A parser that happens to drop unknown names, and a consumer that has chosen a forwards-compatible policy, are two different facts.
+The JSON representation pages for FHIR R4 and R5 say applications **MAY** ignore unknown properties, and **MAY** also reject them. Ignore-unknown is a declared consumer policy. The version-management pages say applications **SHOULD** ignore unexpected elements from an unknown normative version, because new elements in that regime will never be modifiers. The older compatibility page says applications **SHOULD** ignore unrecognized elements **unless they are modifierExtensions**, and **SHALL** declare that choice in their CapabilityStatement. The course rule follows that habit: ignore unknown ordinary fields.
 
-The version-management pages for R4 and R5 say that, when content arrives from a system supporting an unknown normative version, applications **SHOULD** ignore unexpected elements, because new elements in that compatibility regime will never be modifier elements. They should also ignore unrecognized codes in required and extensible bindings unless the element is a modifier.
+A **modifier element** changes the meaning of other data. Ignoring an unknown modifier can hide a negation or a "do not use this record" flag. Fail the read when the client cannot process an unexpected modifier safely.
 
-The older compatibility page, still quoted by national programmes, says applications **SHOULD** ignore elements they do not recognize **unless they are modifierExtensions**. Applications remain free to reject unknown elements. They **SHALL** declare whether they will ignore them in their CapabilityStatement. Unrecognized search criteria **SHALL** always be ignored. National programmes such as NHS GP Connect have required consumers to ignore unknown extensions and elements. The course rule follows that interoperability habit: ignore unknown ordinary fields.
-
-A **modifier element** changes the meaning of other data. Ignoring an unknown modifier can make a status, a negation, or a "do not use this record" flag disappear. Ignore unknown ordinary fields. Fail the read when the client cannot process an unexpected modifier safely. That sentence leaks no Al-Waha field.
-
-US Core distinguishes a **mandatory** element, minimum cardinality 1, from a **must-support** element, which a requestor must be capable of processing without error. A missing must-support element is often "data not present." Missing mandatory data is a different defect. FHIR JSON also says property order is insignificant. A consumer that requires a fixed property order is brittle for a reason unrelated to field names.
+US Core distinguishes a **mandatory** element, minimum cardinality 1, from a **must-support** element, which a requestor must process without error. A missing must-support element is often "data not present." Missing mandatory data is a different defect. FHIR JSON also says property order is insignificant.
 
 The course rule "fail when a required field the current spec still names is missing" is the consumer rule for this morning. FHIR producer rules for missing clinical data, such as Data Absent Reason, are a different subject. A status read that needs a required field, and does not receive it, fails. The assistant leaves queue status uninvented.
 
 ### OpenAPI, JSON Schema, and extra properties
 
-**OpenAPI** describes an HTTP interface: paths, operations, parameters, request bodies, responses, and schemas. A **schema** names fields, types, and required lists. OpenAPI 3.0 states that `additionalProperties` defaults to `true`. OpenAPI 3.1 Schema Objects are a superset of JSON Schema Draft 2020-12, where extra properties are also allowed by default. JSON Schema's own object rules match this: by default, leaving out a property is valid unless `required` lists it; by default, providing an extra property is valid; `null` is a different JSON value from absence.
+**OpenAPI** describes an HTTP interface: paths, operations, parameters, request bodies, responses, and schemas. A **schema** names fields, types, and required lists. OpenAPI 3.0 states that `additionalProperties` defaults to `true`. OpenAPI 3.1 Schema Objects follow JSON Schema Draft 2020-12, where extra properties are also allowed by default. Leaving out a property is valid unless `required` lists it. Providing an extra property is valid unless the schema closes the object. `null` is a different JSON value from absence.
 
-**Required** means the property must be present. Absence fails validation. A present `null` is a different value from a string, a number, or an object of the declared type. A client that treats missing and null as empty-success will invent records.
+**Required** means the property must be present. Absence fails validation. A client that treats missing and null as empty-success will invent records. A consumer that treats "absent from my generated class" as a fatal parse error is stricter than the schema default.
 
-**Additional properties** are allowed by default. Extra fields in a response are valid unless the schema closes the object. A defensive consumer of responses therefore ignores names it does not know, unless a modifier or a local rule says otherwise. A provider that later sets `additionalProperties: false` has narrowed the contract. A consumer that treats "absent from my generated class" as a fatal parse error is stricter than the schema default.
+**Breaking change** is judged against the contract. Removing or renaming a response field is breaking. Changing a type is breaking. Adding a response field is compatible when clients ignore fields they do not know. A generated model that forbids extra properties will reject Monday's additive field even though the notice allowed it. The consumer's reader should tolerate additions and stay strict about required current fields.
 
-**Breaking change** is judged against the contract. A response may give clients more than before, and must keep giving them what they already read. A request may ask clients for less than before, and must avoid demanding more. Removing or renaming a response field is breaking. Changing a type is breaking. Making a previously required response field optional is breaking for a client that assumed a value. Adding a response field is compatible when clients ignore fields they do not know. A client that validates responses against a closed copy of yesterday's schema, with extra properties forbidden, will reject tomorrow's additive field.
-
-A generated model that forbids extra properties will reject Monday's additive field even though the notice allowed it. The provider's published spec can stay precise. The consumer's reader should tolerate additions and stay strict about required current fields. An OpenAPI default describes what a consumer may assume if a value is absent. It leaves a required operational field uninvented when the payload omitted it.
-
-If the human notice and the machine spec disagree, keep both accounts until the records owner settles them. The notice and the OpenAPI file are two facts with two owners. Choose neither sentence merely because it makes booking easier. Read the current spec, then generate from that spec.
+If the human notice and the machine spec disagree, keep both accounts until the records owner settles them. The notice, the OpenAPI file, and any CapabilityStatement are facts with their own owners. Choose neither sentence merely because it makes booking easier. Read the current spec, then generate from that spec.
 
 ### Tolerant reader, with a hard floor
 
-Martin Fowler named the **Tolerant Reader** pattern in 2011. The consumer takes the elements it needs and ignores anything it does not. Fowler notes that schema-driven generated classes often fail this test: adding a field should break nobody, and often does. Rob Daigneau later wrote the fuller pattern. Hohpe and Woolf remain the citation for enterprise integration patterns more generally. The tolerant-reader name itself belongs to Fowler.
-
-The course adds a hard floor. Liberal acceptance of unknown ordinary fields is tolerance. Liberal acceptance of a missing required field is invention. Healthcare and access systems need both halves: ignore unknown ordinary fields; fail when a required field the current contract names is missing or malformed; invent no default that looks like a successful read; leave a modifier that changes meaning unignored when the client cannot process it safely. A later Week 2 morning will reuse the ignore-unknown habit for feeds.
+Martin Fowler named the **Tolerant Reader** pattern in 2011. The consumer takes the elements it needs and ignores anything it does not. Fowler notes that schema-driven generated classes often fail this test. The course adds a hard floor: ignore unknown ordinary fields; fail when a required field the current contract names is missing or malformed; invent no default that looks like a successful read; leave a modifier that changes meaning unignored when the client cannot process it safely.
 
 ### Generated clients: honest starting point, incomplete defence
 
-A hand-written client encodes one reading of the contract. It drifts. A generated client is produced from the spec file. After an overnight spec change, regeneration is the honest starting point. OpenAPI Generator is the public example: input spec, target language, output directory. The course lab uses its own generator. This lecture leaves lab commands in the student copy.
+A hand-written client encodes one reading of the contract. It drifts. A generated client is produced from the spec file. After an overnight spec change, regeneration is the honest starting point. OpenAPI Generator is the public example. The course lab uses its own generator. This lecture leaves lab commands in the student copy.
 
-The generated field list is a function of the spec file. Yesterday's generated client is yesterday's spec. Regeneration that copies yesterday's required list is hand-writing with extra steps. Hand-editing generated code recreates a contract the hospital has left.
+The generated field list is a function of the spec file. Yesterday's generated client is yesterday's spec. Hand-editing generated code recreates a contract the hospital has left. Generation leaves authorization, residency, session checks, and the status tool for the application to add. Generation leaves tolerant reading unguaranteed. After generation, test two payloads: an unknown additive field with all required current fields must succeed; a missing required current field must fail.
 
-Generation leaves authorization, residency, session checks, and the status tool for the application to add. Generation leaves tolerant reading unguaranteed. Some generators emit strict models. Some serializers fail on unknown properties. After generation, test two payloads. One payload carries an unknown additive field and all required current fields: a status read must succeed. One payload omits a required current field: the read must fail.
-
-`operationId` changes can rename generated methods. A missing operation in the new spec is a missing call. A generated client aimed at a development stand-in is evidence about that stand-in. The status tool still has to return a fact from the system of record. The generator cannot know which optional field residency rules allow the application to store, and it cannot know that booking waits. If today's spec has no write, the sprint cannot honestly start with booking.
-
-Fowler's warning belongs here. Teams generate classes from a schema, celebrate that no programming was needed, and then break when the provider adds a field. The repair is a tolerant reader plus one place that reads the payload.
+`operationId` changes can rename generated methods. A missing operation in the new spec is a missing call. A generated client aimed at a development stand-in is evidence about that stand-in. The generator cannot know that booking waits. If today's spec has no write, the sprint cannot honestly start with booking.
 
 ### Status, booking, degrade, residency, and sprint order
 
 The Week 1 status tool reads a live fact and returns it. On a sign-in morning that tool can still be the right read, provided the generated client can fetch the record the tool needs. The citation on a successful status reply names the records system.
 
-Booking is a write. It may need a coordinator, a patient confirmation, and a higher assurance level. Until those conditions are in place, booking waits. A write the current spec omits cannot be demonstrated honestly. The assistant leaves a live slot unpromised when the interface cannot confirm it. Degrade in public. A stronger sign-in leaves triage with a clinician.
+Booking is a write. It may need a coordinator, a patient confirmation, and a higher assurance level. Until those conditions are in place, booking waits. A write the current spec omits cannot be demonstrated honestly. Degrade in public with a readable sentence. A stronger sign-in leaves triage with a clinician.
 
-Patient identifiers stay in the private zone. Tokens, session rows, cookies, and referral reads are part of that map. A token in a log is a secret. A session cookie in a prompt is a secret. A national id typed into a prompt is a residency and privacy failure. User text in the chat remains untrusted. Sign-in leaves a chat message as untrusted input. A letter remains data.
+Patient identifiers stay in the private zone. Tokens, session rows, cookies, and referral reads are part of that map. A token in a log is a secret. User text in the chat remains untrusted. Sign-in leaves a chat message as untrusted input.
 
-A sprint replan is a new order after a fact has changed. Generate the client before anyone books. Sign in the patient and the coordinator. Write the session row. Answer status with the Week 1 tool. Leave booking closed. Starting with booking builds a write on a client that cannot read Monday's record, under an assurance rule the session may not yet meet, against a spec that may no longer publish the write.
+A sprint replan is a new order after a fact has changed. Generate the client before anyone books. Sign in the patient and the coordinator. Write the session row. Answer status with the Week 1 tool. Leave booking closed.
 
 ## 8. Worked example on the parallel case
 
@@ -293,7 +266,7 @@ On Saturday the assistant used a hand-written client. The client requested `refe
 
 ### What Monday published
 
-The records notice said `records-east` now published FHIR version 2 through a new OpenAPI file. That label is Cedar Ridge's published name for the record shape. Public HL7 FHIR R4 and R5 are different facts. HL7 v2 messaging is a later day's feed. The team left the hospital's version name uncorrected from a public search.
+The records notice said `records-east` now published FHIR version 2 through a new OpenAPI file, with a CapabilityStatement at `/metadata` beside it. That label is Cedar Ridge's published name for the record shape. Public HL7 FHIR R4 and R5 are different facts. HL7 v2 messaging is a later day's feed. The team left the hospital's version name uncorrected from a public search. They treated the OpenAPI file as the generator input and the CapabilityStatement as the FHIR capability claim. Where the two disagreed, they kept both accounts until the records owner settled them.
 
 The required status fields were `referral_id` and `queue_status`. The field `ward_code` was gone. A new optional field, `campus_label`, appeared. The notice said consumers must ignore unknown fields and must leave retired fields unrequired. The OpenAPI file listed `referral_id` and `queue_status` as required on the status response. It left `additionalProperties` at the schema default, so an extra `campus_label` remained a valid response.
 
@@ -315,7 +288,7 @@ A test read against the development stand-in returned `referral_id` and `queue_s
 
 The product manager wrote four states: signed out, patient signed in, coordinator signed in, and booking closed. Each state names the allowed page and the refusal. The identity note's booking level is recorded as a later gate.
 
-The architect wrote the token flow. Discovery, from the identity spec in force, named the issuer, the token endpoint, and the key set for `ridge-iam`. The patient presents a patient token. The application checks that `iss` matches the discovered issuer, that the signature verifies with the issuer's keys, that the audience names this client, and that current time is before expiry. When the flow used a nonce, the application checks the nonce. Only after those checks pass does it write a session row: session id, subject, role `patient`, assurance `ridge-1`. The coordinator presents a staff token. The session row carries role `coordinator` and the staff assurance the note requires for console use.
+The architect wrote the token flow. Discovery, from the identity spec in force, named the issuer, the token endpoint, and the key set for `ridge-iam`. The browser application is a public client. The BFF is the confidential client. The BFF starts the authorization-code flow with PKCE, exchanges the code on the server, and keeps the identity-service tokens off the browser. The patient presents a patient token to that BFF. The application checks that `iss` matches the discovered issuer, that the signature verifies with the issuer's keys, that the audience names this client, and that current time is before expiry. When the flow used a nonce, the application checks the nonce. Only after those checks pass does it write a session row: session id, subject, role `patient`, assurance `ridge-1`. Session id and subject stay two facts. The coordinator presents a staff token. The session row carries role `coordinator` and the staff assurance the note requires for console use. Authorization on a later request reads role, assurance, and record ownership from that row and from the referral.
 
 A call that presents `svc-bridge` is refused as a person sign-in. The integration job may use that service token on its own path. It may open neither the patient chat nor the staff console. The session row lives in the application database. `records-east` remains the system of record for the referral. The status tool reads `records-east` through the generated client. The reply cites `records-east`. Authorization on every later request reads the session row. A patient who types another patient's referral identifier is refused under Cedar Ridge's object rule.
 
@@ -334,7 +307,7 @@ A teammate wanted to wire booking first, because the sponsor asked for a front d
 
 ### What the user saw
 
-A patient signed in and asked where a referral stood. The reply matched the status-tool result. The same patient asked to book and was told booking was a later day. A coordinator saw the same sentence. An unsigned browser that requested the chat was refused. The Monday clinic still ran.
+A patient signed in and asked where a referral stood. The reply matched the status-tool result. The same patient asked to book and received a readable sentence: booking was a later day, and status could still answer. A coordinator saw the same sentence. An unsigned browser that requested the chat was refused with a sentence that asked the visitor to sign in. The Monday clinic still ran.
 
 ## 9. Judgment under client constraints
 
@@ -348,7 +321,7 @@ A patient signed in and asked where a referral stood. The reply matched the stat
 
 **If the notice says ignore unknown fields, a client that crashes on the new optional field has failed the notice.** Compilation of Saturday's types is weak evidence. Monday's payload is the test.
 
-**Identity is treated as a login screen only.** A login screen without role checks, assurance checks, and session rows is decoration. Authorization is the second question, asked on every request.
+**Identity is treated as a login screen only.** A login screen without role checks, assurance checks, record-ownership checks, and session rows is decoration. Authorization is the second question, asked on every request. A refusal that is not a readable sentence is a second defect: the person cannot tell a closed path from a broken one.
 
 **A service account is convenient.** Keep person tokens and service tokens on different paths. A SMART backend token in the configuration is a system credential. Person sign-in still has to happen.
 
@@ -364,13 +337,9 @@ A patient signed in and asked where a referral stood. The reply matched the stat
 
 This section uses only facts already released by this morning. It asks questions. It leaves the field `his-wadi` removed unnamed. It leaves the assurance level that may book unnamed.
 
-Week 1 left a scored proof. `wf-self-service` could answer status and book a slot inside the medical director's rules. Day 5 drew the architecture and answered steering. Clinicians own urgency.
+Week 1 left a scored proof. `wf-self-service` could answer status and book a slot inside the medical director's rules. Clinicians own urgency. This morning `his-wadi` publishes a new spec, and levels of assurance arrive with it. `his-wadi` is the record system at `h-wadi`. Status still uses the Week 1 tool. Booking waits.
 
-This morning is the first day of Week 2. `his-wadi` publishes a new spec. Levels of assurance are published with it. `his-wadi` is the record system at `h-wadi`. Status still uses the Week 1 tool. Booking waits. You hold all five parts of the job. You leave deployment for a later morning.
-
-The identity note this morning is a sign-in file. On Week 1 Day 5, identity meant the waitlist. Today's note is a different document. Opening the assistant and booking may be different actions. Read the note in the lab.
-
-The student background already says you will answer two questions from the files: which assurance level may book, and where the session row lives. This chapter asks those questions. It leaves the answers in the files.
+The identity note this morning is a sign-in file. On Week 1 Day 5, identity meant the waitlist. Opening the assistant and booking may be different actions. Read the note in the lab. The student background already says you will answer two questions from the files: which assurance level may book, and where the session row lives. This chapter leaves the answers in the files.
 
 Sit with these questions. Write the answers in the lab, from the files.
 
@@ -382,8 +351,8 @@ Sit with these questions. Write the answers in the lab, from the files.
 6. Who may open the patient chat, and who may open the staff console?
 7. What happens when a patient opens the console, when a coordinator opens the chat, and when a visitor opens the chat with no session?
 8. Which token does a patient present, which token does a coordinator present, and why does the integration service token fail as a patient sign-in?
-9. Against which issuer and token endpoint is a token checked?
-10. Where does the session row live, and which four facts does that row hold?
+9. Against which issuer and token endpoint is a token checked? Does the browser hold identity-service tokens, or only a session cookie?
+10. Where does the session row live, and which four facts does that row hold? Why are session id and token subject two facts?
 11. Which tool still answers a status question, and what must the reply cite?
 12. What does the assistant say when a message asks to book?
 13. Which assurance level may open the assistant, and which level may book? Read the identity note. This chapter leaves the booking level unnamed.
@@ -408,11 +377,15 @@ These failures are generic. They appear on hospital groups, insurers, permit des
 
 **The ignored modifier.** The client treats every unknown name as harmless, including a field whose job is to change meaning. A negation or a "do not use" flag disappears.
 
-**Login without authorization.** Sign-in works. Every signed-in person can open every page. Authorization is never asked again after the first successful login.
+**Login without authorization.** Sign-in works. Every signed-in person can open every page. Authorization is never asked again after the first successful login. Role, assurance, and record ownership are never read together.
+
+**The silent refusal.** The application closes a path and returns a blank page, a stack trace, or a color change with no sentence. The person cannot tell a later-day booking from a broken screen.
 
 **The decoded-token login.** The application reads claims from a token and writes a session. Signature, audience, and expiry stay unchecked.
 
 **The access token stored as a session.** An API credential is written into the session table. The application then treats a records-API token as memory of a person visit.
+
+**Tokens left in the browser.** A public client stores access tokens in browser storage. A BFF would have kept those tokens on the server and left the browser with a session cookie.
 
 **The service token as a person.** The integration identity opens a patient session because it was already in the configuration. A SMART backend token opens a patient chat. The audit trail cannot say who asked.
 
@@ -436,7 +409,7 @@ These failures are generic. They appear on hospital groups, insurers, permit des
 
 ## 12. Field checklist
 
-1. Read the records notice, the current OpenAPI spec, and the identity note before you change the client.
+1. Read the records notice, the current OpenAPI spec, any CapabilityStatement, and the identity note before you change the client.
 2. Mark every sentence as claim, request, or fact.
 3. Generate the client from the current spec.
 4. Confirm that unknown ordinary fields are ignored after generation, in a payload test.
@@ -444,13 +417,13 @@ These failures are generic. They appear on hospital groups, insurers, permit des
 6. Leave retired field names out of pages, prompts, and mappings.
 7. Confirm that today's spec still lists every operation the assistant intends to call.
 8. Discover issuer, token endpoint, and keys from the identity metadata in force.
-9. Validate the token, including issuer match, signature, audience, and expiry, before writing a session.
+9. Validate the token, including issuer match, signature, audience, and expiry, before writing a session. Use PKCE on the authorization-code path. Keep identity-service tokens on the BFF.
 10. Write the sign-in states: signed out, patient, coordinator, and booking closed.
-11. Write the token flow: patient token, staff token, service token refused as a person, issuer and token endpoint, session row.
-12. Keep person sign-in and service identity on different paths.
-13. Store the session row in the application database. Authorize from that row on every request. Deny by default.
+11. Write the token flow: patient token, staff token, service token refused as a person, issuer and token endpoint, session row. Keep session id separate from token subject.
+12. Keep person sign-in and service identity on different paths. Name a public client and a confidential client as different objects.
+13. Store the session row in the application database. Authorize from that row on every request, using role, assurance, and record ownership. Deny by default.
 14. Answer status with the Week 1 status tool, and cite the records system.
-15. Refuse booking with a sentence that says it is a later day.
+15. Refuse booking with a readable sentence that says it is a later day, and that status can still answer.
 16. Read the identity note for the level that may open the assistant and the level that may book. Copy the note. Invent no shorter rule. Leave NIST numbers off the Al-Waha pages unless the identity note uses them.
 17. Replan the sprint so the generated client comes before booking.
 18. Keep clinical urgency with a clinician.
@@ -464,7 +437,7 @@ Today produces a token-flow note and a sprint replan. Sign-in states sit with th
 
 The token-flow note is an architecture page for identity. A later engineer should be able to see who presents which proof, what the application checks, where the session lives, and which actions remain closed.
 
-It must contain: the discovery source, cited from the identity spec; the identity issuer and token endpoint; the patient path and the staff path as separate flows; the service identity named as a system path; the checks on a token, including issuer match, signature with the issuer's keys, audience, and expiry, and nonce when the flow used one; ID token versus access token if both appear; the session cookie as the browser's handle and the session row as the server's memory; the store that holds the session row; the authorization rules for chat and console, including deny-by-default; the assurance level recorded on the session; step-up recorded as a later gate when the note requires a stronger check; and the actions that wait, including booking.
+It must contain: the discovery source, cited from the identity spec; the identity issuer and token endpoint; the patient path and the staff path as separate flows; the service identity named as a system path; whether the browser application is a public client and whether a BFF is the confidential client; PKCE on the authorization-code path; the checks on a token, including issuer match, signature with the issuer's keys, audience, and expiry, and nonce when the flow used one; ID token versus access token if both appear; the session cookie as the browser's handle and the session row as the server's memory; session id kept separate from token subject; the store that holds the session row; the authorization rules for chat and console, including deny-by-default and the three inputs of role, assurance, and record ownership; the assurance level recorded on the session; step-up recorded as a later gate when the note requires a stronger check; and the actions that wait, including booking, with the readable refusal sentence.
 
 It must treat a successful login as the start of authorization. It must keep a service token off the patient sign-in path. It must keep session rows in the application store. It must copy assurance levels from the identity note. It must leave secrets, tokens, and national ids off the page.
 
@@ -488,9 +461,7 @@ A later reader should be able to say what happens first, what still works today,
 
 Open `Version 02/Week 02/Day 01/Student_Copy`. Start with `00-background.md`. That page says what Week 1 finished, and what today is. Then follow the numbered chapters in order.
 
-Today you work as one person and you hold all five parts of the job. You read the FHIR notice and the new `his-wadi` spec. You sequence the sprint so the generated client comes before any booking. You write the sign-in states and the token flow. You generate the client, sign in the patient and the coordinator, and answer one status question with the Week 1 status tool. You answer two questions: which assurance level may book, and where the session row lives.
-
-The student copy holds the lab steps, the files, and the checks. This lecture leaves those steps in the student copy. The lecture's professional distinctions, including SMART and NIST names, are background. The lab's identity note and identity spec remain the rule in force for Al-Waha. Keep patient data, secrets, and unpublished cluster documents out of coding-assistant prompts. Leave the watermark out of prompts, tickets, and the work you submit. Leave a national id untyped. The identity note may name that identifier as something a level is checked against. You leave it untyped.
+The student copy holds the lab steps, the files, and the checks. This lecture leaves those steps in the student copy. After this chapter, or after the lab, the expert companion `Day 01-expert.md` carries remaining protocol depth. It does not do the lab, and it does not contain Al-Waha answers. The lab's identity note and identity spec remain the rule in force for Al-Waha. Keep patient data, secrets, and unpublished cluster documents out of coding-assistant prompts. Leave the watermark out of prompts, tickets, and the work you submit. Leave a national id untyped.
 
 When the checks have run, return to the review questions at the end of this chapter. Answer the Al-Waha questions from the files. This chapter is the lecture beside that work.
 
@@ -498,10 +469,10 @@ When the checks have run, return to the review questions at the end of this chap
 
 ### Review
 
-1. What is the difference between sign-in and authorization? Give one refusal that happens after a successful sign-in.
+1. What is the difference between sign-in and authorization? Give one refusal that happens after a successful sign-in. Which three inputs does authorization use?
 2. What is a level of assurance in this course's everyday language? How do NIST IAL and AAL split that phrase? Why may booking need a stronger check than a status question?
-3. What does an ID token assert, what does an access token authorize, and what does a session remember?
-4. Why does a service token fail as a patient sign-in? Why is a SMART backend token a different object from the assistant's session row?
+3. What does an ID token assert, what does an access token authorize, and what does a session remember? Why does a public client use PKCE, and why does a BFF keep tokens off the browser?
+4. Why does a service token fail as a patient sign-in? Why is a SMART backend token a different object from the assistant's session row? What are SMART's three identity kinds?
 5. Why is a generated client from the current spec the repair after an overnight interface change? What does generation leave undone?
 6. What should a consumer do with an unknown ordinary field? What should it do when a required field is missing? What should it do with an unexpected modifier it cannot process safely?
 7. Why can a generated client still crash on an additive field that OpenAPI and JSON Schema allow by default?
@@ -523,22 +494,22 @@ If your repair is to type the old field name back in, the application is still l
 
 Public sources below are starting points. This chapter has summarized the teaching point and left the articles unpasted. The cluster identity note remains the rule in force for Al-Waha.
 
-**NIST SP 800-63-4, Digital Identity Guidelines.** Overview of identity proofing, authentication, and federation, and of IAL, AAL, and FAL. https://csrc.nist.gov/pubs/sp/800/63/4/final and https://pages.nist.gov/800-63-4/sp800-63.html. PDF: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63-4.pdf. Project page: https://pages.nist.gov/800-63-4/. Proofing volume: https://pages.nist.gov/800-63-4/sp800-63a.html. Authentication, AAL, step-up, and sessions: https://pages.nist.gov/800-63-4/sp800-63b.html.
+**NIST SP 800-63-4, Digital Identity Guidelines.** https://pages.nist.gov/800-63-4/sp800-63.html. Proofing: https://pages.nist.gov/800-63-4/sp800-63a.html. Authentication, AAL, step-up, and sessions: https://pages.nist.gov/800-63-4/sp800-63b.html.
 
 **OpenID Connect Core 1.0.** ID token validation, including issuer, audience, signature, expiry, nonce, and `acr`. https://openid.net/specs/openid-connect-core-1_0.html. Discovery: https://openid.net/specs/openid-connect-discovery-1_0.html.
 
-**JWT and OAuth.** RFC 7519, JSON Web Token: https://www.rfc-editor.org/rfc/rfc7519.html. RFC 8725, JWT best current practices: https://www.rfc-editor.org/rfc/rfc8725.html. RFC 6749, OAuth 2.0: https://www.rfc-editor.org/rfc/rfc6749.html. RFC 8414, authorization-server metadata: https://www.rfc-editor.org/rfc/rfc8414.html. RFC 9700, OAuth 2.0 security best current practice: https://www.rfc-editor.org/rfc/rfc9700.html. RFC 8176, authentication method reference values: https://www.rfc-editor.org/rfc/rfc8176.html.
+**JWT and OAuth.** RFC 7519, JSON Web Token: https://www.rfc-editor.org/rfc/rfc7519.html. RFC 8725, JWT best current practices: https://www.rfc-editor.org/rfc/rfc8725.html. RFC 6749, OAuth 2.0: https://www.rfc-editor.org/rfc/rfc6749.html. RFC 7636, PKCE: https://www.rfc-editor.org/rfc/rfc7636.html. RFC 8414, authorization-server metadata: https://www.rfc-editor.org/rfc/rfc8414.html. RFC 9700, OAuth 2.0 security best current practice: https://www.rfc-editor.org/rfc/rfc9700.html. RFC 9470, OAuth step-up authentication challenge: https://www.rfc-editor.org/rfc/rfc9470.html. RFC 10017, OAuth 2.0 for Browser-Based Applications: https://www.rfc-editor.org/rfc/rfc10017.html. RFC 8176, authentication method reference values: https://www.rfc-editor.org/rfc/rfc8176.html. OAuth 2.1 remains a labelled IETF draft: https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/.
 
-**OWASP.** Authorization, including deny-by-default and per-request checks: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html. Authentication: https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html. Session management, including cookie attributes and server-side invalidation: https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html. Broken Access Control: https://owasp.org/Top10/A01_2021-Broken_Access_Control/.
+**OWASP.** Authorization, including deny-by-default and per-request checks: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html. Authentication: https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html. Session management, including cookie attributes and server-side invalidation: https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html. ASVS 5.0: https://asvs.owasp.org/. Top 10 2025: https://owasp.org/Top10/2025/. Broken Access Control, A01:2025: https://owasp.org/Top10/2025/A01_2025-Broken_Access_Control/. Authentication Failures, A07:2025: https://owasp.org/Top10/2025/A07_2025-Authentication_Failures/.
 
 **SMART on FHIR.** App Launch overview: https://hl7.org/fhir/smart-app-launch/. Launch and authorization: https://hl7.org/fhir/smart-app-launch/app-launch.html. Scopes and launch context: https://hl7.org/fhir/smart-app-launch/scopes-and-launch-context.html. Backend Services: https://hl7.org/fhir/smart-app-launch/backend-services.html. This day adds no SMART implementation. The pages are the hospital-industry neighbour of today's session.
 
-**FHIR versioning and JSON.** R4 versions: https://hl7.org/fhir/R4/versions.html. R5 versions: https://hl7.org/fhir/versions.html. R4 JSON, unknown properties: https://hl7.org/fhir/R4/json.html. R5 JSON: https://hl7.org/fhir/R5/json.html. Older compatibility guidance, ignore unknown unless modifier: https://www.hl7.org/FHIR/2017Jan/compatibility.html. US Core must-support: https://www.hl7.org/fhir/us/core/must-support.html. US Core general requirements: https://www.hl7.org/fhir/us/core/general-requirements.html.
+**FHIR versioning, CapabilityStatement, and JSON.** R4 versions: https://hl7.org/fhir/R4/versions.html. R5 versions: https://hl7.org/fhir/versions.html. R4 CapabilityStatement: https://hl7.org/fhir/R4/capabilitystatement.html. R4 HTTP capabilities interaction: https://hl7.org/fhir/R4/http.html. R4 JSON, unknown properties: https://hl7.org/fhir/R4/json.html. R5 JSON: https://hl7.org/fhir/R5/json.html. Older compatibility guidance, ignore unknown unless modifier: https://www.hl7.org/FHIR/2017Jan/compatibility.html. US Core must-support: https://www.hl7.org/fhir/us/core/must-support.html. US Core general requirements: https://www.hl7.org/fhir/us/core/general-requirements.html.
 
 **OpenAPI, JSON Schema, and generated clients.** OpenAPI 3.0.4: https://spec.openapis.org/oas/v3.0.4.html. OpenAPI 3.1.1: https://spec.openapis.org/oas/v3.1.1.html. JSON Schema objects, required, and additionalProperties: https://json-schema.org/understanding-json-schema/reference/object. OpenAPI Generator: https://openapi-generator.tech/ and https://openapi-generator.tech/docs/usage/. Breaking-change direction: https://testingapis.com/learn/contract-testing/breaking-changes/ and https://www.oasdiff.com/docs/breaking-changes.
 
 **Martin Fowler, Tolerant Reader.** https://martinfowler.com/bliki/TolerantReader.html. Hohpe and Woolf remain the citation for enterprise integration patterns more generally. Fowler named this consumer rule.
 
-The course frames remain the local standard. Sign-in answers who is asking. Authorization answers which actions may proceed. A tool result beats a fluent sentence. Degrade safely: status may still work when booking waits. Clinical urgency stays with a clinician.
+**Passkeys and Nafath, fenced background only.** Passkeys overview: https://fidoalliance.org/passkeys/. WebAuthn: https://www.w3.org/TR/webauthn-3/. Nafath, National Single Sign-On: https://www.iam.gov.sa/. These pages are public background. They are not the cluster identity note, and they map no Al-Waha level.
 
-Later Week 2 mornings will bring more of the systems the cluster actually runs. A generated client and an honest session are the ground those feeds will stand on. Booking can wait. A write through yesterday's contract is a write the hospital cannot defend.
+The course frames remain the local standard. Sign-in answers who is asking. Authorization uses role, assurance, and record ownership. A readable refusal names what still works. Booking can wait. A write through yesterday's contract is a write the hospital cannot defend.

@@ -7,7 +7,7 @@ export function LectureLock({ page }: { page: LectureCard }) {
     <div className="rounded-2xl border border-line bg-paper-raised px-6 py-8">
       <p className="inline-flex items-center gap-2 text-sm font-semibold text-lock">
         <LockMark className="size-4" />
-        This chapter opens with the day
+        This page opens with the day
       </p>
       <p className="mt-3 max-w-xl text-ink-soft">
         Finish the previous day&apos;s checks first. The lecture notes follow the same order as the course, so a later

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { lecturePath } from "@/content/lectures";
+import { lectureMenuLabel, lecturePath } from "@/content/lectures";
 import type { LectureCard } from "@/server/lectures";
 
 export function LectureMenu({ pages, active }: { pages: LectureCard[]; active: string }) {
@@ -38,7 +38,7 @@ export function LectureMenu({ pages, active }: { pages: LectureCard[]; active: s
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
       >
-        <span className="truncate font-semibold">{current.kind === "day" ? current.line : current.title}</span>
+        <span className="truncate font-semibold">{lectureMenuLabel(current)}</span>
       </button>
       {open ? (
         <ul
@@ -56,7 +56,7 @@ export function LectureMenu({ pages, active }: { pages: LectureCard[]; active: s
                   onClick={() => setOpen(false)}
                 >
                   <span>
-                    <span className="block text-sm font-semibold text-ink">{page.kind === "day" ? page.line : page.title}</span>
+                    <span className="block text-sm font-semibold text-ink">{lectureMenuLabel(page)}</span>
                     {page.locked ? <span className="mt-0.5 block text-xs text-lock">Locked</span> : null}
                   </span>
                 </Link>

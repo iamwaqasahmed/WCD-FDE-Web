@@ -22,7 +22,7 @@ Read the front matter once, before Week 1 Day 1:
 4. [Engagement lifecycle](00-engagement-lifecycle.md)
 5. [Writing standard](00-writing-standard.md)
 
-Then, each morning, read that day's chapter **before** you open the day's `Student_Copy`.
+Then, each morning, read that day's chapter **before** you open the day's `Student_Copy`. After the morning chapter, or after the lab, the day's expert companion is the self-paced defense: remaining mechanisms, primary sources, and review questions. The companion does not do the lab.
 
 | Week | Chapters | You leave the week able to |
 | --- | --- | --- |
@@ -30,6 +30,8 @@ Then, each morning, read that day's chapter **before** you open the day's `Stude
 | 2 | [Day 01](<Week 02/Day 01.md>) through [Day 05](<Week 02/Day 05.md>) | Sign in, connect feeds, test, deploy, and sequence a change |
 | 3 | [Day 01](<Week 03/Day 01.md>) through [Day 05](<Week 03/Day 05.md>) | Make identity, labels, adaptation, retrieval, and evaluation honest |
 | 4 | [Day 01](<Week 04/Day 01.md>) through [Day 05](<Week 04/Day 05.md>) | Harden, watch, survive failure, hand over, and propose |
+
+Expert companions sit beside those chapters, one file per day, named `Day 01-expert.md` through `Day 05-expert.md` in each week folder.
 
 Back matter, for lookup after you have met the idea in a chapter:
 
@@ -46,9 +48,10 @@ Worked examples use a **parallel case**: the same skill, different facts. Al-Wah
 
 ## Daily rhythm
 
-1. Read that day's lecture chapter.
+1. Read that day's morning lecture chapter.
 2. Hear the instructor lecture from the same chapter.
 3. Open that day's `Student_Copy` and do the lab.
 4. Leave checks and `Solution_Copy` as the course already specifies.
+5. Open that day's expert companion when you want the remaining professional depth.
 
 Weeks 5 and 6 are a different client. The same lifecycle applies. Those materials are not in this folder.

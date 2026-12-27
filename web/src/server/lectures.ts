@@ -46,7 +46,7 @@ export async function lecturePayload(
 }
 
 function cardFor(page: LecturePage, passed: Set<string>): LectureCard {
-  const locked = page.kind === "day" && page.lessonId ? !isUnlocked(page.lessonId, passed) : false;
+  const locked = (page.kind === "day" || page.kind === "expert") && page.lessonId ? !isUnlocked(page.lessonId, passed) : false;
   let heading = page.title;
   if (!locked) {
     try {

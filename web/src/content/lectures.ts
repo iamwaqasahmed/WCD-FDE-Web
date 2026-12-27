@@ -1,4 +1,4 @@
-type LectureKind = "front" | "day" | "back";
+type LectureKind = "front" | "day" | "expert" | "back";
 
 export type LecturePage = {
   slug: string;
@@ -20,26 +20,26 @@ const front: LecturePage[] = [
 ];
 
 const days: LecturePage[] = [
-  day(1, 1, "Arrive, hear the ask, and earn access"),
-  day(1, 2, "Measure the problems and choose the smallest approach"),
-  day(1, 3, "Intake that stops for a person"),
-  day(1, 4, "A patient-facing path with tools and a human wait"),
-  day(1, 5, "Midpoint review: score the proof, draw the human step, ask for a decision"),
-  day(2, 1, "Sign-in, a new records spec, and a sprint that lets booking wait"),
-  day(2, 2, "Feeds, clocks, and the systems that own the fact"),
-  day(2, 3, "Clocks, fixtures, and tests that can fail"),
-  day(2, 4, "Deploy a named, probed, hashed service"),
-  day(2, 5, "Sequence a change the interface can actually keep"),
-  day(3, 1, "One person is not one row"),
-  day(3, 2, "Adapt form, retrieve facts, keep the ruling"),
-  day(3, 3, "Cite the document in force"),
-  day(3, 4, "Measure the failures the average hides"),
-  day(3, 5, "Change one thing, then write the brief"),
-  day(4, 1, "Guard the tools, delete every store, and start the clock from the notice"),
-  day(4, 2, "Reconstruct the incident, then drop the stale hours"),
-  day(4, 3, "Hold the live desk while the campaign backlog runs"),
-  day(4, 4, "Survive a site failure, a partner timeout, and a real date"),
-  day(4, 5, "Connect the remaining systems, then propose what the client can run"),
+  ...dayPair(1, 1, "Arrive, hear the ask, and earn access"),
+  ...dayPair(1, 2, "Measure the problems and choose the smallest approach"),
+  ...dayPair(1, 3, "Intake that stops for a person"),
+  ...dayPair(1, 4, "A patient-facing path with tools and a human wait"),
+  ...dayPair(1, 5, "Midpoint review: score the proof, draw the human step, ask for a decision"),
+  ...dayPair(2, 1, "Sign-in, a new records spec, and a sprint that lets booking wait"),
+  ...dayPair(2, 2, "Feeds, clocks, and the systems that own the fact"),
+  ...dayPair(2, 3, "Clocks, fixtures, and tests that can fail"),
+  ...dayPair(2, 4, "Deploy a named, probed, hashed service"),
+  ...dayPair(2, 5, "Sequence a change the interface can actually keep"),
+  ...dayPair(3, 1, "One person is not one row"),
+  ...dayPair(3, 2, "Adapt form, retrieve facts, keep the ruling"),
+  ...dayPair(3, 3, "Cite the document in force"),
+  ...dayPair(3, 4, "Measure the failures the average hides"),
+  ...dayPair(3, 5, "Change one thing, then write the brief"),
+  ...dayPair(4, 1, "Guard the tools, delete every store, and start the clock from the notice"),
+  ...dayPair(4, 2, "Reconstruct the incident, then drop the stale hours"),
+  ...dayPair(4, 3, "Hold the live desk while the campaign backlog runs"),
+  ...dayPair(4, 4, "Survive a site failure, a partner timeout, and a real date"),
+  ...dayPair(4, 5, "Connect the remaining systems, then propose what the client can run"),
 ];
 
 const back: LecturePage[] = [
@@ -71,6 +71,20 @@ export function lecturePath(slug: string): string {
   return `/lectures/${slug}`;
 }
 
+export function isWeekLecture(page: LecturePage): boolean {
+  return page.kind === "day" || page.kind === "expert";
+}
+
+export function lectureMenuLabel(page: LecturePage): string {
+  if (page.kind === "day") return page.line;
+  if (page.kind === "expert") return page.title;
+  return page.title;
+}
+
+function dayPair(week: number, lesson: number, title: string): LecturePage[] {
+  return [day(week, lesson, title), expert(week, lesson, title)];
+}
+
 function day(week: number, lesson: number, title: string): LecturePage {
   const pad = (value: number) => String(value).padStart(2, "0");
   const lessonId = `w${pad(week)}-d${pad(lesson)}`;
@@ -80,6 +94,21 @@ function day(week: number, lesson: number, title: string): LecturePage {
     title: `Week ${week} Day ${pad(lesson)}`,
     line: title,
     kind: "day",
+    week,
+    day: lesson,
+    lessonId,
+  };
+}
+
+function expert(week: number, lesson: number, title: string): LecturePage {
+  const pad = (value: number) => String(value).padStart(2, "0");
+  const lessonId = `w${pad(week)}-d${pad(lesson)}`;
+  return {
+    slug: `${lessonId}-expert`,
+    file: `Week ${pad(week)}/Day ${pad(lesson)}-expert.md`,
+    title: `Week ${week} Day ${pad(lesson)} expert companion`,
+    line: `After-class defense for ${title}.`,
+    kind: "expert",
     week,
     day: lesson,
     lessonId,

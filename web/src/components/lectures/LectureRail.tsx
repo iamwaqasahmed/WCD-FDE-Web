@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { LockMark } from "@/components/ui/marks";
-import { lecturePath } from "@/content/lectures";
+import { isWeekLecture, lectureMenuLabel, lecturePath } from "@/content/lectures";
 import type { LectureCard } from "@/server/lectures";
 
 export function LectureRail({ pages, active }: { pages: LectureCard[]; active: string }) {
@@ -15,7 +15,7 @@ export function LectureRail({ pages, active }: { pages: LectureCard[]; active: s
         <RailGroup
           key={week}
           label={`Week ${week}`}
-          pages={pages.filter((page) => page.kind === "day" && page.week === week)}
+          pages={pages.filter((page) => isWeekLecture(page) && page.week === week)}
           active={active}
         />
       ))}
@@ -47,13 +47,13 @@ function RailLink({ page, current }: { page: LectureCard; current: boolean }) {
       aria-current={current ? "page" : undefined}
       className={`focus-ring flex min-h-11 w-full items-start gap-2 rounded-xl px-2 py-2 ${face}`}
     >
-      {page.kind === "day" && page.day ? (
+      {isWeekLecture(page) && page.day ? (
         <span className={`mt-0.5 w-6 shrink-0 text-xs font-bold tabular-nums ${current ? "text-on-pine" : "text-ink-soft"}`}>
-          {String(page.day).padStart(2, "0")}
+          {page.kind === "expert" ? "Ex" : String(page.day).padStart(2, "0")}
         </span>
       ) : null}
       <span className="min-w-0">
-        <span className="block text-sm font-semibold">{page.kind === "day" ? page.line : page.title}</span>
+        <span className="block text-sm font-semibold">{lectureMenuLabel(page)}</span>
         {page.locked ? (
           <span className={`mt-0.5 inline-flex items-center gap-1 text-xs ${current ? "text-on-pine-soft" : "text-lock"}`}>
             <LockMark className="size-3" />
