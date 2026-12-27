@@ -1,5 +1,3 @@
-import { learnerChapters, type ChapterId } from "./chapters";
-
 const beats = [
   {
     when: "Before you arrive",
@@ -28,7 +26,7 @@ const beats = [
   },
 ];
 
-export function Overview({ onOpen }: { onOpen: (id: ChapterId) => void }) {
+export function Overview() {
   return (
     <div className="max-w-3xl">
       <p className="text-xs font-semibold tracking-[0.16em] text-gold uppercase">The rehearsal</p>
@@ -49,24 +47,6 @@ export function Overview({ onOpen }: { onOpen: (id: ChapterId) => void }) {
           </li>
         ))}
       </ol>
-      <p className="mt-10 text-sm font-semibold tracking-[0.14em] text-gold uppercase">Read it in chapters</p>
-      <ul className="mt-3 grid gap-3 sm:grid-cols-2">
-        {learnerChapters.slice(1).map((chapter, index) => (
-          <li key={chapter.id}>
-            <button
-              type="button"
-              onClick={() => onOpen(chapter.id)}
-              className="focus-ring h-full w-full rounded-2xl border border-line bg-paper-raised px-4 py-4 text-left shadow-quiet hover:border-gold"
-            >
-              <span className="text-[0.65rem] font-semibold tracking-[0.16em] text-gold">
-                {String(index + 2).padStart(2, "0")}
-              </span>
-              <span className="mt-1 block font-semibold text-ink">{chapter.label}</span>
-              <span className="mt-1 block text-sm leading-relaxed text-ink-soft">{chapter.line}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }

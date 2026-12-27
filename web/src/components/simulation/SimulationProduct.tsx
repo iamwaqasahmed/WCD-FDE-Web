@@ -4,7 +4,6 @@ import Link from "next/link";
 import { CourseHome } from "@/components/course/CourseHome";
 import { ButtonLink } from "@/components/ui/Button";
 import { products, simulationRuntime } from "@/content/products";
-import { learnerChapters } from "./chapters";
 import { RehearsalFrame } from "./RehearsalFrame";
 import { useCourseCatalog } from "@/components/course/use-catalog";
 
@@ -40,7 +39,7 @@ export function SimulationProduct({
         <div className="mt-3 flex flex-wrap gap-2">
           <ButtonLink href={continueHref}>{begun ? "Continue the rehearsal" : "Start Day 1"}</ButtonLink>
           <ButtonLink href="/simulation/explain" variant="quiet">
-            Read how the simulation works
+            How it works
           </ButtonLink>
           <ButtonLink href="/story" variant="quiet">
             Optional story
@@ -53,28 +52,12 @@ export function SimulationProduct({
             </Link>
           </p>
         ) : null}
-        <section className="mt-12">
-          <h2 className="serif text-3xl text-ink">How the simulation works</h2>
-          <p className="mt-3 max-w-3xl text-ink-soft">
-            The client is invented. The files, interviews, and checks behave like that client for twenty mornings. Read
-            this explanation if you want the world before you open a day. The rehearsal itself starts below.
+        <section className="mt-10 rounded-2xl border border-line bg-paper-raised px-5 py-5">
+          <h2 className="serif text-2xl text-ink">How the simulation works</h2>
+          <p className="mt-2 max-w-3xl text-ink-soft">
+            The client is invented. The files, interviews, and checks behave like that client for twenty mornings. Open
+            How it works in the bar above if you want the world before Day 1. The twenty mornings themselves start below.
           </p>
-          <ul className="mt-5 grid gap-3 md:grid-cols-2">
-            {learnerChapters.map((chapter, index) => (
-              <li key={chapter.id}>
-                <Link
-                  href={`/simulation/explain#${chapter.id}`}
-                  className="focus-ring block h-full rounded-2xl border border-line bg-paper-raised px-4 py-4 hover:border-pine/30"
-                >
-                  <span className="text-[0.65rem] font-semibold tracking-[0.16em] text-gold">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className="mt-1 block font-semibold text-ink">{chapter.label}</span>
-                  <span className="mt-1 block text-sm leading-relaxed text-ink-soft">{chapter.line}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
         </section>
       </main>
       <CourseHome embedded />

@@ -13,6 +13,8 @@ export function CourseFrame({
   section,
   productLabel,
   items,
+  secondary,
+  secondaryLabel,
   pane,
   paneLabel = "Contents",
   paneRailLabel,
@@ -24,6 +26,8 @@ export function CourseFrame({
   section: SiteSection;
   productLabel?: string;
   items?: ProductNavItem[];
+  secondary?: ProductNavItem[];
+  secondaryLabel?: string;
   pane?: ReactNode;
   paneLabel?: string;
   paneRailLabel?: string;
@@ -36,20 +40,28 @@ export function CourseFrame({
   const pathname = usePathname();
   const hasBar = Boolean(items?.length);
   const hasPane = Boolean(pane);
+  const rows = secondary?.length ? "2" : "1";
 
   useEffect(() => {
     nav.closeSheet();
   }, [pathname, nav.closeSheet]);
 
   return (
-    <div className={`course-frame bg-paper ${fill ? "flex h-full min-h-dvh flex-col overflow-hidden" : "min-h-screen"}`}>
+    <div
+      className={`course-frame bg-paper ${fill ? "flex h-full min-h-dvh flex-col overflow-hidden" : "min-h-screen"}`}
+      data-rows={hasBar ? rows : undefined}
+    >
       <SiteMenu current={section} />
       {hasBar ? (
         <ProductBar
           label={productLabel ?? "Product"}
           items={items ?? []}
+          secondary={secondary}
+          secondaryLabel={secondaryLabel}
           tools={tools}
+          paneOpen={nav.open}
           onOpenPane={hasPane ? nav.openSheet : undefined}
+          onExpandPane={hasPane ? nav.expand : undefined}
         />
       ) : null}
       <div className={`flex min-h-0 ${fill ? "flex-1 overflow-hidden" : ""}`}>

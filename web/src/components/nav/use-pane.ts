@@ -5,13 +5,13 @@ import { useCallback, useEffect, useState } from "react";
 const key = "fde-nav-pane";
 
 export function usePane() {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
   const [sheet, setSheet] = useState(false);
 
   useEffect(() => {
-    const closed = window.localStorage.getItem(key) === "closed";
-    setOpen(!closed);
-    document.documentElement.dataset.navPane = closed ? "closed" : "open";
+    const next = window.localStorage.getItem(key) === "open";
+    setOpen(next);
+    document.documentElement.dataset.navPane = next ? "open" : "closed";
   }, []);
 
   const persist = useCallback((next: boolean) => {

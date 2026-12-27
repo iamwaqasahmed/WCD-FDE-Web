@@ -8,17 +8,11 @@ import { Pipeline } from "./Pipeline";
 import { SimulationPart } from "./SimulationPart";
 import { WorldRecord } from "./WorldRecord";
 
-export function SimulationRecord({
-  chapter,
-  onOpen,
-}: {
-  chapter: ChapterId;
-  onOpen: (id: ChapterId) => void;
-}) {
+export function SimulationRecord({ chapter }: { chapter: ChapterId }) {
   return (
     <article className="world-record mx-auto min-w-0 max-w-5xl px-6 lg:px-10">
       <div id={`panel-${chapter}`} className="sim-panel min-w-0 pt-8">
-        {chapter === "overview" ? <Overview onOpen={onOpen} /> : null}
+        {chapter === "overview" ? <Overview /> : null}
         {chapter === "client"
           ? simulationParts.map((part) => <SimulationPart key={part.id} part={part} />)
           : null}

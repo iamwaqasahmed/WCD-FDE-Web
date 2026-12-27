@@ -59,6 +59,7 @@
 :root {
   --site-bar: 3.25rem;
   --product-bar: 2.75rem;
+  --product-sub: 2.5rem;
   --course-bar: var(--site-bar);
   --chrome: var(--site-bar);
 
@@ -74,6 +75,10 @@
 
 .course-frame {
   --chrome: calc(var(--site-bar) + var(--product-bar));
+}
+
+.course-frame[data-rows="2"] {
+  --chrome: calc(var(--site-bar) + var(--product-bar) + var(--product-sub));
 }
 
 
@@ -126,12 +131,20 @@
 }
 
 @media (min-width: 1024px) {
-  html[data-nav-pane="closed"] .nav-pane-dock {
+  .nav-pane-dock {
     display: none;
   }
 
-  html[data-nav-pane="closed"] .nav-pane-rail {
+  .nav-pane-rail {
     display: flex;
+  }
+
+  html[data-nav-pane="open"] .nav-pane-dock {
+    display: flex;
+  }
+
+  html[data-nav-pane="open"] .nav-pane-rail {
+    display: none;
   }
 }
 

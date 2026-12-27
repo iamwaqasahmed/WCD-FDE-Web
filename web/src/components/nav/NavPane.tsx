@@ -30,13 +30,13 @@ export function NavPane({
       >
         <button
           type="button"
-          className="focus-ring flex size-8 items-center justify-center rounded-lg text-ink hover:bg-paper-raised"
+          className="focus-ring flex min-h-8 w-9 flex-col items-center justify-center rounded-lg px-0.5 text-[0.62rem] font-semibold tracking-[0.08em] text-ink uppercase hover:bg-paper-raised"
           aria-label={`Open ${label}`}
           onClick={onExpand}
         >
-          <Chevron dir="right" />
+          Open
         </button>
-        <p className="mt-4 origin-center rotate-180 text-[0.68rem] font-semibold tracking-[0.16em] text-ink-soft uppercase [writing-mode:vertical-rl]">
+        <p className="mt-3 origin-center rotate-180 text-[0.68rem] font-semibold tracking-[0.16em] text-ink-soft uppercase [writing-mode:vertical-rl]">
           {railLabel ?? label}
         </p>
       </aside>

@@ -83,9 +83,9 @@ export function StoryReader({ page }: { page: StoryPayload }) {
       section="story"
       productLabel="Story"
       items={storyNavItems(page.movement.slug)}
-      pane={<StoryPane active={page.movement.slug} headings={contents} />}
-      paneLabel="Live Before Ramadan"
-      paneRailLabel="Story"
+      pane={contents.length ? <StoryPane headings={contents} /> : undefined}
+      paneLabel="In this sitting"
+      paneRailLabel="Sitting"
       footer={<CourseFooter href="/story" label="Story" />}
     >
       <div className="story-shell min-h-full" data-theme={theme} data-type={typeSize}>

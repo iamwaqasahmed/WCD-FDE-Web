@@ -129,7 +129,6 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
           tools={<PlayerTools typeSize={typeSize} />}
           pane={
             <LessonPane
-              lessonId={lesson.id}
               title={lesson.title}
               steps={lesson.steps}
               activeId={active?.id ?? null}

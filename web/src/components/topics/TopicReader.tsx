@@ -13,8 +13,8 @@ export function TopicReader({ page, pages }: { page: TopicPayload; pages: TopicC
       section="topics"
       productLabel="Topics"
       items={topicsNavItems(pages, page.slug)}
-      pane={<TopicsPane pages={pages} active={page.slug} />}
-      paneLabel="Topics"
+      pane={<TopicsPane pages={pages} active={page.slug} headings={page.headings} />}
+      paneLabel="This cluster"
       paneRailLabel="Topics"
       footer={<CourseFooter href="/topics" label="Topics" />}
     >

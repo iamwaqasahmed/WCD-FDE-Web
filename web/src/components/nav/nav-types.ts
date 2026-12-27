@@ -3,5 +3,7 @@ export type ProductNavItem = {
   label: string;
   href?: string;
   current?: boolean;
+  disabled?: boolean;
+  splitBefore?: boolean;
   onSelect?: () => void;
 };

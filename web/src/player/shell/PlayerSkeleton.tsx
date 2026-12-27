@@ -15,15 +15,14 @@ export function PlayerSkeleton() {
           <Skeleton className="h-7 w-24" />
           <Skeleton className="h-7 w-16" />
         </div>
-      </div>
-      <div className="grid min-h-0 flex-1 lg:grid-cols-[17.5rem_minmax(0,1fr)]">
-        <div className="nav-pane hidden content-start gap-1 p-3 lg:grid">
-          <Skeleton className="h-12" />
-          <Skeleton className="h-12" />
-          <Skeleton className="h-12" />
-          <Skeleton className="h-12" />
-          <Skeleton className="h-12" />
+        <div className="flex h-[var(--product-sub)] items-center gap-2 border-t border-line">
+          <Skeleton className="h-7 w-14" />
+          <Skeleton className="h-7 w-14" />
+          <Skeleton className="h-7 w-14" />
         </div>
+      </div>
+      <div className="flex min-h-0 flex-1">
+        <div className="nav-pane-rail hidden w-11 lg:flex" />
         <div className="max-w-[34rem] px-6 py-8 lg:px-10">
           <Skeleton className="h-5 w-16" />
           <Skeleton className="mt-3 h-9 w-2/3" />

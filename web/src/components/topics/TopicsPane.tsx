@@ -2,12 +2,25 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { PaneGroup, PaneItem } from "@/components/nav/PaneItem";
-import { topicClusters, topicMenuLabel, topicPath } from "@/content/topics";
+import { topicMenuLabel, topicPath } from "@/content/topics";
 import type { TopicCard } from "@/server/topics";
+import { filterTopics, topicSiblings } from "./topic-siblings";
 
-export function TopicsPane({ pages, active }: { pages: TopicCard[]; active?: string }) {
+export function TopicsPane({
+  pages,
+  active,
+  headings = [],
+}: {
+  pages: TopicCard[];
+  active?: string;
+  headings?: { id: string; label: string }[];
+}) {
   const [query, setQuery] = useState("");
-  const filtered = useMemo(() => filterPages(pages, query), [pages, query]);
+  const siblings = useMemo(() => topicSiblings(pages, active), [pages, active]);
+  const listed = useMemo(
+    () => (query.trim() ? filterTopics(pages, query) : siblings.pages),
+    [pages, query, siblings.pages],
+  );
 
   useEffect(() => {
     if (!active) return;
@@ -27,34 +40,23 @@ export function TopicsPane({ pages, active }: { pages: TopicCard[]; active?: str
       <input
         value={query}
         onChange={(event) => setQuery(event.target.value)}
-        placeholder="Filter topics"
-        aria-label="Filter topics"
+        placeholder="Find a topic"
+        aria-label="Find a topic"
         className="focus-ring mb-3 w-full rounded-lg border border-line bg-paper px-2.5 py-2 text-sm text-ink"
       />
-      <TopicGroup label="Front matter" pages={filtered.filter((page) => page.kind === "front")} active={active} />
-      {topicClusters.map((cluster) => (
-        <TopicGroup
-          key={cluster}
-          label={cluster}
-          pages={filtered.filter((page) => page.kind === "core" && page.cluster === cluster)}
-          active={active}
-        />
-      ))}
-      <TopicGroup label="Prep" pages={filtered.filter((page) => page.kind === "prep")} active={active} />
-      <TopicGroup label="Context" pages={filtered.filter((page) => page.kind === "context")} active={active} />
-      <TopicGroup label="Back matter" pages={filtered.filter((page) => page.kind === "back")} active={active} />
+      <PaneGroup label={query.trim() ? "Matches" : siblings.label}>
+        {listed.map((page) => (
+          <TopicLink key={page.slug} page={page} active={active} />
+        ))}
+      </PaneGroup>
+      {headings.length > 0 && !query.trim() ? (
+        <PaneGroup label="On this page">
+          {headings.map((heading) => (
+            <PaneItem key={heading.id} href={`#${heading.id}`} title={heading.label} />
+          ))}
+        </PaneGroup>
+      ) : null}
     </div>
-  );
-}
-
-function TopicGroup({ label, pages, active }: { label: string; pages: TopicCard[]; active?: string }) {
-  if (!pages.length) return null;
-  return (
-    <PaneGroup label={label}>
-      {pages.map((page) => (
-        <TopicLink key={page.slug} page={page} active={active} />
-      ))}
-    </PaneGroup>
   );
 }
 
@@ -69,10 +71,4 @@ function TopicLink({ page, active }: { page: TopicCard; active?: string }) {
       />
     </div>
   );
-}
-
-function filterPages(pages: TopicCard[], query: string): TopicCard[] {
-  const needle = query.trim().toLowerCase();
-  if (!needle) return pages;
-  return pages.filter((page) => `${page.id ?? ""} ${page.title} ${page.line}`.toLowerCase().includes(needle));
 }

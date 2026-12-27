@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useCourseCatalog } from "@/components/course/use-catalog";
+import { rehearsalChapterItems } from "@/components/nav/rehearsal-nav";
 import { ChapterFooter } from "./ChapterFooter";
-import { ExplainPane } from "./ExplainPane";
 import { isChapter, visibleChapters, type ChapterId } from "./chapters";
 import { RehearsalFrame } from "./RehearsalFrame";
 import { SimulationRecord } from "./SimulationRecord";
@@ -41,9 +41,8 @@ export function SimulationHome({ instructor }: { instructor: boolean }) {
   return (
     <RehearsalFrame
       place="explain"
-      pane={<ExplainPane chapters={chapters} active={current.id} onSelect={select} />}
-      paneLabel="How it works"
-      paneRailLabel="Guide"
+      secondary={rehearsalChapterItems({ chapters, active: current.id, onSelect: select })}
+      secondaryLabel="How it works"
     >
       <main className="min-w-0">
         <header className="mx-auto max-w-5xl px-6 pt-10 lg:px-10">
@@ -53,7 +52,7 @@ export function SimulationHome({ instructor }: { instructor: boolean }) {
           <h1 className="serif mt-2 text-4xl leading-tight text-ink">{current.label}</h1>
           <p className="mt-3 max-w-2xl text-lg leading-relaxed text-ink-soft">{current.line}</p>
         </header>
-        <SimulationRecord chapter={current.id} onOpen={select} />
+        <SimulationRecord chapter={current.id} />
         <div className="mx-auto max-w-5xl px-6 pb-16 lg:px-10">
           <ChapterFooter
             chapters={chapters}
