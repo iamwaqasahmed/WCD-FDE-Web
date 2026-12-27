@@ -1,71 +1,133 @@
 import type { CatalogLesson } from "@/content/types";
-import type { ProductNavItem } from "./nav-types";
 import type { ChapterId, SimulationChapter } from "@/components/simulation/chapters";
+import type { ProductMenu, ProductMove, ProductNavItem } from "./nav-types";
 
 export type RehearsalPlace = "home" | "explain" | "week" | "day";
 
-export function rehearsalNavItems({
+export function rehearsalMenu({
   place,
-  week,
-  lessons = [],
+  begun,
+  continueHref,
+  continueId,
+  activeId,
+  back,
+  forward,
 }: {
   place: RehearsalPlace;
-  week?: number;
-  lessons?: CatalogLesson[];
+  begun: boolean;
+  continueHref: string;
+  continueId?: string | null;
+  activeId?: string;
+  back?: ProductMove;
+  forward?: ProductMove;
+}): ProductMenu {
+  return {
+    label: "Rehearsal",
+    items: rehearsalModeItems({ place, begun, continueHref, continueId, activeId }),
+    back,
+    forward,
+  };
+}
+
+export function rehearsalModeItems({
+  place,
+  begun,
+  continueHref,
+  continueId,
+  activeId,
+}: {
+  place: RehearsalPlace;
+  begun: boolean;
+  continueHref: string;
+  continueId?: string | null;
+  activeId?: string;
 }): ProductNavItem[] {
   return [
-    { id: "home", href: "/simulation", label: "Home", current: place === "home" },
+    { id: "home", href: "/simulation", label: "Twenty mornings", current: place === "home" },
     { id: "explain", href: "/simulation/explain", label: "How it works", current: place === "explain" },
-    ...[1, 2, 3, 4].map((number) => ({
-      id: `week-${number}`,
-      href: weekHref(number, place, lessons),
-      label: `Week ${number}`,
-      current: week === number,
-      splitBefore: number === 1,
-    })),
+    {
+      id: "continue",
+      href: continueHref,
+      label: begun ? "Continue" : "Start Day 1",
+      current: Boolean(activeId && continueId && activeId === continueId),
+      splitBefore: true,
+    },
   ];
 }
 
-export function rehearsalDayItems({
-  week,
-  activeId,
-  lessons,
-}: {
-  week: number;
-  activeId?: string;
-  lessons: CatalogLesson[];
-}): ProductNavItem[] {
-  return lessons
-    .filter((lesson) => lesson.module === week)
-    .map((lesson) => ({
-      id: lesson.id,
-      href: lesson.locked ? undefined : `/lessons/${lesson.id}`,
-      label: `Day ${lesson.lesson}`,
-      current: lesson.id === activeId,
-      disabled: lesson.locked,
-    }));
+export function rehearsalHomeMoves(continueHref: string, begun: boolean): { back: ProductMove; forward: ProductMove } {
+  return {
+    back: { label: "Back", disabled: true },
+    forward: { href: continueHref, label: begun ? "Continue the rehearsal" : "Start Day 1" },
+  };
 }
 
-export function rehearsalChapterItems({
+export function rehearsalDayMoves({
+  lessons,
+  activeId,
+  continueHref,
+  begun,
+}: {
+  lessons: CatalogLesson[];
+  activeId?: string;
+  continueHref: string;
+  begun: boolean;
+}): { back: ProductMove; forward: ProductMove } {
+  if (!activeId) {
+    return {
+      back: { href: "/simulation", label: "Back to twenty mornings" },
+      forward: { href: continueHref, label: begun ? "Continue the rehearsal" : "Start Day 1" },
+    };
+  }
+
+  const ordered = orderedLessons(lessons);
+  const index = ordered.findIndex((lesson) => lesson.id === activeId);
+  const previous = index > 0 ? ordered[index - 1] : null;
+  const next = index >= 0 && index < ordered.length - 1 ? ordered[index + 1] : null;
+
+  return {
+    back: previous
+      ? previous.locked
+        ? { label: `Day ${previous.lesson} is locked`, disabled: true }
+        : { href: `/lessons/${previous.id}`, label: `Back to Day ${previous.lesson}` }
+      : { href: "/simulation", label: "Back to twenty mornings" },
+    forward: next
+      ? next.locked
+        ? { label: `Day ${next.lesson} opens after this day's checks`, disabled: true }
+        : { href: `/lessons/${next.id}`, label: `Forward to Day ${next.lesson}` }
+      : index >= 0
+        ? { href: "/simulation/complete", label: "Forward to completion" }
+        : { href: continueHref, label: begun ? "Continue the rehearsal" : "Start Day 1" },
+  };
+}
+
+export function rehearsalChapterMoves({
   chapters,
   active,
+  continueHref,
+  begun,
   onSelect,
 }: {
   chapters: SimulationChapter[];
   active: ChapterId;
+  continueHref: string;
+  begun: boolean;
   onSelect: (id: ChapterId) => void;
-}): ProductNavItem[] {
-  return chapters.map((chapter) => ({
-    id: chapter.id,
-    label: chapter.label,
-    current: chapter.id === active,
-    onSelect: () => onSelect(chapter.id),
-  }));
+}): { back: ProductMove; forward: ProductMove } {
+  const index = chapters.findIndex((chapter) => chapter.id === active);
+  const previous = index > 0 ? chapters[index - 1] : null;
+  const next = index >= 0 && index < chapters.length - 1 ? chapters[index + 1] : null;
+
+  return {
+    back: previous
+      ? { label: `Back to ${previous.label}`, onSelect: () => onSelect(previous.id) }
+      : { href: "/simulation", label: "Back to twenty mornings" },
+    forward: next
+      ? { label: `Forward to ${next.label}`, onSelect: () => onSelect(next.id) }
+      : { href: continueHref, label: begun ? "Continue the rehearsal" : "Start Day 1" },
+  };
 }
 
-function weekHref(week: number, place: RehearsalPlace, lessons: CatalogLesson[]): string {
-  if (place === "home") return `/simulation#week-${week}`;
-  const days = lessons.filter((lesson) => lesson.module === week);
-  const open = days.find((lesson) => !lesson.locked) ?? days[0];
-  return open ? `/lessons/${open.id}` : `/simulation#week-${week}`;
+function orderedLessons(lessons: CatalogLesson[]): CatalogLesson[] {
+  return [...lessons].sort((a, b) => a.module - b.module || a.lesson - b.lesson);
 }

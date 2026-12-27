@@ -1,15 +1,19 @@
 "use client";
 
 import type { ReactNode } from "react";
+import type { ProductMenu } from "./nav-types";
+import { ProductSub } from "./ProductSub";
 
 export function ProductBar({
   place,
+  menu,
   tools,
   paneOpen,
   onOpenPane,
   onExpandPane,
 }: {
   place: string;
+  menu?: ProductMenu;
   tools?: ReactNode;
   paneOpen?: boolean;
   onOpenPane?: () => void;
@@ -43,6 +47,7 @@ export function ProductBar({
         <p className="min-w-0 flex-1 truncate text-sm font-semibold text-ink">{place}</p>
         {tools ? <div className="flex shrink-0 items-center gap-1.5">{tools}</div> : null}
       </div>
+      {menu ? <ProductSub menu={menu} /> : null}
     </div>
   );
 }

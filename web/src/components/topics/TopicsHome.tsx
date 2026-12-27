@@ -1,6 +1,4 @@
 import Link from "next/link";
-import { CourseFooter } from "@/components/course/CourseFooter";
-import { CourseFrame } from "@/components/nav/CourseFrame";
 import { PageIntro } from "@/components/read/PageIntro";
 import { ButtonLink } from "@/components/ui/Button";
 import { libraryPaths } from "@/content/library-paths";
@@ -8,25 +6,18 @@ import { topicPath } from "@/content/topics";
 import type { TopicCard } from "@/server/topics";
 import { topicGroups } from "./topic-siblings";
 import { TopicSearch } from "./TopicSearch";
-import { TopicsPane } from "./TopicsPane";
+import { TopicsFrame } from "./TopicsFrame";
 
 export function TopicsHome({ pages }: { pages: TopicCard[] }) {
   const groups = topicGroups(pages);
 
   return (
-    <CourseFrame
-      section="topics"
-      place="Topics"
-      pane={<TopicsPane pages={pages} />}
-      paneLabel="Contents"
-      paneRailLabel="Topics"
-      footer={<CourseFooter href="/topics" label="Topics" />}
-    >
+    <TopicsFrame place="Topics" pages={pages}>
       <main className="read-page pb-16">
         <PageIntro
           kicker="Topics"
           title="Open any topic"
-          dek="Search, follow a path, or open a cluster from Contents. Every topic is open. A skim is 15 to 20 minutes. Full study is 60 to 90 minutes."
+          dek="Search, follow a path, or open a cluster from the submenu. Every topic is open. A skim is 15 to 20 minutes. Full study is 60 to 90 minutes."
         />
         <div className="mt-6">
           <TopicSearch />
@@ -75,6 +66,6 @@ export function TopicsHome({ pages }: { pages: TopicCard[] }) {
           </Link>
         </p>
       </main>
-    </CourseFrame>
+    </TopicsFrame>
   );
 }

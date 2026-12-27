@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { CourseFooter } from "@/components/course/CourseFooter";
-import { CourseFrame } from "@/components/nav/CourseFrame";
 import { OnThisPage } from "@/components/read/OnThisPage";
 import { ButtonLink } from "@/components/ui/Button";
 import { storyMovements, storyPath } from "@/content/story";
@@ -11,7 +9,7 @@ import type { StoryPayload } from "@/server/story";
 import { StoryBlocks } from "./StoryBlocks";
 import { StoryDisclosure } from "./StoryDisclosure";
 import { StoryMarkdown } from "./StoryMarkdown";
-import { StoryPane } from "./StoryPane";
+import { StoryFrame } from "./StoryFrame";
 
 export function StoryReader({ page }: { page: StoryPayload }) {
   const [progress, setProgress] = useState<BookProgress | null>(null);
@@ -81,13 +79,11 @@ export function StoryReader({ page }: { page: StoryPayload }) {
   );
 
   return (
-    <CourseFrame
-      section="story"
+    <StoryFrame
       place={`Story · Sitting ${String(sitting).padStart(2, "0")} of 12`}
-      pane={<StoryPane active={page.movement.slug} />}
-      paneLabel="Contents"
-      paneRailLabel="Story"
-      footer={<CourseFooter href="/story" label="Story" />}
+      active={page.movement.slug}
+      previous={page.previous}
+      next={page.next}
     >
       <div className="story-shell min-h-full">
         <main className="read-page pb-16">
@@ -132,7 +128,7 @@ export function StoryReader({ page }: { page: StoryPayload }) {
           </article>
         </main>
       </div>
-    </CourseFrame>
+    </StoryFrame>
   );
 }
 

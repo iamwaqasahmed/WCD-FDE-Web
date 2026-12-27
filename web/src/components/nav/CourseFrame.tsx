@@ -5,12 +5,14 @@ import { usePathname } from "next/navigation";
 import { SiteMenu } from "@/components/course/SiteMenu";
 import type { SiteSection } from "@/content/routes";
 import { NavPane, NavSheet } from "./NavPane";
+import type { ProductMenu } from "./nav-types";
 import { ProductBar } from "./ProductBar";
 import { usePane } from "./use-pane";
 
 export function CourseFrame({
   section,
   place,
+  menu,
   pane,
   paneLabel = "Contents",
   paneRailLabel,
@@ -21,6 +23,7 @@ export function CourseFrame({
 }: {
   section: SiteSection;
   place: string;
+  menu?: ProductMenu;
   pane?: ReactNode;
   paneLabel?: string;
   paneRailLabel?: string;
@@ -40,11 +43,12 @@ export function CourseFrame({
   return (
     <div
       className={`course-frame bg-paper ${fill ? "flex h-full min-h-dvh flex-col overflow-hidden" : "min-h-screen"}`}
-      data-rows="1"
+      data-rows={menu ? "2" : "1"}
     >
       <SiteMenu current={section} />
       <ProductBar
         place={place}
+        menu={menu}
         tools={tools}
         paneOpen={nav.open}
         onOpenPane={hasPane ? nav.openSheet : undefined}

@@ -13,7 +13,6 @@ export function ExplainPane({
   return (
     <div>
       <PaneGroup label="How it works">
-        <PaneItem href="/simulation" title="Twenty mornings" />
         {chapters.map((chapter, index) => (
           <PaneItem
             key={chapter.id}

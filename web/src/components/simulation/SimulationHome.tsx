@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useCourseCatalog } from "@/components/course/use-catalog";
 import { PageIntro } from "@/components/read/PageIntro";
+import { rehearsalChapterMoves } from "@/components/nav/rehearsal-nav";
 import { ChapterFooter } from "./ChapterFooter";
 import { isChapter, visibleChapters, type ChapterId } from "./chapters";
 import { ExplainPane } from "./ExplainPane";
@@ -39,6 +40,13 @@ export function SimulationHome({ instructor }: { instructor: boolean }) {
 
   const current = chapters.find((item) => item.id === chapter) ?? chapters[0];
   const index = chapters.findIndex((item) => item.id === current.id);
+  const moves = rehearsalChapterMoves({
+    chapters,
+    active: current.id,
+    continueHref,
+    begun,
+    onSelect: select,
+  });
 
   return (
     <RehearsalFrame
@@ -46,6 +54,8 @@ export function SimulationHome({ instructor }: { instructor: boolean }) {
       pane={<ExplainPane chapters={chapters} active={current.id} onSelect={select} />}
       paneLabel="Contents"
       paneRailLabel="Manual"
+      back={moves.back}
+      forward={moves.forward}
     >
       <main className="min-w-0 pb-16">
         <div className="read-page">

@@ -2,8 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { CourseFooter } from "@/components/course/CourseFooter";
-import { CourseFrame } from "@/components/nav/CourseFrame";
 import { PageIntro } from "@/components/read/PageIntro";
 import { ButtonLink } from "@/components/ui/Button";
 import { products } from "@/content/products";
@@ -11,7 +9,7 @@ import { storyPath, storyStartSlug } from "@/content/story";
 import type { StoryHomePayload } from "@/server/story";
 import type { BookProgress } from "@/server/book-progress";
 import { StoryMarkdown } from "./StoryMarkdown";
-import { StoryPane } from "./StoryPane";
+import { StoryFrame } from "./StoryFrame";
 
 export function StoryHome({ home }: { home: StoryHomePayload }) {
   const [progress, setProgress] = useState<BookProgress | null>(null);
@@ -28,14 +26,7 @@ export function StoryHome({ home }: { home: StoryHomePayload }) {
     : null;
 
   return (
-    <CourseFrame
-      section="story"
-      place="Story"
-      pane={<StoryPane />}
-      paneLabel="Contents"
-      paneRailLabel="Story"
-      footer={<CourseFooter href="/story" label="Story" />}
-    >
+    <StoryFrame place="Story">
       <main className="read-page pb-16">
         <PageIntro
           kicker="Story"
@@ -73,6 +64,6 @@ export function StoryHome({ home }: { home: StoryHomePayload }) {
           <StoryMarkdown text={home.opening} />
         </div>
       </main>
-    </CourseFrame>
+    </StoryFrame>
   );
 }

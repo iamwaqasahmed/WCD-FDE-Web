@@ -14,6 +14,10 @@ export function PlayerSkeleton() {
           <Skeleton className="h-7 w-24" />
           <Skeleton className="h-7 w-48" />
         </div>
+        <div className="flex h-[var(--product-sub)] items-center gap-2 border-t border-line">
+          <Skeleton className="h-7 w-16" />
+          <Skeleton className="h-7 w-40" />
+        </div>
       </div>
       <div className="flex min-h-0 flex-1">
         <div className="nav-pane hidden w-[18rem] lg:flex" />

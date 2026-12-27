@@ -1,24 +1,15 @@
-import { CourseFooter } from "@/components/course/CourseFooter";
-import { CourseFrame } from "@/components/nav/CourseFrame";
 import { OnThisPage } from "@/components/read/OnThisPage";
 import { PageIntro } from "@/components/read/PageIntro";
 import type { TopicCard, TopicPayload } from "@/server/topics";
 import { TopicMarkdown } from "./TopicMarkdown";
 import { TopicPager } from "./TopicPager";
-import { TopicsPane } from "./TopicsPane";
+import { TopicsFrame } from "./TopicsFrame";
 import { TopicTools } from "./TopicTools";
 
 export function TopicReader({ page, pages }: { page: TopicPayload; pages: TopicCard[] }) {
   const place = page.id ? `Topics · ${page.id}` : `Topics · ${page.title}`;
   return (
-    <CourseFrame
-      section="topics"
-      place={place}
-      pane={<TopicsPane pages={pages} active={page.slug} />}
-      paneLabel="Contents"
-      paneRailLabel="Topics"
-      footer={<CourseFooter href="/topics" label="Topics" />}
-    >
+    <TopicsFrame place={place} pages={pages} active={page.slug} previous={page.previous} next={page.next}>
       <main className="read-page pb-16">
         <PageIntro kicker={kicker(page)} title={page.heading} dek={page.line} meta={timeFor(page)} />
         <TopicTools slug={page.slug} />
@@ -28,7 +19,7 @@ export function TopicReader({ page, pages }: { page: TopicPayload; pages: TopicC
           <TopicPager previous={page.previous} next={page.next} related={page.related} />
         </article>
       </main>
-    </CourseFrame>
+    </TopicsFrame>
   );
 }
 

@@ -68,7 +68,7 @@
 :root {
   --site-bar: 3.5rem;
   --product-bar: 3rem;
-  --product-sub: 2.5rem;
+  --product-sub: 2.75rem;
   --course-bar: var(--site-bar);
   --chrome: var(--site-bar);
   --content-zoom: 1;
