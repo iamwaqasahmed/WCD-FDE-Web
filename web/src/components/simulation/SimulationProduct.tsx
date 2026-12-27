@@ -7,8 +7,7 @@ import { SiteMenu } from "@/components/course/SiteMenu";
 import { useCourseCatalog } from "@/components/course/use-catalog";
 import { ButtonLink } from "@/components/ui/Button";
 import { products, simulationRuntime } from "@/content/products";
-import { simulationParts } from "@/content/simulation";
-import { SimulationPart } from "./SimulationPart";
+import { learnerChapters } from "./chapters";
 
 export function SimulationProduct({
   checksAvailable,
@@ -42,8 +41,8 @@ export function SimulationProduct({
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
           <ButtonLink href={continueHref}>{begun ? "Continue the rehearsal" : "Start Day 1"}</ButtonLink>
-          <ButtonLink href="#explain" variant="quiet">
-            Read the explanation
+          <ButtonLink href="/simulation/explain" variant="quiet">
+            Read how the simulation works
           </ButtonLink>
           <ButtonLink href="/story" variant="quiet">
             Optional story
@@ -56,22 +55,35 @@ export function SimulationProduct({
             </Link>
           </p>
         ) : null}
-        <section id="explain" className="mt-12 max-w-3xl">
-          <h2 className="serif text-3xl text-ink">How this rehearsal works</h2>
-          <p className="mt-3 text-ink-soft">
+        <section className="mt-12">
+          <h2 className="serif text-3xl text-ink">How the simulation works</h2>
+          <p className="mt-3 max-w-3xl text-ink-soft">
             The client is invented. The files, interviews, and checks behave like that client for twenty mornings. Read
-            the explanation, then continue the rehearsal below. Later days open after the previous day's checks pass.
+            this explanation if you want the world before you open a day. The rehearsal itself starts below.
           </p>
-          {simulationParts.map((part) => (
-            <SimulationPart key={part.id} part={part} />
-          ))}
+          <ul className="mt-5 grid gap-3 md:grid-cols-2">
+            {learnerChapters.map((chapter, index) => (
+              <li key={chapter.id}>
+                <Link
+                  href={`/simulation/explain#${chapter.id}`}
+                  className="focus-ring block h-full rounded-2xl border border-line bg-paper-raised px-4 py-4 hover:border-pine/30"
+                >
+                  <span className="text-[0.65rem] font-semibold tracking-[0.16em] text-gold">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="mt-1 block font-semibold text-ink">{chapter.label}</span>
+                  <span className="mt-1 block text-sm leading-relaxed text-ink-soft">{chapter.line}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
       </main>
       <CourseHome embedded />
       {instructor ? (
         <p className="mx-auto max-w-7xl px-6 pb-8 text-sm text-ink-soft lg:px-8">
           Instructor notes on how the world is built.{" "}
-          <Link href="/simulation/build" className="font-semibold text-pine">
+          <Link href="/simulation/explain#build" className="font-semibold text-pine">
             How this world is built
           </Link>
         </p>

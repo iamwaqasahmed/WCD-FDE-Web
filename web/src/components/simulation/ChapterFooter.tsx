@@ -1,13 +1,17 @@
 import { Button, ButtonLink } from "@/components/ui/Button";
-import { chapters, type ChapterId } from "./chapters";
+import { type ChapterId, type SimulationChapter } from "./chapters";
 
 export function ChapterFooter({
+  chapters,
   active,
   begun,
+  continueHref,
   onSelect,
 }: {
+  chapters: SimulationChapter[];
   active: ChapterId;
   begun: boolean;
+  continueHref: string;
   onSelect: (id: ChapterId) => void;
 }) {
   const index = chapters.findIndex((chapter) => chapter.id === active);
@@ -24,7 +28,7 @@ export function ChapterFooter({
           Next: {next.label}
         </Button>
       ) : (
-        <ButtonLink href="/course">{begun ? "Continue the course" : "Start the course"}</ButtonLink>
+        <ButtonLink href={continueHref}>{begun ? "Continue the rehearsal" : "Start Day 1"}</ButtonLink>
       )}
     </div>
   );

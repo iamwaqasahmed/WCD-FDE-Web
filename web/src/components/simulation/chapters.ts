@@ -32,6 +32,11 @@ export const facilitatorChapters = [
 export const chapters = [...learnerChapters, ...facilitatorChapters];
 
 export type ChapterId = (typeof chapters)[number]["id"];
+export type SimulationChapter = (typeof chapters)[number];
+
+export function visibleChapters(instructor: boolean): SimulationChapter[] {
+  return instructor ? [...chapters] : [...learnerChapters];
+}
 
 export function isChapter(value: string): value is ChapterId {
   return chapters.some((chapter) => chapter.id === value);

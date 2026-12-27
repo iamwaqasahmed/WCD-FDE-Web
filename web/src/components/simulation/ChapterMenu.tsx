@@ -1,9 +1,17 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { chapters, type ChapterId } from "./chapters";
+import { type ChapterId, type SimulationChapter } from "./chapters";
 
-export function ChapterMenu({ active, onSelect }: { active: ChapterId; onSelect: (id: ChapterId) => void }) {
+export function ChapterMenu({
+  chapters,
+  active,
+  onSelect,
+}: {
+  chapters: SimulationChapter[];
+  active: ChapterId;
+  onSelect: (id: ChapterId) => void;
+}) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const panelId = useId();

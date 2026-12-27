@@ -1,8 +1,16 @@
 "use client";
 
-import { chapters, type ChapterId } from "./chapters";
+import { type ChapterId, type SimulationChapter } from "./chapters";
 
-export function ChapterRail({ active, onSelect }: { active: ChapterId; onSelect: (id: ChapterId) => void }) {
+export function ChapterRail({
+  chapters,
+  active,
+  onSelect,
+}: {
+  chapters: SimulationChapter[];
+  active: ChapterId;
+  onSelect: (id: ChapterId) => void;
+}) {
   return (
     <nav className="sticky top-[var(--course-bar)] hidden h-[calc(100dvh-var(--course-bar))] overflow-y-auto border-r border-line px-3 py-6 lg:block" aria-label="Simulation chapters">
       <p className="px-2 text-xs font-semibold tracking-[0.16em] text-gold uppercase">The simulation</p>
