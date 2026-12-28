@@ -16,6 +16,7 @@ export function InterviewConversation({
   onPersona,
   onQuestion,
   onAsk,
+  askEnabled = true,
 }: {
   personas: PersonaCard[];
   persona: string;
@@ -27,9 +28,10 @@ export function InterviewConversation({
   onPersona: (id: string) => void;
   onQuestion: (value: string) => void;
   onAsk: () => void;
+  askEnabled?: boolean;
 }) {
   const used = Math.min(12, Math.max(0, 12 - remaining));
-  const canAsk = !busy && question.trim().length > 0 && remaining > 0;
+  const canAsk = askEnabled && !busy && question.trim().length > 0 && remaining > 0;
 
   return (
     <Panel className="p-5">

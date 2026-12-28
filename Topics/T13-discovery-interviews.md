@@ -441,7 +441,7 @@ Open this topic when a morning asks you to interview, to watch, to separate clai
 | Week 1 Day 03 | Workflow mapping needs watched steps and named human decisions. |
 | Week 3 Day 04 | Workshop notes keep quotations apart from interpretation. A vote sits beside evidence. |
 | Week 3 Day 05 | Requirements trace to evidence. The sponsor sentence stays a claim. |
-| Weeks 5 and 6 | A different client. The same discovery method applies. |
+| A later client | A different client. The same discovery method applies. |
 
 This topic does not unlock a day and does not contain lab answers.
 

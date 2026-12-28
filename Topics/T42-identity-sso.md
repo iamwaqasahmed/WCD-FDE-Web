@@ -256,7 +256,7 @@ When evidence is missing, close the write in public. Status may still work. Book
 
 Sign-in day is the obvious home. Retrieval day uses the same session to decide audience. Deploy day separates development and production credentials. Test day asserts forbidden acts. Handover day confirms staff sign-in still works after a drill.
 
-The rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha issuers, fields, counts, or measurements. When a course morning needs this idea, open the course map. The lecture chapter still comes first. The lab still comes after the lecture.
+The rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha issuers, fields, counts, or measurements. When a course morning needs this idea, open the course map. Open this topic when a rehearsal morning uses the idea. The day's files stay the lab.
 
 On a later real-client project the nouns change. The duties stay: name the issuer, write the session, map assurance to actions, refuse a service token at a person door, and regenerate the client from the current spec.
 
@@ -390,5 +390,5 @@ Lean slides. One idea each. Do not paste the topic onto the slides.
 10. **Constraints.** Missing production metadata is a gate. Shared demo login refused on writes.
 11. **Failure.** Any token as full access. Token in the log. Hand-kept removed field.
 12. **Artifact.** Token-flow and states note.
-13. **Course lookup.** Week 2 Day 01. Returns for audience and handover. Lecture first. Lab after.
+13. **Course lookup.** Week 2 Day 01. Returns for audience and handover.
 14. **Transfer.** Two actions at home. Name the assurance each requires.

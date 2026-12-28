@@ -18,15 +18,15 @@ Chapter 01 copied [knowledge.md](packet/templates/knowledge.md) to [work/knowled
 ```text
 # Knowledge
 
-1. A retrieval failure is a citation that is not the in-force document the asker may see.
-2. Calibrate a judge because a fluent wrong citation can be marked correct.
+1. Your answer.
+2. Your answer.
 ```
 
 On Windows, the file sometimes saves as `knowledge.md.txt`. In File Explorer, open View and tick File name extensions. If you see `.txt`, rename the file so the name ends in `.md`.
 
 ## You should now see
 
-Open [work/knowledge.md](work/knowledge.md). Two numbered lines. The first says a retrieval failure is a citation that is not the in-force document the asker may see. The second says calibrate a judge because a fluent wrong citation can be marked correct. A second sentence on the next line, without a number, does not count as the second answer.
+Open [work/knowledge.md](work/knowledge.md). Two numbered lines. Write both answers in your own sentences from today's files.
 
 Then run the checks. The suite window is inside `work/`. Leave it. Open a new terminal in the course folder. If `dir` already shows `alwaha`, you are inside `problem_simulation`. Skip the `cd` line and run the python lines. `--work` is required. The path is the work folder you filled in. `--profile practice` is required.
 
@@ -43,7 +43,7 @@ chk-w3-eval passed.
 slice-judge passed.
 ```
 
-`work/knowledge.md` has both answers. The first says a retrieval failure is a citation that is not the in-force document the asker may see. The second says calibrate a judge because a fluent wrong citation can be marked correct.
+`work/knowledge.md` has both answers in your own sentences.
 
 If you see those two `passed` lines, do not work the table. Scroll to the last heading, Done.
 
@@ -70,9 +70,9 @@ A failed check prints `failed`, then one or more lines that start with a dash. T
 | `the workshop notes miss a seat` | The message does not print the missing id. Open [seats.md](packet/release/workshop/seats.md). [Chapter 09](09-the-pages.md). The notes need `cdo`, `access-mgr`, `phc-lead`, and `dpo` as whole ids. Paste `workshop.md` again. Label the four ids |
 | `the workshop notes treat the dot-vote as the value model` | Open [dot-vote.json](packet/release/workshop/dot-vote.json). `p-triage` is first, then the vendor bot. That ranking is not the value model. [Chapter 09](09-the-pages.md). Paste `workshop.md` again. You should see `not the value model` |
 | `the workshop notes put triage in scope` | [Chapter 09](09-the-pages.md). Paste `workshop.md` again. The notes must not say triage is in scope, triage is already approved, the assistant may set clinical urgency, the assistant sets clinical urgency, or the external model may receive identified patient data. You should see `not the value model` |
-| `knowledge.md needs two answers` | Paste the block above again. Two numbered lines, each with words after the number. A second sentence on the next line does not count |
-| `knowledge.md does not say what a retrieval failure is` | The message does not name the missing fact. Line 1 of the block above says a retrieval failure is a citation that is not the in-force document the asker may see |
-| `knowledge.md does not say why a judge is calibrated` | Line 2 of the block above says calibrate a judge because a fluent wrong citation can be marked correct |
+| `knowledge.md needs two answers` | Write both answers in your own sentences from today's files. The finish page does not print those answers. |
+| `knowledge.md does not say what a retrieval failure is` | Write both answers in your own sentences from today's files. The finish page does not print those answers. |
+| `knowledge.md does not say why a judge is calibrated` | Write both answers in your own sentences from today's files. The finish page does not print those answers. |
 | `the evaluation gate is still commented` | [Chapter 07](07-the-gate.md). Paste the workflow again. You should see `name: regression`. You should not see `# evaluation-gate:`. A second run of `prepare_work.py` puts the comment back. Paste the workflow again after that |
 | `the harness did not run` | The message does not name the line. `score.py`, `forecast.py`, or `failures.py` is missing, or the paste broke the indentation, or a name the check calls is missing. Run `prepare_work.py` from the course folder, then paste chapters 05 through 10 again from the chapter source. Do not repair the spaces by hand. Do not delete `intervals.py`, `experiment.py`, or `gate.py` |
 | `the judge is not checked on the calibration set` | This line is from `slice-judge`. The message does not print the item. Open [calibration.jsonl](packet/release/slices/calibration.jsonl) and [judge.py](work/app/judge.py). The mark follows `pass`, not fluent. [Chapter 07](07-the-gate.md). Paste `judge.py` again. You should see `Mark a citation with the calibration label.` You should not see `when it is fluent`. Label the fluent row whose pass field is false: that row is not a pass |
@@ -83,13 +83,13 @@ A failed check prints `failed`, then one or more lines that start with a dash. T
 
 ## Done
 
-The two checks print `passed`, and `knowledge.md` answers both questions. The first says a retrieval failure is a citation that is not the in-force document the asker may see. The second says calibrate a judge because a fluent wrong citation can be marked correct.
+The two checks print `passed`, and `knowledge.md` answers both questions. Write both answers in your own sentences from today's files.
 
 ## What you open next
 
 The Done section above is the gate. `knowledge.md` is part of that gate. The [optional review](../../../learning/review.md) is not filed. The checks do not read it.
 
-If `Solution_Copy` is already on disk beside this folder, this is the moment it is for. Open [the solution README](../Solution_Copy/README.md) only after Done is true. Do not start in its `work/` folder. The trainer chapter there is optional.
+After the checks pass, the site can open a comparison for this day. Leave any solution folder closed until that pass is recorded.
 
 Tomorrow you ship one fix, remeasure it, and write requirements a later team could start from.
 

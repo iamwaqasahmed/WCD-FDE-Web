@@ -17,12 +17,12 @@ const beats = [
   {
     when: "Each morning after",
     title: "A new file, and yesterday stays",
-    text: "Day 3 through day 20 follow day 2. Each release adds a pack and a gold file. It does not rewrite a file an earlier day already graded. A design that was sound on Monday can fail on Thursday, because Thursday’s pack did not exist yet.",
+    text: "Day 3 through day 20 follow day 2. Each release adds a pack. It does not rewrite a file an earlier day already graded. A design that was sound on Monday can fail on Thursday, because Thursday’s pack did not exist yet.",
   },
   {
     when: "4 February 2027",
     title: "The rehearsal stops",
-    text: "The last morning asks for the contact center, the warehouse feed, and HR. Ramadan hours begin on 8 February, the Monday after. Weeks 5 and 6 are a real client. This world is the practice for that deployment, and it ends when the rehearsal ends.",
+    text: "The last morning asks for the contact center, the warehouse feed, and HR. Ramadan hours begin on 8 February, the Monday after. This product ends when the rehearsal ends.",
   },
 ];
 
@@ -30,7 +30,7 @@ export function Overview() {
   return (
     <div className="max-w-3xl">
       <p className="text-lg leading-relaxed text-ink-soft">
-        Weeks 5 and 6 of this program are a real client. Weeks 1 to 4 are the rehearsal, so the course generates a client you can meet on a laptop: no real patient record, and no real hospital outage. The client is the Al-Waha Health Cluster, a fictional health system in Saudi Arabia. The work is patient access.
+        This product is a twenty-day rehearsal. The course generates a client you can meet on a laptop: no real patient record, and no real hospital outage. The client is the Al-Waha Health Cluster, a fictional health system in Saudi Arabia. The work is patient access.
       </p>
       <p className="mt-4 leading-relaxed text-ink-soft">
         Forward-deployed engineering, here, means you are placed with that one client and you hold the whole job. You find the real problem, choose a method that fits it, build the assistant, put it inside the client’s constraints, and change the design when the next file arrives. Most AI courses stop at building an agent. This one continues through reliability, cost, security, and a deploy the client can actually run.

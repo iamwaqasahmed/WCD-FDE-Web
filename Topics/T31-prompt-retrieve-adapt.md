@@ -380,7 +380,7 @@ Open this topic when the morning needs the prompt-versus-retrieval-versus-adapta
 - **Week 1 Day 02.** Measure the problems and choose the smallest approach. The morning names approach families, starts retrieval with BM25 when the answer is a changing document, and places leftover language-model failures on the context axis and the behavior axis. Adaptation is named as a later lever for leftover form or behavior.
 - **Week 3 Day 02.** Adapt form, retrieve facts, keep the ruling. The morning scores a repaired prompt, sorts leftover failures, keeps changing facts on retrieval, and treats adaptation as leftover form after that baseline, inside the ruling, the register, the quota, and the price cap.
 
-The lecture chapter still comes first. The lab still comes after the lecture. This topic stays open for the whole program and leaves lab answers in the day's files.
+Open this topic when a rehearsal morning uses the idea. The day's files stay the lab. This topic stays open for the whole program and leaves lab answers in the day's files.
 
 Neighbors on those mornings include [T26](T26-approach-families.md), [T29](T29-llm-fundamentals.md), [T34](T34-lora-model-register.md), [T43](T43-hybrid-environments.md), and [T51](T51-cost-capacity.md). Open them when the morning uses those ideas.
 

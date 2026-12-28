@@ -6,7 +6,7 @@ Open [00 — Background](00-background.md) first. That page says what the four w
 
 ## Where you are
 
-This is Week 2, Day 4 of the four-week rehearsal. Today you deploy on the private cloud, with a health probe and a named model hash.
+This is Week 2, Day 4 of the four-week rehearsal. Today you write the deploy files the check grades: a health probe, a non-root image, and a named model hash. This day does not start a cluster.
 
 The [course guide](../../../learning/README.md) says how a day is shaped. [This week](../../README.md) says how the five days move. The [concept index](../../../learning/concept-index.md) is a lookup. It is not the next chapter.
 

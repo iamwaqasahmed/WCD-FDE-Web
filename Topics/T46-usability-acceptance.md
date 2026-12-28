@@ -244,7 +244,7 @@ When journeys fail, say so. A partial ship of the clerk console can proceed whil
 
 Test day is the obvious home, beside software tests and operator screens. Adoption later asks whether the floor uses the path. Training cannot close an unfinished journey. Handover asks whether staff can finish operator tasks. A site change reopens UAT for the new site's queued versus confirmed sentences.
 
-The rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha journeys, counts, or measurements. When a course morning needs this idea, open the course map. The lecture chapter still comes first. The lab still comes after the lecture.
+The rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha journeys, counts, or measurements. When a course morning needs this idea, open the course map. Open this topic when a rehearsal morning uses the idea. The day's files stay the lab.
 
 On a later real-client project the nouns change. The duties stay: name the user, write the task, include the hard paths, observe the finish, and treat an unfinished journey as a defect.
 
@@ -375,5 +375,5 @@ Lean slides. One idea each. Do not paste the topic onto the slides.
 10. **Failure.** Demo as UAT. No caregiver path. No phone path.
 11. **Artifact.** Usability notes and UAT record.
 12. **Neighbors.** T14, T44, T68, T62.
-13. **Course lookup.** Week 2 Day 03. Week 4 Day 05. Lecture first. Lab after.
+13. **Course lookup.** Week 2 Day 03. Week 4 Day 05.
 14. **Transfer.** One task a non-expert must finish at work.

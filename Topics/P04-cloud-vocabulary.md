@@ -252,7 +252,7 @@ Five questions for a deploy review, with the answers the team could point at, or
 
 Before Week 2 Day 04. Then T11 and T43.
 
-The lecture chapter still comes first. The lab still comes after the lecture. This topic does not unlock a day and does not contain lab answers.
+Open this topic when a rehearsal morning uses the idea. The day's files stay the lab. This topic does not unlock a day and does not contain lab answers.
 
 ## 15. Review, transfer, and further reading
 

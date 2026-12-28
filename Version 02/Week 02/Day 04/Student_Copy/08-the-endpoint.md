@@ -316,7 +316,7 @@ Read the file back. You should see `unittest` and `tests` on the last step. You 
 
 ## Run the suite
 
-Do this only after the five Replace blocks on this page are pasted, and after chapters 06 and 07 are pasted. Before the command, open each work file and search. Every row has to match. A row that fails means the picture was pasted, or that chapter was skipped. Paste that chapter's Replace block again. Do not repair the file by hand.
+Do this only after the five Replace blocks on this page are pasted, and after chapters 06 and 07 are pasted. Before the command, open each work file and search. Every row has to match. A row that fails means the picture was pasted, or that chapter was skipped. Paste that chapter's Replace block again. Read the miss, edit the work file, and run the command again.
 
 | Work file | Search for this | You should find it |
 | --- | --- | --- |
@@ -339,7 +339,7 @@ python -m unittest discover -s tests -q
 
 You should see a line that starts with `Ran 6 tests`, then a blank line, then `OK`. The time on the `Ran` line can differ. There is no `FAIL` and no `ERROR`. That is the suite you want. This command is not the check. The work workflow runs this same command. You already saw `unittest` and `tests` in the work `ci.yml`.
 
-If you see `The system cannot find the path specified` or `No such file or directory` on the `cd` line, this window is not the course folder. Open a new terminal in the course folder and run both lines. If the count is 5, the admission test is still the shell. Paste `test_admit.py` from chapter 06 again. If you see `FAIL` or `ERROR`, a paste from chapter 06, chapter 07, or this page did not land. Do not repair the file by hand. Paste that chapter's block again from the chapter file. If you see `SyntaxError` or `IndentationError`, run `prepare_work.py` from the course folder and paste chapters 05, 06, 07, 08, and 09 again from the chapter files.
+If you see `The system cannot find the path specified` or `No such file or directory` on the `cd` line, this window is not the course folder. Open a new terminal in the course folder and run both lines. If the count is 5, the admission test is still the shell. Paste `test_admit.py` from chapter 06 again. If you see `FAIL` or `ERROR`, a paste from chapter 06, chapter 07, or this page did not land. Read the miss, edit the work file, and run the command again. Paste that chapter's block again from the chapter file. If you see `SyntaxError` or `IndentationError`, run `prepare_work.py` from the course folder and paste chapters 05, 06, 07, 08, and 09 again from the chapter files.
 
 Do not run the check until [chapter 10](10-finish.md).
 

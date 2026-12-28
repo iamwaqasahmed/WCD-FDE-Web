@@ -27,7 +27,7 @@ A forward deployed engineer embeds with one client. The profession still has a s
 
 [T01](T01-forward-deployed-engineer.md) names the field pattern as part of the operating model. [T63](T63-handover.md) leaves the client able to run the system. This topic starts after the client's pack is safe, and during the work whenever a pattern repeats. Handover without field learning delights one account. Field learning without confidentiality harms the client.
 
-Week 4 Day 05 asks the cohort to carry the lifecycle past the rehearsal. Weeks 5 and 6 are a different client. The nouns change. A pattern from the rehearsal may still apply as a method: discover, measure, smallest approach, human wait, handover. A design copied with the rehearsal's nouns will fail. [C05](C05-government-verticals.md) carries that transfer. This topic carries what may go home.
+Week 4 Day 05 asks the cohort to carry the lifecycle past the rehearsal. A later client is a different client. The nouns change. A pattern from the rehearsal may still apply as a method: discover, measure, smallest approach, human wait, handover. A design copied with the rehearsal's nouns will fail. [C05](C05-government-verticals.md) carries that transfer. This topic carries what may go home.
 
 A weak engineer keeps lessons in a private notebook, or pastes client letters into a shared playbook. A professional engineer writes the pattern without secrets, names the owner, and checks permission.
 
@@ -338,7 +338,7 @@ When the client is clinical, strip patient text. Keep the operational boundary. 
 
 This topic appears after handover, and during the work whenever a pattern repeats. It appears again at the start of the next engagement, when the team reads patterns and then restarts discovery.
 
-The running rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha letters, counts, or measurements. When a course morning needs this idea, open the [course map](course-map.md). The lecture chapter still comes first. The lab still comes after the lecture.
+The running rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha letters, counts, or measurements. When a course morning needs this idea, open the [course map](course-map.md). Open this topic when a rehearsal morning uses the idea. The day's files stay the lab.
 
 On a later client, ask what repeated, what must stay, who can act, and whether permission exists for any data reuse.
 
@@ -406,10 +406,10 @@ Open this topic when a morning uses field patterns, reuse, product feedback, or 
 | --- | --- |
 | Week 4 Day 05 | After handover, the lifecycle includes what goes home. T63 sits beside it. |
 | Week 1 Day 01 | The operating model already names the field pattern. |
-| Weeks 5 and 6 | A real client starts from method, then restarts discovery. Patterns may help. Copied nouns will not. |
+| A later client | A real client starts from method, then restarts discovery. Patterns may help. Copied nouns will not. |
 | After the engagement | Write the pattern while the lesson is still clear. |
 
-The lecture chapter still comes first. The lab still comes after the lecture. This topic does not unlock a day and does not contain lab answers.
+Open this topic when a rehearsal morning uses the idea. The day's files stay the lab. This topic does not unlock a day and does not contain lab answers.
 
 ## 15. Review, transfer, and further reading
 

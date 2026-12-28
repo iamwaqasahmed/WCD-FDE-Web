@@ -302,7 +302,7 @@ A later reader should be able to apply the note without calling the author: whic
 
 Open this topic on Week 1 Day 02, when families are chosen, and on Week 1 Day 04, when a patient-facing path uses a model beside tools. It remains useful on Week 3 Day 02 and Week 4 Day 03.
 
-The lecture chapter still comes first. The lab still comes after the lecture. This topic does not contain lab commands or rehearsal answers.
+Open this topic when a rehearsal morning uses the idea. The day's files stay the lab. This topic does not contain lab commands or rehearsal answers.
 
 ## 15. Review, transfer, and further reading
 

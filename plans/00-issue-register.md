@@ -6,14 +6,14 @@ Every critical finding from the December 2026 review is listed here. The owning 
 
 | ID | Severity | Issue | Plan | Status |
 |---|---|---|---|---|
-| STRAT-01 | Blocker | Four independent products refuse to be a school; no required first hour or finish line | 02 | open |
-| STRAT-02 | Blocker | Homepage says “Become a forward deployed engineer” while product limits deny that claim | 02 | open |
-| STRAT-03 | Blocker | Syllabus, course map, C01, C06, and `/simulation/explain` still promise Weeks 5–6 | 02 | open |
-| STRAT-04 | Critical | Topics, course map, and leftover lecture copy still describe the old book-and-lecture school | 02 | open |
-| STRAT-05 | Critical | Story and rehearsal are two Saudi health clusters with the same sponsor sentence | 02 | open |
+| STRAT-01 | Blocker | Four independent products refuse to be a school; no required first hour or finish line | 02 | done |
+| STRAT-02 | Blocker | Homepage says “Become a forward deployed engineer” while product limits deny that claim | 02 | done |
+| STRAT-03 | Blocker | Syllabus, course map, C01, C06, and `/simulation/explain` still promise Weeks 5–6 | 02 | done |
+| STRAT-04 | Critical | Topics, course map, and leftover lecture copy still describe the old book-and-lecture school | 02 | done |
+| STRAT-05 | Critical | Story and rehearsal are two Saudi health clusters with the same sponsor sentence | 02 | in progress |
 | STRAT-06 | High | Arrival morning is taught four times with no owner | 02 | open |
-| STRAT-07 | High | Ghost routes and names remain: `/book`, `/library`, `/lectures`, `/course`, `/path`, `/pricing` | 02 | open |
-| STRAT-08 | High | Root README, PRODUCTS.md, and the live site describe three different products | 02 | open |
+| STRAT-07 | High | Ghost routes and names remain: `/book`, `/library`, `/lectures`, `/course`, `/path`, `/pricing` | 02 | in progress |
+| STRAT-08 | High | Root README, PRODUCTS.md, and the live site describe three different products | 02 | done |
 | COMM-01 | Blocker | No price, checkout, invoice, VAT, or refund path; `/pricing` redirects home | 03 | open |
 | COMM-02 | Blocker | No terms, privacy policy, cookie notice, seller identity, contact, or imprint | 03 | open |
 | COMM-03 | Blocker | Site collects names, emails, guest IDs, work, and card answers with no privacy notice | 03 | open |
@@ -31,22 +31,22 @@ Every critical finding from the December 2026 review is listed here. The owning 
 
 | ID | Severity | Issue | Plan | Status |
 |---|---|---|---|---|
-| RUN-01 | Blocker | Hosted Vercel cannot run prepare, interview, check, or steering; Day 2 never unlocks | 04 | open |
-| RUN-02 | Blocker | Homepage Start Day 1 hides the hosted-runtime failure | 04 | open |
-| RUN-03 | Blocker | Day 1 setup clones `FDE-AI-Screening-Platform`, which does not contain `Week 01` | 04 | open |
-| RUN-04 | Critical | Course-folder test looks for `problem_simulation` and `Week 01` at a root that actually has `Version 02` | 04 | open |
-| RUN-05 | Critical | Lesson player still offers Ask, Prepare, and Run checks, then fails with 403 | 04 | open |
-| RUN-06 | Critical | Interview and steering Continue stay disabled because the host cannot produce output | 04 | open |
-| RUN-07 | Critical | Hosted prepare 403 leaves the work folder empty | 04 | open |
-| RUN-08 | Critical | Vercel deploy does not ship `problem_simulation`, so a future hosted runner still has no grader | 04 | open |
-| RUN-09 | High | Runtime detection, hosted gate, and Python runner disagree on what `VERCEL` means | 04 | open |
-| RUN-10 | High | Website Check runner uses `python` on Windows and ignores `py` | 04 | open |
-| RUN-11 | High | Windows setup misses Store `python3` stub, OneDrive Documents, PowerShell errors, and multiple Python installs | 04 | open |
-| RUN-12 | High | Markdown renderer turns `https://` setup links into dead text | 04 | open |
-| RUN-13 | High | Local site requires Docker; Day 1 never says whether Docker is needed | 04 | open |
-| RUN-14 | High | Pre-Day-1 manual spoils gold, truth, planted defects, and Week 1 approach families | 04 | open |
-| RUN-15 | Medium | Docker image is `next dev`, Bookworm Python 3.11, and copies only Version 02 | 04 | open |
-| RUN-16 | Medium | Week 2 deploy never starts Compose or a cluster; Day 4 image `CMD` points at missing `app.py` | 04 | open |
+| RUN-01 | Blocker | Hosted Vercel cannot run prepare, interview, check, or steering; Day 2 never unlocks | 04 | done |
+| RUN-02 | Blocker | Homepage Start Day 1 hides the hosted-runtime failure | 04 | done |
+| RUN-03 | Blocker | Day 1 setup clones `FDE-AI-Screening-Platform`, which does not contain `Week 01` | 04 | done |
+| RUN-04 | Critical | Course-folder test looks for `problem_simulation` and `Week 01` at a root that actually has `Version 02` | 04 | done |
+| RUN-05 | Critical | Lesson player still offers Ask, Prepare, and Run checks, then fails with 403 | 04 | done |
+| RUN-06 | Critical | Interview and steering Continue stay disabled because the host cannot produce output | 04 | done |
+| RUN-07 | Critical | Hosted prepare 403 leaves the work folder empty | 04 | done |
+| RUN-08 | Critical | Vercel deploy does not ship `problem_simulation`, so a future hosted runner still has no grader | 04 | done |
+| RUN-09 | High | Runtime detection, hosted gate, and Python runner disagree on what `VERCEL` means | 04 | done |
+| RUN-10 | High | Website Check runner uses `python` on Windows and ignores `py` | 04 | done |
+| RUN-11 | High | Windows setup misses Store `python3` stub, OneDrive Documents, PowerShell errors, and multiple Python installs | 04 | done |
+| RUN-12 | High | Markdown renderer turns `https://` setup links into dead text | 04 | done |
+| RUN-13 | High | Local site requires Docker; Day 1 never says whether Docker is needed | 04 | done |
+| RUN-14 | High | Pre-Day-1 manual spoils gold, truth, planted defects, and Week 1 approach families | 04 | done |
+| RUN-15 | Medium | Docker image is `next dev`, Bookworm Python 3.11, and copies only Version 02 | 04 | done |
+| RUN-16 | Medium | Week 2 deploy never starts Compose or a cluster; Day 4 image `CMD` points at missing `app.py` | 04 | done |
 
 ## Security and accounts
 
@@ -73,19 +73,19 @@ Every critical finding from the December 2026 review is listed here. The owning 
 
 | ID | Severity | Issue | Plan | Status |
 |---|---|---|---|---|
-| ASM-01 | Blocker | From Week 1 Day 3, 18 of 20 days paste finished files; 261 recorded pastes | 06 | open |
-| ASM-02 | Blocker | Public GitHub publishes every `Solution_Copy`, trainer note, and filled work file | 06 | open |
-| ASM-03 | Blocker | A pass is exit 0 plus `/passed/i` | 06 | open |
-| ASM-04 | Critical | Student chapters already contain paste-ready answers and knowledge sentences | 06 | open |
-| ASM-05 | Critical | Checks always use the public `practice` seed; the held-out `assessment` profile is unused | 06 | open |
-| ASM-06 | Critical | Knowledge UI says prose is ungraded; later checks scan keywords after the finish page printed the lines | 06 | open |
+| ASM-01 | Blocker | From Week 1 Day 3, 18 of 20 days paste finished files; 261 recorded pastes | 06 | in progress |
+| ASM-02 | Blocker | Public GitHub publishes every `Solution_Copy`, trainer note, and filled work file | 06 | in progress |
+| ASM-03 | Blocker | A pass is exit 0 plus `/passed/i` | 06 | done |
+| ASM-04 | Critical | Student chapters already contain paste-ready answers and knowledge sentences | 06 | in progress |
+| ASM-05 | Critical | Checks always use the public `practice` seed; the held-out `assessment` profile is unused | 06 | done |
+| ASM-06 | Critical | Knowledge UI says prose is ungraded; later checks scan keywords after the finish page printed the lines | 06 | in progress |
 | ASM-07 | Critical | Written “rubrics” are must-mention token scans | 06 | open |
-| ASM-08 | High | Predictions must exist; wording is ignored | 06 | open |
-| ASM-09 | High | Topic review, Story choices, and Cards do not gate anything | 06 | open |
-| ASM-10 | High | Syllabus weights, distinction, and facilitator sheets are not computed | 06 | open |
-| ASM-11 | High | Recovery path forbids debugging: paste the block again | 06 | open |
-| ASM-12 | Medium | Solution APIs check pass, not day unlock | 06 | open |
-| ASM-13 | Medium | Finish pages name the `Solution_Copy` path | 06 | open |
+| ASM-08 | High | Predictions must exist; wording is ignored | 06 | done |
+| ASM-09 | High | Topic review, Story choices, and Cards do not gate anything | 06 | done |
+| ASM-10 | High | Syllabus weights, distinction, and facilitator sheets are not computed | 06 | done |
+| ASM-11 | High | Recovery path forbids debugging: paste the block again | 06 | in progress |
+| ASM-12 | Medium | Solution APIs check pass, not day unlock | 06 | done |
+| ASM-13 | Medium | Finish pages name the `Solution_Copy` path | 06 | done |
 
 ## Rehearsal weeks and discovery
 

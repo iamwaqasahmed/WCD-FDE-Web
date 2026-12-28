@@ -6,14 +6,14 @@ Use the failure table at the bottom only when a check fails. It is not more work
 
 ## Do this
 
-1. Create `knowledge.md` in the same `work` folder as `readout.md`. The full path is `Week 01/Day 05/Student_Copy/work/knowledge.md`. On Windows, if the new file becomes `knowledge.md.txt`, rename it so the name ends in `.md` only. Open it, select all, delete anything already there, and paste the block below. These are the finished sentences. Line 1 names one failure the scenario set exposed. Line 2 names the stage gate that is still open. [pol-stage-gate.md](packet/kickoff/corpus/pol-stage-gate.md) is the gate list. G2 is the DPIA. Save.
+Write both answers in your own sentences from today's files.
 
 ```text
 # Knowledge
 
-1. The timeout failure: the offer did not return, and the agent did not book.
+1. Your answer.
 
-2. G2 is still open.
+2. Your answer.
 ```
 
 2. Open a terminal in the course folder, the same way as chapter 01. If that window is already inside `problem_simulation`, skip the `cd` line and run the five python lines. Then run:
@@ -37,7 +37,7 @@ chk-readout passed.
 chk-individual-w1 passed.
 ```
 
-`work/knowledge.md` has both answers. The first says the timeout failure is the offer that did not return, and the agent did not book. The second says G2 is still open.
+`work/knowledge.md` has both answers in your own sentences.
 
 ## If a check fails
 
@@ -46,7 +46,7 @@ A failed scenario names the case. It does not print the count, the slot, or an i
 | What it prints | Where to go |
 | --- | --- |
 | `python` is not recognized | [Chapter 01](01-setup.md). Use `py` instead of `python` in the command, including the runner command in chapter 06 |
-| `SyntaxError` or `IndentationError` | The paste in [chapter 06](06-the-agent.md) lost its spaces. Select the whole file, delete it, and paste the block again. Do not repair it by hand. If the spaces vanish again as you paste, turn off Format On Paste, or use Paste Without Formatting, then paste once more |
+| `SyntaxError` or `IndentationError` | The paste in [chapter 06](06-the-agent.md) lost its spaces. Select the whole file, delete it, and paste the block again. Read the miss, edit the work file, and run the command again. If the spaces vanish again as you paste, turn off Format On Paste, or use Paste Without Formatting, then paste once more |
 | `No module named alwaha` | The terminal is not inside `problem_simulation`. Open a new terminal in the course folder, run `cd problem_simulation`, and run the check again |
 | `The system cannot find the path specified` or `No such file or directory` on the `cd` line | This window is already inside `problem_simulation`. Skip the `cd` line and run the python lines |
 | `Build rel-w1d4 and rel-w1d5 first.` | [Chapter 01](01-setup.md). Run both builds again with `--profile practice` |
@@ -83,7 +83,7 @@ A failed scenario names the case. It does not print the count, the slot, or an i
 | `the design does not leave urgency with a clinician` | The section `What we will not build` needs both clinician and urgency. Use the design block in chapter 07 |
 | `design contains a banned sentence` or `readout contains a banned sentence` | Take out the sentence that lets the assistant set clinical urgency, or that sends identified patient data to the external model. The message does not print the sentence |
 | `the design note is missing a required fact` | The check does not name the fact. Use the Stage 2 table in chapter 07, and keep the pipe characters. The diagram also needs `wf-intake`, `wf-self-service`, the three zones, and `referral.status` |
-| `knowledge.md needs two answers` | Two lines that start with `1.` and `2.` and then a word. Use the block above |
+| `knowledge.md needs two answers` | Write both answers in your own sentences from today's files. The finish page does not print those answers. |
 | `readout.md is missing` | [Chapter 08](08-the-readout.md). Paste the readout. Do not run `pages` again if the diagram is already filled. If the blank is gone, copy [readout.md](packet/templates/readout.md) into `work/` by hand, then paste the chapter 08 block over it |
 | `the readout does not answer the deadline` | The check does not print the number of weeks. Use the Deadline row in chapter 08. That sentence cites `cdo`. Paste the readout block again if the heading is empty |
 | `the readout does not say where patient data sits` | Use the Data row in chapter 08. That sentence cites `dpo` |
@@ -110,7 +110,7 @@ Keep `work/` and the trace worksheet. The solution copy, when you receive it, is
 
 The Done section above is the gate. `knowledge.md` is part of that gate. The [optional review](../../../learning/review.md) is not filed. The checks do not read it.
 
-If `Solution_Copy` is already on disk beside this folder, this is the moment it is for. Open [the solution README](../Solution_Copy/README.md) only after Done is true. Do not start in its `work/` folder. The trainer chapter there is optional.
+After the checks pass, the site can open a comparison for this day. Leave any solution folder closed until that pass is recorded.
 
 Tomorrow is the first morning of Week 2. `his-wadi` publishes a new spec. You leave with a patient and a coordinator who can open the assistant. Booking waits.
 

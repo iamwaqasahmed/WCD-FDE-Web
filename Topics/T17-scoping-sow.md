@@ -28,7 +28,7 @@ RAND's 2024 interviews with experienced AI practitioners named misunderstanding 
 
 Scoping is also how an FDE stays inside the client's estate. Some facts arrive as events. Some arrive as a nightly file. Some decisions already belong to a named person. A slice that promises a live confirmation the partner cannot give will look finished in a demo and fail on the first real request.
 
-The syllabus asks participants to define a limited and achievable project scope, to translate business problems into technical requirements, and to identify implementation priorities. Weeks 5 and 6 put that habit on a real client. The written boundary is what lets a later team start, what lets steering refuse a date the evidence cannot support, and what lets an operator know which capability was never promised.
+The syllabus asks participants to define a limited and achievable project scope, to translate business problems into technical requirements, and to identify implementation priorities. A later client uses that habit. The written boundary is what lets a later team start, what lets steering refuse a date the evidence cannot support, and what lets an operator know which capability was never promised.
 
 The engagement lifecycle already states the rule: done is not a demo. Done is a working path, a named constraint, a measured result, and an artifact a later reader can use. Scoping is where that sentence becomes a document.
 
@@ -301,7 +301,7 @@ Judgment, on this topic, is the willingness to leave a wish as a claim, a non-go
 
 ## 10. Where this appears in an FDE engagement
 
-This topic appears whenever an engagement has to turn discovery into a boundary a later reader can use: after problem framing, when a proof is shown, when a running system receives an inclusion request, when a requirements brief is written, and again on a real client in Weeks 5 and 6.
+This topic appears whenever an engagement has to turn discovery into a boundary a later reader can use: after problem framing, when a proof is shown, when a running system receives an inclusion request, when a requirements brief is written, and again on a later client.
 
 The running rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic does not answer Al-Waha questions. It does not write an Al-Waha statement of work, readout, requirements brief, or change decision. It does not name Al-Waha clinic codes, hashes, prices, wait figures, or measurements.
 
@@ -398,9 +398,9 @@ Open this topic when a morning needs the boundary: slice, non-goals, acceptance,
 | Week 2 Day 05 | A change request asks to include a further site. The morning needs honest scope: sequence the work the interface can keep, name what the deployment does not yet do, and refuse a live capability the partner cannot confirm. |
 | Week 3 Day 05 | The rehearsal brief is written. The morning needs scope, non-goals, acceptance criteria, and a packet a later team can start from. |
 
-The [course map](course-map.md) lists the other topics those days typically need. The lecture chapter still comes first. The lab still comes after the lecture. This topic does not unlock a day and does not contain lab answers.
+The [course map](course-map.md) lists the other topics those days typically need. Open this topic when a rehearsal morning uses the idea. The day's files stay the lab. This topic does not unlock a day and does not contain lab answers.
 
-Week 2 Day 05 also typically needs [T41](T41-legacy-feeds.md) and [T61](T61-delivery-judgment.md). Week 3 Day 05 also typically needs [T47](T47-error-analysis.md) and [T59](T59-requirements-writing.md). Before Weeks 5 and 6, reread this topic without the rehearsal files. The method should still make sense on a different client.
+Week 2 Day 05 also typically needs [T41](T41-legacy-feeds.md) and [T61](T61-delivery-judgment.md). Week 3 Day 05 also typically needs [T47](T47-error-analysis.md) and [T59](T59-requirements-writing.md). After the rehearsal, reread this topic without the rehearsal files. The method should still make sense on a different client.
 
 ## 15. Review, transfer, and further reading
 

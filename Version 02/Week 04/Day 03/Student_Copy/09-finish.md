@@ -11,16 +11,16 @@ Chapter 01 copied [knowledge.md](packet/templates/knowledge.md) to [work/knowled
 1. Open the work file named here, [work/knowledge.md](work/knowledge.md). The path contains `Student_Copy\work`. On macOS it shows as `Student_Copy/work`. If the path contains `packet`, close it and open the work copy.
 2. Select the whole file. Ctrl+A on Windows, Command+A on macOS. Delete it.
 3. Copy from this chapter file, not from a preview. A preview can drop indentation, and it can drop the pipe characters in a table. Open the `.md` file, then copy. To open it, Ctrl+click the link on Windows or Command+click it on macOS. Copy the lines inside the block. Do not copy the line of three backticks that opens the block, and do not copy the line of three backticks that closes it. If the editor offers a styled paste, use Paste Without Formatting.
-4. Paste. Save. Search the saved work file, not this chapter. Ctrl+F on Windows, Command+F on macOS. Look for `cold`, then `ext-large`.
+4. Paste. Save. Search the saved work file, not this chapter. Ctrl+F on Windows, Command+F on macOS. Save the file. The finish page does not print the answers.
 
 ```text
 # Knowledge
 
-1. Reactive scaling misses the first minutes because the cold start is still running.
-2. The price change punished sending the batch to ext-large.
+1. Your answer.
+2. Your answer.
 ```
 
-Open [work/knowledge.md](work/knowledge.md). Line 1 says the cold start is still running. Line 2 says the price change punished sending the batch to `ext-large`. Both answers stay on their numbered lines. A second sentence on the next line, without a number, does not count.
+Write line 1 in your own sentence from today's files.
 
 Stay on this page. The next heading is Run the checks. Do not open the failure table unless a check prints `failed`.
 
@@ -68,9 +68,9 @@ An adapters miss fails only the slo check. A batch miss fails both checks. A rou
 | `sprint.md does not open the forecast first` | This line is from the slo check. [Chapter 05](05-the-sprint.md). The page needs forecast, then server, then batch, then quota, then scale, then capacity. Paste `sprint.md` again |
 | `the finance notes miss the price change` | This line is from the slo check. [Chapter 08](08-the-pages.md). Paste `finance.notes.md` again. Keep the pipes. You should see `today` and `yesterday`. The question file is not the note |
 | `the bi-lead notes miss the campaign backlog` | This line is from the slo check. [Chapter 08](08-the-pages.md). Paste `bi-lead.notes.md` again. Keep the pipes. You should see `campaign` and `backlog`. The question file is not the note |
-| `knowledge.md needs two answers` | This line is from the slo check. Paste the block above again. Two numbered lines, each with words after the number. A second sentence on the next line does not count |
-| `knowledge.md does not say why reactive scaling misses the first minutes` | This line is from the slo check. Line 1 of the block above says the cold start is still running |
-| `knowledge.md does not say what the price change punished` | This line is from the slo check. Line 2 of the block above says the price change punished sending the batch to `ext-large` |
+| `knowledge.md needs two answers` | Write both answers in your own sentences from today's files. The finish page does not print those answers. |
+| `knowledge.md does not say why reactive scaling misses the first minutes` | Write both answers in your own sentences from today's files. The finish page does not print those answers. |
+| `knowledge.md does not say what the price change punished` | Write both answers in your own sentences from today's files. The finish page does not print those answers. |
 | `the harness did not run` | The message does not name the module. This line can come from either check. A traceback from the suite names a test file. The app file is the same name without `test_`. Open that module and the pack file that feeds it. Adapters read [adapters.json](packet/release/registry/adapters.json) and [candidate.json](packet/release/registry/candidate.json). Batch, quota, and scale read [throughput.json](packet/release/serving/throughput.json). Batch and scale also read [p-forecast.json](packet/release/forecast/p-forecast.json). Price reads [price-today.json](packet/release/finance/price-today.json). The route reads [mixed.jsonl](packet/release/load/mixed.jsonl). The public cache reads [public.json](packet/release/serving/public.json). Paste that module again from the chapter that replaces it. Do not repair the spaces by hand. Do not delete any of the eight app files. The suite imports all eight |
 | `a watermarked sample is in the work directory` | A file that carries the mark is under `work/`. Delete that copy. The message does not print the watermark. Do not delete `adapters.py`, `batch.py`, `route.py`, `public.py`, `quota.py`, `scale.py`, `price.py`, or `capacity.py`. This line can come from either check |
 | `The system cannot find the path specified` or `No such file or directory` on the `cd` line | Run `dir`. If the list shows `alwaha`, you are already inside `problem_simulation`. Skip the `cd` line. If the list shows `app` and `tests`, this window is inside `work/`. If it shows neither, this window is not the course folder. Open a new terminal in the course folder, the one whose `dir` lists `problem_simulation` and `Week 04`, and run the block from the `cd` line |
@@ -78,13 +78,13 @@ An adapters miss fails only the slo check. A batch miss fails both checks. A rou
 
 ## Done
 
-The two checks print `passed`, and `knowledge.md` answers both questions. The first says the cold start is still running. The second says the price change punished sending the batch to `ext-large`.
+The two checks print `passed`, and `knowledge.md` answers both questions. Write both answers in your own sentences from today's files.
 
 ## What you open next
 
 The Done section above is the gate. `knowledge.md` is part of that gate. The [optional review](../../../learning/review.md) is not filed. The checks do not read it.
 
-If `Solution_Copy` is already on disk beside this folder, this is the moment it is for. Open [the solution README](../Solution_Copy/README.md) only after Done is true. Do not start in its `work/` folder. The trainer chapter there is optional.
+After the checks pass, the site can open a comparison for this day. Leave any solution folder closed until that pass is recorded.
 
 Tomorrow the site drill is open. Traffic moves when site-a dies, and the rent-versus-buy note has a date to meet.
 

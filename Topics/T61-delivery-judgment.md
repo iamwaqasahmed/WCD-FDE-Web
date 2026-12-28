@@ -27,7 +27,7 @@ A forward deployed engineer owns a production outcome inside one client's constr
 
 Procurement lead time is a delivery constraint. [T51](T51-cost-capacity.md) carries rent versus buy. A hardware purchase that cannot arrive before the deadline loses to a rental that can. Finance owns the date. The FDE writes the trade-off.
 
-Week 2 Day 05 asks the cohort to sequence a change a file-only site can keep. Week 4 Day 04 asks whether a degrade path and a capacity trade can hold. Week 4 Day 05 asks for a proposal the client can run. Weeks 5 and 6 put the same judgment on a real client. The nouns change. The bar does not: promise what can be kept, say no early, and stop when the gate cannot close.
+Week 2 Day 05 asks the cohort to sequence a change a file-only site can keep. Week 4 Day 04 asks whether a degrade path and a capacity trade can hold. Week 4 Day 05 asks for a proposal the client can run. A later client put the same judgment on a real client. The nouns change. The bar does not: promise what can be kept, say no early, and stop when the gate cannot close.
 
 A weak engineer says yes in the room and repairs the lie later. A professional engineer records the request, reads the interface, writes the sequence, and tells steering what the deployment still cannot confirm.
 
@@ -291,7 +291,7 @@ Legal questions stay with counsel. The trade-off note can name an open gate. It 
 
 This topic appears when a change request arrives, when a date presses, when a surge or a price change hits capacity, when a proof must stop, and when a proposal must say what will not be built.
 
-The running rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha interfaces, counts, or measurements. When a course morning needs this idea, open the [course map](course-map.md). The lecture chapter still comes first. The lab still comes after the lecture.
+The running rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha interfaces, counts, or measurements. When a course morning needs this idea, open the [course map](course-map.md). Open this topic when a rehearsal morning uses the idea. The day's files stay the lab.
 
 On a later client, ask what was requested, what the interface can confirm, what can be sequenced, what must be refused, and when the work should stop.
 
@@ -361,9 +361,9 @@ Open this topic when a morning uses a change request, a file-only site, a date t
 | Week 4 Day 04 | Capacity, degrade, and rent versus buy are delivery trades. T50 and T51 sit beside it. |
 | Week 4 Day 05 | The proposal records what will not be built. |
 | Week 3 Day 05 | A brief sequences implementation priorities. |
-| Weeks 5 and 6 | A two-week real client must narrow or stop honestly. |
+| A later client | A two-week real client must narrow or stop honestly. |
 
-The lecture chapter still comes first. The lab still comes after the lecture. This topic does not unlock a day and does not contain lab answers.
+Open this topic when a rehearsal morning uses the idea. The day's files stay the lab. This topic does not unlock a day and does not contain lab answers.
 
 ## 15. Review, transfer, and further reading
 
@@ -413,4 +413,4 @@ Lean slides. One idea each. Do not paste the topic onto the slides.
 11. **Refuse.** Invented wait. Green URL as partner proof.
 12. **Artifact.** Change sequence and trade-off note.
 13. **Neighbors.** T17, T41, T51, T60, T63.
-14. **Course lookup.** Week 2 Day 05. Week 4 Day 04. Lecture first. Lab after.
+14. **Course lookup.** Week 2 Day 05. Week 4 Day 04.

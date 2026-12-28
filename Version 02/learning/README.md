@@ -2,7 +2,7 @@
 
 You are with the Al-Waha Health Cluster, a made-up health system. Nothing here is a real patient's record. The job is one assistant for patient access: referrals, appointments, reminders, and the phone line. A clinician assigns urgency. The assistant does not.
 
-These four weeks are one rehearsal. Weeks 5 and 6 are a different client. They are not in these folders.
+These four weeks are one rehearsal. This product ends at Week 4 Day 5.
 
 ## Start here
 
@@ -23,7 +23,7 @@ When a day is done, its finish chapter names the next folder. Open that folder's
 | `packet/` | The files a chapter tells you to open. Not a second lesson |
 | `work/` | The folder you fill in. The checks read it. Chapter 01 creates it |
 | `notes/` | Worksheets, where a chapter uses them. Some days tell you to keep them out of `work/` |
-| `Solution_Copy` | A finished comparison. Closed until the finish chapter says the day is done |
+| Solution comparison | Opens on the site only after that day's checks pass |
 | Solution `work/` | One finished example. Do not start there |
 
 If you are working alone, the solution folder is already on disk. Leave it closed until that day's finish chapter says the checks have passed. Then open the solution README, not its `work/` folder. Read the solution chapters in order. The trainer chapter at the end is optional.
@@ -32,11 +32,11 @@ The [concept index](concept-index.md) is a lookup. Open it when a word from an e
 
 Several finish pages say the trainer reads `knowledge.md`. Working alone, you do that comparison yourself. After Done is true, open the solution knowledge chapter and set your sentences beside it. The checks still do not grade those sentences.
 
-From Week 1 Day 3, many chapters ask you to paste a finished Python file. [How to read a replacement chapter](how-to-read-a-chapter.md) says which block is a picture of the shell and which block you paste. The section How the replacement works, on the chapter itself, is the path through that file. Read it before you paste. It adds no command.
+Week 1 Day 3 asks you to repair the failing starter. Later days still contain guided replacement while those labs are rewritten. A pass has to mean the day's work ran. Pasting a chapter fence is not the repair.
 
 ## What to leave closed
 
-- `Solution_Copy`, until the finish chapter.
+- Any solution folder, until the day's checks pass.
 - `problem_simulation/build`. That folder is the grader's private files. Reading it skips the day.
 - `course_design/` and `problem_simulation/design`. Those are for facilitators.
 - `instructional/`. That folder is an author record. It is not a lesson.
@@ -46,6 +46,8 @@ The case write-up is [../case/README.md](../case/README.md). The longer word lis
 ## What you already need
 
 The syllabus asks for working English and some familiarity with programming, databases, APIs, cloud basics, or machine learning. Not every person needs all of those. Chapter 01 of each day checks for Python 3.12 or newer and tells you how to install it. Later days tell you to skip the installer when `python --version` already prints 3.12 or newer.
+
+The course folder is `Version 02` inside [WCD-FDE-Web](https://github.com/iamwaqasahmed/WCD-FDE-Web). That folder contains `problem_simulation` and `Week 01`. Docker is not required for the rehearsal. Docker is required only if you run the local website database. The hosted site can show the mornings. It cannot run interviews or checks.
 
 On macOS and Linux, `python3 --version` is the command to try when `python` is not found. Chapter 01 of each day says the same thing. Use whichever command prints 3.12 or newer for the rest of that day.
 

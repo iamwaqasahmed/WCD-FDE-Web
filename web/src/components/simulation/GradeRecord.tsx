@@ -49,7 +49,7 @@ export function GradeRecord() {
           The solution for a day opens in the site only after that pass is recorded in <code>web/.progress/</code>. That folder is local. The learner starts the next morning from their own work folder. Coding assistants are allowed. Patient data, secrets, and unpublished cluster documents stay out of their prompts. That rule is <code>pol-assistant-use</code>, and Day 1 refuses the pack if the starter&apos;s copy of it disagrees with the corpus.
         </RecordText>
         <RecordText>
-          Weeks 5 and 6, the real client project, are a different client. This world is the rehearsal only. Leave <code>problem_simulation/design</code>, <code>problem_simulation/build</code>, and <code>course_design/</code> closed while doing a day. Opening them skips the discovery the days are built to teach.
+          This world is the rehearsal only. The product ends at Week 4 Day 5. Leave <code>problem_simulation/design</code>, <code>problem_simulation/build</code>, and <code>course_design/</code> closed while doing a day. Opening them skips the discovery the days are built to teach.
         </RecordText>
       </RecordSection>
     </>

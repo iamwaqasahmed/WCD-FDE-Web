@@ -416,9 +416,9 @@ Week 1 Day 04 adds a caller and tool calls under a privilege boundary. The same 
 
 Week 1 Day 05 scores proof. A measurement script that cannot be rerun is a weak proof.
 
-Week 2 uses the same habits on HTTP contracts, feeds, tests, deploy, and a Friday readout. Week 3 uses them on data pipelines, retrieval services, and evaluation runs. Week 4 uses them on incidents, release, reliability, and handover. Weeks 5 and 6 use them on a real client.
+Week 2 uses the same habits on HTTP contracts, feeds, tests, deploy, and a Friday readout. Week 3 uses them on data pipelines, retrieval services, and evaluation runs. Week 4 uses them on incidents, release, reliability, and handover. A later client uses them on a real client.
 
-The lecture chapter still comes first on a course day. The lab still comes after the lecture. This topic unlocks no day and holds no lab answers.
+Open this topic when a rehearsal morning uses the idea. The day's files stay the lab. This topic unlocks no day and holds no lab answers.
 
 Before Day 1, readers who need the floor should open [P02](P02-python-terminal-floor.md) and [T05](T05-terminal-git.md). Open this topic when the work moves from running Python to leaving Python the client can operate.
 

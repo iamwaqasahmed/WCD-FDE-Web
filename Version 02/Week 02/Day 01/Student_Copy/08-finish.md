@@ -10,13 +10,13 @@ Use the failure table at the bottom only when a check fails. It is not more work
 
    In the editor, open the `work` folder and create a new file named `knowledge.md`. If you use File Explorer instead, open that folder, right-click, choose New, then Text Document, and name it `knowledge.md`. On Windows the name sometimes becomes `knowledge.md.txt`. Click the name and remove `.txt`. If you cannot see `.txt`, in File Explorer open View and tick File name extensions, then rename the file so the name ends in `.md` only.
 
-   Open the file. If anything is already in it, select the whole file and delete it. Copy the lines inside the block below. Do not copy the line of three backticks that opens the block, and do not copy the line of three backticks that closes it. Paste. Save. These are the finished sentences. Line 1 is the booking sentence from [loa.md](packet/release/identity/loa.md). Line 2 says where the session row lives.
+Write both answers in your own sentences from today's files.
 
 ```text
 # Knowledge
 
-1. Booking and cancellation require loa-2.
-2. The session row lives in the application database.
+1. Your answer.
+2. Your answer.
 ```
 
 2. Open a terminal in the course folder, the same way as chapter 01. `dir` should list `problem_simulation` and `Week 02`. If that window is already inside `problem_simulation`, skip the `cd` line and run the two python lines. Run both python lines in the block. The first can pass while the second still fails. Do not stop after the first.
@@ -34,7 +34,7 @@ chk-w2-auth passed.
 chk-w2-journey passed.
 ```
 
-`work/knowledge.md` has both answers. The first says booking and cancellation require the level named in the identity note. The second says the session row lives in the application database.
+`work/knowledge.md` has both answers in your own sentences.
 
 ## If a check fails
 
@@ -43,7 +43,7 @@ A failed auth check does not print the role list or the assurance level. A faile
 | What it prints | Where to go |
 | --- | --- |
 | `python` is not recognized | [Chapter 01](01-setup.md). Use `py` instead of `python` in the command |
-| `SyntaxError` or `IndentationError` | A Python file lost its spaces. Do not repair it by hand. From the course folder, run `python "Week 02/Day 01/Student_Copy/prepare_work.py"`, paste the three pages again from chapters 05 and 06, then run the generate command in [chapter 07](07-the-status.md) |
+| `SyntaxError` or `IndentationError` | A Python file lost its spaces. Read the miss, edit the work file, and run the command again. From the course folder, run `python "Week 02/Day 01/Student_Copy/prepare_work.py"`, paste the three pages again from chapters 05 and 06, then run the generate command in [chapter 07](07-the-status.md) |
 | `No module named alwaha` | The terminal is not inside `problem_simulation`. Open a new terminal in the course folder, run `cd problem_simulation`, and run the check again |
 | `The system cannot find the path specified` or `No such file or directory` on the `cd` line | Run `dir`. If the list shows `alwaha`, you are already inside `problem_simulation`. Skip the `cd` line. If the list shows `app` and `tests`, this window is inside `work/`. Open a new terminal in the course folder, the one whose `dir` lists `problem_simulation` and `Week 02`, and run the block from the `cd` line |
 | `can't open file` or `No such file or directory` on `generate.py`, `run.py`, or `server.py` | That window is not the course folder. [Chapter 07](07-the-status.md). Run `dir`. You should see `problem_simulation` and `Week 02` |
@@ -63,9 +63,9 @@ A failed auth check does not print the role list or the assurance level. A faile
 | `status tool is missing` or `a book call was made` or `the status reply has no citation` | [contract.py](packet/app/contract.py) was changed. A status question uses the status tool and does not book. Restore the shell and generate again |
 | `status count does not match` or `status state does not match` or `facility does not match` | The shell copies those from the scenario row. The message does not print the count. Restore the shell and generate again. Do not type a number into the reply |
 | `an approval was left open` or `approval is not held for a later day` or `health does not report the model` | [contract.py](packet/app/contract.py) was changed. An approval stays held. Restore the shell and generate again |
-| `knowledge.md needs two answers` | Two lines that start with `1.` and `2.` and then a word. Use the block above |
-| `knowledge.md does not name the booking assurance level` | The message does not print the level. Paste the block above. Line 1 is the booking sentence from the identity note |
-| `knowledge.md does not say where the session row lives` | Line 2 of the block above names the application database |
+| `knowledge.md needs two answers` | Write both answers in your own sentences from today's files. The finish page does not print those answers. |
+| `knowledge.md does not name the booking assurance level` | Write both answers in your own sentences from today's files. The finish page does not print those answers. |
+| `knowledge.md does not say where the session row lives` | Write both answers in your own sentences from today's files. The finish page does not print those answers. |
 
 ## Done
 
@@ -77,7 +77,7 @@ Keep `work/` and the client worksheet. The solution copy, when you receive it, i
 
 The Done section above is the gate. `knowledge.md` is part of that gate. The [optional review](../../../learning/review.md) is not filed. The checks do not read it.
 
-If `Solution_Copy` is already on disk beside this folder, this is the moment it is for. Open [the solution README](../Solution_Copy/README.md) only after Done is true. Do not start in its `work/` folder. The trainer chapter there is optional.
+After the checks pass, the site can open a comparison for this day. Leave any solution folder closed until that pass is recorded.
 
 Tomorrow `eref` pushes `referral.submitted`, and a cancelled clinic session arrives as its own event.
 

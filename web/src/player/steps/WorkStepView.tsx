@@ -16,11 +16,13 @@ export function WorkStepView({
   lessonId,
   step,
   passed,
+  checksAvailable,
   onContinue,
 }: {
   lessonId: string;
   step: WorkStep;
   passed: boolean;
+  checksAvailable: boolean;
   onContinue: () => void;
 }) {
   const openFile = useOpenFile();
@@ -79,6 +81,10 @@ export function WorkStepView({
   }
 
   async function prepare(index: number) {
+    if (!checksAvailable) {
+      setError("Prepare runs only where Python 3.12 can grade the rehearsal.");
+      return;
+    }
     setError("");
     const response = await fetch("/api/prepare", {
       method: "POST",
@@ -139,6 +145,7 @@ export function WorkStepView({
           onCreate={createFile}
           onOpen={openWork}
           onPrepare={prepare}
+          prepareEnabled={checksAvailable}
         />
         <WorkEditor
           file={selected}

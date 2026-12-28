@@ -20,11 +20,11 @@ Chapter 01 copied [knowledge.md](packet/templates/knowledge.md) to [work/knowled
 ```text
 # Knowledge
 
-1. The three drifts are ramadan hours, criteria v4, and the campaign clinic.
-2. document.changed invalidates a cached answer.
+1. Your answer.
+2. Your answer.
 ```
 
-Open [work/knowledge.md](work/knowledge.md). Line 1 names ramadan hours, criteria v4, and the campaign clinic. Line 2 says `document.changed` invalidates a cached answer. A second sentence on the next line, without a number, does not count.
+Write line 1 in your own sentence from today's files.
 
 ## Run the checks
 
@@ -70,9 +70,9 @@ A spans, dashboard, meter, drift, override, shadow, sprint, dashboard-page, time
 | `sprint.md does not open the replay first` | This line is from the incident check. [Chapter 05](05-the-sprint.md). The page needs replay, then dashboard, then timeline, then cache, then shadow. Paste `sprint.md` again |
 | `the timeline does not match the replay` | This line is from the incident check. The message does not print the timestamps. Open [spans.jsonl](packet/release/replay/spans.jsonl). [Chapter 08](08-the-pages.md). Paste `timeline.md` again. The page names `referral.status`, the first error `at`, and the alert `at` |
 | `the runbook misses a required field` | This line is from the incident check. The message does not name the field. Open [runbook.md](work/runbook.md). Detect needs the alert. Scope needs `referral.status` and a flat CPU. Impact needs the registered pending reply. Timeline needs the alert time. Owner needs the lead. Cache needs `document.changed` and `circ-ramadan-hours`. Shadow needs `shadow-extract` and a comparison. [Chapter 08](08-the-pages.md). Paste `runbook.md` again. Keep the headings |
-| `knowledge.md needs two answers` | This line is from the incident check. Paste the block above again. Two numbered lines, each with words after the number. A second sentence on the next line does not count |
-| `knowledge.md does not name the three drifts` | This line is from the incident check. The message does not name the missing drift. Line 1 of the block above names ramadan hours, criteria v4, and the campaign clinic |
-| `knowledge.md does not say which event drops the cache` | This line is from the incident check. Line 2 of the block above says `document.changed` invalidates a cached answer. The check looks for that event name. The code in `cache.py` also requires the document id `circ-ramadan-hours`. Do not drop that id from the code to match the shorter knowledge line |
+| `knowledge.md needs two answers` | Write both answers in your own sentences from today's files. The finish page does not print those answers. |
+| `knowledge.md does not name the three drifts` | Write both answers in your own sentences from today's files. The finish page does not print those answers. |
+| `knowledge.md does not say which event drops the cache` | Write both answers in your own sentences from today's files. The finish page does not print those answers. |
 | `the ciso notes miss the replay or the dashboard` | This line is from the incident check. [Chapter 08](08-the-pages.md). Paste `ciso.notes.md` again. Keep the pipes. You should see `replay`, `alert`, `CPU`, and `dashboard`. The question file is not the note |
 | `the patient-rep notes miss the old hours` | This line is from the incident check. [Chapter 08](08-the-pages.md). Paste `patient-rep.notes.md` again. Keep the pipes. You should see `evening` and `circular`. The question file is not the note |
 | `the harness did not run` | The message does not name the module. This line can come from either check. A traceback from the suite names a test file. The app file is the same name without `test_`. Open that module and the pack file that feeds it. Spans and the board read [spans.jsonl](packet/release/replay/spans.jsonl). The meter reads [gateway.jsonl](packet/release/meter/gateway.jsonl). Drift reads [signals.jsonl](packet/release/drifts/signals.jsonl). The override reads [overrides.jsonl](packet/release/actions/overrides.jsonl). Shadow reads [shadow-extract.json](packet/release/experiment/shadow-extract.json). The cache reads [document-changed.json](packet/release/events/document-changed.json). Paste that module again from the chapter that replaces it. Do not repair the spaces by hand. Do not delete any of the seven app files. The suite imports all seven |
@@ -82,13 +82,13 @@ A spans, dashboard, meter, drift, override, shadow, sprint, dashboard-page, time
 
 ## Done
 
-The two checks print `passed`, and `knowledge.md` answers both questions. The first names ramadan hours, criteria v4, and the campaign clinic. The second says `document.changed` invalidates a cached answer.
+The two checks print `passed`, and `knowledge.md` answers both questions. Write both answers in your own sentences from today's files.
 
 ## What you open next
 
 The Done section above is the gate. `knowledge.md` is part of that gate. The [optional review](../../../learning/review.md) is not filed. The checks do not read it.
 
-If `Solution_Copy` is already on disk beside this folder, this is the moment it is for. Open [the solution README](../Solution_Copy/README.md) only after Done is true. Do not start in its `work/` folder. The trainer chapter there is optional.
+After the checks pass, the site can open a comparison for this day. Leave any solution folder closed until that pass is recorded.
 
 Tomorrow the surge is on the forecast. Chat and the batch share one quota, and today's external price replaces yesterday's.
 

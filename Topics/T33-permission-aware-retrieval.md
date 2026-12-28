@@ -301,7 +301,7 @@ A later reader should be able to take a question, apply the table, and see the c
 
 Week 3 Day 03, when answers must cite an in-force document the asker may see. Also Week 3 Day 04, when retrieval failures are named, and Week 4 Day 01, when deletion includes the index.
 
-The lecture chapter still comes first. The lab still comes after the lecture. This topic does not contain lab commands or rehearsal answers.
+Open this topic when a rehearsal morning uses the idea. The day's files stay the lab. This topic does not contain lab commands or rehearsal answers.
 
 ## 15. Review, transfer, and further reading
 

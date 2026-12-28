@@ -15,6 +15,7 @@ export function WorkFiles({
   onCreate,
   onOpen,
   onPrepare,
+  prepareEnabled = true,
 }: {
   files: string[];
   selected: string;
@@ -26,13 +27,20 @@ export function WorkFiles({
   onCreate: () => void;
   onOpen: (file: string) => void;
   onPrepare: (index: number) => void;
+  prepareEnabled?: boolean;
 }) {
   return (
     <div className="rounded-2xl border border-line bg-paper-raised p-3 shadow-quiet">
       {prepare.length ? (
         <div className="mb-3 flex flex-wrap gap-2">
           {prepare.map((action) => (
-            <Button key={action.index} type="button" variant="quiet" onClick={() => onPrepare(action.index)}>
+            <Button
+              key={action.index}
+              type="button"
+              variant="quiet"
+              disabled={!prepareEnabled}
+              onClick={() => onPrepare(action.index)}
+            >
               {action.label}
             </Button>
           ))}

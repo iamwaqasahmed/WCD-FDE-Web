@@ -23,7 +23,7 @@ On macOS and Linux the python.org installer provides `python3`, and it often doe
 
 ## If you cannot see the course folder
 
-The course folder is the one that contains both `problem_simulation` and `Week 01`. This lesson is `Week 04/Day 05/Student_Copy` inside it. Leave `Solution_Copy` closed. That folder is for the end of the day.
+The course folder is `Version 02`. It contains both `problem_simulation` and `Week 01`. This lesson is `Week 04/Day 05/Student_Copy` inside it. Leave `Solution_Copy` closed. That folder is for the end of the day.
 
 Search the computer first. In File Explorer, click the search box and type `problem_simulation`. If a folder with that name appears, go up one level. The folder you land in, the one that contains `problem_simulation`, is the course folder.
 
@@ -34,14 +34,14 @@ If the search finds nothing, download the course:
 3. Run:
 
 ```text
-git clone https://github.com/iamwaqasahmed/FDE-AI-Screening-Platform.git
+git clone https://github.com/iamwaqasahmed/WCD-FDE-Web.git
 ```
 
-4. Open the new folder `FDE-AI-Screening-Platform`. That is the course folder. The lesson is `Week 04\Day 05\Student_Copy`. Start at its README. Leave `Solution_Copy` closed.
+4. Open the new folder `WCD-FDE-Web`, then open `Version 02`. That `Version 02` folder is the course folder. The lesson is `Week 04\Day 05\Student_Copy`. Start at its README. Leave `Solution_Copy` closed.
 
 ## How to open a terminal in the course folder
 
-You will do this again in later chapters. The course folder is the one that contains `problem_simulation` and `Week 01`.
+You will do this again in later chapters. The course folder is `Version 02`. It contains `problem_simulation` and `Week 01`.
 
 On Windows:
 

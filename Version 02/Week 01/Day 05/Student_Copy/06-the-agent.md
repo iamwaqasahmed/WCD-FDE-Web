@@ -73,7 +73,7 @@ For each of the three files:
 
 Paste one file, save it, and only then open the next file. Copy the lines inside the block. Do not copy the line of three backticks that opens the block, and do not copy the line of three backticks that closes it.
 
-If a later command prints `SyntaxError` or `IndentationError`, the paste broke. Select the whole file, delete it, and paste the block again. Do not repair the file by hand. If the spaces disappear again as soon as you paste, the editor is changing them. Undo with Ctrl+Z. Paste once more. In Cursor and VS Code, a second paste that still slides the lines to the left means Format On Paste is on. Turn that off for this paste, or use Paste Without Formatting, then save. Do not type the spaces back in yourself.
+If a later command prints `SyntaxError` or `IndentationError`, the paste broke. Select the whole file, delete it, and paste the block again. Read the miss, edit the work file, and run the command again. If the spaces disappear again as soon as you paste, the editor is changing them. Undo with Ctrl+Z. Paste once more. In Cursor and VS Code, a second paste that still slides the lines to the left means Format On Paste is on. Turn that off for this paste, or use Paste Without Formatting, then save. Do not type the spaces back in yourself.
 
 ### The model
 

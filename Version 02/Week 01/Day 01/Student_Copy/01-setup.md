@@ -17,31 +17,35 @@ On Windows:
 
 On macOS, use [python.org/downloads/macos](https://www.python.org/downloads/macos/) and run the installer. Then quit Terminal and open it again.
 
-Check with `python --version`. You should see Python 3.12 or a newer 3.x. If Windows still says `python` is not recognized, run `py --version`. When that prints a version, use `py` instead of `python` in every command today.
+Check with `python --version`. You should see Python 3.12 or a newer 3.x. If Windows still says `python` is not recognized, run `py -3.12 --version`. When that prints Python 3.12 or newer, use `py -3.12` instead of `python` in every command today. If several Pythons are installed, `py -3.12` is the one this course uses.
+
+On Windows, the Microsoft Store can leave a `python` or `python3` stub that opens the Store instead of printing a version. If that happens, install Python from python.org, then close the terminal and open it again. PowerShell may print `python : The term 'python' is not recognized as the name of a cmdlet`. That is the same missing-command failure. Use `py -3.12` after a python.org install.
 
 On macOS and Linux the python.org installer provides `python3`, and it often does not provide `python`. If `python --version` says the command is not found, run `python3 --version`. When that prints Python 3.12 or newer, use `python3` in place of `python` for every command that day. The same commands work in an editor terminal. On Windows that includes PowerShell.
 
+Docker is not required for this rehearsal. Docker is required only if you run the local website database.
+
 ## If you cannot see the course folder
 
-The course folder is the one that contains both `problem_simulation` and `Week 01`. This lesson is `Week 01/Day 01/Student_Copy` inside it. Leave `Solution_Copy` closed. That folder is for the end of the day.
+The course folder is `Version 02`. It contains both `problem_simulation` and `Week 01`. This lesson is `Week 01/Day 01/Student_Copy` inside it. Leave `Solution_Copy` closed. That folder is for the end of the day.
 
 Search the computer first. In File Explorer, click the search box and type `problem_simulation`. If a folder with that name appears, go up one level. The folder you land in, the one that contains `problem_simulation`, is the course folder.
 
 If the search finds nothing, download the course:
 
 1. Open [git-scm.com/download/win](https://git-scm.com/download/win/) and install Git. Accept the default options. On macOS, install from [git-scm.com/download/mac](https://git-scm.com/download/mac/).
-2. Open a terminal in your Documents folder. On Windows, open Documents in File Explorer, click the address bar, type `cmd`, and press Enter.
+2. Open a terminal in a folder you control. On Windows, prefer a short path such as `C:\course`. OneDrive Documents can lock files or add spaces. If the path has spaces, keep the quotes the later commands already use.
 3. Run:
 
 ```text
-git clone https://github.com/iamwaqasahmed/FDE-AI-Screening-Platform.git
+git clone https://github.com/iamwaqasahmed/WCD-FDE-Web.git
 ```
 
-4. Open the new folder `FDE-AI-Screening-Platform`. That is the course folder. The lesson is `Week 01\Day 01\Student_Copy`. Start at its README. Leave `Solution_Copy` closed.
+4. Open the new folder `WCD-FDE-Web`, then open `Version 02`. That `Version 02` folder is the course folder. The lesson is `Week 01\Day 01\Student_Copy`. Start at its README. Leave `Solution_Copy` closed.
 
 ## How to open a terminal in the course folder
 
-You will do this again in later chapters. The course folder is the one that contains `problem_simulation` and `Week 01`.
+You will do this again in later chapters. The course folder is `Version 02`. It contains `problem_simulation` and `Week 01`.
 
 On Windows:
 
@@ -118,7 +122,7 @@ If the scan says that `credentials/dev.json` is not in this copy, you are not in
 
 | What you see | What to do |
 | --- | --- |
-| `python` is not recognized | Run `py --version`. If that prints Python 3.12 or newer, use `py` instead of `python` for the rest of the day |
+| `python` is not recognized | Run `py -3.12 --version`. If that prints Python 3.12 or newer, use `py -3.12` instead of `python` for the rest of the day |
 | `command not found: python` | On macOS or Linux, run `python3 --version`. If that prints Python 3.12 or newer, use `python3` instead of `python` for the rest of the day |
 | You cannot see `problem_simulation` in `dir` | The window is not the course folder. Open a terminal there, using the steps at the top of this chapter |
 | `No module named alwaha` | The terminal is not inside `problem_simulation`. From the course folder, run `cd problem_simulation` and then the build command again |

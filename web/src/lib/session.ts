@@ -15,7 +15,7 @@ export async function requireApiUser(request: Request) {
   if (!learner) {
     return {
       user: null,
-      response: Response.json({ error: "Open the course as a guest, or sign in." }, { status: 401 }),
+      response: Response.json({ error: "Continue as a guest, or sign in." }, { status: 401 }),
     };
   }
   return { user: learner, response: null };

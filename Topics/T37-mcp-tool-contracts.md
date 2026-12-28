@@ -342,7 +342,7 @@ A later reader should be able to see why `inspection.book` is absent from the ap
 
 Week 1 Day 04. Week 4 Day 01.
 
-The lecture chapter still comes first. The lab still comes after the lecture. This topic does not contain lab commands or rehearsal answers.
+Open this topic when a rehearsal morning uses the idea. The day's files stay the lab. This topic does not contain lab commands or rehearsal answers.
 
 ## 15. Review, transfer, and further reading
 

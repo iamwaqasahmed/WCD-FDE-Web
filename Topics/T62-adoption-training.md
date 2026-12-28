@@ -27,7 +27,7 @@ RAND's 2024 interviews treat misunderstood intent as a leading reported cause of
 
 Prosci's ADKAR model is public teaching background: awareness, desire, knowledge, ability, and reinforcement. Use it as a diagnostic, not as a slogan. A person can know the buttons and still lack a supervisor who schedules the new path. Ability without reinforcement returns to the workaround.
 
-Week 4 Day 05 asks for adoption that includes phone-only users, and treats coverage as distinct from use. Weeks 5 and 6 put the same habit on a real client. The syllabus asks for an adoption strategy beside the proof. [T46](T46-usability-acceptance.md) asks whether a named user can finish the task. This topic asks whether that user will do the task on Monday, and how the client will know.
+Week 4 Day 05 asks for adoption that includes phone-only users, and treats coverage as distinct from use. A later client put the same habit on a real client. The syllabus asks for an adoption strategy beside the proof. [T46](T46-usability-acceptance.md) asks whether a named user can finish the task. This topic asks whether that user will do the task on Monday, and how the client will know.
 
 A weak engineer trains once, early, in a webinar, and reports logins. A professional engineer trains the morning queue, by role, leaves a trainer, and measures the named task.
 
@@ -304,7 +304,7 @@ When the client is clinical, train operational access. Keep urgency with a clini
 
 This topic appears before go-live, at handover, after go-live when weekly use is read, and on a real client when a proof must be validated with users.
 
-The running rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha adoption counts or measurements. When a course morning needs this idea, open the [course map](course-map.md). The lecture chapter still comes first. The lab still comes after the lecture.
+The running rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha adoption counts or measurements. When a course morning needs this idea, open the [course map](course-map.md). Open this topic when a rehearsal morning uses the idea. The day's files stay the lab.
 
 On a later client, ask who must change, which workaround they will keep, which channel they can reach, who will train, and how weekly use will be counted.
 
@@ -372,10 +372,10 @@ Open this topic when a morning uses adoption, training, champions, phone-only us
 | --- | --- |
 | Week 4 Day 05 | Adoption, phone-only users, and handover. T60, T63, and T64 sit beside it. |
 | Week 2 Day 03 | Usability and the operator path. T46 and T68 sit beside it. |
-| Weeks 5 and 6 | A real-client proof is validated with users. Adoption still has to be planned. |
+| A later client | A real-client proof is validated with users. Adoption still has to be planned. |
 | Week 1 Day 05 | A midpoint can already name who will have to change. |
 
-The lecture chapter still comes first. The lab still comes after the lecture. This topic does not unlock a day and does not contain lab answers.
+Open this topic when a rehearsal morning uses the idea. The day's files stay the lab. This topic does not unlock a day and does not contain lab answers.
 
 ## 15. Review, transfer, and further reading
 
@@ -426,4 +426,4 @@ Lean slides. One idea each. Do not paste the topic onto the slides.
 11. **Refuse.** Invented counts. Sponsor pleasure as adoption.
 12. **Artifact.** Adoption and training plan.
 13. **Neighbors.** T14, T46, T63, T68.
-14. **Course lookup.** Week 4 Day 05. Weeks 5 and 6. Lecture first. Lab after.
+14. **Course lookup.** Week 4 Day 05. A later client.

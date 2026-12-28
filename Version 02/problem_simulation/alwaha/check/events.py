@@ -130,8 +130,11 @@ def _scenarios(rows: list, gold: dict) -> list[str]:
 
 
 def _answers(text: str) -> bool:
-    """Return true when the knowledge note has at least two numbered lines with text after the number."""
-    return sum(1 for line in text.splitlines() if re.match(r"\s*\d+\.\s+\S", line)) >= 2
+    """Return true when the knowledge note has two numbered lines that are not placeholders."""
+    lines = [line for line in text.splitlines() if re.match(r"\s*\d+\.\s+\S", line)]
+    if len(lines) < 2:
+        return False
+    return all("your answer" not in line.lower() for line in lines[:2])
 
 
 def _prose(work: Path) -> list[str]:

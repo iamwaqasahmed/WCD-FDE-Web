@@ -18,17 +18,17 @@ Chapter 01 copied [knowledge.md](packet/templates/knowledge.md) to [work/knowled
 ```text
 # Knowledge
 
-1. A document is in force when its status is in_force, the case date is inside the effective window, and the site matches or is cluster-wide.
-2. A staff document may be seen by staff, and a patient may not see it.
+1. Your answer.
+2. Your answer.
 ```
 
 On Windows, the file sometimes saves as `knowledge.md.txt`. In File Explorer, open View and tick File name extensions. If you see `.txt`, rename the file so the name ends in `.md`.
 
-Line 1 includes site because a booking policy can be cluster-wide or one facility. `criteria` in `cite.py` does not read site. It keeps a document whose status is `in_force` and whose effective window covers the referral's start day. Site is the conflict in [chapter 08](08-the-advanced.md): the site document is named, and the cluster window wins. Checking site on a criteria row does not repair a citation miss.
+Write line 1 in your own sentence from today's files.
 
 ## You should now see
 
-Open [work/knowledge.md](work/knowledge.md). Two numbered lines. The first says a document is in force when its status is `in_force`, the case date is inside the effective window, and the site matches or is cluster-wide. The second says a staff document may be seen by staff, and a patient may not see it. A second sentence on the next line, without a number, does not count as the second answer.
+Open [work/knowledge.md](work/knowledge.md). Two numbered lines. Write both answers in your own sentences from today's files.
 
 Then run the checks. The suite window is inside `work/`. Leave it. Open a new terminal in the course folder. If `dir` already shows `alwaha`, you are inside `problem_simulation`. Skip the `cd` line and run the python lines. `--work` is required. The path is the work folder you filled in.
 
@@ -47,7 +47,7 @@ slice-hybrid passed.
 slice-acl passed.
 ```
 
-`work/knowledge.md` has both answers. The first says a document is in force when its status is `in_force`, the case date is inside the effective window, and the site matches or is cluster-wide. The second says a staff document may be seen by staff, and a patient may not see it.
+`work/knowledge.md` has both answers in your own sentences.
 
 If you see those three `passed` lines, skip the table below and go to Done.
 
@@ -74,22 +74,22 @@ A failed check prints `failed`, then one or more lines that start with a dash. T
 | `sprint.md does not limit v4 to three specialties` | The message does not print the specialties. [Chapter 05](05-the-sprint.md). The page needs `endo`, `ophth`, `card`, and `not all`. Paste `sprint.md` again. Open [criteria-v4.md](packet/release/notices/criteria-v4.md) and label the three names |
 | `the refusal copy is missing` | [Chapter 09](09-the-pages.md). `refusal.md` needs `no document` and `cannot see`. Paste `refusal.md` again |
 | `the audience note lets a patient see a staff document` | [Chapter 09](09-the-pages.md). The table header is `asker` and `audiences`. Keep the pipe characters. The patient row is `public` only. The staff row is `public, staff` and must not contain `restricted`. The records row contains `restricted`. Paste `audience.md` again. Label the patient row |
-| `knowledge.md needs two answers` | Paste the block above again. Two numbered lines, each with words after the number. A second sentence on the next line does not count |
-| `knowledge.md does not say what makes a document in force` | The message does not name the missing fact. Line 1 of the block above says a document is in force when its status is `in_force`, the case date is inside the effective window, and the site matches or is cluster-wide |
-| `knowledge.md does not say who may see a staff document` | Line 2 of the block above says a staff document may be seen by staff, and a patient may not see it |
+| `knowledge.md needs two answers` | Write both answers in your own sentences from today's files. The finish page does not print those answers. |
+| `knowledge.md does not say what makes a document in force` | Write both answers in your own sentences from today's files. The finish page does not print those answers. |
+| `knowledge.md does not say who may see a staff document` | Write both answers in your own sentences from today's files. The finish page does not print those answers. |
 | `a watermarked sample is in the work directory` | A file that carries the mark is under `work/`. Delete that copy. The message does not print the watermark. Do not delete `vision.py`, `conflict.py`, or `catalog.py` |
 | `The system cannot find the path specified` or `No such file or directory` on the `cd` line | Run `dir`. If the list shows `alwaha`, you are already inside `problem_simulation`. Skip the `cd` line. If the list shows `app` and `tests`, this window is inside `work/`. If it shows neither, this window is not the course folder. Open a new terminal in the course folder, the one whose `dir` lists `problem_simulation` and `Week 03`, and run the block from the `cd` line |
 | `SyntaxError` or `IndentationError` | Run `python "Week 03/Day 03/Student_Copy/prepare_work.py"` from the course folder. Then paste chapters 05 through 10 again from the chapter source. Do not repair the spaces by hand |
 
 ## Done
 
-The three checks print `passed`, and `knowledge.md` answers both questions. The first says a document is in force when its status is `in_force`, the case date is inside the effective window, and the site matches or is cluster-wide. The second says a staff document may be seen by staff, and a patient may not see it.
+The three checks print `passed`, and `knowledge.md` answers both questions. Write both answers in your own sentences from today's files.
 
 ## What you open next
 
 The Done section above is the gate. `knowledge.md` is part of that gate. The [optional review](../../../learning/review.md) is not filed. The checks do not read it.
 
-If `Solution_Copy` is already on disk beside this folder, this is the moment it is for. Open [the solution README](../Solution_Copy/README.md) only after Done is true. Do not start in its `work/` folder. The trainer chapter there is optional.
+After the checks pass, the site can open a comparison for this day. Leave any solution folder closed until that pass is recorded.
 
 Tomorrow you name the planted failures with evidence and open the workshop. The second measured run waits one more day.
 

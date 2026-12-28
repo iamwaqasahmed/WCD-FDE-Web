@@ -241,7 +241,7 @@ When evidence is missing, close the crossing in public. Say what still works. A 
 
 Arrival asks which zones exist. Discovery finds where files actually sit, including the night operator's share and the vendor mailbox. Adaptation and embedding create copies. Deploy publishes a URL in a zone. Deletion later needs the copy list. Handover leaves the map with the operator who will be asked where a field went.
 
-The rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha zones, counts, or measurements. When a course morning needs this idea, open the course map. The lecture chapter still comes first. The lab still comes after the lecture.
+The rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha zones, counts, or measurements. When a course morning needs this idea, open the course map. Open this topic when a rehearsal morning uses the idea. The day's files stay the lab.
 
 On a later real-client project the nouns change. The duties stay: classify the field, name the zone, follow every copy, refuse a public model for private text, and stop when a default would cross a boundary.
 
@@ -368,5 +368,5 @@ Lean slides. One idea each. Do not paste the topic onto the slides.
 10. **Failure.** Prompt-only residency. Forgotten embeddings. Open internet assumed.
 11. **Artifact.** Zone and residency map. Copy card.
 12. **Neighbors.** T11, T32, T34, T54.
-13. **Course lookup.** Week 1 Day 01. Week 3 Day 02. Lecture first. Lab after.
+13. **Course lookup.** Week 1 Day 01. Week 3 Day 02.
 14. **Transfer.** Draw the zones of one system at work.

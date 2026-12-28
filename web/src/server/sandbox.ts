@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import { isWorkPath, safeUserKey } from "./ids";
 import { listWorkFiles, readWorkFile, replaceWorkFiles, writeWorkFile } from "./work-store";
+import { isHostedEnvironment } from "./hosted-flag";
 import { studentDir } from "./paths";
 
 const dataRoot = path.join(process.cwd(), ".data", "users");
@@ -87,7 +88,7 @@ export async function saveWorkFile(
   content: string,
 ): Promise<void> {
   await writeWorkFile(userId, lessonId, file, content);
-  if (process.env.VERCEL) return;
+  if (isHostedEnvironment()) return;
   ensureSandbox(userId, module, lesson);
   const abs = path.join(userWorkDir(userId, module, lesson), file);
   fs.mkdirSync(path.dirname(abs), { recursive: true });

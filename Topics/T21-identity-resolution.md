@@ -330,7 +330,7 @@ A second, smaller artifact is a **reviewed-sample sheet**: pair keys kept inside
 
 ## 14. Course lookup
 
-Open this topic on **Week 3 Day 01**, when the morning’s work needs a person unit, a written identity rule, and a distinction between a false merge and a missed link. The lecture chapter still comes first. The lab still comes after the lecture. This topic is a lookup for that morning. The day’s files hold the day’s discovery.
+Open this topic on **Week 3 Day 01**, when the morning’s work needs a person unit, a written identity rule, and a distinction between a false merge and a missed link. Open this topic when a rehearsal morning uses the idea. The day's files stay the lab. This topic is a lookup for that morning. The day’s files hold the day’s discovery.
 
 Neighbors on the same morning, for other parts of the work: [T23](T23-annotation-labels.md) for labels and guidelines in force, [T24](T24-synthetic-data.md) for invented samples, and [T25](T25-documents-bilingual.md) for documents, scans, and bilingual content.
 

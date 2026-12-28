@@ -83,7 +83,7 @@ export function KnowledgeStepView({
     <StepFrame
       kind="knowledge"
       title={step.title}
-      lede="Write both answers in your own sentences. The checker does not score the prose. The file is still part of done."
+      lede="Write both answers in your own sentences from today's files. The finish page does not print those answers. The checker currently requires two numbered lines. A reviewer, when one exists, reads the sentences."
       actions={
         <Button type="button" variant={saved ? "quiet" : "primary"} disabled={!ready} onClick={save}>
           Save knowledge

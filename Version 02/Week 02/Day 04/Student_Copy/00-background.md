@@ -17,7 +17,7 @@ The four weeks, in order:
 | Week | You leave with |
 | --- | --- |
 | 1 | A small working proof of the assistant, a picture of the design, and a note that says why |
-| 2 | The assistant signed in to the cluster and deployed on the cluster's private cloud |
+| 2 | The assistant signed in to the cluster, with deploy files the check can grade |
 | 3 | Models fitted to the cluster, answers drawn from the cluster's documents, and an evaluation |
 | 4 | Security, monitoring, a design that can take a surge, and a plan for running it |
 

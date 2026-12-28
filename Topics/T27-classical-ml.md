@@ -342,7 +342,7 @@ This topic appears whenever a client table holds a historical outcome and someon
 
 **Later reuse.** A score from labeled columns remains a table score. A changing document remains retrieval. A person-owned decision remains blocked.
 
-**Weeks 5 and 6, and later clients.** Run the family test, the label rule, the split, the leakage checklist, and the calibration question before you fit. Leave a note the client's analyst can rerun.
+**a later client, and later clients.** Run the family test, the label rule, the split, the leakage checklist, and the calibration question before you fit. Leave a note the client's analyst can rerun.
 
 ## 11. Failure modes
 
@@ -382,7 +382,7 @@ Every measured number points at a print or a file you hold. Every leader figure 
 
 ## 14. Course lookup
 
-Open this topic on **Week 1 Day 02**, when the morning measures problems and chooses the smallest approach. The lecture chapter still comes first. The lab still comes after the lecture. This topic does not unlock that day and does not contain that day's answers.
+Open this topic on **Week 1 Day 02**, when the morning measures problems and chooses the smallest approach. Open this topic when a rehearsal morning uses the idea. The day's files stay the lab. This topic does not unlock that day and does not contain that day's answers.
 
 The same idea returns whenever a later morning asks whether a labeled table still belongs on classical machine learning, including Week 3 Day 02 as a family check beside retrieval and adaptation. Serving, monitoring, and handover of a fitted score sit with the later operations topics.
 

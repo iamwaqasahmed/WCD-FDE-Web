@@ -1,6 +1,8 @@
 import { spawn } from "child_process";
 import path from "path";
+import { isHostedEnvironment } from "./hosted-flag";
 import { repoRoot } from "./paths";
+import { resolvePythonBin } from "./python-bin";
 
 const simulation = path.join(repoRoot, "problem_simulation");
 
@@ -9,25 +11,33 @@ export type PythonResult = {
   output: string;
 };
 
-function pythonBin(): string {
-  if (process.env.PYTHON_BIN) return process.env.PYTHON_BIN;
-  return process.platform === "win32" ? "python" : "python3";
-}
-
-export function runPython(args: string[], cwd: string, timeoutMs: number): Promise<PythonResult> {
-  if (process.env.VERCEL) {
+export function runPython(
+  args: string[],
+  cwd: string,
+  timeoutMs: number,
+  extraEnv?: NodeJS.ProcessEnv,
+): Promise<PythonResult> {
+  if (isHostedEnvironment()) {
     return Promise.resolve({
       code: 1,
       output:
-        "Checks, interviews, prepare, and steering run where Python 3.12 is installed. Your place in the course and your saved work stay with this account.",
+        "This hosted site cannot run interviews or checks. Clone the course, install Python 3.12, and run the local site to finish a day.",
+    });
+  }
+  const python = resolvePythonBin();
+  if (!python) {
+    return Promise.resolve({
+      code: 1,
+      output: "Python 3.12 or newer is not available on this machine. Install it, then run the checks again.",
     });
   }
   return new Promise((resolve) => {
-    const child = spawn(pythonBin(), args, {
+    const child = spawn(python.command, [...python.prefix, ...args], {
       cwd,
       windowsHide: true,
       env: {
         ...process.env,
+        ...extraEnv,
         PYTHONIOENCODING: "utf-8",
         PYTHONUTF8: "1",
       },
@@ -61,10 +71,12 @@ export function runCheck(
   which: string,
   work: string,
   release?: string,
+  profile = "practice",
+  extraEnv?: NodeJS.ProcessEnv,
 ): Promise<PythonResult> {
-  const args = ["-m", "alwaha.check", which, "--work", work, "--profile", "practice"];
+  const args = ["-m", "alwaha.check", which, "--work", work, "--profile", profile];
   if (release) args.push("--release", release);
-  return runPython(args, simulation, 180_000);
+  return runPython(args, simulation, 180_000, extraEnv);
 }
 
 export function runInterview(persona: string, script: string): Promise<PythonResult> {

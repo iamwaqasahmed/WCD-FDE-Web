@@ -313,7 +313,7 @@ When the client is clinical, keep urgency with a clinician. Give no care protoco
 
 This topic appears on usability day, on any operator console, at contact-center handoff, at handover, and whenever a sponsor offers chat as the whole interface.
 
-The running rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha screens, counts, or measurements. When a course morning needs this idea, open the [course map](course-map.md). The lecture chapter still comes first. The lab still comes after the lecture.
+The running rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha screens, counts, or measurements. When a course morning needs this idea, open the [course map](course-map.md). Open this topic when a rehearsal morning uses the idea. The day's files stay the lab.
 
 On a later client, ask which task the floor must finish, which queue they keep today, which language they use, and which write must stay on the server.
 
@@ -382,9 +382,9 @@ Open this topic when a morning uses an operator console, a queue, a status page,
 | Week 2 Day 03 | Test and usability. T09 and T46 sit beside it. |
 | Week 4 Day 05 | Handoff screens and the operator path. T62 and T63 sit beside it. |
 | Week 1 Day 03 | Intake waits become a human queue. |
-| Weeks 5 and 6 | A real-client proof still needs a surface the floor can use. |
+| A later client | A real-client proof still needs a surface the floor can use. |
 
-The lecture chapter still comes first. The lab still comes after the lecture. This topic does not unlock a day and does not contain lab answers.
+Open this topic when a rehearsal morning uses the idea. The day's files stay the lab. This topic does not unlock a day and does not contain lab answers.
 
 ## 15. Review, transfer, and further reading
 
@@ -435,4 +435,4 @@ Lean slides. One idea each. Do not paste the topic onto the slides.
 11. **Refuse.** Public chatbot as the whole interface.
 12. **Artifact.** Interface note and task list.
 13. **Neighbors.** T09, T46, T62, T38.
-14. **Course lookup.** Week 2 Day 03. Week 4 Day 05. Lecture first. Lab after.
+14. **Course lookup.** Week 2 Day 03. Week 4 Day 05.

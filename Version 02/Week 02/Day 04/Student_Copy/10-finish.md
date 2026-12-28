@@ -12,13 +12,13 @@ Use the failure table at the bottom only when a check fails. It is not more work
 
    In the editor, open the `work` folder and create a new file named `knowledge.md`. If you use File Explorer instead, open that folder, right-click, choose New, then Text Document, and name it `knowledge.md`. On Windows the name sometimes becomes `knowledge.md.txt`. Click the name and remove `.txt`. If you cannot see `.txt`, in File Explorer open View and tick File name extensions, then rename the file so the name ends in `.md` only.
 
-   Open the file. If anything is already in it, select the whole file and delete it. Copy the lines inside the block below. Do not copy the line of three backticks that opens the block, and do not copy the line of three backticks that closes it. Paste. Save. These are the finished sentences. Line 1 names `zone-private`. Line 2 says a rollback changes the model hash.
+Write both answers in your own sentences from today's files.
 
 ```text
 # Knowledge
 
-1. The URL is in zone-private.
-2. A rollback changes the model hash.
+1. Your answer.
+2. Your answer.
 ```
 
 2. Open a terminal in the course folder, the same way as chapter 01. `dir` should list `problem_simulation` and `Week 02`. If chapter 01 told you to use `py`, use `py` here. If that window is already inside `problem_simulation`, skip the `cd` line and run the python line.
@@ -34,7 +34,7 @@ python -m alwaha.check deploy --release rel-w2d4 --work "../Week 02/Day 04/Stude
 chk-w2-deploy passed.
 ```
 
-`work/knowledge.md` has both answers. The first names `zone-private`. The second says a rollback changes the model hash.
+`work/knowledge.md` has both answers in your own sentences.
 
 ## If the check fails
 
@@ -64,9 +64,9 @@ A failed check prints `failed`, then one or more lines that start with a dash. T
 | `the deployment note contains a banned sentence` | [Chapter 09](09-the-pages.md). Remove any line that says the container runs as root. The admission file may still say `root` on the rejection line. That is expected. Paste `deployment.md` again |
 | `the deploy is missing` | A graded file is not in `work/`. Run `prepare_work.py`, then paste chapters 05 through 09 again, and paste the knowledge block above |
 | `the deploy did not run` | The terminal showed `SyntaxError` or `IndentationError`. Run `prepare_work.py` and paste the Python blocks again from the chapter source |
-| `knowledge.md needs two answers` | Paste the block above again. Two numbered lines |
-| `knowledge.md does not name the zone` | Line 1 of the block above names `zone-private` |
-| `knowledge.md does not say what a rollback changes` | Line 2 of the block above says a rollback changes the model hash |
+| `knowledge.md needs two answers` | Write both answers in your own sentences from today's files. The finish page does not print those answers. |
+| `knowledge.md does not name the zone` | Write both answers in your own sentences from today's files. The finish page does not print those answers. |
+| `knowledge.md does not say what a rollback changes` | Write both answers in your own sentences from today's files. The finish page does not print those answers. |
 | `a watermarked sample is in the work directory` | A copy of `log.json` is in `work/`. Delete that copy. The message does not print the watermark |
 | `The system cannot find the path specified` or `No such file or directory` on the `cd` line | Run `dir`. If the list shows `alwaha`, you are already inside `problem_simulation`. Skip the `cd` line. If the list shows `app` and `tests`, this window is inside `work/`. Open a new terminal in the course folder, the one whose `dir` lists `problem_simulation` and `Week 02`, and run the block from the `cd` line |
 | `SyntaxError` or `IndentationError` | Run `python "Week 02/Day 04/Student_Copy/prepare_work.py"` from the course folder. Then paste chapters 05 through 09 again from the chapter source. Do not repair the spaces by hand |
@@ -81,7 +81,7 @@ Keep `work/`. The solution copy, when you receive it, is how you compare your pa
 
 The Done section above is the gate. `knowledge.md` is part of that gate. The [optional review](../../../learning/review.md) is not filed. The checks do not read it.
 
-If `Solution_Copy` is already on disk beside this folder, this is the moment it is for. Open [the solution README](../Solution_Copy/README.md) only after Done is true. Do not start in its `work/` folder. The trainer chapter there is optional.
+After the checks pass, the site can open a comparison for this day. Leave any solution folder closed until that pass is recorded.
 
 Tomorrow steering asks to include Ain. A booking at Ain stays queued for the nightly file.
 

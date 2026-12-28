@@ -420,7 +420,7 @@ A second, smaller piece of evidence is a **clock card** for one operational even
 
 ## 14. Course lookup
 
-Open this topic when a morning needs systems of record, clocks, or lineage. The lecture chapter still comes first. The lab still comes after the lecture. Lab answers stay in the day's packet.
+Open this topic when a morning needs systems of record, clocks, or lineage. Open this topic when a rehearsal morning uses the idea. The day's files stay the lab. Lab answers stay in the day's packet.
 
 | Day | Why this topic is on the map |
 | --- | --- |

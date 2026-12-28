@@ -66,3 +66,14 @@ Week-by-week lab redesign lives in plans 07–10. This plan sets the rule those 
 ## Out of scope
 
 Do not write the new Week 1–4 labs in this file. Do not build the capstone here.
+
+## This pass
+
+- Day pass now requires a structured `chk-… passed.` line.
+- Site checks grade the held-out `assessment` profile. Practice stays the learning world.
+- `/api/files` and `/api/solution` refuse a locked day.
+- Finish pages no longer print knowledge answers or `Solution_Copy` paths.
+- Week 1 Day 3 no longer offers a finished-file paste as the pass path.
+- The course mirror no longer copies `Solution_Copy`.
+- Later-day paste labs remain for plans 07–10.
+- A public GitHub clone still contains `Solution_Copy` until that tree is removed in a commit, or the repository is made private.

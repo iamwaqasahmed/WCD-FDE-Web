@@ -25,7 +25,7 @@ A forward deployed engineer is judged by a client outcome. Outcome ownership inc
 
 Barbara Minto's Pyramid Principle is public teaching background: answer first, then group supporting reasons. Military and public-service BLUF practice is the same habit in shorter form. Both exist because a senior reader decides under time pressure. A tour of screens spends that time and still leaves the gate unnamed.
 
-Week 1 Day 05 is the first midpoint: score the proof, draw the human step, and ask for a decision. Later Fridays repeat the habit: a change the interface cannot keep, a brief written from measurement, a proposal the client can run. Weeks 5 and 6 put the same readout on a real client. The nouns change. The ask remains.
+Week 1 Day 05 is the first midpoint: score the proof, draw the human step, and ask for a decision. Later Fridays repeat the habit: a change the interface cannot keep, a brief written from measurement, a proposal the client can run. A later client put the same readout on a real client. The nouns change. The ask remains.
 
 A delighted sponsor is a claim about a meeting. The outcome is a changed operation, measured against a baseline, with adoption and a rerunnable evaluation beside it. The readout can report that a sponsor was pleased. It still names the open gate.
 
@@ -312,7 +312,7 @@ Legal questions stay with counsel. The readout can name an open legal or privacy
 
 This topic appears at every steering readout, at each Friday decision, at the midpoint, at a change the interface cannot keep, at the brief, at the proposal, and on a real client.
 
-The running rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha readouts, counts, or measurements. When a course morning needs this idea, open the [course map](course-map.md). The lecture chapter still comes first. The lab still comes after the lecture.
+The running rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha readouts, counts, or measurements. When a course morning needs this idea, open the [course map](course-map.md). Open this topic when a rehearsal morning uses the idea. The day's files stay the lab.
 
 On a later client, ask what the room must decide, which figures are measured, which options were refused, and which gate remains open.
 
@@ -382,9 +382,9 @@ Open this topic when a morning uses a steering readout, BLUF, a decision request
 | Week 2 Day 05 | Tell steering what the deployment still cannot confirm. T61 sits beside it. |
 | Week 3 Day 05 | Report what the second measured run changed, and what the brief will include. |
 | Week 4 Day 05 | The proposal is a decision request. T62, T63, and T64 sit beside it. |
-| Weeks 5 and 6 | A real client needs the same readout. |
+| A later client | A real client needs the same readout. |
 
-The lecture chapter still comes first. The lab still comes after the lecture. This topic does not unlock a day and does not contain lab answers.
+Open this topic when a rehearsal morning uses the idea. The day's files stay the lab. This topic does not unlock a day and does not contain lab answers.
 
 ## 15. Review, transfer, and further reading
 
@@ -436,4 +436,4 @@ Lean slides. One idea each. Do not paste the topic onto the slides.
 11. **Refuse.** Happy sponsor as outcome. Unmarked figures. Go-live while a gate is open.
 12. **Artifact.** Steering readout.
 13. **Neighbors.** T04, T13, T58, T59, T61.
-14. **Course lookup.** Week 1 Day 05 through Week 4 Day 05. Lecture first. Lab after.
+14. **Course lookup.** Week 1 Day 05 through Week 4 Day 05.

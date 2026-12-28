@@ -301,7 +301,7 @@ Judgment in this topic is visible refusal, written into an artifact. Refuse to t
 
 Framing appears whenever a proposed solution arrives before the observed problem has been written down. Arrival can already refuse a person-owned decision and a build of the product name. The measurement morning uses the four tests to decide which jobs deserve a baseline. Later, a thin slice, a change request, a workshop, a requirements brief, a proposal, and a handover all return to the same pair and the same decision.
 
-The rehearsal client in this program is the fictional Al-Waha Health Cluster. Topics do not solve Al-Waha. On the course days that need this topic, hear the ask, keep claims marked as claims, write the observed problem beside the stated request, and choose go, reshape, or stop from the files you hold. Family assignment, wait figures, prices, and scores stay in those files. A clinician assigns urgency. The assistant does not. Weeks 5 and 6 are a different client. The nouns change. The decision does not.
+The rehearsal client in this program is the fictional Al-Waha Health Cluster. Topics do not solve Al-Waha. On the course days that need this topic, hear the ask, keep claims marked as claims, write the observed problem beside the stated request, and choose go, reshape, or stop from the files you hold. Family assignment, wait figures, prices, and scores stay in those files. A clinician assigns urgency. The assistant does not. A later client is a different client. The nouns change. The decision does not.
 
 ## 11. Failure modes
 

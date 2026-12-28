@@ -1,9 +1,10 @@
 import fs from "fs";
 import path from "path";
+import { isHostedEnvironment } from "./hosted-flag";
 
 function lectureRoot(): string {
   const mirror = path.resolve(process.cwd(), "lecture-mirror");
-  if (process.env.VERCEL && fs.existsSync(mirror)) return mirror;
+  if (isHostedEnvironment() && fs.existsSync(mirror)) return mirror;
   const local = path.resolve(process.cwd(), "..", "Lecture Notes");
   if (fs.existsSync(local)) return local;
   return mirror;

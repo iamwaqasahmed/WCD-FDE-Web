@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { resolveHref } from "./chapter";
+import { CopyBlock } from "./CopyBlock";
 import { useCitation, useOpenFile } from "./reference/context";
 
 function textOf(node: ReactNode): string {
@@ -43,6 +44,13 @@ export function MarkdownView({
         components={{
           a: ({ href, children }) => {
             const link = href ?? "";
+            if (/^https?:\/\//i.test(link)) {
+              return (
+                <a href={link} className="focus-ring" target="_blank" rel="noreferrer">
+                  {children}
+                </a>
+              );
+            }
             const target = link ? resolveHref(from, decodeHref(link)) : null;
             if (!target) {
               return <span>{children}</span>;
@@ -63,6 +71,7 @@ export function MarkdownView({
             const later = /^\s*later\b/i.test(textOf(children));
             return <blockquote className={later ? "callout" : undefined}>{children}</blockquote>;
           },
+          pre: ({ children }) => <CopyBlock>{children}</CopyBlock>,
           table: ({ children }) => (
             <div className="my-4 overflow-x-auto overflow-y-hidden rounded-xl border border-line">
               <table>{children}</table>

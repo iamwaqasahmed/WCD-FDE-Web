@@ -5,7 +5,7 @@ import { SignInForm } from "@/components/auth/SignInForm";
 
 export default function SignInPage() {
   return (
-    <AuthShell title="Sign in" body="Open the course with the account that holds your place.">
+    <AuthShell title="Sign in" body="Sign in with the account that holds your place.">
       <Suspense>
         <SignInForm />
       </Suspense>

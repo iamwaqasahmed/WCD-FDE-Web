@@ -12,12 +12,12 @@ export const learnerChapters = [
   {
     id: "world",
     label: "The world",
-    line: "The places, the documents, the nine problems, and the people.",
+    line: "The places, the documents, and the people a morning can open.",
   },
   {
     id: "mornings",
     label: "Twenty mornings",
-    line: "What arrives each day, and which earlier design that file can overturn.",
+    line: "Each morning adds a pack. Later files can overturn an earlier design.",
   },
 ] as const;
 

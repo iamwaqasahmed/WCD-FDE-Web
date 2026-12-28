@@ -23,7 +23,7 @@ export function AuthShell({
         </div>
       </header>
       <main className="mx-auto flex max-w-md flex-col px-6 py-12">
-        <p className="text-xs font-semibold tracking-[0.16em] text-gold uppercase">Your course account</p>
+        <p className="text-xs font-semibold tracking-[0.16em] text-gold uppercase">Your account</p>
         <h1 className="serif mt-2 text-4xl leading-tight text-ink">{title}</h1>
         <p className="mt-3 text-base leading-relaxed text-ink-soft">{body}</p>
         <div className="mt-8 rounded-2xl border border-line bg-paper-raised p-6 shadow-quiet">{children}</div>

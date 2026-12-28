@@ -186,9 +186,9 @@ Automated decisions that affect a person — refusal, eligibility, payment — a
 
 ### 7.9 Public background, not the course's law
 
-Public Saudi pages may be background. SDAIA generative-AI guidelines for government, published PDPL materials, and NDMO standards are names a Weeks 5 and 6 reader may meet. [C01](C01-saudi-public-sector.md), [C02](C02-sdaia-pdpl.md), [C03](C03-government-generative-ai.md). Read current official texts. Do not rely on a cached summary. Do not treat those pages as the rehearsal's law. Do not give legal advice.
+Public Saudi pages may be background. SDAIA generative-AI guidelines for government, published PDPL materials, and NDMO standards are names a later-client reader may meet. [C01](C01-saudi-public-sector.md), [C02](C02-sdaia-pdpl.md), [C03](C03-government-generative-ai.md). Read current official texts. Do not rely on a cached summary. Do not treat those pages as the rehearsal's law. Do not give legal advice.
 
-Real-client work in Weeks 5 and 6 follows the client's counsel and DPO. This topic still applies: list questions, name approvers, escalate.
+Real-client work on a later client follows the client's counsel and DPO. This topic still applies: list questions, name approvers, escalate.
 
 ### 7.10 Conditions, expiry, and change of use
 
@@ -288,7 +288,7 @@ Regulation and sign-off appear at arrival, at requirements, at privacy day, at p
 
 **Proposal.** Open gates and stopped slices appear on the readout. [T60](T60-executive-communication.md).
 
-**Weeks 5 and 6.** Real-client rules. Public background. Client counsel. Same habit.
+**a later client.** Real-client rules. Public background. Client counsel. Same habit.
 
 **Handover.** The sign-off note travels with the pack.
 

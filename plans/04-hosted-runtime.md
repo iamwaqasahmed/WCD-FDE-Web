@@ -8,12 +8,13 @@ A student who clicks Start Day 1 must either finish Day 1, or be told immediatel
 
 ## Decision
 
-Choose one:
+**B. Local-only rehearsal.** The public hosted site can show mornings. Check, interview, prepare, and steering stay off the hosted player. Completing the rehearsal requires the local install with Python 3.12.
 
-- **A. Hosted lab.** Sandboxed Python 3.12 execution, durable work folders, and checks on the server.
-- **B. Local-only rehearsal.** Public site can read mornings. Check, interview, prepare, and steering are removed from the hosted player. Sale of the rehearsal requires the local install.
+A hosted lab is out of this pass. Vercel still has no sandbox, no durable work disk, and no shipped grader.
 
-Do not leave the current state: buttons that 403.
+## Decision recorded
+
+The hosted offer is reading. The finishable rehearsal is local.
 
 ## Issues and repairs
 

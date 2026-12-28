@@ -1,6 +1,6 @@
 # Course map
 
-Each course day assumes some independent knowledge. Open these topics when the morning uses the idea. The lecture chapter still comes first. The lab still comes after the lecture. Topics do not unlock days and do not contain lab answers.
+Each rehearsal day assumes some independent knowledge. Open these topics when the morning uses the idea. The day's files stay the lab. Topics do not unlock days and do not contain lab answers.
 
 | Day | Open these topics |
 | --- | --- |
@@ -27,4 +27,4 @@ Each course day assumes some independent knowledge. Open these topics when the m
 
 Before Day 1, readers who need the floor should open [P01](P01-technical-english.md) through [P04](P04-cloud-vocabulary.md), and [T05](T05-terminal-git.md) through [T12](T12-coding-assistants.md) as needed.
 
-Before Weeks 5 and 6, open [T69](T69-learning-an-industry.md), [C01](C01-saudi-public-sector.md) through [C06](C06-real-client-discovery.md), and the delivery cluster T58 to T64.
+After the rehearsal, optional transfer reading is [T69](T69-learning-an-industry.md), [C01](C01-saudi-public-sector.md) through [C06](C06-real-client-discovery.md), and the delivery cluster T58 to T64. This product ends at Week 4 Day 5.

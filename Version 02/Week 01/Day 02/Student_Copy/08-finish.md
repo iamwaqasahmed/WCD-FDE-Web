@@ -16,17 +16,17 @@ python -m alwaha.check brief --work "../Week 01/Day 02/Student_Copy/work" --prof
 
 2. In the `work` folder, create a new file named `knowledge.md`. Paste the heading below. Replace the two answer lines with your own sentences.
 
-- Question 1 is `p-info`. [problems.md](packet/release/problems.md) describes it as patients calling for hours, preparation, and documents. That family word is `retrieve`. Fine-tuning would bake a document into the model. The document changes by site and by version. Say that in your sentence.
-- Question 2 is `p-clock`, the board's wait chart. Its family cell is only `no-model`. The fix is the query on `booking_date`. Empty chairs, `p-slots`, are the same kind of answer if you would rather name that one. Say which id you mean, and why a model is the wrong tool.
+- Question 1 asks which problem fits retrieval better than fine-tuning. Use [problems.md](packet/release/problems.md) and say why.
+- Question 2 asks for a problem where a model is the wrong tool. Name the id and say why.
 
 ```text
 # Knowledge
 
-1. Name a problem where retrieval fits better than fine-tuning.
+1. Your answer.
 
 Your answer. Name the problem id.
 
-2. Name one problem where a model is the wrong tool.
+2. Your answer.
 
 Your answer. Name the problem id.
 ```
@@ -81,7 +81,7 @@ The check looks for these sentences outside a claim row. It matches them in any 
 
 ## Done
 
-The day is done when both checks print `passed` and `work/knowledge.md` answers both questions. The check does not read those sentences. Line 1 names `p-info` and says why retrieval fits better than fine-tuning. Line 2 names `p-clock` or `p-slots` and says why a model is the wrong tool. Search the file for those ids before you stop.
+Write line 1 in your own sentence from today's files.
 
 Keep `work/` and the worksheets. The solution copy, when you receive it, is how you compare your pages with a finished set. Leave `problem_simulation/build` closed.
 
@@ -89,7 +89,7 @@ Keep `work/` and the worksheets. The solution copy, when you receive it, is how 
 
 The Done section above is the gate. `knowledge.md` is part of that gate. The [optional review](../../../learning/review.md) is not filed. The checks do not read it.
 
-If `Solution_Copy` is already on disk beside this folder, this is the moment it is for. Open [the solution README](../Solution_Copy/README.md) only after Done is true. Do not start in its `work/` folder. The trainer chapter there is optional.
+After the checks pass, the site can open a comparison for this day. Leave any solution folder closed until that pass is recorded.
 
 Tomorrow the event stream, the SLA policy, and the business calendar arrive. Intake runs from `referral.submitted` to a held approval. It does not book.
 

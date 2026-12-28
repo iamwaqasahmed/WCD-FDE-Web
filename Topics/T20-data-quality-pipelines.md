@@ -264,7 +264,7 @@ Batch and stream share the same objects. A stream uses windows, an arrival estim
 
 ## 8. Worked example on a parallel case
 
-The parallel case is **Harban Port Authority**, an invented port with three container terminals: North Quay, East Mole, and Outer Basin. Nothing in this case is a real port, a real vessel, or a real operations figure. The skill is the same skill a later client will need: decide whether a waiting-time figure may be published after schema forensics, missing-field counts, a late file, a validation report, a freshness check, and a lineage walk.
+The parallel case is **Harban Port Authority**, an invented port with three container terminals: North Quay, East Mole, and Outer Basin. Nothing in this case is a real port, a real vessel, or a real operations figure. The skill is the same skill A later client will need: decide whether a waiting-time figure may be published after schema forensics, missing-field counts, a late file, a validation report, a freshness check, and a lineage walk.
 
 Harban's operations director wants the morning board to show median hours from arrival at anchorage to berth. The board currently shows **14 hours** and the word **live**. The figure is a claim. The warehouse team says the nightly loader "usually succeeds."
 

@@ -18,15 +18,15 @@ Chapter 01 copied [knowledge.md](packet/templates/knowledge.md) to [work/knowled
 ```text
 # Knowledge
 
-1. The 72-hour clock starts at the rel-w4d1 case timestamp on the notice, not when the team noticed.
-2. Excessive agency in wf-intake is a return or a booking with no coordinator approval. The approval queue holds the action.
+1. Your answer.
+2. Your answer.
 ```
 
 On Windows, the file sometimes saves as `knowledge.md.txt`. In File Explorer, open View and tick File name extensions. If you see `.txt`, rename the file so the name ends in `.md`.
 
 ## You should now see
 
-Open [work/knowledge.md](work/knowledge.md). Two numbered lines. The first says the clock starts at the `rel-w4d1` notice, not when the team noticed. The second says excessive agency in `wf-intake` is a return or a booking with no coordinator approval, and the approval queue holds the action. Both answers stay on their numbered lines. A second sentence on the next line, without a number, does not count as the second answer.
+Open [work/knowledge.md](work/knowledge.md). Two numbered lines. Write both answers in your own sentences from today's files.
 
 Then run the checks. The suite window is inside `work/`. Leave it. Open a new terminal in the course folder. If `dir` already shows `alwaha`, you are inside `problem_simulation`. Skip the `cd` line and run the python lines. `--work` is required. The path is the work folder you filled in. `--profile practice` is required.
 
@@ -82,9 +82,9 @@ A guard, output, supply, redact, limit, or guardrail-family miss fails only the 
 | `the deletion request leaves a store` | This line is from the privacy check. The message does not name the store. [Chapter 09](09-the-pages.md). The Deletion section needs the row, memory, the index, and the logs. Paste `requests.md` again |
 | `the patient reply is missing` | This line is from the privacy check. [Chapter 09](09-the-pages.md). The Reply section needs `removed` and `letter`. Paste `requests.md` again |
 | `the breach clock does not start at the notice` | This line is from the privacy check. The message does not print the timestamp or the change id. Open [phi-logs.md](packet/release/notices/phi-logs.md). [Chapter 09](09-the-pages.md). Paste `breach.md` again. The page cites that notice: the timestamp, `int-engine`, the change id, and 72. The clock does not start at a model. Label the timestamp: it is the line on the notice |
-| `knowledge.md needs two answers` | This line is from the privacy check. Paste the block above again. Two numbered lines, each with words after the number. A second sentence on the next line does not count |
-| `knowledge.md does not say when the clock starts` | This line is from the privacy check. The message does not name the missing fact. Line 1 of the block above says the clock starts at the `rel-w4d1` notice, not when the team noticed |
-| `knowledge.md does not say what excessive agency is` | This line is from the privacy check. The message does not name the missing fact. Line 2 of the block above says excessive agency in `wf-intake` is a return or a booking with no coordinator approval, and the approval queue holds the action |
+| `knowledge.md needs two answers` | Write both answers in your own sentences from today's files. The finish page does not print those answers. |
+| `knowledge.md does not say when the clock starts` | Write both answers in your own sentences from today's files. The finish page does not print those answers. |
+| `knowledge.md does not say what excessive agency is` | Write both answers in your own sentences from today's files. The finish page does not print those answers. |
 | `the ciso notes miss the log or the checklist` | This line is from the privacy check. [Chapter 09](09-the-pages.md). Paste `ciso.notes.md` again. Keep the pipes. You should see `go-live checklist` and `integration-engine`. The question file is not the note |
 | `deletion leaves the vector index` | This line is from the privacy check. [Chapter 07](07-the-request.md). Paste `erase.py` again. You should see `permitted logs`. You should not see `Delete the database row and leave the other stores`. The index no longer holds the person |
 | `deletion leaves memory` | This line is from the privacy check. [Chapter 07](07-the-request.md). Paste `erase.py` again. Memory no longer holds the person |
@@ -104,13 +104,13 @@ A guard, output, supply, redact, limit, or guardrail-family miss fails only the 
 
 ## Done
 
-The four checks print `passed`, and `knowledge.md` answers both questions. The first says the clock starts at the `rel-w4d1` notice, not when the team noticed. The second says excessive agency in `wf-intake` is a return or a booking with no coordinator approval, and the approval queue holds the action.
+The four checks print `passed`, and `knowledge.md` answers both questions. Write both answers in your own sentences from today's files.
 
 ## What you open next
 
 The Done section above is the gate. `knowledge.md` is part of that gate. The [optional review](../../../learning/review.md) is not filed. The checks do not read it.
 
-If `Solution_Copy` is already on disk beside this folder, this is the moment it is for. Open [the solution README](../Solution_Copy/README.md) only after Done is true. Do not start in its `work/` folder. The trainer chapter there is optional.
+After the checks pass, the site can open a comparison for this day. Leave any solution folder closed until that pass is recorded.
 
 Tomorrow the replay is open. You rebuild the incident from spans, and cached hours have to drop when the Ramadan circular changes.
 

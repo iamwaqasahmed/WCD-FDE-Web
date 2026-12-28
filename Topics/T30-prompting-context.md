@@ -397,7 +397,7 @@ Open this topic when a morning needs prompting, structured output, or context en
 | --- | --- |
 | Week 1 Day 04 | Caller-facing paths, structured replies, turn context, refusals, and the habit that parseability is not truth or authorization. Open beside [T35](T35-tools-workflows-agents.md), [T37](T37-mcp-tool-contracts.md), [T38](T38-human-in-the-loop.md), and [T53](T53-ai-security.md). |
 
-The lecture chapter still comes first. The lab still comes after the lecture. This topic does not unlock the day and does not contain the day's answers.
+Open this topic when a rehearsal morning uses the idea. The day's files stay the lab. This topic does not unlock the day and does not contain the day's answers.
 
 Later mornings that evaluate, retrieve, or operate a model path will reuse the same duties. The lookup for this topic's first required use is Week 1 Day 04.
 

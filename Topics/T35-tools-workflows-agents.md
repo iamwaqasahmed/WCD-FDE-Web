@@ -315,7 +315,7 @@ The note also names the offered catalog per turn: which tools a status lookup ma
 
 Week 1 Day 03 for the intake workflow. Week 1 Day 04 for tools and a human wait. Week 4 Day 01 for excessive agency.
 
-The lecture chapter still comes first. The lab still comes after the lecture. This topic does not contain lab commands or rehearsal answers.
+Open this topic when a rehearsal morning uses the idea. The day's files stay the lab. This topic does not contain lab commands or rehearsal answers.
 
 ## 15. Review, transfer, and further reading
 

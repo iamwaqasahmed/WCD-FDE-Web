@@ -3,6 +3,8 @@
 
 # FDE Programs Syllabus
 
+This file is the accepted classroom program. The self-paced site delivers the Week 1 to Week 4 rehearsal only. It does not deliver Weeks 5 and 6. The self-paced site does not compute the classroom syllabus weights, distinction bands, or the 25% real-client grade.
+
 ## Program Description
 
 ### About the Program

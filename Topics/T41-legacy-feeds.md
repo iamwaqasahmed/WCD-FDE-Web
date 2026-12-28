@@ -251,7 +251,7 @@ When evidence is missing, close the live promise in public. Say what still works
 
 Legacy and sector feeds appear in the sign-in and feeds week, at a site change, and at the final connections. Discovery finds the file the night operator already watches. Scoping writes which sites can confirm live. Testing pins the file clock. Handover leaves the missed-file alert with a named clerk.
 
-The rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha sites, fields, counts, or measurements. When a course morning needs this idea, open the course map. The lecture chapter still comes first. The lab still comes after the lecture.
+The rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha sites, fields, counts, or measurements. When a course morning needs this idea, open the course map. Open this topic when a rehearsal morning uses the idea. The day's files stay the lab.
 
 On a later real-client project the nouns change. The duties stay: pin the spec, generate the client, queue what the file cannot confirm, consume HR events that cancel work, and require the handoff summary.
 
@@ -378,5 +378,5 @@ Lean slides. One idea each. Do not paste the topic onto the slides.
 10. **Healthcare bound.** Operational feeds. Clinician assigns urgency. Emergency wording to a human.
 11. **Failure.** Live promise from a file. Hand-kept removed field. Blank handoff.
 12. **Artifact.** Feed note and site capability card.
-13. **Course lookup.** Week 2 feeds. Week 4 Day 05 handover. Lecture first. Lab after.
+13. **Course lookup.** Week 2 feeds. Week 4 Day 05 handover.
 14. **Transfer.** One legacy feed at work. Name its clock.

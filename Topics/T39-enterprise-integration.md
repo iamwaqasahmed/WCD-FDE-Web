@@ -236,7 +236,7 @@ When evidence is missing, close the path in public. Say what still works. A live
 
 Integration appears after the thin slice, when real systems arrive, and again at handover. Discovery names the systems people actually use, including the spreadsheet and the night file. Scoping writes which interfaces are in, and which live promises are out. The first connector is often a read. Writes wait for identity, idempotency, and an owner who will accept a failed write.
 
-The rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha interfaces, fields, counts, or measurements. When a course morning needs this idea, open the course map. The lecture chapter still comes first. The lab still comes after the lecture.
+The rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha interfaces, fields, counts, or measurements. When a course morning needs this idea, open the course map. Open this topic when a rehearsal morning uses the idea. The day's files stay the lab.
 
 On a later real-client project the nouns change. The duties stay: name the system of record, name the interface clock, choose the smallest path, refuse a live promise the interface cannot confirm, and leave a note a later owner can run.
 
@@ -365,5 +365,5 @@ Lean slides. One idea each. Do not paste the topic onto the slides.
 10. **Failure.** Live promise from a nightly file. Silent field drop. Guess diagnosis.
 11. **Artifact.** Integration note and boundary card.
 12. **Neighbors.** T08, T19, T40, T41, T42.
-13. **Course lookup.** Week 2 connections. Week 4 Day 05 handover. Lecture first. Lab after.
+13. **Course lookup.** Week 2 connections. Week 4 Day 05 handover.
 14. **Transfer.** Two systems at work. One fact that must cross.

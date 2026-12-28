@@ -10,13 +10,13 @@ Use the failure table at the bottom only when a check fails. It is not more work
 
    In the editor, open the `work` folder and create a new file named `knowledge.md`. If you use File Explorer instead, open that folder, right-click, choose New, then Text Document, and name it `knowledge.md`. On Windows the name sometimes becomes `knowledge.md.txt`. Click the name and remove `.txt`. If you cannot see `.txt`, in File Explorer open View and tick File name extensions, then rename the file so the name ends in `.md` only.
 
-   Open the file. If anything is already in it, select the whole file and delete it. Copy the lines inside the block below. Do not copy the line of three backticks that opens the block, and do not copy the line of three backticks that closes it. Paste. Save. These are the finished sentences. Line 1 says a fixed sleep follows the wall clock, and the receipt follows the case clock, which the switch can hold. Line 2 says the journey asserts the mock state from a recorded fixture, not the model's sentence.
+Write both answers in your own sentences from today's files.
 
 ```text
 # Knowledge
 
-1. A fixed sleep follows the wall clock. The receipt follows the case clock, and the switch can hold it.
-2. The journey asserts the mock state from a recorded fixture, not the model's sentence.
+1. Your answer.
+2. Your answer.
 ```
 
 2. Open a terminal in the course folder, the same way as chapter 01. `dir` should list `problem_simulation` and `Week 02`. If chapter 01 told you to use `py`, use `py` here. If that window is already inside `problem_simulation`, skip the `cd` line and run the python lines. Run the first python line. Read what it prints. Then run the second python line. A failure on the first does not stop you from running the second. They grade different files.
@@ -34,7 +34,7 @@ chk-w2-tests passed.
 chk-w2-ux passed.
 ```
 
-`work/knowledge.md` has both answers. The first says a fixed sleep follows the wall clock and the receipt follows the case clock. The second says the journey asserts the mock state from a recorded fixture.
+`work/knowledge.md` has both answers in your own sentences.
 
 ## If a check fails
 
@@ -61,9 +61,9 @@ A failed check prints `failed`, then one or more lines that start with a dash. T
 | `the fixture note is missing` | [Chapter 09](09-the-pages.md). Paste `fixtures.md` again. The note says the journey reads the recorded fixture and asserts the mock state |
 | `sprint.md does not sequence the suite before sign-off` | [Chapter 05](05-the-sprint.md). The suite sentence has to sit above the usability sentence. Paste `sprint.md` again |
 | `the suite is not in CI` | The workflow was edited or is missing. Run `prepare_work.py`. Do not edit `ci.yml`. Paste chapters 05 through 09 again if the second run restored the blanks |
-| `knowledge.md needs two answers` | Paste the block above again. Two numbered lines |
-| `knowledge.md does not say why a sleep fails` | Line 1 of the block above says a fixed sleep follows the wall clock and the receipt follows the case clock |
-| `knowledge.md does not say what an AI journey asserts` | Line 2 of the block above says the journey asserts the mock state from a recorded fixture |
+| `knowledge.md needs two answers` | Write both answers in your own sentences from today's files. The finish page does not print those answers. |
+| `knowledge.md does not say why a sleep fails` | Write both answers in your own sentences from today's files. The finish page does not print those answers. |
+| `knowledge.md does not say what an AI journey asserts` | Write both answers in your own sentences from today's files. The finish page does not print those answers. |
 | `a watermarked sample is in the work directory` | A copy of `model.json` is in `work/`. Delete that copy. The message does not print the watermark |
 | `The system cannot find the path specified` or `No such file or directory` on the `cd` line | Run `dir`. If the list shows `alwaha`, you are already inside `problem_simulation`. Skip the `cd` line. If the list shows `app` and `tests`, this window is inside `work/`. Open a new terminal in the course folder, the one whose `dir` lists `problem_simulation` and `Week 02`, and run the block from the `cd` line |
 | `SyntaxError` or `IndentationError` | Run `python "Week 02/Day 03/Student_Copy/prepare_work.py"` from the course folder. Then paste chapters 05 through 09 again from the chapter source. Do not repair the spaces by hand |
@@ -78,7 +78,7 @@ Keep `work/` and the receipt-lines worksheet. The solution copy, when you receiv
 
 The Done section above is the gate. `knowledge.md` is part of that gate. The [optional review](../../../learning/review.md) is not filed. The checks do not read it.
 
-If `Solution_Copy` is already on disk beside this folder, this is the moment it is for. Open [the solution README](../Solution_Copy/README.md) only after Done is true. Do not start in its `work/` folder. The trainer chapter there is optional.
+After the checks pass, the site can open a comparison for this day. Leave any solution folder closed until that pass is recorded.
 
 Tomorrow the deployment standard arrives. You leave with a private-cloud URL and a health probe that reports the registered hash.
 

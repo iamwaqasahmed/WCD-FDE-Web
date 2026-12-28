@@ -231,7 +231,7 @@ A classification may be missing. Stop and ask. Do not guess.
 
 ## 10. Where this appears in an FDE engagement
 
-Arrival, data days, privacy day, and Weeks 5–6.
+Arrival, data days, and privacy day.
 
 The running rehearsal client is fictional. This topic leaves Al-Waha questions for the course. Real PDPL is background for real clients, not course law.
 
@@ -284,7 +284,7 @@ A question list for the DPO. Not a legal opinion.
 
 ## 14. Course lookup
 
-Week 1 Day 01 background. Week 4 Day 01. Weeks 5–6.
+Week 1 Day 01 background. Week 4 Day 01.
 
 This topic does not unlock a day and does not contain lab answers. It is not legal advice.
 

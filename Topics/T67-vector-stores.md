@@ -330,7 +330,7 @@ Legal deletion questions stay with the client's DPO. The index note can list sto
 
 This topic appears on retrieval day, on deletion day, when a vendor proposes a vector database, and whenever an index must be operated after the author leaves.
 
-The running rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha indexes, counts, or measurements. When a course morning needs this idea, open the [course map](course-map.md). The lecture chapter still comes first. The lab still comes after the lecture.
+The running rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha indexes, counts, or measurements. When a course morning needs this idea, open the [course map](course-map.md). Open this topic when a rehearsal morning uses the idea. The day's files stay the lab.
 
 On a later client, ask which store they can operate, which metadata exists, how refresh runs, how tenants are isolated, and whether deletion includes the index.
 
@@ -399,9 +399,9 @@ Open this topic when a morning uses a vector store, an index, metadata filters, 
 | Week 3 Day 03 | Retrieval becomes a citation path over an index. T32 and T33 sit beside it. |
 | Week 4 Day 01 | Deletion and security include the index. T54 sits beside it. |
 | Week 3 Day 02 | Hours-like facts stay on retrieval. The store must refresh. |
-| Weeks 5 and 6 | A real client may already run a store. Use what they can operate. |
+| A later client | A real client may already run a store. Use what they can operate. |
 
-The lecture chapter still comes first. The lab still comes after the lecture. This topic does not unlock a day and does not contain lab answers.
+Open this topic when a rehearsal morning uses the idea. The day's files stay the lab. This topic does not unlock a day and does not contain lab answers.
 
 ## 15. Review, transfer, and further reading
 
@@ -452,4 +452,4 @@ Lean slides. One idea each. Do not paste the topic onto the slides.
 11. **Refuse.** Vectors without metadata. Snapshot forever.
 12. **Artifact.** Index note.
 13. **Neighbors.** T32, T33, T43, T54.
-14. **Course lookup.** Week 3 Day 03. Week 4 Day 01. Lecture first. Lab after.
+14. **Course lookup.** Week 3 Day 03. Week 4 Day 01.

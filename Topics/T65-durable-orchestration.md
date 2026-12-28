@@ -316,7 +316,7 @@ When the client is clinical, keep urgency with a clinician. Give no care protoco
 
 This topic appears on intake day, on any human wait, on failover day, and whenever a retry or a crash can lose in-flight work.
 
-The running rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha workflows, counts, or measurements. When a course morning needs this idea, open the [course map](course-map.md). The lecture chapter still comes first. The lab still comes after the lecture.
+The running rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha workflows, counts, or measurements. When a course morning needs this idea, open the [course map](course-map.md). Open this topic when a rehearsal morning uses the idea. The day's files stay the lab.
 
 On a later client, ask where in-flight state lives, what happens on restart, how retries are keyed, and whether the client can operate an engine.
 
@@ -386,9 +386,9 @@ Open this topic when a morning uses a human wait, a long-running workflow, a ret
 | Week 1 Day 04 | A write waits for a person. The wait must survive. |
 | Week 4 Day 04 | Failover must reload in-flight work. T50 sits beside it. |
 | Week 2 Day 05 | A queued file-only request is a durable wait on a slower clock. |
-| Weeks 5 and 6 | A real client intake still cannot lose a wait on restart. |
+| A later client | A real client intake still cannot lose a wait on restart. |
 
-The lecture chapter still comes first. The lab still comes after the lecture. This topic does not unlock a day and does not contain lab answers.
+Open this topic when a rehearsal morning uses the idea. The day's files stay the lab. This topic does not unlock a day and does not contain lab answers.
 
 ## 15. Review, transfer, and further reading
 
@@ -439,4 +439,4 @@ Lean slides. One idea each. Do not paste the topic onto the slides.
 11. **Refuse.** In-memory wait. Ack as completion.
 12. **Artifact.** Workflow note.
 13. **Neighbors.** T35, T38, T40, T50.
-14. **Course lookup.** Week 1 Day 03. Week 4 Day 04. Lecture first. Lab after.
+14. **Course lookup.** Week 1 Day 03. Week 4 Day 04.

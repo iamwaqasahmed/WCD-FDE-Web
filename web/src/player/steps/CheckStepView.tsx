@@ -17,6 +17,7 @@ export function CheckStepView({
   step,
   nextId,
   passed,
+  checksAvailable,
   onPassed,
   onOpenWork,
 }: {
@@ -25,6 +26,7 @@ export function CheckStepView({
   step: CheckStep;
   nextId: string | null;
   passed: boolean;
+  checksAvailable: boolean;
   onPassed: () => void;
   onOpenWork?: () => void;
 }) {
@@ -35,6 +37,10 @@ export function CheckStepView({
   const missed = results.some((result) => result.code !== 0);
 
   async function run() {
+    if (!checksAvailable) {
+      setError("Checks run only on a local install with Python 3.12.");
+      return;
+    }
     setBusy(true);
     setError("");
     setOk(false);
@@ -61,14 +67,18 @@ export function CheckStepView({
         ? { label: "Next day", href: `/lessons/${nextId}` }
         : ok
           ? { label: primaryLabel("check"), note: "Tonight is done." }
-          : { label: primaryLabel("check"), onClick: run },
+          : { label: primaryLabel("check"), disabled: !checksAvailable, onClick: run },
   );
 
   return (
     <StepFrame
       kind="check"
       title={step.title}
-      lede="These are the checks named in the finish chapter. A miss names the problem and stays beside the work."
+      lede={
+        checksAvailable
+          ? "These are the checks named in the finish chapter. A miss names the problem and stays beside the work."
+          : "These checks cannot run on this host. Finish the day on a local install with Python 3.12."
+      }
     >
       <div className="mb-4">
         <SolutionLock passed={passed || ok} />

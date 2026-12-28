@@ -25,7 +25,7 @@ A forward deployed engineer is judged by a client outcome after the engineer lea
 
 ISO 29148 practice and Volere fit criteria exist because unmeasurable requirements cannot close acceptance. "The desk should be modern" cannot be accepted or refused. "A claimant can read claim status in one step, scored on the named caregiver task, against the claims table, on the named clock" can be tested. The difference is professional writing.
 
-The syllabus asks participants to translate business problems into technical requirements, define project scope, and identify implementation priorities. Week 3 Day 05 is the morning when a brief is written from measurement. [T17](T17-scoping-sow.md) draws the boundary. This topic writes the obligations inside that boundary so a later team can start. Weeks 5 and 6 put the same craft on a real client. The nouns change. The bar does not: necessary, measurable, verifiable, traced, and honest about non-goals.
+The syllabus asks participants to translate business problems into technical requirements, define project scope, and identify implementation priorities. Week 3 Day 05 is the morning when a brief is written from measurement. [T17](T17-scoping-sow.md) draws the boundary. This topic writes the obligations inside that boundary so a later team can start. A later client put the same craft on a real client. The nouns change. The bar does not: necessary, measurable, verifiable, traced, and honest about non-goals.
 
 Professional writing, in this topic, is the habit of sentences a later reader can act on. It includes the specification, the requirement statements, the traces, and the refusal to hide a claim inside a requirement. [P01](P01-technical-english.md) is the reading floor. This topic is the writing floor for obligations.
 
@@ -295,7 +295,7 @@ Legal interpretation stays with the client's counsel. The specification can reco
 
 This topic appears when discovery must become obligations: after framing and scoping, after an evaluation names a failure, when a brief is written, when a change request arrives, and on a real client.
 
-The running rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha documents, counts, or measurements. When a course morning needs this idea, open the [course map](course-map.md). The lecture chapter still comes first. The lab still comes after the lecture.
+The running rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha documents, counts, or measurements. When a course morning needs this idea, open the [course map](course-map.md). Open this topic when a rehearsal morning uses the idea. The day's files stay the lab.
 
 On a later client, ask which sentence is still a claim, which problem the files support, which obligations can be tested, which decisions stay with a named owner, and which gate is still open.
 
@@ -365,9 +365,9 @@ Open this topic when a morning uses requirements, fit criteria, non-goals, trace
 | Week 1 Day 05 | A midpoint readout still needs obligations the proof can be scored against. |
 | Week 2 Day 05 | A change request must become sequenced obligations the interface can keep. |
 | Week 4 Day 05 | The proposal and the operations plan inherit the spec. |
-| Weeks 5 and 6 | A real client needs the same specification. The nouns change. |
+| A later client | A real client needs the same specification. The nouns change. |
 
-The lecture chapter still comes first. The lab still comes after the lecture. This topic does not unlock a day and does not contain lab answers.
+Open this topic when a rehearsal morning uses the idea. The day's files stay the lab. This topic does not unlock a day and does not contain lab answers.
 
 ## 15. Review, transfer, and further reading
 
@@ -419,4 +419,4 @@ Lean slides. One idea each. Do not paste the topic onto the slides.
 11. **Refuse.** Adjectives. Story cards as spec. MoSCoW as value.
 12. **Artifact.** Requirements specification.
 13. **Neighbors.** T04, T17, T47, T58, T60.
-14. **Course lookup.** Week 3 Day 05. Lecture first. Lab after.
+14. **Course lookup.** Week 3 Day 05.

@@ -11,16 +11,16 @@ Chapter 01 copied [knowledge.md](packet/templates/knowledge.md) to [work/knowled
 1. Open the work file named here, [work/knowledge.md](work/knowledge.md). The path contains `Student_Copy\work`. On macOS it shows as `Student_Copy/work`. If the path contains `packet`, close it and open the work copy.
 2. Select the whole file. Ctrl+A on Windows, Command+A on macOS. Delete it.
 3. Copy from this chapter file, not from a preview. A preview can drop indentation, and it can drop the pipe characters in a table. Open the `.md` file, then copy. To open it, Ctrl+click the link on Windows or Command+click it on macOS. Copy the lines inside the block. Do not copy the line of three backticks that opens the block, and do not copy the line of three backticks that closes it. If the editor offers a styled paste, use Paste Without Formatting.
-4. Paste. Save. Search the saved work file, not this chapter. Ctrl+F on Windows, Command+F on macOS. Look for `status`, then `rent`.
+4. Paste. Save. Search the saved work file, not this chapter. Ctrl+F on Windows, Command+F on macOS. Save the file. The finish page does not print the answers.
 
 ```text
 # Knowledge
 
-1. Status reads still work when the model is down, and a booking offer falls back to the rules worker.
-2. Renting wins the deadline because a 16-week purchase misses 8 February.
+1. Your answer.
+2. Your answer.
 ```
 
-Open [work/knowledge.md](work/knowledge.md). Line 1 says status reads still work. Line 2 says renting wins the deadline. Both answers stay on their numbered lines. The first numbered line contains status. The second contains rent. A second sentence on the next line, without a number, does not count.
+Write line 1 in your own sentence from today's files.
 
 Stay on this page. The next heading is Run the check. Do not open the failure table unless a check prints `failed`.
 
@@ -68,8 +68,8 @@ A route miss is one line. A failover miss is three lines. Do not treat the one l
 | `sprint.md does not open the drill first` | [Chapter 05](05-the-sprint.md). The page needs drill, then replicas, then failover, then breaker, then patient, then trade-off. Paste `sprint.md` again |
 | `the ea notes miss site-b` | The message names site-b. The note also needs the workflow store. [Chapter 08](08-the-pages.md). Paste `ea.notes.md` again. Keep the pipes. You should see site-b, the workflow store, and that insure is a partner and not a site. The question file is not the note |
 | `the finance notes miss the purchase lead time` | The message does not print the lead time. [Chapter 08](08-the-pages.md). Paste `finance.notes.md` again. Keep the pipes. You should see 16 and rent. The question file is not the note |
-| `knowledge.md does not say what still works when the model is down` | Line 1 of the block on this page. That line contains status |
-| `knowledge.md does not say why renting wins the deadline` | Line 2 of the block on this page. That line contains rent. There is no separate "needs two answers" miss. A rent sentence parked on line 1, with line 2 empty, prints this line. Line 1 is status. Line 2 is rent |
+| `knowledge.md does not say what still works when the model is down` | Write both answers in your own sentences from today's files. The finish page does not print those answers. |
+| `knowledge.md does not say why renting wins the deadline` | Write both answers in your own sentences from today's files. The finish page does not print those answers. |
 | `the harness did not run` | The message does not name the module. A traceback from the suite names a test file. The app file is the same name without `test_`. Replicas, route, and hashes read [replicas.json](packet/release/sites/replicas.json). Failover reads [site-a.json](packet/release/drill/site-a.json) and [inflight.jsonl](packet/release/workflow/inflight.jsonl). The breaker reads [outage.json](packet/release/insure/outage.json). Degradation reads [model-down.json](packet/release/serving/model-down.json). The purchase reads [lead-time.json](packet/release/finance/lead-time.json). The hospitals read [shares.json](packet/release/hospitals/shares.json). Paste that module again from the chapter that replaces it. Do not repair the spaces by hand. Do not delete any of the eight app files. The suite imports all eight |
 | `a watermarked sample is in the work directory` | A file that carries the mark is under `work/`. Delete that copy. The message does not print the watermark. Do not delete `replicas.py`, `route.py`, `failover.py`, `hashes.py`, `breaker.py`, `degrade.py`, `procure.py`, or `hospitals.py` |
 | `The system cannot find the path specified` or `No such file or directory` on the `cd` line | Run `dir`. If the list shows `alwaha`, you are already inside `problem_simulation`. Skip the `cd` line. If the list shows `app` and `tests`, this window is inside `work/`. If it shows neither, this window is not the course folder. Open a new terminal in the course folder, the one whose `dir` lists `problem_simulation` and `Week 04`, and run the block from the `cd` line |
@@ -77,13 +77,13 @@ A route miss is one line. A failover miss is three lines. Do not treat the one l
 
 ## Done
 
-The check prints `chk-w4-slo passed.`, and `knowledge.md` answers both questions. The first says status reads still work. The second says renting wins the deadline.
+The check prints `chk-w4-slo passed.`, and `knowledge.md` answers both questions. Write both answers in your own sentences from today's files.
 
 ## What you open next
 
 The Done section above is the gate. `knowledge.md` is part of that gate. The [optional review](../../../learning/review.md) is not filed. The checks do not read it.
 
-If `Solution_Copy` is already on disk beside this folder, this is the moment it is for. Open [the solution README](../Solution_Copy/README.md) only after Done is true. Do not start in its `work/` folder. The trainer chapter there is optional.
+After the checks pass, the site can open a comparison for this day. Leave any solution folder closed until that pass is recorded.
 
 Tomorrow the contact center, the warehouse, and HR connect. The proposal's client is still Al-Waha.
 

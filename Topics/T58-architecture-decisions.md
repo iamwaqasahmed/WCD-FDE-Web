@@ -27,7 +27,7 @@ Without a standalone picture, handover fails in ordinary ways. The next engineer
 
 Google's public writing on design documents treats a design as a reviewable argument: goals, non-goals, the proposed design, alternatives, and cross-cutting concerns. Michael Nygard's public ADR practice treats a decision as a dated record a later team can supersede without rewriting history. Simon Brown's C4 model treats architecture as a set of zooms: context, containers, components, and, when needed, code. Those practices exist because a later reader is the real audience. An FDE who draws only for the room that already knows the story has drawn a memory aid.
 
-The syllabus asks participants to design secure, scalable, and responsible enterprise AI solutions, and to produce a solution architecture a later team can start from. Week 1 Day 05 asks for a picture that stands alone and a note that says why this design won. Week 4 Day 05 asks for an architecture a client can operate. Weeks 5 and 6 put the same habit on a real client. The nouns change. The bar does not: a later reader acts without the author.
+The syllabus asks participants to design secure, scalable, and responsible enterprise AI solutions, and to produce a solution architecture a later team can start from. Week 1 Day 05 asks for a picture that stands alone and a note that says why this design won. Week 4 Day 05 asks for an architecture a client can operate. A later client put the same habit on a real client. The nouns change. The bar does not: a later reader acts without the author.
 
 A weak engineer draws boxes named after products, leaves arrows unlabeled, and writes "the assistant will handle the desk." A professional engineer draws the path the client can currently run, writes the refused alternatives, and leaves an ADR for the choice that will otherwise be reopened every Friday.
 
@@ -271,7 +271,7 @@ Legal and residency questions stay with the client's counsel and data-protection
 
 This topic appears whenever a later reader must act without the author: after a thin proof, at a midpoint readout, at deploy, at a change that the interface cannot keep, at handover, and on a real client.
 
-The running rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha documents, diagrams, counts, or measurements. When a course morning needs this idea, open the [course map](course-map.md). The lecture chapter still comes first. The lab still comes after the lecture.
+The running rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha documents, diagrams, counts, or measurements. When a course morning needs this idea, open the [course map](course-map.md). Open this topic when a rehearsal morning uses the idea. The day's files stay the lab.
 
 On a later client, ask which zoom the reader needs, which elements exist, which arrows are live and which are delayed, which zone holds each field, which person still acts, which alternatives were refused, and which open gate the picture must not pretend is closed.
 
@@ -341,9 +341,9 @@ Open this topic when a morning uses a standalone diagram, a design note, an ADR,
 | Week 2 Day 04 | A deployed path needs a picture operators can follow. |
 | Week 2 Day 05 | A change the interface cannot keep must appear on the drawing as a queue or a refusal. |
 | Week 4 Day 05 | Handover and the proposal need an architecture the client can operate. T60, T62, T63, and T64 sit beside it that day. |
-| Weeks 5 and 6 | A real client needs the same pack. The nouns change. |
+| A later client | A real client needs the same pack. The nouns change. |
 
-The lecture chapter still comes first. The lab still comes after the lecture. This topic does not unlock a day and does not contain lab answers.
+Open this topic when a rehearsal morning uses the idea. The day's files stay the lab. This topic does not unlock a day and does not contain lab answers.
 
 ## 15. Review, transfer, and further reading
 
@@ -396,4 +396,4 @@ Lean slides. One idea each. Do not paste the topic onto the slides.
 11. **Refuse.** Unlabeled arrows. Future as current. Sponsor sentence as design.
 12. **Artifact.** Architecture pack.
 13. **Neighbors.** T17, T43, T59, T60, T63.
-14. **Course lookup.** Week 1 Day 05. Week 4 Day 05. Lecture first. Lab after.
+14. **Course lookup.** Week 1 Day 05. Week 4 Day 05.

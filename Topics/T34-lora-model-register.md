@@ -304,7 +304,7 @@ The note is short enough to operate. It is specific enough that a night shift ca
 
 Week 3 Day 02. Returns on Week 4 Day 03 when adapters are served under quota.
 
-The lecture chapter still comes first. The lab still comes after the lecture. This topic does not contain lab commands or rehearsal answers.
+Open this topic when a rehearsal morning uses the idea. The day's files stay the lab. This topic does not contain lab commands or rehearsal answers.
 
 ## 15. Review, transfer, and further reading
 

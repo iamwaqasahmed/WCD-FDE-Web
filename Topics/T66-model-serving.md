@@ -303,7 +303,7 @@ When the client is clinical, keep patient text private. A clinician assigns urge
 
 This topic appears on surge day, on any mixed chat-and-batch load, when a hash is served, and when a capacity table must tell the truth about today's price.
 
-The running rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha quotas, hashes, prices, or measurements. When a course morning needs this idea, open the [course map](course-map.md). The lecture chapter still comes first. The lab still comes after the lecture.
+The running rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha quotas, hashes, prices, or measurements. When a course morning needs this idea, open the [course map](course-map.md). Open this topic when a rehearsal morning uses the idea. The day's files stay the lab.
 
 On a later client, ask which hash is live, how chat is reserved, how long cold start takes, which zone holds the batch, and which price sheet the table used.
 
@@ -373,9 +373,9 @@ Open this topic when a morning uses model serving, chat reserve, cold start, bat
 | Week 3 Day 02 | A registered adapter is served inside quota. |
 | Week 2 Day 04 | A probed service is shipped. Serving later spends that path. |
 | Week 4 Day 04 | Failover and degrade inherit the serving plan. |
-| Weeks 5 and 6 | A real client proof that serves a model still needs hash, zone, and quota honesty. |
+| A later client | A real client proof that serves a model still needs hash, zone, and quota honesty. |
 
-The lecture chapter still comes first. The lab still comes after the lecture. This topic does not unlock a day and does not contain lab answers.
+Open this topic when a rehearsal morning uses the idea. The day's files stay the lab. This topic does not unlock a day and does not contain lab answers.
 
 ## 15. Review, transfer, and further reading
 
@@ -425,4 +425,4 @@ Lean slides. One idea each. Do not paste the topic onto the slides.
 11. **Refuse.** Unregistered hash. Combined utilisation as health.
 12. **Artifact.** Capacity and serving note.
 13. **Neighbors.** T34, T43, T48, T51.
-14. **Course lookup.** Week 4 Day 03. Lecture first. Lab after.
+14. **Course lookup.** Week 4 Day 03.

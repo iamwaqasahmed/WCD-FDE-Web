@@ -236,7 +236,7 @@ A disclosure rule may be unclear. Ask. Do not invent the wording of a legal noti
 
 ## 10. Where this appears in an FDE engagement
 
-Approach choice, residency, and Weeks 5–6. Also Week 1 Day 02 and Week 3 Day 02 as background when a model path is chosen.
+Approach choice and residency. Also Week 1 Day 02 and Week 3 Day 02 as background when a model path is chosen.
 
 The rehearsal is fictional. This page is background for real government work. It is not legal advice.
 
@@ -289,7 +289,7 @@ A government-use note: content class, model zone, human review, open rulings.
 
 ## 14. Course lookup
 
-Week 1 Day 02. Week 3 Day 02. Weeks 5–6.
+Week 1 Day 02. Week 3 Day 02.
 
 This topic does not unlock a day and does not contain lab answers. It is not legal advice.
 

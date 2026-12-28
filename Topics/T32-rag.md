@@ -216,7 +216,7 @@ When a later client is clinical, a clinician assigns urgency. Emergency wording 
 
 This topic appears whenever a client asks an assistant to answer from documents the weights do not hold. Discovery may find clerks opening manuals every morning. A vendor demo may show a fluent footnote. A residency ruling may close a public embedding call. A catalog owner may say the stock flag lives in the parts table. After go-live, a bulletin may change overnight.
 
-The running rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha documents, spans, counts, or measurements. When a course morning needs this idea, open the course map. The lecture chapter still comes first. The lab still comes after the lecture.
+The running rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha documents, spans, counts, or measurements. When a course morning needs this idea, open the course map. Open this topic when a rehearsal morning uses the idea. The day's files stay the lab.
 
 On a later client, ask which system holds the rule today, which feed updates it, which copy search uses, which text a reviewer opens, which facts live in a row, what lag the operation can tolerate, who may see which page, and what the path does when nothing binds.
 
@@ -288,7 +288,7 @@ Open this topic when a morning uses retrieval-augmented generation, chunking, em
 | Week 3 Day 04 | A citation path has to be scored, including freshness and catalog-versus-document errors. |
 | Week 4 Day 01 | Retrieved documents are untrusted inputs. Audience filters belong before the answer path. |
 
-The lecture chapter still comes first. The lab still comes after the lecture. This topic does not unlock a day and does not contain lab answers.
+Open this topic when a rehearsal morning uses the idea. The day's files stay the lab. This topic does not unlock a day and does not contain lab answers.
 
 ## 15. Review, transfer, and further reading
 
@@ -357,4 +357,4 @@ Lean slides. One idea each. Do not paste the topic onto the slides.
 11. **Refuse.** Prompt stuffing as RAG. Fine-tune the manuals. Memory when retrieval fails.
 12. **Artifact.** Retrieval design note.
 13. **Neighbors.** T25, T31, T33, T45, T67.
-14. **Course lookup.** Week 3 Day 03. Lecture first. Lab after.
+14. **Course lookup.** Week 3 Day 03.

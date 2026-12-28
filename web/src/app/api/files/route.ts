@@ -12,12 +12,12 @@ export async function GET(request: Request) {
   const list = url.searchParams.get("list");
   if (list === "packet") {
     const lessonId = url.searchParams.get("lessonId") ?? "";
-    const result = packetList(lessonId);
+    const result = await packetList(gate.user.id, lessonId);
     if ("status" in result) return Response.json({ error: result.error }, { status: result.status });
     return Response.json(result);
   }
   const rel = url.searchParams.get("path") ?? "";
-  const result = readAllowed(rel, await instructorOn());
+  const result = await readAllowed(gate.user.id, rel, await instructorOn());
   if ("status" in result) return Response.json({ error: result.error }, { status: result.status });
   return Response.json(result);
 }

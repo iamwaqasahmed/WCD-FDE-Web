@@ -11,10 +11,12 @@ import { StepFrame } from "../shell/StepFrame";
 export function SteeringStepView({
   lessonId,
   step,
+  checksAvailable,
   onContinue,
 }: {
   lessonId: string;
   step: SteeringStep;
+  checksAvailable: boolean;
   onContinue: () => void;
 }) {
   const [output, setOutput] = useState("");
@@ -40,13 +42,13 @@ export function SteeringStepView({
 
   usePrimaryAction({
     label: primaryLabel("steering"),
-    disabled: !output,
+    disabled: checksAvailable ? !output : false,
     onClick: onContinue,
   });
 
   return (
     <StepFrame kind="steering" title={step.title} lede={step.blurb}>
-      <Button type="button" disabled={busy} onClick={show}>
+      <Button type="button" disabled={busy || !checksAvailable} onClick={show}>
         {busy ? "Opening…" : "Show the public questions"}
       </Button>
       {error ? (

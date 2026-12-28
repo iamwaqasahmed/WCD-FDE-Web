@@ -341,7 +341,7 @@ The note is the leave-behind for a client who will be shown another multi-agent 
 
 Week 1 Day 04 syllabus. Most rehearsal paths stay single-agent plus workflow.
 
-The lecture chapter still comes first. The lab still comes after the lecture. This topic does not contain lab commands or rehearsal answers.
+Open this topic when a rehearsal morning uses the idea. The day's files stay the lab. This topic does not contain lab commands or rehearsal answers.
 
 ## 15. Review, transfer, and further reading
 

@@ -21,7 +21,7 @@ The topic is done when a later reader can open the domain notebook and see nouns
 
 ## 2. Why an FDE needs it
 
-A forward deployed engineer embeds with one client. Weeks 5 and 6 are a different client. The method transfers. The nouns do not. Bloomberry's posting sample found many FDE roles vertical-agnostic. Treat percentages as a snapshot. The skill is learning the floor quickly without pretending to be the domain expert on arrival.
+A forward deployed engineer embeds with one client. A later client is a different client. The method transfers. The nouns do not. Bloomberry's posting sample found many FDE roles vertical-agnostic. Treat percentages as a snapshot. The skill is learning the floor quickly without pretending to be the domain expert on arrival.
 
 RAND's 2024 interviews treat misunderstood intent as a leading reported cause of AI-project failure. Quote no failure-rate slogan. Intent lives in the floor's jobs. A product name is usually a proposed hire for several jobs. A **job-to-be-done** is the progress a person is trying to make in a situation. Collect the jobs before you collect the features.
 
@@ -95,7 +95,7 @@ Enough to judge is the bar. Encyclopedic mastery is a later luxury. Building on 
 
 ## 6. Decision rules
 
-Use these rules on arrival, and again when Weeks 5 and 6 open a new client.
+Use these rules on arrival, and again when a later client opens.
 
 **Rule 1. Start with nouns and verbs.** Weak move: start with a model demo.
 
@@ -222,7 +222,7 @@ Do not build while the core nouns are still the sponsor's product words only. A 
 
 Mark public figures as claims. A figure from another site is a claim about that site. [T16](T16-baselines-measurement.md).
 
-Copying another client's nouns is a failure. Weeks 5 and 6 restart discovery. [C05](C05-government-verticals.md) and [C06](C06-real-client-discovery.md).
+Copying another client's nouns is a failure. A later client restarts discovery. [C05](C05-government-verticals.md) and [C06](C06-real-client-discovery.md).
 
 Stop when knowledge is still too thin to choose a family. Write the open questions. [T26](T26-approach-families.md).
 
@@ -254,7 +254,7 @@ When the client is clinical, learn access nouns. A clinician assigns urgency. Gi
 
 If you cannot name the floor's core nouns, you cannot choose a family. If you cannot name the owned decision, you cannot bound the assistant. If you have only the sponsor's product sentence, you have a claim. Watch the work. Write the notebook. Then judge.
 
-Weeks 5 and 6 restart this notebook. Copying the rehearsal nouns is not learning. When the client is clinical, keep urgency with a clinician. Give no care protocol.
+A later client restarts this notebook. Copying the rehearsal nouns is not learning. When the client is clinical, keep urgency with a clinician. Give no care protocol.
 
 ### 7.21 Notebook before family
 
@@ -316,9 +316,9 @@ When the client is clinical, learn access operations. Give no care protocol.
 
 ## 10. Where this appears in an FDE engagement
 
-This topic appears on arrival, at the start of Weeks 5 and 6, and whenever a new department or a new vertical opens.
+This topic appears on arrival, at the start of a later client, and whenever a new department or a new vertical opens.
 
-The running rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha nouns as answers, counts, or measurements. When a course morning needs this idea, open the [course map](course-map.md). The lecture chapter still comes first. The lab still comes after the lecture.
+The running rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha nouns as answers, counts, or measurements. When a course morning needs this idea, open the [course map](course-map.md). Open this topic when a rehearsal morning uses the idea. The day's files stay the lab.
 
 On a later client, ask which nouns the floor uses, whom to watch, who owns the decision, and what is still unknown.
 
@@ -385,11 +385,11 @@ Open this topic when a morning uses arrival, a new industry, nouns and verbs, or
 | Day | Why this topic |
 | --- | --- |
 | Week 1 Day 01 | Arrival. Learning the floor starts immediately. T13 sits beside it. |
-| Before Weeks 5 and 6 | A different client. The method transfers. The nouns do not. C01–C06 sit beside it. |
-| Weeks 5 and 6 | Real-client discovery. T13, T17, and C06 sit beside it. |
+| After the rehearsal | A different client. The method transfers. The nouns do not. C01–C06 sit beside it. |
+| A later client | Real-client discovery. T13, T17, and C06 sit beside it. |
 | Any later vertical | Restart the notebook. |
 
-The lecture chapter still comes first. The lab still comes after the lecture. This topic does not unlock a day and does not contain lab answers.
+Open this topic when a rehearsal morning uses the idea. The day's files stay the lab. This topic does not unlock a day and does not contain lab answers.
 
 ## 15. Review, transfer, and further reading
 
@@ -440,4 +440,4 @@ Lean slides. One idea each. Do not paste the topic onto the slides.
 11. **Refuse.** Day-one build. Sponsor-only learning.
 12. **Artifact.** Domain notebook.
 13. **Neighbors.** T13, T14, C05, C06.
-14. **Course lookup.** Week 1 Day 01. Before Weeks 5 and 6.
+14. **Course lookup.** Week 1 Day 01. After the rehearsal.

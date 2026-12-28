@@ -25,7 +25,7 @@ A **forward deployed engineer** embeds with one client, owns a production outcom
 
 RAND’s 2024 interviews with experienced AI practitioners ranked misunderstanding of intent and purpose as a leading cause of AI-project failure. That finding is what practitioners believe, from interviews. It is a reason to read the arriving sentence as a hypothesis about a problem, and a reason to unpack a product name into the jobs people are trying to get done. A **job-to-be-done** is the progress a person is trying to make in a situation. A product name is usually a proposed hire for several jobs.
 
-The syllabus asks for working proficiency in English, particularly for technical materials. Working proficiency here means you can tell an instruction from an explanation, a definition from an example, a draft from a page that is in force, and a published figure from a measurement you hold. The mixed cohort includes engineers, data people, architects, product managers, and consultants. Every later topic still assumes that you can read a professional page and keep its claims marked. In Weeks 5 and 6 the client changes. The sentence kinds stay the same.
+The syllabus asks for working proficiency in English, particularly for technical materials. Working proficiency here means you can tell an instruction from an explanation, a definition from an example, a draft from a page that is in force, and a published figure from a measurement you hold. The mixed cohort includes engineers, data people, architects, product managers, and consultants. Every later topic still assumes that you can read a professional page and keep its claims marked. In a later client the client changes. The sentence kinds stay the same.
 
 ## 3. Learning objectives
 
@@ -252,7 +252,7 @@ The evidence that the reading was sound is reconstructability. A colleague who w
 
 Open this topic before Day 1 if professional technical English is still slow for you. Open it again whenever a morning’s pages mix claims, instructions, drafts, and figures.
 
-Open it before Day 1, on arrival, on measurement, on readout, and again in Weeks 5 and 6 when a new client brings new nouns. The [course map](course-map.md) lists the core topics each day typically needs. This prep page is the floor under those topics.
+Open it before Day 1, on arrival, on measurement, on readout, and again on a later client when a new client brings new nouns. The [course map](course-map.md) lists the core topics each day typically needs. This prep page is the floor under those topics.
 
 ## 15. Review, transfer, and further reading
 

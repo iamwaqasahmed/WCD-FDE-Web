@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { CourseFooter } from "@/components/course/CourseFooter";
 import { SiteMenu } from "@/components/course/SiteMenu";
+import { RuntimeNotice } from "@/components/simulation/RuntimeNotice";
 import { ButtonLink } from "@/components/ui/Button";
 import { startChoices, type StartChoiceId } from "@/content/start-here";
 
@@ -15,8 +16,14 @@ export function StartHere() {
       <SiteMenu current="overview" />
       <main className="mx-auto max-w-3xl px-5 py-10 sm:px-8">
         <p className="text-xs font-semibold tracking-[0.14em] text-gold uppercase">Start here</p>
-        <h1 className="serif mt-2 text-4xl text-ink">Who are you, and what do you want?</h1>
-        <p className="mt-3 text-lg text-ink-soft">This does not lock anything. It only recommends a first page.</p>
+        <h1 className="serif mt-2 text-4xl text-ink">Where should you begin?</h1>
+        <p className="mt-3 text-lg text-ink-soft">
+          The course is the rehearsal. This page recommends a first step. Later rehearsal days stay closed until the
+          previous day's checks pass.
+        </p>
+        <div className="mt-5">
+          <RuntimeNotice />
+        </div>
         <div className="mt-8 divide-y divide-line border-y border-line">
           {startChoices.map((item) => (
             <button

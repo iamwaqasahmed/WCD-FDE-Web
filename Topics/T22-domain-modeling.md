@@ -179,7 +179,7 @@ The smallest model that can support the current outcome is the right size. A cou
 
 ## 8. Worked example on a parallel case
 
-Qasr Mutual is an invented regulated insurer. It writes motor and household policies, runs a broker channel, operates a contact center, and administers a small health-benefits book for two employer groups. Nothing in this example is a real policyholder, a real patient, or a real claim. The skill is the skill a later client will need: write the objects, catch the colliding nouns, and refuse the join that would make a board figure fluent and false.
+Qasr Mutual is an invented regulated insurer. It writes motor and household policies, runs a broker channel, operates a contact center, and administers a small health-benefits book for two employer groups. Nothing in this example is a real policyholder, a real patient, or a real claim. The skill is the skill A later client will need: write the objects, catch the colliding nouns, and refuse the join that would make a board figure fluent and false.
 
 ### The claim on the slide
 
@@ -318,7 +318,7 @@ Domain modeling appears whenever the engagement crosses a noun that more than on
 
 **Al-Waha as rehearsal, without answers.** The course client is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha's patient, referral, case, and waitlist objects for the cluster's files. Ask the transferable questions of those files: which noun is overloaded, which system holds each local definition, what the grain is, which join would treat two objects as one, and which count would change if the unit changed.
 
-**Weeks 5 and 6.** A real-client discovery will meet new nouns. The method stays: purpose, local definitions, grain, owner, mapping, refused join, signed note.
+**a later client.** A real-client discovery will meet new nouns. The method stays: purpose, local definitions, grain, owner, mapping, refused join, signed note.
 
 ## 11. Failure modes
 
@@ -398,7 +398,7 @@ Open this topic when a morning needs objects, colliding nouns, or a unit for a c
 - **Week 3 Day 01.** That morning's work sits on data, identity, labels, and synthetic samples. Before a row can be treated as a person, a letter, or a label, the unit has to be named. Open this topic when a file, a board sentence, or a system uses *patient*, *person*, *member*, or *case* and the grain is not yet written. The day's lab still owns the cluster's files.
 - **Week 4 Day 05.** That morning connects remaining systems and asks for a proposal the client can run. Warehouse figures, contact-center handoff, HR events, and success metrics all fail if the objects and clocks are unnamed. Open this topic when a remaining join, a screen pop, or a proposal metric uses a noun that more than one system stores. The day's files still own the ranking and the proposal.
 
-The [course map](course-map.md) lists the topics each day typically needs. The lecture chapter still comes first. The lab still comes after the lecture.
+The [course map](course-map.md) lists the topics each day typically needs. Open this topic when a rehearsal morning uses the idea. The day's files stay the lab.
 
 ## 15. Review, transfer, and further reading
 

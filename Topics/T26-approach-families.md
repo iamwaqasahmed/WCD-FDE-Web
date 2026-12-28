@@ -334,7 +334,7 @@ A second piece of evidence is a one-page refusal list: the heavier families you 
 
 ## 14. Course lookup
 
-Open this topic on **Week 1 Day 02**, when the morning measures problems and chooses the smallest approach. The lecture chapter still comes first. The lab still comes after the lecture. This topic does not unlock the day and does not contain lab answers.
+Open this topic on **Week 1 Day 02**, when the morning measures problems and chooses the smallest approach. Open this topic when a rehearsal morning uses the idea. The day's files stay the lab. This topic does not unlock the day and does not contain lab answers.
 
 The [course map](course-map.md) lists the other topics that morning typically needs: [T04](T04-outcome-metrics.md), [T07](T07-sql-messy-data.md), [T16](T16-baselines-measurement.md), [T27](T27-classical-ml.md), [T28](T28-forecasting.md), and [T31](T31-prompt-retrieve-adapt.md). T16 is the measurement prerequisite. T27 and T28 deepen two families after this topic has chosen them. T31 deepens the language-model customization split.
 

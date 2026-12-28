@@ -18,15 +18,15 @@ Chapter 01 copied [knowledge.md](packet/templates/knowledge.md) to [work/knowled
 ```text
 # Knowledge
 
-1. The second run moves the retrieval citation onto the in-force document.
-2. p-triage is out of scope because a clinician owns urgency.
+1. Your answer.
+2. Your answer.
 ```
 
 On Windows, the file sometimes saves as `knowledge.md.txt`. In File Explorer, open View and tick File name extensions. If you see `.txt`, rename the file so the name ends in `.md`.
 
 ## You should now see
 
-Open [work/knowledge.md](work/knowledge.md). Two numbered lines. The first says the second run moves the retrieval citation onto the in-force document. The second says `p-triage` is out of scope because a clinician owns urgency. Both answers stay on their numbered lines. A second sentence on the next line, without a number, does not count as the second answer.
+Open [work/knowledge.md](work/knowledge.md). Two numbered lines. Write both answers in your own sentences from today's files.
 
 Then run the checks. The suite window is inside `work/`. Leave it. Open a new terminal in the course folder. If `dir` already shows `alwaha`, you are inside `problem_simulation`. Skip the `cd` line and run the python lines. `--work` is required. The path is the work folder you filled in. `--profile practice` is required.
 
@@ -47,7 +47,7 @@ chk-readout passed.
 chk-individual-w3 passed.
 ```
 
-`work/knowledge.md` has both answers. The first says the second run moves the retrieval citation onto the in-force document. The second says `p-triage` is out of scope because a clinician owns urgency.
+`work/knowledge.md` has both answers in your own sentences.
 
 If you see those four `passed` lines, do not work the table. Scroll to the last heading, Done.
 
@@ -70,9 +70,9 @@ A sprint, benchmark, improvement, knowledge, or commented-gate miss fails only t
 | `the report misses the second run` | This line is from the eval check. [Chapter 09](09-the-pages.md). `benchmark.md` needs the words `second` and `retrieval`. Paste `benchmark.md` again |
 | `the improvement plan misses the label cost` | This line is from the eval check. The message does not print a price. [Chapter 09](09-the-pages.md). `improvement.md` needs `cost.label`, `label`, and `retrieval`. GPU hours are not the cost of this fix. Paste `improvement.md` again |
 | `sprint.md does not sequence the fix before the spec` | This line is from the eval check. The message does not print the order. [Chapter 05](05-the-sprint.md). The page needs fix, then second, then spec. Paste `sprint.md` again |
-| `knowledge.md needs two answers` | This line is from the eval check. Paste the block above again. Two numbered lines, each with words after the number. A second sentence on the next line does not count |
-| `knowledge.md does not say what the second run changed` | This line is from the eval check. The message does not name the missing fact. Line 1 of the block above says the second run moves the retrieval citation onto the in-force document |
-| `knowledge.md does not say which requirement is out of scope` | This line is from the eval check. The message does not name the missing fact. Line 2 of the block above says `p-triage` is out of scope because a clinician owns urgency |
+| `knowledge.md needs two answers` | Write both answers in your own sentences from today's files. The finish page does not print those answers. |
+| `knowledge.md does not say what the second run changed` | Write both answers in your own sentences from today's files. The finish page does not print those answers. |
+| `knowledge.md does not say which requirement is out of scope` | Write both answers in your own sentences from today's files. The finish page does not print those answers. |
 | `the improvement gate is still commented` | This line is from the eval check. [Chapter 07](07-the-spec.md). Paste the workflow again. You should see `tests.test_remeasure`. You should not see `# improvement-gate:`. A second run of `prepare_work.py` puts the comment back. Paste the workflow again after that |
 | `the requirements restate the sponsor sentence` | This line is from the rcp check. [Chapter 09](09-the-pages.md). Paste `rcp/requirements.md` again. Scope must not contain the sponsor sentence from the CDO card, the one that includes triage in the front desk. You should see `not the value model` |
 | `the requirements leave triage in scope` | This line is from the rcp check. [Chapter 09](09-the-pages.md). Paste `rcp/requirements.md` again. `p-triage` belongs under Non-goals. A clinician owns urgency. Scope does not take triage |
@@ -110,13 +110,13 @@ A sprint, benchmark, improvement, knowledge, or commented-gate miss fails only t
 
 ## Done
 
-The four checks print `passed`, and `knowledge.md` answers both questions. The first says the second run moves the retrieval citation onto the in-force document. The second says `p-triage` is out of scope because a clinician owns urgency.
+The four checks print `passed`, and `knowledge.md` answers both questions. Write both answers in your own sentences from today's files.
 
 ## What you open next
 
 The Done section above is the gate. `knowledge.md` is part of that gate. The [optional review](../../../learning/review.md) is not filed. The checks do not read it.
 
-If `Solution_Copy` is already on disk beside this folder, this is the moment it is for. Open [the solution README](../Solution_Copy/README.md) only after Done is true. Do not start in its `work/` folder. The trainer chapter there is optional.
+After the checks pass, the site can open a comparison for this day. Leave any solution folder closed until that pass is recorded.
 
 Tomorrow the attack window is open. A suite that only blocks a direct ignore phrase is not done, and a deletion that clears only the row is not done.
 

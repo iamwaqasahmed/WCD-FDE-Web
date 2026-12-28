@@ -1,6 +1,6 @@
 # Forward Deployed Engineering
 
-This folder holds four independent products, plus the site that presents them.
+This folder holds one school, plus the site that presents it. The required path is the Simulated Rehearsal. Topics are the library. Cards are retrieval practice. Story is optional reading.
 
 | Folder | What it is |
 |---|---|
@@ -34,9 +34,9 @@ Start at [Version 02](<Version 02/README.md>). That page is the reading order. L
 
 ## The site
 
-The site reads Version 02, Story, and Topics. It does not keep a second copy of the chapters. Library topics stay open. Book chapters stay open. Simulation days stay locked until the previous day's checks pass. The Check step runs only the commands named for that day. A guest place stays in this browser. A signed-in account keeps its own place, saved work, and pass records.
+The site reads Version 02, Story, and Topics. It does not keep a second copy of the chapters. Topics stay open. Story stays open as optional reading. Rehearsal days stay locked until the previous day's checks pass. The Check step runs only the commands named for that day. A guest place stays in this browser. A signed-in account keeps its own place, saved work, and pass records.
 
-The simulation currently requires local Python 3.12. Hosted checks do not run on Vercel. Do not sell Simulation or Complete Path as browser-only products while that remains true.
+The rehearsal currently requires local Python 3.12. Hosted checks do not run on Vercel. Do not sell the rehearsal as a browser-only product while that remains true. The self-paced product ends at Week 4 Day 5.
 
 From the repository root, start the local database, then from `web`:
 

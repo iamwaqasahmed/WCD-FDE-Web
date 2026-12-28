@@ -25,7 +25,7 @@ A forward deployed engineer is judged by a production outcome after the engineer
 
 ISO 30401 knowledge-management practice is public teaching background. Knowledge moves when people can find it, share it, apply it, and keep it current. A folder of PDFs that nobody can apply is storage. A supervised run is application.
 
-Week 4 Day 05 asks for an operations plan, a RACI with one accountable person per row, and runbooks at the Day 2 bar. The syllabus Phase Two asks for technical documentation, a deployment guide, and a knowledge-transfer package. Weeks 5 and 6 put the same exit on a real client. The nouns change. The bar does not: named owners can operate without the builder.
+Week 4 Day 05 asks for an operations plan, a RACI with one accountable person per row, and runbooks at the Day 2 bar. The syllabus Phase Two asks for technical documentation, a deployment guide, and a knowledge-transfer package. A later client put the same exit on a real client. The nouns change. The bar does not: named owners can operate without the builder.
 
 Handover starts on day one. Access lists, zone maps, and owner names collected at arrival become the pack. A pack assembled only in the last afternoon is usually a dump.
 
@@ -334,7 +334,7 @@ Legal questions stay with counsel. Residual risk can name an open legal gate. Th
 
 This topic appears from day one as exit criteria, through the engagement as pack assembly, and in the final week as the drill and the record. It returns on a real client.
 
-The running rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha runbooks, counts, or measurements. When a course morning needs this idea, open the [course map](course-map.md). The lecture chapter still comes first. The lab still comes after the lecture.
+The running rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha runbooks, counts, or measurements. When a course morning needs this idea, open the [course map](course-map.md). Open this topic when a rehearsal morning uses the idea. The day's files stay the lab.
 
 On a later client, ask who can restore, who can rerun the evaluation, who holds the secrets, and which drill has been observed.
 
@@ -402,10 +402,10 @@ Open this topic when a morning uses handover, operations plans, RACI, a supervis
 | --- | --- |
 | Week 4 Day 05 | The morning that typically needs this topic. T52, T60, T62, and T64 sit beside it. |
 | Week 4 Day 02 | Runbooks are written. Handover will later drill them. |
-| Weeks 5 and 6 | A real-client proof still needs a knowledge-transfer package and a thinner or fuller exit, as the scope allows. |
+| A later client | A real-client proof still needs a knowledge-transfer package and a thinner or fuller exit, as the scope allows. |
 | Week 1 Day 01 | Exit criteria can be named on arrival. |
 
-The lecture chapter still comes first. The lab still comes after the lecture. This topic does not unlock a day and does not contain lab answers.
+Open this topic when a rehearsal morning uses the idea. The day's files stay the lab. This topic does not unlock a day and does not contain lab answers.
 
 ## 15. Review, transfer, and further reading
 
@@ -457,4 +457,4 @@ Lean slides. One idea each. Do not paste the topic onto the slides.
 11. **Refuse.** Document dump. "Call the builder."
 12. **Artifact.** Operations plan and handover record.
 13. **Neighbors.** T52, T58, T62, T64.
-14. **Course lookup.** Week 4 Day 05. Lecture first. Lab after.
+14. **Course lookup.** Week 4 Day 05.

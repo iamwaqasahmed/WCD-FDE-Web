@@ -22,7 +22,7 @@ What weak work looks like. A health-cluster design pasted onto a transport autho
 
 ## 2. Why an FDE needs it
 
-Weeks 5 and 6 will not be the rehearsal client. Bloomberry's public analysis of FDE postings, updated January 2026, found many roles vertical-agnostic. Treat that percentage as a snapshot. The practical point remains: the FDE must be able to enter a new sector without pretending the last sector's nouns still hold.
+A later client will not be the rehearsal client. Bloomberry's public analysis of FDE postings, updated January 2026, found many roles vertical-agnostic. Treat that percentage as a snapshot. The practical point remains: the FDE must be able to enter a new sector without pretending the last sector's nouns still hold.
 
 OpenAI's public FDE writing says engineers need not know the industry on day one, and that learning it is the job. Learning it means watching this floor, not reciting the last floor.
 
@@ -177,7 +177,7 @@ Before build, write the transfer note. List the method that transfers. List the 
 
 If any of those cells is still the last client's answer, discovery is unfinished. Restart. The floor beats the brochure. A national slogan remains background. A file-only feed still changes the promise.
 
-Weeks 5 and 6 use this habit. Later clients use it again. Copying the rehearsal is a professional failure.
+A later client uses this habit. Later clients use it again. Copying the rehearsal is a professional failure.
 
 ### 7.16 Same method, this floor
 
@@ -209,7 +209,7 @@ The first slice is one workflow, one user group, and one promise the feed can ke
 
 A reused screen from another sector is still a hypothesis. Watch this morning. Then draw.
 
-The transfer is complete enough to start that slice when nouns, owners, stores, feeds, languages, and the refused copy are written. It is not complete when the last client's design has been pasted onto a new floor. Weeks 5 and 6 restart this transfer. Later clients restart it again. The method stays. The nouns do not. Discovery is not optional because the sector looks familiar. Watch this floor. Then judge. The transfer note is written before build. Then the thin slice can start. Same method. This floor. This owner. This feed. Refused copy of the last design. Then build the thin slice. Refused copy.
+The transfer is complete enough to start that slice when nouns, owners, stores, feeds, languages, and the refused copy are written. It is not complete when the last client's design has been pasted onto a new floor. A later client restarts this transfer. Later clients restart it again. The method stays. The nouns do not. Discovery is not optional because the sector looks familiar. Watch this floor. Then judge. The transfer note is written before build. Then the thin slice can start. Same method. This floor. This owner. This feed. Refused copy of the last design. Then build the thin slice. Refused copy.
 
 The transfer note is the artifact. Write it before the thin slice starts.
 
@@ -237,7 +237,7 @@ If a legal question arises, escalate.
 
 ## 10. Where this appears in an FDE engagement
 
-This topic is background after the rehearsal and before Weeks 5 and 6. It remains useful on any later client whose sector is new to the team.
+This topic is background after the rehearsal and after the rehearsal. It remains useful on any later client whose sector is new to the team.
 
 The rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha answers, counts, or measurements.
 
@@ -278,7 +278,7 @@ The learner should be able to produce a **transfer note**:
 
 ## 14. Course lookup
 
-Open this topic after Week 4 Day 05 and before Weeks 5 and 6. It remains useful whenever the next client is a new sector.
+Open this topic after Week 4 Day 05 and after the rehearsal. It remains useful whenever the next client is a new sector.
 
 ## 15. Review, transfer, and further reading
 
@@ -310,5 +310,5 @@ Lean slides. One idea each. The topic remains the after-class reference.
 8. **Artifact.** Transfer note.
 9. **Neighbors.** T69, C01, C04, C06.
 10. **Not legal advice.** Escalate.
-11. **Course lookup.** After Week 4. Weeks 5 and 6.
+11. **Course lookup.** After Week 4. A later client.
 12. **Transfer.** Five nouns. One owned decision. One refused copy.

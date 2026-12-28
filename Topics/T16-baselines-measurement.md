@@ -347,7 +347,7 @@ Open this topic when a course morning needs a baseline, a leakage-safe split, a 
 - **Week 1 Day 02.** Leaders' figures arrive. The morning designs metrics, runs simple baselines, and writes an approach memo. This topic carries the measurement half: metric before family, said versus measured, leakage, person-level versus row-level splits, and seasonal naive beside mean and last-value naive. Family assignment for the rehearsal client stays with the day's files.
 - **Week 3 Day 04.** A built path is scored. This topic carries the shared measurement habit: a decision rule before scores, a held-out slice, a slice that carries the harm, and a forecast scored on the later window. Product-evaluation protocol, judges, and error analysis sit in [T45](T45-llm-evaluation.md) and [T47](T47-error-analysis.md).
 
-The [course map](course-map.md) lists the other topics those mornings typically need. The lecture chapter still comes first. The lab still comes after the lecture. This topic stays a lookup. Lab answers stay in the day's files.
+The [course map](course-map.md) lists the other topics those mornings typically need. Open this topic when a rehearsal morning uses the idea. The day's files stay the lab. This topic stays a lookup. Lab answers stay in the day's files.
 
 ## 15. Review, transfer, and further reading
 

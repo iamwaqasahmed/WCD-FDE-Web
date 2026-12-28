@@ -14,10 +14,12 @@ import { notesFile, parseNotes, renderNotes, type NoteRow } from "./interview/no
 export function InterviewStepView({
   lessonId,
   step,
+  checksAvailable,
   onContinue,
 }: {
   lessonId: string;
   step: InterviewStep;
+  checksAvailable: boolean;
   onContinue: () => void;
 }) {
   const [persona, setPersona] = useState(step.personas[0]?.id ?? "");
@@ -89,7 +91,7 @@ export function InterviewStepView({
 
   usePrimaryAction({
     label: primaryLabel("interview"),
-    disabled: !saved || !transcript,
+    disabled: checksAvailable ? !saved || !transcript : false,
     onClick: onContinue,
   });
 
@@ -119,6 +121,7 @@ export function InterviewStepView({
           onPersona={setPersona}
           onQuestion={setQuestion}
           onAsk={ask}
+          askEnabled={checksAvailable}
         />
         <InterviewNotes
           rows={rows}

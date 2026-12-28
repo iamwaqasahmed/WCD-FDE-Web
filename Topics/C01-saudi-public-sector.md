@@ -21,7 +21,7 @@ This page is background. It is not legal advice. The rehearsal client is fiction
 
 ## 2. Why an FDE needs it
 
-The program trains Saudi government employees. Weeks 5 and 6 will be real public-sector clients. The rehearsal client is fictional. A practitioner who treats a Vision 2030 slogan as a requirement will skip the local floor. A practitioner who designs English-only service where bilingual service is required will fail the users the service is for.
+The rehearsal client is a fictional Saudi health cluster. A later public-sector client is outside this product. A practitioner who treats a Vision 2030 slogan as a requirement will skip the local floor. A practitioner who designs English-only service where bilingual service is required will fail the users the service is for.
 
 [T01](T01-forward-deployed-engineer.md) names the operating model. [T18](T18-stakeholder-mapping.md) names seats. This page names the public context those seats often cite. [C02](C02-sdaia-pdpl.md) and [C03](C03-government-generative-ai.md) take data and generative-AI public materials further. None of these pages is counsel.
 
@@ -115,7 +115,7 @@ Civil-service calendars, official holidays, and Ramadan hours can change operati
 
 ### 7.5 Public institutions as background only
 
-Real institutions may be named as background: Vision 2030, DGA, SDAIA, NDMO, and sector ministries. They are not the rehearsal client. The rehearsal client is the fictional Al-Waha Health Cluster. Topics do not solve Al-Waha. Real-client work in Weeks 5 and 6 uses the real client's documents.
+Real institutions may be named as background: Vision 2030, DGA, SDAIA, NDMO, and sector ministries. They are not the rehearsal client. The rehearsal client is the fictional Al-Waha Health Cluster. Topics do not solve Al-Waha. Real-client work on a later client uses the real client's documents.
 
 ### 7.6 Not legal advice
 
@@ -163,7 +163,7 @@ Bilingual service is an operating constraint when the service requires Arabic an
 
 Working calendars change the window. Ramadan hours, civil-service calendars, and local holidays can move a contact-center peak. The FDE names the calendar the floor actually uses. A staffing plan copied from a different month is a claim.
 
-The rehearsal client is fictional. Real institutions appear here only as background. Weeks 5 and 6 will be real clients. Discovery still restarts. [C06](C06-real-client-discovery.md).
+The rehearsal client is fictional. Real institutions appear here only as background. A later client will be real clients. Discovery still restarts. [C06](C06-real-client-discovery.md).
 
 Escalate legal, classification, and transfer questions to the client's counsel and DPO. A blog is not a ruling. [C02](C02-sdaia-pdpl.md). Public digital-government language does not erase a phone-only user. Name the channels this service actually runs. Confirm accessibility rules with the client rather than interpreting a policy page as a ruling. An internal FDE still follows the entity's classification and sharing rules. The context note keeps those sentences in the background column until the client's in-force procedure is named. Confirm the official page date. Do not freeze a remembered figure. A sponsor quotation of a national program stays background until the local job, the users, and the in-force procedure are named.
 
@@ -201,7 +201,7 @@ A legal question may be pressed in the room. Escalate. Do not improvise counsel.
 
 ## 10. Where this appears in an FDE engagement
 
-Arrival, requirements, and Weeks 5–6. Useful from Day 1 as background only.
+Arrival and requirements. Useful from Day 1 as background only.
 
 The running rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. Real institutions stay background.
 
@@ -254,7 +254,7 @@ A context note: public background, client documents, languages, calendar, open l
 
 ## 14. Course lookup
 
-Before Weeks 5 and 6. Useful from Day 1 as background only.
+Useful from Day 1 as background only. Optional after the rehearsal.
 
 Neighbors that morning: [C02](C02-sdaia-pdpl.md) through [C06](C06-real-client-discovery.md), [T69](T69-learning-an-industry.md).
 

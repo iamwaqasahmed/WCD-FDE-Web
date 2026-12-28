@@ -238,7 +238,7 @@ A private note of the Python command that works on this machine, and the folder 
 
 Before Week 1 Day 01. Also [Version 02 learning terminal notes](<../Version 02/learning/terminal-and-python-basics.md>). Then [T05](T05-terminal-git.md) and [T06](T06-production-python.md) as needed.
 
-The lecture chapter still comes first on a course day. The lab still comes after the lecture. This topic does not unlock a day and does not contain lab answers.
+Open this topic when a rehearsal morning uses the idea. The day's files stay the lab. This topic does not unlock a day and does not contain lab answers.
 
 ## 15. Review, transfer, and further reading
 

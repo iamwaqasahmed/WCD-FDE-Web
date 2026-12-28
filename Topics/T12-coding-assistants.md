@@ -292,7 +292,7 @@ The habit appears on more than one morning. The facts change. The decision stays
 
 **Operate and hand over.** Tickets, runbooks, and deployment notes name credentials by role. Local transcripts and saved chats are named as copies if the engagement used an assistant.
 
-**Weeks 5 and 6, real-client work.** The same four lines apply. Read the real client's rule. Confirm the authorized plan. Date the vendor pages. Keep secrets, personal data, and client documents out.
+**a later client, real-client work.** The same four lines apply. Read the real client's rule. Confirm the authorized plan. Date the vendor pages. Keep secrets, personal data, and client documents out.
 
 Al-Waha remains the rehearsal. Open the day's files for the rehearsal's rule, plan, and packets. This topic teaches the transferable decision. It writes no Al-Waha answer.
 

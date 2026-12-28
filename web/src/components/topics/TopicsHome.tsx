@@ -17,7 +17,7 @@ export function TopicsHome({ pages }: { pages: TopicCard[] }) {
         <PageIntro
           kicker="Topics"
           title="Open any topic"
-          dek="Search, follow a path, or open a cluster from the submenu. Every topic is open. A skim is 15 to 20 minutes. Full study is 60 to 90 minutes."
+          dek="The library. Search, follow a path, or open a cluster from the submenu. Every topic is open. Open a topic when a rehearsal morning uses the idea."
         />
         <div className="mt-6">
           <TopicSearch />

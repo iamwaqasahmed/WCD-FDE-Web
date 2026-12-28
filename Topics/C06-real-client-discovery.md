@@ -1,6 +1,6 @@
 # C06 — Running a two-week real-client discovery
 
-This context topic prepares Weeks 5 and 6: a real client, a limited scope, and a proof the client can judge. It is not legal advice. Official texts prevail.
+This context topic is optional transfer reading after the rehearsal: a limited scope, and a proof a later client can judge. This product does not assign that later client. It is not legal advice. Official texts prevail.
 
 Read [How to use this library](00-how-to-use.md) if this is your first topic. Prerequisites are named in section 4.
 
@@ -240,7 +240,7 @@ If a legal question arises, escalate.
 
 ## 10. Where this appears in an FDE engagement
 
-This topic is the shape of Weeks 5 and 6. It remains useful whenever a real client gives a short window.
+This topic is the shape of a short later engagement. It remains useful whenever a real client gives a short window. This product ends at the rehearsal.
 
 The rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha answers, counts, or measurements.
 
@@ -283,7 +283,7 @@ The learner should be able to produce:
 
 ## 14. Course lookup
 
-Open this topic after Week 4 Day 05 and during Weeks 5 and 6.
+Open this topic after Week 4 Day 05 as optional transfer reading.
 
 ## 15. Review, transfer, and further reading
 
@@ -316,5 +316,5 @@ Lean slides. One idea each. The topic remains the after-class reference.
 10. **Refuse.** Build on day one. Demo as evidence. Copy the rehearsal.
 11. **Artifact.** Notes, scope, proof, user notes, recommendation.
 12. **Not legal advice.**
-13. **Course lookup.** Weeks 5 and 6.
+13. **Course lookup.** After the rehearsal.
 14. **Transfer.** One two-week scope, with non-goals.

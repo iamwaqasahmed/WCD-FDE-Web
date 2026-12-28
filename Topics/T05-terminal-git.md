@@ -373,7 +373,7 @@ On arrival, you confirm that you can open the client’s tree and that you know 
 
 The course rehearsal uses the same professional habits on its own simulated client. This topic does not answer rehearsal questions, and it does not supply rehearsal commands. Use it as the transferable method. When a rehearsal morning asks you to work in a terminal or to read a failure, the lecture and the day’s chapters remain the instruction for that morning. The method in this topic should still make sense on Harborview, on a later real client, and on any repository you did not write.
 
-Weeks 5 and 6 place the same method on a real client tree. The nouns change. The order stays: here, revision, log, copy, reproduction, fact, request.
+A later client places the same method on a real client tree. The nouns change. The order stays: here, revision, log, copy, reproduction, fact, request.
 
 ## 11. Failure modes
 
@@ -451,7 +451,7 @@ You should also be able to produce the repository map on its own, even when noth
 
 Open this topic during **prep**, before the first course morning, if the shell, Git, diffs, branches, or logs are not yet working tools for you. P02 is the floor. This topic is the professional layer above that floor.
 
-Open it again on **all build days**: every rehearsal day whose work is done in a terminal, a repository, a file tree, or a log, and every real-client build day in Weeks 5 and 6. Discovery and steering mornings still use it when a claim about code, a branch, or a failure needs to be checked against files.
+Open it again on **all build days**: every rehearsal day whose work is done in a terminal, a repository, a file tree, or a log, and every real-client build day on a later client. Discovery and steering mornings still use it when a claim about code, a branch, or a failure needs to be checked against files.
 
 The [course map](course-map.md) lists the topics each day typically needs. This topic does not unlock a day, and it does not contain that day’s commands or answers. The lecture comes first. The lab comes after the lecture.
 

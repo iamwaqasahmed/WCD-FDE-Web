@@ -271,7 +271,7 @@ When the dead-letter owner is unnamed, the path is unfinished. A queue that fill
 
 Events appear at intake, at feeds, in tests, and at the final bus connections. Week 1 already needed apply-once so a replay would leave one business object. Week 2 brings live feeds and files. Later incidents ask whether a second row was a duplicate. Handover asks whether the operator can replay a night safely.
 
-The rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha event names, counts, or measurements. When a course morning needs this idea, open the course map. The lecture chapter still comes first. The lab still comes after the lecture.
+The rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha event names, counts, or measurements. When a course morning needs this idea, open the course map. Open this topic when a rehearsal morning uses the idea. The day's files stay the lab.
 
 On a later real-client project the nouns change. The duties stay: name the identity, apply once, verify the producer, dead-letter after the policy, and treat replay as the same facts.
 
@@ -402,5 +402,5 @@ Lean slides. One idea each. Do not paste the topic onto the slides.
 10. **Constraint.** File-only IT path. Queue the work. Say so.
 11. **Failure.** Duplicate write. Skipped signature. Sleep test. Replay as new.
 12. **Artifact.** Event-handling note and duplicate drill.
-13. **Course lookup.** Week 1 Day 03. Week 2 Day 02. Lecture first. Lab after.
+13. **Course lookup.** Week 1 Day 03. Week 2 Day 02.
 14. **Transfer.** One event at work. Name its identity.

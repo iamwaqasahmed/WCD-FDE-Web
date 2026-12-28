@@ -20,7 +20,7 @@ export function SignUpForm() {
     event.preventDefault();
     setBusy(true);
     setError("");
-    const result = await authClient.signUp.email({ name, email, password, callbackURL: "/course" });
+    const result = await authClient.signUp.email({ name, email, password, callbackURL: "/" });
     setBusy(false);
     if (result.error) {
       setError(result.error.message ?? "Could not create the account.");
@@ -28,7 +28,7 @@ export function SignUpForm() {
     }
     await fetch("/api/guest/claim", { method: "POST" }).catch(() => undefined);
     resetProgressCache();
-    router.push("/course");
+    router.push("/");
     router.refresh();
   }
 

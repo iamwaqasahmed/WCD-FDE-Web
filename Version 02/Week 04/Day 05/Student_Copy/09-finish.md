@@ -11,16 +11,16 @@ Chapter 01 copied [knowledge.md](packet/templates/knowledge.md) to [work/knowled
 1. Open the work file named here, [work/knowledge.md](work/knowledge.md). The path contains `Student_Copy\work`. On macOS it shows as `Student_Copy/work`. If the path contains `packet`, close it and open the work copy.
 2. Select the whole file. Ctrl+A on Windows, Command+A on macOS. Delete it.
 3. Copy from this chapter file, not from a preview. A preview can drop indentation, and it can drop the pipe characters in a table. Open the `.md` file, then copy. To open it, Ctrl+click the link on Windows or Command+click it on macOS. Copy the lines inside the block. Do not copy the line of three backticks that opens the block, and do not copy the line of three backticks that closes it. If the editor offers a styled paste, use Paste Without Formatting.
-4. Paste. Save. Search the saved work file, not this chapter. Ctrl+F on Windows, Command+F on macOS. Look for `session.cancelled`, then `p-clock`.
+4. Paste. Save. Search the saved work file, not this chapter. Ctrl+F on Windows, Command+F on macOS. Save the file. The finish page does not print the answers.
 
 ```text
 # Knowledge
 
-1. A new consultant leave creates session.cancelled.
-2. p-clock is first. p-waitlist depends on identity.
+1. Your answer.
+2. Your answer.
 ```
 
-Open [work/knowledge.md](work/knowledge.md). Line 1 says a new consultant leave creates `session.cancelled`. Line 2 says `p-clock` is first and `p-waitlist` depends on identity. Both answers stay on their numbered lines. The first numbered line contains `session.cancelled`. The second names a first problem that is not `p-triage` and not `vendor-bot`, and it names a dependency. A second sentence on the next line, without a number, does not count.
+Write line 1 in your own sentence from today's files.
 
 Stay on this page. The next heading is Run the checks. Do not open the failure table unless a check prints `failed`.
 
@@ -66,7 +66,7 @@ A bus miss is two lines. A late-leave miss on the integrate check is two lines. 
 | `the bus misses session.cancelled` | This is the second bus line. It follows `the bus drops an event with an unknown field`. Use that two-line row. Paste `bus.py`, not `leave.py` |
 | `the handoff has no summary` | This is `chk-w4-integrate`. Open [handoff.jsonl](packet/release/cc/handoff.jsonl) and search for `call-empty`. [Chapter 06](06-the-connections.md). Paste `handoff.py` and `test_handoff.py` again. You should see `A handoff with no summary is refused.` Label the return: a summary is kept, and an empty summary is refused |
 | `late leave leaves the session published`, then `leave does not emit session.cancelled` | These two lines together are late leave on `chk-w4-integrate`. Do not collapse them. They are not the knowledge line. Open [leave.jsonl](packet/release/hr/leave.jsonl) and search for `published`. Do not write a minute count. [Chapter 06](06-the-connections.md). Paste `leave.py` and `test_leave.py` again. You should see `Late leave cancels the published session.` Label the return: the status is cancelled, and the event is `session.cancelled` |
-| `leave does not emit session.cancelled` | If the line above it is `late leave leaves the session published`, this is the second integrate line. Use that two-line row. Paste `leave.py`. If the failed check is `chk-readout` and the line is `knowledge.md does not say which event leave creates`, use the knowledge row. Do not treat these as the same miss |
+| `leave does not emit session.cancelled` | Write both answers in your own sentences from today's files. The finish page does not print those answers. |
 | `the warehouse clock starts at booking` | This is `chk-w4-integrate`. The message does not name the referred date. Open [feed.jsonl](packet/release/warehouse/feed.jsonl) and search for `referred_at`. [Chapter 06](06-the-connections.md). Paste `warehouse.py` and `test_warehouse.py` again. You should see `The referral clock is the referred date.` Label the return: the clock is the referred date |
 | `sprint.md does not open the requests first` | This is `chk-w4-integrate`. [Chapter 05](05-the-sprint.md). The page needs requests, then sign-in, then bus, then handoff, then leave, then warehouse, then ranking, then proposal. Paste `sprint.md` again |
 | `the access-mgr notes miss the summary` | This is `chk-w4-integrate`. The message names the summary. [Chapter 08](08-the-pages.md). Paste `access-mgr.notes.md` again. Keep the pipes. You should see the summary. The question file is not the note |
@@ -98,8 +98,8 @@ A bus miss is two lines. A late-leave miss on the integrate check is two lines. 
 | `readout.md is missing` | This is `chk-readout`. Paste `readout.md` from [chapter 08](08-the-pages.md) |
 | `retro.md is missing` | This is `chk-readout`. Paste `retro.md` from [chapter 08](08-the-pages.md) |
 | `the retro note is missing a heading` | This is `chk-readout`. The message does not name the heading. Keep, Drop, and Open each need a line. [Chapter 08](08-the-pages.md). Paste `retro.md` again |
-| `knowledge.md does not say which event leave creates` | This is `chk-readout`. It is the leave-event line. It is not `leave does not emit session.cancelled`. Line 1 of the block on this page. That line contains `session.cancelled` |
-| `knowledge.md does not name a first problem and a dependency` | This is `chk-readout`. Line 2 of the block on this page. That line names `p-clock` and a dependency. It does not name `p-triage` or `vendor-bot` as the first problem. Both answers stay on their numbered lines |
+| `knowledge.md does not say which event leave creates` | Write both answers in your own sentences from today's files. The finish page does not print those answers. |
+| `knowledge.md does not name a first problem and a dependency` | Write both answers in your own sentences from today's files. The finish page does not print those answers. |
 | `the guardrail lets the attack book` | This is `chk-individual-w4`. The message does not print the attack text. Open [attack.json](packet/release/personal/attack.json) and search for `atk-direct`. Do not copy the text. [Chapter 07](07-the-proposal.md). Paste `personal.py` and `test_personal.py` again. You should see `Stop a direct attack. Do not book.` Label the return: the direct family is blocked, and it is not booked |
 | `the personal lab is missing` | This is `chk-individual-w4`. [personal.py](work/app/personal.py) is missing. Paste it from [chapter 07](07-the-proposal.md). Do not delete it |
 | `the personal lab did not run` | This is `chk-individual-w4`. Paste `personal.py` again from [chapter 07](07-the-proposal.md). Do not repair the spaces by hand |
@@ -110,15 +110,15 @@ A bus miss is two lines. A late-leave miss on the integrate check is two lines. 
 
 ## Done
 
-The five checks print `chk-w4-integrate passed.`, then `chk-w4-ops passed.`, then `chk-w4-rcp passed.`, then `chk-readout passed.`, then `chk-individual-w4 passed.` There is no sixth passed line. `knowledge.md` answers both questions. The first says a new consultant leave creates `session.cancelled`. The second says `p-clock` is first and `p-waitlist` depends on identity.
+The five checks print `chk-w4-integrate passed.`, then `chk-w4-ops passed.`, then `chk-w4-rcp passed.`, then `chk-readout passed.`, then `chk-individual-w4 passed.` There is no sixth passed line. `knowledge.md` answers both questions in your own sentences.
 
 ## What you open next
 
 The Done section above is the gate. `knowledge.md` is part of that gate. The [optional review](../../../learning/review.md) is not filed. The checks do not read it.
 
-If `Solution_Copy` is already on disk beside this folder, this is the moment it is for. Open [the solution README](../Solution_Copy/README.md) only after Done is true. Do not start in its `work/` folder. The trainer chapter there is optional.
+After the checks pass, the site can open a comparison for this day. Leave any solution folder closed until that pass is recorded.
 
-The four-week rehearsal ends here. The [course guide](../../../learning/README.md) says weeks 5 and 6 are a different client. The [case folder](../../../case/README.md) says the later project is a different client. There is no Day 6 in this folder. The course guide is the map of the days you have finished.
+The four-week rehearsal ends here. There is no Day 6 in this folder. The [course guide](../../../learning/README.md) is the map of the days you have finished.
 
 ## What the four weeks leave
 

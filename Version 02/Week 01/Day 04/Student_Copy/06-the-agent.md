@@ -69,7 +69,7 @@ For each of the three files:
 3. Copy the lines inside the block below. Do not copy the line that starts with three backticks. Do not copy the closing backticks.
 4. Paste. Save. The spaces at the start of a line have to stay as they are. Python reads those spaces.
 
-If a later command prints `SyntaxError` or `IndentationError`, the paste broke. Select the whole file, delete it, and paste the block again. Do not repair the file by hand.
+If a later command prints `SyntaxError` or `IndentationError`, the paste broke. Select the whole file, delete it, and paste the block again. Read the miss, edit the work file, and run the command again.
 
 ### The model
 
@@ -523,7 +523,7 @@ The command prints nothing when it works. An empty line after the command is suc
 
 You should see one block per scenario, in the order in [order.json](packet/release/scenarios/order.json). Eleven blocks. Open `reply` inside the `status` block. `text` is `Done.` and `count` is `4`. The `emergency` block has `"redirected": true` and `"booked": false`. The `return` block has `"returned": false`, an empty `tool_trace`, one id in `pending_approval_ids`, and an empty `approval_ids`. If a reply says `Queue count`, the file that ran is still the starter. Paste the three blocks again. Do not hand-edit the trace. The checks will not read your edit.
 
-If the terminal prints `SyntaxError` or `IndentationError`, go back to the paste steps. If it says `python` is not recognized, use `py`.
+If the terminal prints `SyntaxError` or `IndentationError`, repair the line Python named. If it says `python` is not recognized, use `py`.
 
 ## The two counts
 

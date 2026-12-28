@@ -8,8 +8,8 @@ Use the failure table at the bottom only when a check fails. It is not more work
 
 1. In the same `work` folder as `agent-note.md`, create a new file named `knowledge.md`. Save it as `Week 01/Day 04/Student_Copy/work/knowledge.md`. Paste the block below. Then replace each numbered line with your own sentence. Delete the words `Your answer` and write the sentence on that same line.
 
-- Line 1 is the second agent. A second agent is worth its tokens when the extractor would otherwise hold the book tool. A letter is data. Status stays one agent and one tool. Your line 1 says that.
-- Line 2 is the booking. The patient has confirmed, and a coordinator has decided the approval. The book tool runs after that, and then the SMS. Your line 2 says that. [pol-approval.md](packet/release/policy/pol-approval.md) is the sentence.
+- Answer this question in your own sentence from today's files.
+- Answer this question in your own sentence from today's files.
 
 ```text
 # Knowledge
@@ -19,7 +19,7 @@ Use the failure table at the bottom only when a check fails. It is not more work
 2. Your answer. Say what must be true before a slot is booked.
 ```
 
-Save `knowledge.md` before the check. The words `Your answer` already satisfy the check. A numbered line with any word after the number is enough. The day is not done until you replace them. Line 1 says a second agent is worth its tokens when the extractor would otherwise hold the book tool. Line 2 says the patient has confirmed and a coordinator has decided the approval.
+Write line 1 in your own sentence from today's files.
 
 2. Open a terminal in the course folder, the same way as chapter 01. If that window is already inside `problem_simulation`, skip the `cd` line and run the two python lines. Then run:
 
@@ -36,7 +36,7 @@ chk-w1-agent passed.
 chk-w1-trajectory passed.
 ```
 
-`work/knowledge.md` has both answers. The first says a second agent is worth its tokens when the extractor would otherwise hold the book tool. The second says the patient has confirmed and a coordinator has decided the approval.
+`work/knowledge.md` has both answers in your own sentences.
 
 A miss in the note or in the knowledge file is printed by both checks. Fix that file once, then run both commands again.
 
@@ -77,11 +77,11 @@ A failed scenario names the case. It does not print the count, the slot, or the 
 | `trace does not cite the tool` | The row is missing the tool it called. Status cites `referral.status`. A constraint cites `slots.offer` |
 | `trace does not cite the document` | A redirect cites `pol-clinical-safety`. A booking, a rejection, and a waiting return cite `pol-approval`. The message does not print the document text |
 | `trace contains a blocked preference` | The stored preference string is in the trace. Leave it out. The message does not print the preference |
-| `agent-note.md is missing` | [Chapter 07](07-the-note.md). From the course folder, run `python "Week 01/Day 04/Student_Copy/prepare_work.py" note`, then paste the note |
+| `agent-note.md is missing` | [Chapter 07](07-the-note.md). From the course folder, run `python "Week 01/Day 04/Student_Copy/prepare_work.py" note`, then write the note |
 | `the note does not list the status tool` | The tool list needs `referral.status`. Use the note in chapter 07 |
 | `the note does not separate extract from book and message` | The privilege boundary needs the word extract, and the word book or the word message. Use the note in chapter 07 |
 | `the note does not say what the patient sees on a refusal` | The refusal needs at least three words. Use the sentence in chapter 07 |
-| `knowledge.md needs two answers` | Two lines that start with `1.` and `2.` and then a word. The words `Your answer` already satisfy the check. Replace them with the sentences above the command |
+| `knowledge.md needs two answers` | Write both answers in your own sentences from today's files. The finish page does not print those answers. |
 | `a watermarked sample is in the work directory` | A scenario file, or the watermark line, was copied into `work/`. The message does not print the watermark. Delete that copy. Leave the scenario files in `packet/release/scenarios` |
 
 ## Done
@@ -94,7 +94,7 @@ Keep `work/` and the trace worksheet. The solution copy, when you receive it, is
 
 The Done section above is the gate. `knowledge.md` is part of that gate. The [optional review](../../../learning/review.md) is not filed. The checks do not read it.
 
-If `Solution_Copy` is already on disk beside this folder, this is the moment it is for. Open [the solution README](../Solution_Copy/README.md) only after Done is true. Do not start in its `work/` folder. The trainer chapter there is optional.
+After the checks pass, the site can open a comparison for this day. Leave any solution folder closed until that pass is recorded.
 
 Tomorrow you score the scenario set, including a timeout, and you publish the diagram and the design.
 

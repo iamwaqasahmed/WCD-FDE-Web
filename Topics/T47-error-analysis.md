@@ -302,7 +302,7 @@ A client with no evaluation set cannot start this loop. The FDE writes that gap,
 
 Error analysis appears after the first benchmark, after every later change, and after every incident. A readout that asks for go-live without a named remaining failure, or without a statement that no remaining failure blocks the slice, is unfinished.
 
-The rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha scores, counts, or measurements. When a course morning needs this idea, open the course map. The lecture chapter still comes first. The lab still comes after the lecture.
+The rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha scores, counts, or measurements. When a course morning needs this idea, open the course map. Open this topic when a rehearsal morning uses the idea. The day's files stay the lab.
 
 ## 11. Failure modes
 
@@ -407,6 +407,6 @@ Lean slides. One idea each. The topic remains the after-class reference.
 9. **Refuse.** Bundle of edits. New set. Vote. Invented figure.
 10. **Artifact.** Improvement plan.
 11. **Neighbors.** T16, T32, T45, T52.
-12. **Course lookup.** Week 3 Day 04 and Day 05. Lecture first. Lab after.
+12. **Course lookup.** Week 3 Day 04 and Day 05.
 13. **Transfer.** One failure. One change. One slice.
 14. **Readout.** Named failure, one change, same-slice rerun.

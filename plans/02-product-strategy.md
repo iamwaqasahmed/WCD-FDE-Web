@@ -79,3 +79,13 @@ Write the answers at the bottom of this file before changing copy.
 ## Out of scope
 
 Do not rewrite all 79 topics in this plan. Do not build checkout here.
+
+## Decisions recorded
+
+These are the current product facts, not a later commercial wish.
+
+1. **First offer:** the hosted site is a reading school. Completing the rehearsal still requires local Python 3.12. The sequential course is the rehearsal.
+2. **Audience:** the rehearsal is a fictional Saudi health cluster. The homepage must name that client. A second industry is not in this product.
+3. **Story:** it stays available as optional reading. It is not a first-run equal of the rehearsal. The novel itself is not rewritten in this plan.
+4. **Solutions:** they remain in the public repository until plan 06. This plan does not claim they are private.
+5. **Weeks 5–6:** removed from student-facing copy until a capstone exists. Day 20 ends the product.

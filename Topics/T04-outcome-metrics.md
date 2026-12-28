@@ -297,7 +297,7 @@ On arrival, the sponsor sentence is a claim. The metric card can still be drafte
 
 The rehearsal client of this program is the fictional Al-Waha Health Cluster. This topic does not answer Al-Waha questions, assign Al-Waha families, or invent Al-Waha measurements. When a course morning uses this idea, open the day's lecture and the day's files. Treat every Al-Waha figure as a claim until those files support a counted or measured sentence. Ask, of each hoped-for success: what is the baseline, the target, the numerator, the denominator, the window, the clock, and the source? Who owns the benefit? What would adoption look like on the floor? What is cost per completed task? Would the evidence support go, reshape, or stop?
 
-Weeks 5 and 6 are a different client. The same card applies. The names change. The seven parts do not.
+A later client is a different client. The same card applies. The names change. The seven parts do not.
 
 ## 11. Failure modes
 
@@ -340,7 +340,7 @@ Weak cards omit the denominator, hide open cases, mix clocks, treat a slide as t
 
 ## 14. Course lookup
 
-Week 1 Day 02 typically needs this topic. That morning, leaders' numbers arrive. A figure on a page is a claim until a baseline prints it, or until you can point at the number in a file. Match each problem to an approach family only after the metric is named. The lecture chapter still comes first. The lab still comes after the lecture. This topic does not unlock the day and does not contain lab answers.
+Week 1 Day 02 typically needs this topic. That morning, leaders' numbers arrive. A figure on a page is a claim until a baseline prints it, or until you can point at the number in a file. Match each problem to an approach family only after the metric is named. Open this topic when a rehearsal morning uses the idea. The day's files stay the lab. This topic does not unlock the day and does not contain lab answers.
 
 Open this topic again when a later morning asks for an outcome, a denominator, adoption, or a success metric. The [course map](course-map.md) lists the topics each day typically needs. Use T04 for outcome ownership and the seven-part card. Use [T16](T16-baselines-measurement.md) for baseline rivals and measurement design.
 

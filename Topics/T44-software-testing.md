@@ -241,7 +241,7 @@ When evidence is missing, say what the suite does not yet prove. A green unit su
 
 Test day is the obvious home. Every later change reuses the suite. Feeds, identity, retrieval, and release all add tests. Handover asks whether the client can run the suite and read a failure.
 
-The rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha tests, counts, or measurements. When a course morning needs this idea, open the course map. The lecture chapter still comes first. The lab still comes after the lecture.
+The rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha tests, counts, or measurements. When a course morning needs this idea, open the course map. Open this topic when a rehearsal morning uses the idea. The day's files stay the lab.
 
 On a later real-client project the nouns change. The duties stay: pin the clock, grade state, contract-test the schema, seed a fault, and refuse a suite that cannot fail.
 
@@ -369,5 +369,5 @@ Lean slides. One idea each. Do not paste the topic onto the slides.
 10. **Constraint.** No client CI. Still leave a runnable suite.
 11. **Failure.** Sleep. Golden prose. Suite that never fails.
 12. **Artifact.** Definition of done and fault drill.
-13. **Course lookup.** Week 2 Day 03. Lecture first. Lab after.
+13. **Course lookup.** Week 2 Day 03.
 14. **Transfer.** One sentence-grading test at work. Rewrite the grade.

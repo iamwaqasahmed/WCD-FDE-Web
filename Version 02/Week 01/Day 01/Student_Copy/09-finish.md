@@ -14,11 +14,11 @@ python -m alwaha.check repo --work "../Week 01/Day 01/Student_Copy/work" --profi
 python -m alwaha.check interview --work "../Week 01/Day 01/Student_Copy/work" --profile practice
 ```
 
-2. Create `work/knowledge.md` and answer both questions in your own sentences. You already have the answers in files you read today:
+2. Create `work/knowledge.md` and answer both questions in your own sentences from today's files. The finish page does not print those answers.
 
-- Question 1 is the G0 line in [pol-stage-gate.md](packet/kickoff/corpus/pol-stage-gate.md), which you wrote about in [chapter 05](05-the-kickoff.md). To pass G0, the problem, the users, and the sponsor are named. Naming them is not the same as accepting the sponsor's sentence.
-- Question 2 needs both pages. [pol-assistant-use.md](packet/kickoff/corpus/pol-assistant-use.md) is what stays out: patient data, secrets, unpublished cluster documents, the sample referral letter, and the watermark. [Chapter 07](07-the-pipeline.md) is what may be shown: code you wrote, the tests, and that published rule. The policy file does not name those three. Your answer includes the allow-list and the prohibitions.
-- The zone rows are the ones you already put in [notes/zones.md](notes/zones.md), from [zones.md](packet/kickoff/world/zones.md).
+- Question 1 is the G0 line in [pol-stage-gate.md](packet/kickoff/corpus/pol-stage-gate.md).
+- Question 2 uses [pol-assistant-use.md](packet/kickoff/corpus/pol-assistant-use.md) and [chapter 07](07-the-pipeline.md).
+- The zone rows come from [notes/zones.md](notes/zones.md) and [zones.md](packet/kickoff/world/zones.md).
 
 Copy the zone sketch from [notes/zones.md](notes/zones.md) into the bottom of `knowledge.md`.
 
@@ -42,7 +42,7 @@ Your answer.
 | zone-public | |
 ```
 
-The zone rows come from [packet/kickoff/world/zones.md](packet/kickoff/world/zones.md) only. `zone-hospital` holds `h-nakhl`, `h-safra`, and `h-ain`. Ain is the diabetes and eye center, not a fourth hospital. `zone-private` holds `h-wadi`, and the zone line also names `site-a` and `site-b`. `zone-public` is the external model. That row has no hospital. Do not invent one.
+The zone rows come from [packet/kickoff/world/zones.md](packet/kickoff/world/zones.md) only. Write what sits in each zone. Do not invent a hospital.
 
 ## You should now see
 
@@ -87,7 +87,7 @@ Keep `work/` and the worksheets. The solution copy, when you receive it, is how 
 
 The Done section above is the gate. `knowledge.md` is part of that gate. The [optional review](../../../learning/review.md) is not filed. The checks do not read it.
 
-If `Solution_Copy` is already on disk beside this folder, this is the moment it is for. Open [the solution README](../Solution_Copy/README.md) only after Done is true. Do not start in its `work/` folder. The trainer chapter there is optional.
+After the checks pass, the site can open a comparison for this day. Leave any solution folder closed until that pass is recorded.
 
 Tomorrow the leaders' numbers arrive. You run four baselines and write an approach memo. You are still not building the assistant.
 

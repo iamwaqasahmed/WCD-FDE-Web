@@ -4,7 +4,10 @@ import { assembleSteps, releaseId, stepOutline } from "@/content/assemble";
 import { modules } from "@/content/course";
 import { findLesson, isUnlocked, lessons, nextLessonId } from "@/content/lessons";
 import type { CatalogLesson, LessonManifest, LessonPayload, StepOutline } from "@/content/types";
+import { assessmentCheckEnv, ensureAssessmentRelease } from "./assessment";
+import { checkPassed } from "./check-pass";
 import { hostedReadOnly } from "./hosted";
+import { lessonIdFromRel } from "./lesson-path";
 import { studentCourseText } from "./instructor-copy";
 import { isWorkPath } from "./ids";
 import { clearPass, hasPassed, passedIds, writePass } from "./pass-store";
@@ -81,9 +84,20 @@ export async function gradeLesson(userId: string, id: string) {
   const lesson = await unlockedLesson(userId, id);
   if ("status" in lesson) return lesson;
   const work = await materializeWork(userId, id, lesson.module, lesson.lesson);
+  const release = releaseId(lesson);
+  const prepared = await ensureAssessmentRelease(release);
+  if (!prepared.ok) {
+    return { ok: false, results: [{ which: "assessment", release, code: 1, output: prepared.output.trim() }] };
+  }
   const results = [];
   for (const check of lesson.checks) {
-    const result = await runCheck(check.which, work, check.release);
+    const result = await runCheck(
+      check.which,
+      work,
+      check.release ?? release,
+      "assessment",
+      assessmentCheckEnv(),
+    );
     results.push({
       which: check.which,
       release: check.release ?? "",
@@ -91,7 +105,7 @@ export async function gradeLesson(userId: string, id: string) {
       output: result.output.trim(),
     });
   }
-  const ok = results.every((result) => result.code === 0 && /passed/i.test(result.output));
+  const ok = results.every((result) => checkPassed(result.code, result.output));
   if (ok) await writePass(userId, id, results.map((result) => result.output));
   else await clearPass(userId, id);
   return { ok, results };
@@ -153,9 +167,17 @@ export async function showSteering(userId: string, id: string) {
   return { ok: result.code === 0, output: result.output.trim() };
 }
 
-export function readAllowed(rel: string, instructor = false): { text: string } | { error: string; status: number } {
+export async function readAllowed(
+  userId: string,
+  rel: string,
+  instructor = false,
+): Promise<{ text: string } | { error: string; status: number }> {
   const abs = resolveRepoPath(rel);
   if (!abs || !isStudentReadable(abs)) return { error: "That file stays closed.", status: 403 };
+  const lessonId = lessonIdFromRel(rel);
+  if (lessonId && !isUnlocked(lessonId, await passedIds(userId))) {
+    return { error: "That day stays closed until the previous day's checks pass.", status: 403 };
+  }
   if (!fs.existsSync(abs)) return { error: "That file is not on disk yet.", status: 404 };
   try {
     const text = readText(abs);
@@ -165,9 +187,12 @@ export function readAllowed(rel: string, instructor = false): { text: string } |
   }
 }
 
-export function packetList(id: string): { files: string[] } | { error: string; status: number } {
-  const lesson = findLesson(id);
-  if (!lesson) return { error: "Unknown day.", status: 404 };
+export async function packetList(
+  userId: string,
+  id: string,
+): Promise<{ files: string[] } | { error: string; status: number }> {
+  const lesson = await unlockedLesson(userId, id);
+  if ("status" in lesson) return lesson;
   const packet = path.join(studentDir(lesson.module, lesson.lesson), "packet");
   return { files: listFiles(packet) };
 }
@@ -203,6 +228,7 @@ export async function writeWork(userId: string, id: string, file: string, conten
 export async function solutionList(userId: string, id: string, instructor = false) {
   const lesson = findLesson(id);
   if (!lesson) return { error: "Unknown day.", status: 404 };
+  if (!isUnlocked(id, await passedIds(userId))) return { error: "Finish the previous day first.", status: 403 };
   if (!(await hasPassed(userId, id))) return { error: "The solution opens after the checks pass.", status: 403 };
   const root = path.join(studentDir(lesson.module, lesson.lesson), "..", "Solution_Copy");
   return {
@@ -215,6 +241,7 @@ export async function solutionList(userId: string, id: string, instructor = fals
 export async function readSolution(userId: string, id: string, file: string, instructor = false) {
   const lesson = findLesson(id);
   if (!lesson) return { error: "Unknown day.", status: 404 };
+  if (!isUnlocked(id, await passedIds(userId))) return { error: "Finish the previous day first.", status: 403 };
   if (!(await hasPassed(userId, id))) return { error: "The solution opens after the checks pass.", status: 403 };
   if (!instructor && /trainer\.md$/i.test(file)) return { error: "That file stays closed.", status: 403 };
   const abs = solutionFile(lesson.module, lesson.lesson, file);

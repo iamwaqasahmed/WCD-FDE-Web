@@ -14,7 +14,7 @@ const include = ["Week 01", "Week 02", "Week 03", "Week 04", "case", "learning",
 
 function skip(src) {
   const base = path.basename(src);
-  return base !== "__pycache__" && base !== ".venv" && base !== "node_modules";
+  return base !== "__pycache__" && base !== ".venv" && base !== "node_modules" && base !== "Solution_Copy";
 }
 
 function mirrorCourse() {

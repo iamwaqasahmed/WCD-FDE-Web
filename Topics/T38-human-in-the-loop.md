@@ -346,7 +346,7 @@ The note is the artifact a sponsor sees when asking to remove the wait for the p
 
 Week 1 Day 03 and Day 04. Week 4 Day 01 and Day 05.
 
-The lecture chapter still comes first. The lab still comes after the lecture. This topic does not contain lab commands or rehearsal answers.
+Open this topic when a rehearsal morning uses the idea. The day's files stay the lab. This topic does not contain lab commands or rehearsal answers.
 
 ## 15. Review, transfer, and further reading
 

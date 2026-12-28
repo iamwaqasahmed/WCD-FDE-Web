@@ -300,7 +300,7 @@ The rehearsal client of this program is the fictional Al-Waha Health Cluster. Ca
 5. Which already-released facts describe the cluster's shape, and which sentences from leaders remain claims until a file or a measurement supports them?
 6. In this health setting, who assigns clinical urgency, and what must the assistant refuse?
 
-Write your expected decision in a private note. The lab files are where the rehearsal becomes your work. Weeks 5 and 6 use a different client. The same operating model applies.
+Write your expected decision in a private note. The lab files are where the rehearsal becomes your work. A later client is different. The same operating model applies.
 
 ## 11. Failure modes
 
@@ -378,7 +378,7 @@ A statement of work and a steering readout come later. [T17](T17-scoping-sow.md)
 
 Open this topic on **Week 1 Day 01**, when the morning asks what a forward deployed engineer is, how to read a 2026 posting, and what arrival work is for.
 
-The [course map](course-map.md) lists the other topics that morning typically needs: [T02](T02-nearby-roles.md), [T03](T03-engagement-lifecycle.md), [T12](T12-coding-assistants.md), [T13](T13-discovery-interviews.md), [T18](T18-stakeholder-mapping.md), [T43](T43-hybrid-environments.md), and [T57](T57-regulation-sign-off.md). The lecture chapter still comes first. The lab still comes after the lecture. This topic stays a lookup. The day's files stay the lab.
+The [course map](course-map.md) lists the other topics that morning typically needs: [T02](T02-nearby-roles.md), [T03](T03-engagement-lifecycle.md), [T12](T12-coding-assistants.md), [T13](T13-discovery-interviews.md), [T18](T18-stakeholder-mapping.md), [T43](T43-hybrid-environments.md), and [T57](T57-regulation-sign-off.md). Open this topic when a rehearsal morning uses the idea. This topic stays a lookup. The day's files stay the lab.
 
 Return to this topic when a readout is tempted to treat a demo or a happy sponsor as the outcome.
 

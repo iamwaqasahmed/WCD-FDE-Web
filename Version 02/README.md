@@ -100,4 +100,4 @@ python -m alwaha.audit --profile practice --score
 
 `worldbuild` writes the population, the hospital exports, and the corpus under `problem_simulation/build/<profile>/world`. That folder stays closed. `assessment` is never written under `data/`. The laptop stack is [problem_simulation/host/compose.yaml](problem_simulation/host/compose.yaml). A person who has not seen the generator still has to walk one day; the steps are in [problem_simulation/audit/tester.md](problem_simulation/audit/tester.md).
 
-Weeks 5 and 6, the Real Client Project, are a real client. This case supplies the rehearsal only. The optional admissions prep course is out of scope; the `small` world profile is reserved for it.
+This folder is the rehearsal only. The self-paced product ends at Week 4 Day 5. The optional admissions prep course is out of scope; the `small` world profile is reserved for it.

@@ -3,9 +3,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DayPlayerPane } from "@/components/simulation/DayContents";
 import { RehearsalFrame } from "@/components/simulation/RehearsalFrame";
+import { RuntimeNotice } from "@/components/simulation/RuntimeNotice";
 import { DayTopics } from "@/components/topics/DayTopics";
 import { stepIsOpen } from "@/content/step-open";
 import type { LessonPayload, Step } from "@/content/types";
+import { useRuntime } from "@/lib/use-runtime";
 import { completedSteps, currentStep, focusStep, loadProgress, markStep } from "./progress-store";
 import { ReferenceProvider } from "./reference/context";
 import { ReferenceSlot } from "./reference/ReferencePane";
@@ -22,6 +24,8 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [done, setDone] = useState<string[]>([]);
   const stageRef = useRef<HTMLElement>(null);
+  const runtime = useRuntime();
+  const checksAvailable = runtime?.checksAvailable ?? false;
 
   const load = useCallback((requested: string | null) => {
     return Promise.all([
@@ -74,7 +78,11 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
       <HoldingPage
         eyebrow={lesson.release}
         title={lesson.title}
-        body="This day stays closed until the previous day's checks pass. Each morning uses the last morning's work. Continue the open day, or read How it works."
+        body={
+          runtime && !runtime.checksAvailable
+            ? "This host cannot run the checks that unlock the next day. The rehearsal can be finished only on a local install with Python 3.12. Topics and Story stay open."
+            : "This day stays closed until the previous day's checks pass. Each morning uses the last morning's work. Continue the open day, or read How it works."
+        }
         tone="gate"
       />
     );
@@ -142,6 +150,11 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
                       ref={stageRef}
                       className="player-stage min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto px-4 py-6 sm:px-6 sm:py-8 lg:px-10 lg:py-10"
                     >
+                      {runtime && !runtime.checksAvailable ? (
+                        <div className="mb-5">
+                          <RuntimeNotice />
+                        </div>
+                      ) : null}
                       <p className="mb-4 text-sm font-semibold text-ink">
                         Week {lesson.module}
                         <span className="font-normal text-ink-soft"> · </span>
@@ -160,6 +173,7 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
                           <StepBody
                             lesson={lesson}
                             step={active}
+                            checksAvailable={checksAvailable}
                             onContinue={() => complete(active)}
                             onPassed={() => {
                               complete(active);

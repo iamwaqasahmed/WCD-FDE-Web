@@ -317,7 +317,7 @@ If the path is a no-model query, evaluate the query: correct rows, correct clock
 
 Evaluation appears when the first proof is scored, when retrieval is added, when a model is adapted, and after every later change. A readout that asks for go-live without a rerunnable score is unfinished.
 
-The rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha scores, counts, or measurements. When a course morning needs this idea, open the course map. The lecture chapter still comes first. The lab still comes after the lecture.
+The rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic leaves Al-Waha questions for the course. It names no Al-Waha scores, counts, or measurements. When a course morning needs this idea, open the course map. Open this topic when a rehearsal morning uses the idea. The day's files stay the lab.
 
 ## 11. Failure modes
 
@@ -416,5 +416,5 @@ Lean slides. One idea each. The topic remains the after-class reference.
 10. **Refuse.** Uncalibrated judge. Tuned-on set. Phrase grep. One lucky run.
 11. **Artifact.** Benchmark report.
 12. **Neighbors.** T16, T32, T35, T44, T47, T56.
-13. **Course lookup.** Week 1 Day 05. Week 3 Day 04 and Day 05. Lecture first. Lab after.
+13. **Course lookup.** Week 1 Day 05. Week 3 Day 04 and Day 05.
 14. **Transfer.** One hidden slice. One expected outcome. No invented figure.

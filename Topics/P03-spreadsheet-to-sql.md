@@ -273,7 +273,7 @@ A one-page grain and clock note beside the sheet.
 
 Before Week 1 Day 02. Then [T07](T07-sql-messy-data.md).
 
-The lecture chapter still comes first. The lab still comes after the lecture. This topic does not unlock a day and does not contain lab answers.
+Open this topic when a rehearsal morning uses the idea. The day's files stay the lab. This topic does not unlock a day and does not contain lab answers.
 
 ## 15. Review, transfer, and further reading
 

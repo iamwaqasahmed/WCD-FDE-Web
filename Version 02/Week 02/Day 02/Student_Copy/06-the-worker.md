@@ -218,7 +218,7 @@ python "Week 02/Day 02/Student_Copy/work/app/run.py" --pack "Week 02/Day 02/Stud
 
 A successful run prints no line of its own. The prompt comes back, and there is no error. That is the command finishing.
 
-If the terminal says `SyntaxError` or `IndentationError`, a paste lost its spaces. Do not repair the file by hand. Use "If the shell was edited" below, then run this command again.
+If the terminal says `SyntaxError` or `IndentationError`, a paste lost its spaces. Read the miss, edit the work file, and run the command again. Use "If the shell was edited" below, then run this command again.
 
 If the terminal says `can't open file` or `No such file or directory`, the window is not the course folder, or chapter 01 has not created `work/` yet. Open a terminal in the course folder. If `Week 02/Day 02/Student_Copy/work` is missing, run the prepare command from chapter 01, paste the sprint again from [chapter 05](05-the-sprint.md), paste the two files on this page again, then run this command again.
 
