@@ -1,4 +1,4 @@
-export type StartChoiceId = "ready" | "floor" | "topic" | "story" | "engagement";
+export type StartChoiceId = "ready" | "floor" | "topic" | "story" | "engagement" | "cards";
 
 export type StartChoice = {
   id: StartChoiceId;
@@ -43,5 +43,12 @@ export const startChoices: StartChoice[] = [
     result: "Read how the simulated rehearsal works, then continue the twenty days.",
     href: "/simulation",
     action: "Open Rehearsal",
+  },
+  {
+    id: "cards",
+    label: "I want to practice the decisions.",
+    result: "Open Cards. A sitting is short. Topics, Story, and the rehearsal stay separate. Nothing is locked.",
+    href: "/cards",
+    action: "Open Cards",
   },
 ];

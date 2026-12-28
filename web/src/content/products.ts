@@ -1,4 +1,4 @@
-export type ProductId = "topics" | "story" | "rehearsal";
+export type ProductId = "topics" | "story" | "rehearsal" | "cards";
 
 export type ProductContract = {
   id: ProductId;
@@ -55,9 +55,21 @@ export const products: Record<ProductId, ProductContract> = {
     startHref: "/lessons/w01-d01",
     startLabel: "Start Day 1",
   },
+  cards: {
+    id: "cards",
+    name: "Cards",
+    job: "Play the decisions a forward deployed engineer must make, one card at a time.",
+    promise: "After a sitting, you can name the decision, say what you would refuse, and read why that call holds.",
+    limit: "Cards teach the decision through play. They do not replace the full topic, the story, or the rehearsal. A correct card is not a passed day.",
+    audience: "A learner who wants a short sitting that checks whether a decision is actually available.",
+    time: "A sitting is 12 to 20 minutes. A short sitting is 8 cards. Today's hand is 12 cards.",
+    href: "/cards",
+    startHref: "/cards",
+    startLabel: "Sit today's hand",
+  },
 };
 
-export const productList = [products.topics, products.story, products.rehearsal];
+export const productList = [products.topics, products.story, products.rehearsal, products.cards];
 
 export const simulationRuntime = {
   named: "Python 3.12 or newer on the machine that runs the checks",

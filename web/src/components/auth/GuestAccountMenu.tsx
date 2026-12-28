@@ -31,8 +31,8 @@ function GuestAccountPanel({ id, onContinue }: { id: string; onContinue: () => v
     >
       <p className="px-1 text-sm font-semibold text-ink">Guest mode</p>
       <p className="mt-1 px-1 text-sm leading-relaxed text-ink-soft">
-        Topics, Story, and Simulated Rehearsal are open. Your place stays in this browser. Create an account to keep it
-        on another device.
+        Topics, Story, Simulated Rehearsal, and Cards are open. Your place stays in this browser. Create an account to keep
+        it on another device.
       </p>
       <div className="mt-3 grid gap-2">
         <Button type="button" role="menuitem" className="w-full" onClick={onContinue}>

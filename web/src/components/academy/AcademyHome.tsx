@@ -22,9 +22,9 @@ export function AcademyHome() {
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-ink-soft">{professionLine}</p>
         <p className="mt-3 text-ink-soft">
-          Three ways to learn. Topics you can open in any order. A novel you follow from the first sentence to the last
-          handover. A simulated rehearsal you continue day by day. A guest can begin now. An account keeps the same place
-          on another device.
+          Four ways to learn. Topics you can open in any order. A novel you follow from the first sentence to the last
+          handover. A simulated rehearsal you continue day by day. Cards that keep the decisions available. A guest can
+          begin now. An account keeps the same place on another device.
         </p>
         <div className="mt-6 flex flex-wrap gap-2">
           <ButtonLink href={startPath}>Start here</ButtonLink>
@@ -55,7 +55,8 @@ export function AcademyHome() {
         </ol>
         <p className="mt-10 text-ink-soft">
           Use Topics to look something up. Use Story to follow one engagement. Use Simulated Rehearsal to do the twenty
-          days. None of the three replaces the others. {siteName} keeps them side by side.
+          days. Use Cards to keep the decisions available. None of the four replaces the others. {siteName} keeps them
+          side by side.
         </p>
         <p className="mt-4">
           <Link href={startPath} className="font-semibold text-pine hover:underline">

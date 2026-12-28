@@ -1,5 +1,6 @@
 import { query } from "@/lib/db";
 import { isGuestId } from "@/lib/guest";
+import { claimGuestCards } from "@/server/cards/claim";
 
 export async function ensureGuestUser(guestId: string): Promise<void> {
   if (!isGuestId(guestId)) return;
@@ -14,6 +15,7 @@ export async function ensureGuestUser(guestId: string): Promise<void> {
 export async function claimGuestProgress(userId: string, guestId: string): Promise<void> {
   if (!isGuestId(guestId) || userId === guestId) return;
   await ensureGuestUser(guestId);
+  await claimGuestCards(userId, guestId);
 
   const owned = await query("SELECT 1 FROM course_pass WHERE user_id = $1 LIMIT 1", [userId]);
   const started = await query("SELECT 1 FROM course_lesson_progress WHERE user_id = $1 LIMIT 1", [userId]);

@@ -7,6 +7,7 @@ export const bookPath = "/story";
 export const lecturesPath = "/lectures";
 export const simulationPath = "/simulation";
 export const coursePath = "/course";
+export const cardsPath = "/cards";
 
 export type SiteSection =
   | "overview"
@@ -17,4 +18,5 @@ export type SiteSection =
   | "book"
   | "simulation"
   | "lectures"
-  | "course";
+  | "course"
+  | "cards";

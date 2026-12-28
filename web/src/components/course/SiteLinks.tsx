@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { simulationPath, storyPath, topicsPath, type SiteSection } from "@/content/routes";
+import { cardsPath, simulationPath, storyPath, topicsPath, type SiteSection } from "@/content/routes";
 
 const links = [
   { id: "topics", href: topicsPath, label: "Topics", short: "Topics" },
   { id: "story", href: storyPath, label: "Story", short: "Story" },
   { id: "rehearsal", href: simulationPath, label: "Simulated Rehearsal", short: "Rehearsal" },
+  { id: "cards", href: cardsPath, label: "Cards", short: "Cards" },
 ] as const;
 
 export function SiteLinks({

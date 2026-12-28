@@ -1,6 +1,6 @@
 # Forward Deployed Engineering
 
-This folder holds three independent products, plus the site that presents them.
+This folder holds four independent products, plus the site that presents them.
 
 | Folder | What it is |
 |---|---|
@@ -8,7 +8,7 @@ This folder holds three independent products, plus the site that presents them.
 | [Story](Story/README.md) | The Story. *Live Before Ramadan*, one forward deployed engineer from the first sentence to the last handover. |
 | [Lecture Notes](<Lecture Notes/README.md>) | Archived former Story chapters. Not the student Story. |
 | [Version 02](<Version 02/README.md>) | The Simulated Rehearsal. Four weeks, twenty days, the case, the practice packs, and the simulated world the checks read. |
-| [web](web/README.md) | The self-paced site. Topics, Story, and Simulated Rehearsal. |
+| [web](web/README.md) | The self-paced site. Topics, Story, Simulated Rehearsal, and Cards. |
 | [PRODUCTS.md](PRODUCTS.md) | The product contract: job, promise, and limit for each offer. |
 
 Nothing in Version 02 is a real patient's record, a real facility, or a protocol for care.
