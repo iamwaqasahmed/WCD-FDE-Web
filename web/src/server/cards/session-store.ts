@@ -41,7 +41,10 @@ export type SessionCardRow = {
 };
 
 export async function readOpenSession(userId: string): Promise<SessionRow | null> {
-  const result = await query("SELECT * FROM card_play_session WHERE user_id = $1 AND status = 'open' LIMIT 1", [userId]);
+  const result = await query(
+    "SELECT * FROM card_play_session WHERE user_id = $1 AND status = 'open' ORDER BY updated_at DESC LIMIT 1",
+    [userId],
+  );
   return result.rows[0] ? mapSession(result.rows[0]) : null;
 }
 
@@ -83,12 +86,10 @@ export async function openSession(input: {
   affectsFsrs: boolean;
   items: QueueItem[];
 }): Promise<SessionRow> {
-  const existing = await readOpenSession(input.userId);
-  if (existing) {
-    await query("UPDATE card_play_session SET status = 'abandoned', ended_at = NOW(), updated_at = NOW() WHERE id = $1", [
-      existing.id,
-    ]);
-  }
+  await query(
+    "UPDATE card_play_session SET status = 'abandoned', ended_at = NOW(), updated_at = NOW() WHERE user_id = $1 AND status = 'open'",
+    [input.userId],
+  );
   const id = randomUUID();
   await query(
     `INSERT INTO card_play_session (

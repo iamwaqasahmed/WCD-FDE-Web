@@ -7,9 +7,9 @@ import { StartSitting } from "./StartSitting";
 export function FirstRun({ onSkip }: { onSkip: () => void }) {
   const [background, setBackground] = useState<string | null>(null);
   return (
-    <section className="cards-felt mt-8 p-5">
-      <h2 className="serif text-2xl text-ink">A short placement</h2>
-      <p className="mt-2 text-ink-soft">This only recommends a first sitting. Nothing is locked.</p>
+    <section className="rounded-[1.35rem] border border-[#f2c56a55] bg-[#fffdf8] p-5 text-[#13211c] shadow-lg">
+      <h2 className="serif text-2xl">A short placement</h2>
+      <p className="mt-2 text-sm text-[#3e5249]">This only recommends a first sitting. Nothing is locked.</p>
       <div className="mt-4 grid gap-2">
         {[
           ["ready", "I already use Python, SQL, and Git."],

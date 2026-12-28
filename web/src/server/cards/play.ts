@@ -61,6 +61,7 @@ export async function startPlay(userId: string, body: Record<string, unknown>) {
 export async function currentPlay(userId: string, sessionId?: string) {
   const session = sessionId ? await readSession(userId, sessionId) : await readOpenSession(userId);
   if (!session) return null;
+  await skipMissingCards(session.id);
   return sessionPayload(userId, session);
 }
 
@@ -253,7 +254,16 @@ export async function closePlay(userId: string, session: SessionRow) {
   return { recap, mastery };
 }
 
+async function skipMissingCards(sessionId: string) {
+  const cards = await readSessionCards(sessionId);
+  for (const item of cards) {
+    if (item.status === "done" || findCard(item.cardId)) continue;
+    await markCardDone(sessionId, item.position);
+  }
+}
+
 async function sessionPayload(userId: string, session: SessionRow) {
+  await skipMissingCards(session.id);
   const cards = await readSessionCards(session.id);
   const current = cards.find((item) => item.status === "shown") ?? cards.find((item) => item.status === "pending") ?? null;
   const card = current ? findCard(current.cardId) : null;

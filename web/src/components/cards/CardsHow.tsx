@@ -3,12 +3,11 @@ import { CardsFrame } from "./CardsFrame";
 import { StartSitting } from "./StartSitting";
 
 const steps = [
-  ["Open today’s hand.", "The table deals the cards that are due, plus a few new cards if the pile is small."],
-  ["Sit one card at a time.", "Read the prompt. Retrieve the decision. Then reveal the standard in place."],
-  ["Grade honestly.", "Good is the usual grade. A miss is Again. Hard is a pass with struggle."],
-  ["Come back when the card is due.", "The schedule is the memory engine. Combo and score stay on the game layer."],
-  ["Read the teaching block.", "After you reveal, read what to do, what to refuse, and what evidence would change the call."],
-  ["Read the map.", "Mastery is a distribution. Unseen is not a score of zero."],
+  ["Pick up the card.", "The table deals today’s hand. Click the card to start or resume."],
+  ["Make the call.", "Read the face. Choose an answer, or hold a recall decision in mind."],
+  ["Turn the card.", "The back shows the standard. Recall cards then ask Again, Hard, Good, or Easy."],
+  ["Take the next card.", "The played card goes to the discard. The stack deals the next one."],
+  ["Open the menu for progress.", "The map, binders, and repair sitting stay off the table until you ask for them."],
 ];
 
 export function CardsHow() {

@@ -1,13 +1,9 @@
 import type { ReactNode } from "react";
-import { CourseFooter } from "@/components/course/CourseFooter";
-import { CourseFrame } from "@/components/nav/CourseFrame";
-import { cardsMenu } from "@/components/nav/cards-nav";
-import { CardsPane } from "./CardsPane";
+import { CardsTableShell } from "./CardsTableShell";
 import "@/app/cards/cards.css";
 
 export function CardsFrame({
   place,
-  activeDeck,
   sitting = false,
   children,
 }: {
@@ -17,23 +13,13 @@ export function CardsFrame({
   children: ReactNode;
 }) {
   if (sitting) {
-    return (
-      <div className="cards-shell min-h-screen bg-paper">
-        {children}
-      </div>
-    );
+    return <>{children}</>;
   }
   return (
-    <CourseFrame
-      section="cards"
-      place={place}
-      menu={cardsMenu(place)}
-      pane={<CardsPane active={activeDeck} />}
-      paneLabel="Binders"
-      paneRailLabel="Cards"
-      footer={<CourseFooter href="/cards" label="Cards" />}
-    >
-      <div className="cards-shell">{children}</div>
-    </CourseFrame>
+    <CardsTableShell hud={<span className="cards-hud-chip">{place}</span>} scroll>
+      <div className="mx-auto w-full max-w-3xl px-4 pb-16">
+        <div className="rounded-[1.35rem] border border-[#f2c56a44] bg-paper-raised p-5 shadow-xl">{children}</div>
+      </div>
+    </CardsTableShell>
   );
 }

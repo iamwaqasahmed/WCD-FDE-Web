@@ -5,6 +5,11 @@ import { useRouter } from "next/navigation";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { cardsCompletePath, cardsPath } from "@/content/cards/routes";
 import { CardFace } from "./CardFace";
+import { CardStack, DiscardPile } from "./CardStack";
+import { CardsTableShell } from "./CardsTableShell";
+import { HandFan } from "./HandFan";
+import { PlayCard } from "./PlayCard";
+import { TableScene } from "./TableScene";
 import type { PublicCard, RevealedCard, SittingPayload } from "./card-client";
 
 export function SittingPlayer({ start }: { start?: Record<string, unknown> }) {
@@ -20,6 +25,9 @@ export function SittingPlayer({ start }: { start?: Record<string, unknown> }) {
   const [error, setError] = useState<string | null>(null);
   const [guard, setGuard] = useState(false);
   const [pendingNext, setPendingNext] = useState<SittingPayload | "done" | null>(null);
+  const [flipped, setFlipped] = useState(false);
+  const [dealing, setDealing] = useState(true);
+  const [discarding, setDiscarding] = useState(false);
 
   const card = (revealed ?? payload?.current?.card) as PublicCard | RevealedCard | undefined;
 
@@ -30,13 +38,20 @@ export function SittingPlayer({ start }: { start?: Record<string, unknown> }) {
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
       if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) return;
-      if ((event.key === " " || event.key === "Enter") && card?.type === "recall" && !revealed) {
-        event.preventDefault();
-        void reveal();
+      if (!card) return;
+      if (!flipped && card.type !== "recall" && card.type !== "sequence" && card.type !== "match") {
+        const index = Number(event.key) - 1;
+        const choice = card.type === "go_pause_refuse" ? card.gates?.[index] : card.choices?.[index]?.id;
+        if (choice) setSelected(choice);
       }
-      if (revealed && card?.type === "recall" && ["1", "2", "3", "4"].includes(event.key) && !pendingNext) {
+      if ((event.key === " " || event.key === "Enter") && !pendingNext) {
+        event.preventDefault();
+        void turnCard();
+      }
+      if (flipped && card.type === "recall" && ["1", "2", "3", "4"].includes(event.key) && !pendingNext) {
         void grade(Number(event.key) as 1 | 2 | 3 | 4);
       }
+      if (pendingNext && (event.key === "Enter" || event.key === "ArrowRight")) advance();
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -69,12 +84,20 @@ export function SittingPlayer({ start }: { start?: Record<string, unknown> }) {
     setTint(null);
     setLocked(false);
     setPendingNext(null);
+    setFlipped(false);
+    setDiscarding(false);
+    setDealing(true);
+    window.setTimeout(() => setDealing(false), 560);
     setOrder(next.current?.card.items?.map((item) => item.id) ?? []);
     if (!next.current && next.session && next.session.total === 0) {
       setError("This hand has no cards. Choose another mode from the table.");
       return;
     }
     if (!next.current && next.session) {
+      if ((next.session.remaining ?? 0) > 0) {
+        setError("This sitting lost its current card. Return to the table and deal again.");
+        return;
+      }
       sessionStorage.setItem("fde-cards-recap", JSON.stringify(next.session.recap ?? next.session));
       router.push(cardsCompletePath);
     }
@@ -92,6 +115,7 @@ export function SittingPlayer({ start }: { start?: Record<string, unknown> }) {
       return;
     }
     setRevealed(result.card);
+    setFlipped(true);
     setGuard(true);
     window.setTimeout(() => setGuard(false), 300);
   }
@@ -116,6 +140,7 @@ export function SittingPlayer({ start }: { start?: Record<string, unknown> }) {
       return;
     }
     setRevealed(result.card);
+    setFlipped(true);
     setTint(result.graded?.correct ? "knew" : "miss");
     if (result.session?.session) {
       setPayload((current) => (current ? { ...current, session: result.session.session } : current));
@@ -124,85 +149,96 @@ export function SittingPlayer({ start }: { start?: Record<string, unknown> }) {
     if (result.closed) sessionStorage.setItem("fde-cards-recap", JSON.stringify(result.closed.recap));
   }
 
-  function advance() {
-    if (pendingNext === "done") {
-      router.push(cardsCompletePath);
+  async function turnCard() {
+    if (!card || pendingNext || locked) return;
+    if (card.type === "recall") {
+      if (!revealed) await reveal();
       return;
     }
-    if (pendingNext) apply(pendingNext);
+    if (!canSubmit) return;
+    await grade(3);
   }
 
-  const remaining = payload?.session ? `${Math.min(payload.session.attemptsDone + 1, payload.session.total)} of ${payload.session.total}` : "";
+  function advance() {
+    if (!pendingNext || discarding) return;
+    setDiscarding(true);
+    window.setTimeout(() => {
+      if (pendingNext === "done") {
+        router.push(cardsCompletePath);
+        return;
+      }
+      apply(pendingNext);
+    }, 340);
+  }
+
   const canSubmit = useMemo(() => {
     if (!card) return false;
-    if (card.type === "recall") return Boolean(revealed);
+    if (card.type === "recall") return true;
     if (card.type === "sequence") return order.length > 0;
     if (card.type === "match") return pairs.length === (card.left?.length ?? 0);
     return Boolean(selected);
-  }, [card, revealed, order, pairs, selected]);
+  }, [card, order, pairs, selected]);
 
   if (error) {
     return (
-      <main className="mx-auto max-w-2xl px-5 py-10">
-        <p>{error}</p>
-        <ButtonLink href={cardsPath} className="mt-4">
-          Back to the table
-        </ButtonLink>
-      </main>
+      <CardsTableShell>
+        <main className="px-5 py-16 text-center text-[#f6f3ea]">
+          <p>{error}</p>
+          <ButtonLink href={cardsPath} className="mt-4">
+            Back to the table
+          </ButtonLink>
+        </main>
+      </CardsTableShell>
     );
   }
 
   if (!payload?.current || !card) {
-    return <main className="px-5 py-10 text-ink-soft">Dealing the hand…</main>;
+    return (
+      <CardsTableShell>
+        <main className="cards-stage text-[#f6f3ea]">
+          <TableScene>
+            <CardStack count={4} label="Dealing" />
+            <DiscardPile count={0} />
+          </TableScene>
+          <p>Dealing the hand…</p>
+        </main>
+      </CardsTableShell>
+    );
   }
 
+  const remaining = payload.session?.remaining ?? 0;
+  const done = payload.session?.attemptsDone ?? 0;
+  const hint = pendingNext
+    ? "Swipe the card or press Next"
+    : card.type === "recall"
+      ? "Tap the card or press Space to turn"
+      : card.type === "sequence"
+        ? "Put the moves in order, then turn the card"
+        : card.type === "match"
+          ? "Pair each item, then turn the card"
+          : "Choose a call, then turn the card";
+
   return (
-    <div className="cards-table min-h-screen">
-      <a href="#sitting" className="sr-only focus:not-sr-only">
-        Skip to sitting
-      </a>
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3">
-        <ButtonLink href={cardsPath} variant="quiet">
-          Leave
-        </ButtonLink>
-        <p className="text-sm text-ink-soft">
-          {remaining} · {payload.session?.combo.name} {payload.session?.combo.count}
-          {payload.session?.combo.holdReady ? " · Hold ready" : ""}
-        </p>
-        <p className="text-sm font-semibold text-ink">Score {payload.session?.score ?? 0}</p>
-      </header>
-      <main id="sitting" className="mx-auto max-w-3xl px-4 py-6">
-        <p className="text-sm text-ink-soft">{payload.current.why}</p>
-        <p className="mt-1 text-xs text-ink-soft">
-          Remaining stack {payload.session?.remaining ?? 0}. Discard {payload.session?.attemptsDone ?? 0}.
-        </p>
-        <article className="cards-card cards-deal mt-4 p-5" data-state={tint ?? "prompt"}>
-          <CardFace
-            card={card}
-            revealed={Boolean(revealed)}
-            selected={selected}
-            order={order}
-            pairs={pairs}
-            activeLeft={activeLeft}
-            onSelect={setSelected}
-            onMove={(id, dir) => setOrder((current) => move(current, id, dir))}
-            onLeft={setActiveLeft}
-            onRight={(rightId) => {
-              if (!activeLeft) return;
-              setPairs((current) => [...current.filter((pair) => pair.leftId !== activeLeft), { leftId: activeLeft, rightId }]);
-              setActiveLeft(null);
-            }}
-            missed={tint === "miss"}
-            locked={locked}
-          />
-        </article>
-        <div className="mt-5 flex flex-wrap gap-2">
-          {card.type === "recall" && !revealed ? (
-            <Button type="button" onClick={() => void reveal()}>
-              Reveal the standard
+    <CardsTableShell
+      hud={
+        <>
+          <span className="cards-hud-chip">
+            {Math.min(done + 1, payload.session?.total ?? 0)} / {payload.session?.total ?? 0}
+          </span>
+          <span className="cards-hud-chip">
+            {payload.session?.combo.name} {payload.session?.combo.count}
+          </span>
+          <span className="cards-hud-chip">Score {payload.session?.score ?? 0}</span>
+        </>
+      }
+      dock={
+        <div className="cards-dock">
+          {!flipped ? (
+            <Button type="button" disabled={!canSubmit || locked} onClick={() => void turnCard()}>
+              {card.type === "recall" ? "Turn the card" : "Turn for the standard"}
             </Button>
           ) : null}
-          {card.type === "recall" && revealed && !pendingNext
+          {flipped && card.type === "recall" && !pendingNext
             ? (
                 [
                   [1, "Again"],
@@ -216,22 +252,86 @@ export function SittingPlayer({ start }: { start?: Record<string, unknown> }) {
                 </Button>
               ))
             : null}
-          {card.type !== "recall" && !pendingNext ? (
-            <Button type="button" disabled={!canSubmit || locked} onClick={() => void grade(3)}>
-              Commit
-            </Button>
-          ) : null}
           {pendingNext ? (
             <Button type="button" onClick={advance}>
               {pendingNext === "done" ? "See the recap" : "Next card"}
             </Button>
           ) : null}
+          <ButtonLink href={cardsPath} variant="quiet">
+            Leave
+          </ButtonLink>
         </div>
+      }
+    >
+      <main id="sitting" className="cards-stage">
+        <TableScene>
+          <HandFan count={Math.max(remaining - 1, 0)} />
+          <CardStack count={remaining} label={`Stack ${remaining}`} />
+          <DiscardPile count={done} />
+        </TableScene>
+        <div
+          onClick={() => {
+            if (card.type === "recall" && !flipped) void turnCard();
+          }}
+        >
+          <PlayCard
+            key={card.cardId}
+            flipped={flipped}
+            dealing={dealing}
+            discarding={discarding}
+            state={tint ?? "prompt"}
+            interactive={!flipped}
+            swipeEnabled={Boolean(pendingNext)}
+            onSwipe={() => advance()}
+            front={
+              <CardFace
+                card={card}
+                revealed={false}
+                selected={selected}
+                order={order}
+                pairs={pairs}
+                activeLeft={activeLeft}
+                onSelect={setSelected}
+                onMove={(id, dir) => setOrder((current) => move(current, id, dir))}
+                onLeft={setActiveLeft}
+                onRight={(rightId) => {
+                  if (!activeLeft) return;
+                  setPairs((current) => [...current.filter((pair) => pair.leftId !== activeLeft), { leftId: activeLeft, rightId }]);
+                  setActiveLeft(null);
+                }}
+                locked={locked || flipped}
+                side="front"
+              />
+            }
+            back={
+              revealed ? (
+                <CardFace
+                  card={revealed}
+                  revealed
+                  selected={selected}
+                  order={order}
+                  pairs={pairs}
+                  activeLeft={activeLeft}
+                  missed={tint === "miss"}
+                  onSelect={setSelected}
+                  onMove={() => undefined}
+                  onLeft={() => undefined}
+                  onRight={() => undefined}
+                  locked
+                  side="back"
+                />
+              ) : (
+                <div className="cards-back-pattern">FDE</div>
+              )
+            }
+          />
+        </div>
+        <p className="cards-hint">{hint}</p>
         <p className="sr-only" aria-live="polite">
           {tint === "knew" ? "Held." : tint === "miss" ? "Missed." : ""}
         </p>
       </main>
-    </div>
+    </CardsTableShell>
   );
 }
 

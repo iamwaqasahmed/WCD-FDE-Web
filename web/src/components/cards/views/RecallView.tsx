@@ -13,7 +13,7 @@ export function RecallView({
       {revealed ? (
         <p className="mt-5 border-t border-line pt-4 text-ink">{answer}</p>
       ) : (
-        <p className="mt-5 text-sm text-ink-soft">Retrieve the decision before you reveal the standard.</p>
+        <p className="mt-8 text-center text-sm text-ink-soft">Hold the decision in mind, then turn the card.</p>
       )}
     </div>
   );
