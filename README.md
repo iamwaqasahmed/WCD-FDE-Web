@@ -10,6 +10,7 @@ This folder holds four independent products, plus the site that presents them.
 | [Version 02](<Version 02/README.md>) | The Simulated Rehearsal. Four weeks, twenty days, the case, the practice packs, and the simulated world the checks read. |
 | [web](web/README.md) | The self-paced site. Topics, Story, Simulated Rehearsal, and Cards. |
 | [PRODUCTS.md](PRODUCTS.md) | The product contract: job, promise, and limit for each offer. |
+| [plans](plans/README.md) | Repair plans for the December 2026 course review. Implement one plan at a time. |
 
 Nothing in Version 02 is a real patient's record, a real facility, or a protocol for care.
 
