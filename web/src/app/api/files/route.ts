@@ -16,7 +16,13 @@ export async function GET(request: Request) {
     if ("status" in result) return Response.json({ error: result.error }, { status: result.status });
     return Response.json(result);
   }
-  const rel = url.searchParams.get("path") ?? "";
+  const raw = url.searchParams.get("path") ?? "";
+  let rel = raw;
+  try {
+    rel = decodeURIComponent(raw);
+  } catch {
+    rel = raw;
+  }
   const result = await readAllowed(gate.user.id, rel, await instructorOn());
   if ("status" in result) return Response.json({ error: result.error }, { status: result.status });
   return Response.json(result);

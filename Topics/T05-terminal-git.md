@@ -453,7 +453,7 @@ Open this topic during **prep**, before the first course morning, if the shell, 
 
 Open it again on **all build days**: every rehearsal day whose work is done in a terminal, a repository, a file tree, or a log, and every real-client build day on a later client. Discovery and steering mornings still use it when a claim about code, a branch, or a failure needs to be checked against files.
 
-The [course map](course-map.md) lists the topics each day typically needs. This topic does not unlock a day, and it does not contain that day’s commands or answers. The lecture comes first. The lab comes after the lecture.
+The [course map](course-map.md) lists the topics each day typically needs. This topic does not unlock a day, and it does not contain that day’s commands or answers. Open this topic when the morning uses the idea. The day's files stay the lab.
 
 ## 15. Review, transfer, and further reading
 

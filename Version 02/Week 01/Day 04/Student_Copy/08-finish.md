@@ -47,7 +47,7 @@ A failed scenario names the case. It does not print the count, the slot, or the 
 | What it prints | Where to go |
 | --- | --- |
 | `python` is not recognized | [Chapter 01](01-setup.md). Use `py` instead of `python` in the command, including the runner command in chapter 06 |
-| `SyntaxError` or `IndentationError` | The paste in [chapter 06](06-the-agent.md) lost its spaces. Select the whole file, delete it, and paste the block again. Do not repair it by hand |
+| `SyntaxError` or `IndentationError` | The file in [chapter 06](06-the-agent.md) has a syntax error. Read the line Python named and repair that line |
 | `No module named alwaha` | The terminal is not inside `problem_simulation`. Open a new terminal in the course folder, run `cd problem_simulation`, and run the check again |
 | `The system cannot find the path specified` or `No such file or directory` on the `cd` line | This window is already inside `problem_simulation`. Skip the `cd` line and run the python line |
 | `Build rel-w1d4 first.` | [Chapter 01](01-setup.md). Run the build again with `--profile practice` and `--release rel-w1d4` |

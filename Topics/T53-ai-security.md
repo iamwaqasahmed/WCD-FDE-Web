@@ -29,7 +29,7 @@ The UK NCSC note of 8 December 2025 states that prompt injection is not SQL inje
 
 The FDE is the person who will sit across from the client's security team. A slogan that "the model is safe" is not evidence. A guardrail note with families, controls, and residual risk is evidence.
 
-Week 1 asks the cohort to keep tools bounded. Week 4 asks the cohort to treat guardrails as architecture. The lecture and the lab carry each day's procedure. This topic carries the transferable defensive decision. The rehearsal course treats a letter as data. This topic is the transferable form of that rule. It answers none of the rehearsal's questions and copies no attack text.
+Week 1 asks the cohort to keep tools bounded. Week 4 asks the cohort to treat guardrails as architecture. The day's chapters carry that day's procedure. This topic carries the transferable defensive decision. The rehearsal course treats a letter as data. This topic is the transferable form of that rule. It answers none of the rehearsal's questions and copies no attack text.
 
 ## 3. Learning objectives
 
@@ -390,10 +390,10 @@ Open this topic when a morning uses untrusted inputs, prompt injection as a defe
 
 | Day | Why this topic is on the map |
 | --- | --- |
-| Week 1 Day 04 | The morning asks the cohort to keep tools bounded and to treat a letter as data. The lecture and the lab carry that day's procedure. This topic carries the transferable defensive decision. |
+| Week 1 Day 04 | The morning asks the cohort to keep tools bounded and to treat a letter as data. The day's chapters carry that day's procedure. This topic carries the transferable defensive decision. |
 | Week 4 Day 01 | The morning asks for guardrails as architecture, including indirect families, deletion, and the privacy assessment. This topic carries the layered controls and the rule that a direct-only suite is not done. Privacy and deletion sit in [T54](T54-privacy-deletion.md). Threat modeling sits in [T55](T55-threat-modeling.md). |
 
-The [course map](course-map.md) lists the other topics those mornings typically need. The lecture comes first. The lab follows. The day's files hold the day's answers. This topic remains useful on any later client that exposes tools.
+The [course map](course-map.md) lists the other topics those mornings typically need. Open this topic when the morning uses the idea. The day's files stay the lab. The day's files hold the day's answers. This topic remains useful on any later client that exposes tools.
 
 Readers who need the floor should open [T35](T35-tools-workflows-agents.md), [T37](T37-mcp-tool-contracts.md), [T12](T12-coding-assistants.md), and [T38](T38-human-in-the-loop.md).
 

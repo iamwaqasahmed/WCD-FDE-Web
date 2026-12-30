@@ -335,7 +335,7 @@ Reviewers look for named objects, named owners, and a Tuesday question that was 
 
 ## 14. Course lookup
 
-Week 1 Day 01 typically needs this topic. That morning asks the student to understand the forward deployed role, hear the ask, and earn access. The lecture and the expert companion hold the vignette, the 2026 posting catalog, and the lab. This topic is the independent nearby-role reading.
+Week 1 Day 01 typically needs this topic. That morning asks the student to understand the forward deployed role, hear the ask, and earn access. The day's chapters hold the vignette, the 2026 posting catalog, and the lab. This topic is the independent nearby-role reading.
 
 Open [T01](T01-forward-deployed-engineer.md) for the operating model. Open [T03](T03-engagement-lifecycle.md) for the nine movements. Later, [T52](T52-incidents-runbooks.md) and [T63](T63-handover.md) reuse the Tuesday-owner question when a system must be restored and then left with the client. [T04](T04-outcome-metrics.md) reuses outcome ownership as a measurement question.
 

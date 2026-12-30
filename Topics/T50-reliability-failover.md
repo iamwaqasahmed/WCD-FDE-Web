@@ -33,7 +33,7 @@ The combined morning is the usual field shape. A site dies. A partner is slow. A
 
 Google SRE treats overload and failure as operating conditions, not as surprises. See https://sre.google/sre-book/handling-overload/. The circuit-breaker pattern, widely taught from Michael Nygard's *Release It!*, stops a caller from waiting on a dependency that is already failing. This topic teaches the defensive operating use: open the breaker, degrade, publish the remainder.
 
-Week 4 asks the cohort to survive a site failure, a partner timeout, and a real date. The lecture and the lab carry that day's procedure. This topic carries the transferable reliability decision.
+Week 4 asks the cohort to survive a site failure, a partner timeout, and a real date. The day's chapters carry that day's procedure. This topic carries the transferable reliability decision.
 
 ## 3. Learning objectives
 
@@ -377,9 +377,9 @@ Open this topic when a morning uses failover, circuit breakers, degradation, in-
 
 | Day | Why this topic is on the map |
 | --- | --- |
-| Week 4 Day 04 | The morning asks the cohort to survive a site failure and a partner timeout. The lecture and the lab carry that day's procedure. This topic carries the transferable split: fail over, open the circuit, degrade, and keep in-flight work. The procurement date on that morning sits with [T51](T51-cost-capacity.md). |
+| Week 4 Day 04 | The morning asks the cohort to survive a site failure and a partner timeout. The day's chapters carry that day's procedure. This topic carries the transferable split: fail over, open the circuit, degrade, and keep in-flight work. The procurement date on that morning sits with [T51](T51-cost-capacity.md). |
 
-The [course map](course-map.md) lists the other topics that morning typically needs. The lecture comes first. The lab follows. The day's files hold the day's answers.
+The [course map](course-map.md) lists the other topics that morning typically needs. Open this topic when the morning uses the idea. The day's files stay the lab. The day's files hold the day's answers.
 
 Readers who need the floor should open [T48](T48-deployment-release.md) and [T40](T40-events-idempotency.md). Later reading is [T51](T51-cost-capacity.md) and [T52](T52-incidents-runbooks.md).
 

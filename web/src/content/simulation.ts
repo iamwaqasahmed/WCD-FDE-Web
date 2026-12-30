@@ -18,7 +18,7 @@ export const simulationParts: SimulationPart[] = [
     title: "The engagement",
     paragraphs: [
       "You are a forward-deployed engineer with one invented client, the Al-Waha Health Cluster, a made-up health system in Saudi Arabia. The job is patient access: referrals, appointments, reminders, and the contact center.",
-      "These four weeks are the rehearsal. A later project is a different client.",
+      "These four weeks are the rehearsal. This product ends at Week 4 Day 5.",
     ],
   },
   {

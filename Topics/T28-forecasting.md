@@ -409,8 +409,8 @@ Open this topic when a course morning needs an operational forecast, a seasonal 
 
 | Day | Why this topic is on the map |
 | --- | --- |
-| Week 1 Day 02 | The morning matches named problems to approach families. A future count starts with a seasonal baseline. Seasonal naive, mean, and last-value naive are scored on later data with MAE. MASE and pinball bind on named decisions. MAPE is a poor default. The lecture chapter comes first. The lab still prints that day's baselines. This topic leaves those printed lines in the lab files. |
-| Week 3 Day 04 | Evaluation covers counts as well as language. Residuals on the fit window are a different object from forecast errors on the later window. A campaign notice can change the later window. Score that window. Leave the counts in the demand file. The lecture chapter comes first. The lab still scores that day's window. This topic leaves that score to the lab. |
+| Week 1 Day 02 | The morning matches named problems to approach families. A future count starts with a seasonal baseline. Seasonal naive, mean, and last-value naive are scored on later data with MAE. MASE and pinball bind on named decisions. MAPE is a poor default. Open this topic when the morning uses the idea. The day's files stay the lab. This topic leaves those printed lines in the lab files. |
+| Week 3 Day 04 | Evaluation covers counts as well as language. Residuals on the fit window are a different object from forecast errors on the later window. A campaign notice can change the later window. Score that window. Leave the counts in the demand file. Open this topic when the morning uses the idea. The day's files stay the lab. This topic leaves that score to the lab. |
 
 The [course map](course-map.md) lists the topics each day typically needs. A topic pointer leaves day unlocks and lab answers to the course.
 

@@ -412,7 +412,7 @@ A live read of one item supports the note. It is incomplete without the two payl
 
 Open this topic when a morning uses HTTP calls, JSON bodies, OpenAPI files, generated clients, credentials on a request, pagination, rate limits, retries, or error bodies.
 
-The [course map](course-map.md) lists **Week 2 Day 01** as the morning that typically needs this topic, beside [T41](T41-legacy-feeds.md) and [T42](T42-identity-sso.md). The lecture comes first. The lab comes after. This topic leaves that day's answers in the day's files. Read those files for the client's published spec, field list, and identity rules.
+The [course map](course-map.md) lists **Week 2 Day 01** as the morning that typically needs this topic, beside [T41](T41-legacy-feeds.md) and [T42](T42-identity-sso.md). Open this topic when the morning uses the idea. The day's files stay the lab. This topic leaves that day's answers in the day's files. Read those files for the client's published spec, field list, and identity rules.
 
 Week 2 Day 02 brings feeds and events. Later operations days assume a client that can fail honestly. Return here when a status code, a required field, or a retry decision is the thing to get right.
 

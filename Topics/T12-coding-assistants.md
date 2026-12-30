@@ -368,8 +368,8 @@ Open this topic when a morning uses coding assistants, prompts, secrets, or assi
 
 | Day | Why this topic is on the map |
 | --- | --- |
-| Week 1 Day 01 | Arrival asks what may enter a prompt, which plan is authorized, and which copies a paste creates. The lecture comes first. The lab comes after. This topic answers none of that day's Al-Waha questions. |
-| Week 2 Day 04 | Deploy asks that tokens, identifier-bearing lines, and fixtures stay out of notes, logs, and prompts. The lecture comes first. The lab comes after. The day's files carry the values the client issued. |
+| Week 1 Day 01 | Arrival asks what may enter a prompt, which plan is authorized, and which copies a paste creates. Open this topic when the morning uses the idea. The day's files stay the lab. This topic answers none of that day's Al-Waha questions. |
+| Week 2 Day 04 | Deploy asks that tokens, identifier-bearing lines, and fixtures stay out of notes, logs, and prompts. Open this topic when the morning uses the idea. The day's files stay the lab. The day's files carry the values the client issued. |
 
 The [course map](course-map.md) lists the other topics those mornings typically need. Topics stay open for lookup. Lab answers stay in the day's files.
 

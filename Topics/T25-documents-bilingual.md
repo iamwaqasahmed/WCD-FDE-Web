@@ -389,7 +389,7 @@ Open this topic when a morning needs documents, scans, photographs, faxes, table
 | Week 3 Day 01 | Data engineering, annotation, and synthetic data. Packets and letters arrive as objects with capture types. Labels follow a guideline in force. Arabic and transliterated text appear on records. Sharing waits on classification and zone. |
 | Week 3 Day 03 | Retrieval-augmented generation. Store documents are found, filtered, and cited. Arabic and bilingual pages use a search copy and an issued citation text. A photograph remains a neighboring photo read when the store is the authority for the rule. |
 
-The lecture comes first, then the lab. This topic unlocks no day and holds no lab answers.
+Open this topic when the morning uses the idea. The day's files stay the lab. This topic unlocks no day and holds no lab answers.
 
 Neighboring lookups: T08 for the arrival contract, T23 for guideline-stamped labels, T32 and T33 for citation and audience, T21 for names that appear on pages.
 

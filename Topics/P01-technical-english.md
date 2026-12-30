@@ -130,7 +130,7 @@ When two figures disagree, write both clocks. Keep them apart. Ask which system 
 
 ### 7.4 Instructions and explanations
 
-An **instruction** authorizes a step. An **explanation** tells you why a step exists, or what a term means. Course days keep those jobs apart. A lecture chapter teaches a decision. A lab chapter authorizes steps. A topic page teaches a transferable idea. On a client page, a circular may explain a policy and then instruct a desk. Follow the instruction that is in force. Keep the explanation as context. A coding-assistant reply is an explanation at best. It is not a client instruction, and it is not a fact.
+An **instruction** authorizes a step. An **explanation** tells you why a step exists, or what a term means. Course days keep those jobs apart. A rehearsal chapter teaches a decision. A lab chapter authorizes steps. A topic page teaches a transferable idea. On a client page, a circular may explain a policy and then instruct a desk. Follow the instruction that is in force. Keep the explanation as context. A coding-assistant reply is an explanation at best. It is not a client instruction, and it is not a fact.
 
 ### 7.5 Tables, footnotes, and headings
 

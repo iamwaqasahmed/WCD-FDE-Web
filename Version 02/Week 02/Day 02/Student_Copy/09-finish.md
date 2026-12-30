@@ -36,7 +36,7 @@ chk-w2-journey passed.
 
 ## If the check fails
 
-A failed check can print more than one line. Fix every line, then run the command again. A line says the intake still polls, the replay booked again, or the wait number was used as truth. It does not name a field, a figure, or an owner. `the mart clock is not named` does not print the column. `a patient-visible state is missing` does not name the state. `zone crossing is missing` does not name the piece. A watermark message does not print the watermark. Where a check fails without naming the missing fact, use the row below. The row sends you back to the chapter that has the inputs. Then you paste the block from that chapter again.
+A failed check can print more than one line. Fix every line, then run the command again. A line says the intake still polls, the replay booked again, or the wait number was used as truth. It does not name a field, a figure, or an owner. `the mart clock is not named` does not print the column. `a patient-visible state is missing` does not name the state. `zone crossing is missing` does not name the piece. A watermark message does not print the watermark. Where a check fails without naming the missing fact, use the row below. The row sends you back to the chapter that has the inputs. Then repair the work file from that chapter.
 
 | What it prints | Where to go |
 | --- | --- |

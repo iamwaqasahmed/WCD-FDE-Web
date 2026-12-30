@@ -305,7 +305,7 @@ This topic appears whenever an engagement has to turn discovery into a boundary 
 
 The running rehearsal client in this program is the fictional Al-Waha Health Cluster. This topic does not answer Al-Waha questions. It does not write an Al-Waha statement of work, readout, requirements brief, or change decision. It does not name Al-Waha clinic codes, hashes, prices, wait figures, or measurements.
 
-On the rehearsal, the idea typically comes under load on two mornings. Week 2 Day 05 asks the team to sequence a change against the interface the client actually runs, and to tell steering what the deployment still cannot confirm. Week 3 Day 05 asks the team to write a brief a later team can start from, with scope, non-goals, and acceptance. Open the lecture chapter for that day first. Then open the day's files. Do not look for the day's answers on this page.
+On the rehearsal, the idea typically comes under load on two mornings. Week 2 Day 05 asks the team to sequence a change against the interface the client actually runs, and to tell steering what the deployment still cannot confirm. Week 3 Day 05 asks the team to write a brief a later team can start from, with scope, non-goals, and acceptance. Open the day's files when that morning arrives. Do not look for the day's answers on this page.
 
 Questions a practitioner can carry into either morning, without treating this page as a solution:
 

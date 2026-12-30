@@ -331,7 +331,7 @@ A second, smaller piece of evidence is an **action assurance card**: action, req
 
 Open this topic when a morning uses sign-in, SSO, tokens, sessions, roles, assurance, or a service identity.
 
-The [course map](course-map.md) lists **Week 2 Day 01** as the morning that typically needs this topic, beside [T08](T08-http-api-contracts.md) and [T41](T41-legacy-feeds.md). The same session returns on **Week 3 Day 03** for audience in retrieval, and on **Week 4 Day 05** for staff sign-in after a drill. The lecture comes first. The lab comes after. This topic leaves that day's answers in the day's files.
+The [course map](course-map.md) lists **Week 2 Day 01** as the morning that typically needs this topic, beside [T08](T08-http-api-contracts.md) and [T41](T41-legacy-feeds.md). The same session returns on **Week 3 Day 03** for audience in retrieval, and on **Week 4 Day 05** for staff sign-in after a drill. Open this topic when the morning uses the idea. The day's files stay the lab. This topic leaves that day's answers in the day's files.
 
 Return here when a write, an export, or a service credential is the thing to get right.
 

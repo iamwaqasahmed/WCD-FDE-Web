@@ -25,7 +25,7 @@ A campaign surge and a price change can break a design that was cheap yesterday.
 
 Finance owns the date. The FDE writes the trade-off. A yearly sheet that assumes the hardware is already present does not answer time-to-capacity. A purchase with a long lead time can be the cheaper yearly option and still lose to a rental that is live before the published hours change, the campaign opening, or the go-live window.
 
-Week 3 asks whether an adaptation fits a GPU quota and a price cap. Week 4 asks whether serving can hold chat latency while a backlog runs, and whether more capacity can exist before a real date. Those quotas share a word. They are different ceilings. The lecture and the lab carry each day's procedure. This topic carries the transferable cost and capacity decision.
+Week 3 asks whether an adaptation fits a GPU quota and a price cap. Week 4 asks whether serving can hold chat latency while a backlog runs, and whether more capacity can exist before a real date. Those quotas share a word. They are different ceilings. The day's chapters carry that day's procedure. This topic carries the transferable cost and capacity decision.
 
 ## 3. Learning objectives
 
@@ -370,11 +370,11 @@ Open this topic when a morning uses token cost, quota, surge, reserve, cold star
 
 | Day | Why this topic is on the map |
 | --- | --- |
-| Week 3 Day 02 | The morning asks whether an adaptation fits a GPU quota and a price cap. The lecture and the lab carry that day's procedure. This topic carries the transferable estimate and cap. |
+| Week 3 Day 02 | The morning asks whether an adaptation fits a GPU quota and a price cap. The day's chapters carry that day's procedure. This topic carries the transferable estimate and cap. |
 | Week 4 Day 03 | The morning asks the live desk to hold while a campaign backlog runs, at today's price. This topic carries the reserve, the pre-scale, and the split of mixed files. |
 | Week 4 Day 04 | The morning asks whether capacity can be live before a published date. This topic carries lead time and rent versus buy. Failover sits in [T50](T50-reliability-failover.md). |
 
-The [course map](course-map.md) lists the other topics those mornings typically need. The lecture comes first. The lab follows. The day's files hold the day's answers.
+The [course map](course-map.md) lists the other topics those mornings typically need. Open this topic when the morning uses the idea. The day's files stay the lab. The day's files hold the day's answers.
 
 Readers who need the floor should open [T04](T04-outcome-metrics.md) and [T29](T29-llm-fundamentals.md). Later serving reading is [T66](T66-model-serving.md).
 

@@ -29,7 +29,7 @@ Google's site-reliability practice treats a **service level indicator** (SLI) as
 
 Privacy rules often forbid logging prompt text. The FDE still has to reconstruct the incident. Metadata, tool names, hashes, document identifiers, cache keys, and span status can carry that reconstruction when the client allows them. The client's ruling decides how much more may be captured.
 
-Week 4 asks the cohort to reconstruct an incident and then to hold a live desk. Both mornings need a board that already records user-facing latency, keeps CPU as host context, and treats a fast wrong answer as an incident even when the hosts look quiet. The lecture and the lab carry each day's procedure. This topic carries the transferable observability decision.
+Week 4 asks the cohort to reconstruct an incident and then to hold a live desk. Both mornings need a board that already records user-facing latency, keeps CPU as host context, and treats a fast wrong answer as an incident even when the hosts look quiet. The day's chapters carry that day's procedure. This topic carries the transferable observability decision.
 
 ## 3. Learning objectives
 
@@ -381,9 +381,9 @@ Open this topic when a morning uses traces, boards, tool failures, cost, drift, 
 
 | Day | Why this topic is on the map |
 | --- | --- |
-| Week 4 Day 02 | The morning asks the cohort to reconstruct an incident from telemetry and to keep cached answers honest. The lecture and the lab carry that day's procedure. This topic carries the transferable board: traces, tool failures, cost, drift, capture default, and a timeline. |
+| Week 4 Day 02 | The morning asks the cohort to reconstruct an incident from telemetry and to keep cached answers honest. The day's chapters carry that day's procedure. This topic carries the transferable board: traces, tool failures, cost, drift, capture default, and a timeline. |
 
-The [course map](course-map.md) lists the other topics that morning typically needs. The lecture comes first. The lab follows. The day's files hold the day's answers.
+The [course map](course-map.md) lists the other topics that morning typically needs. Open this topic when the morning uses the idea. The day's files stay the lab. The day's files hold the day's answers.
 
 Readers who need the floor should open [T48](T48-deployment-release.md) and [T35](T35-tools-workflows-agents.md). Later operations reading is [T51](T51-cost-capacity.md) and [T52](T52-incidents-runbooks.md).
 

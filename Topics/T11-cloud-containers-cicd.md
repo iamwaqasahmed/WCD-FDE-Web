@@ -32,7 +32,7 @@ The deployment gap is the distance between a capable development process and a w
 
 **Shadow placement** is a demo in a public region, a personal account, or a default network while the rule required a private site. **Shadow identity** is a long-lived key, a shared pipeline password, or a production credential copied into a development file. Both can look like progress. Both leave a system the client cannot audit.
 
-Week 2 asks the cohort to deploy. The lecture and the lab carry that day's procedure. This topic carries the transferable shipping path. Product names change. The questions stay: where, who, which bytes, which config, which secret, which gate.
+Week 2 asks the cohort to deploy. The day's chapters carry that day's procedure. This topic carries the transferable shipping path. Product names change. The questions stay: where, who, which bytes, which config, which secret, which gate.
 
 ## 3. Learning objectives
 
@@ -385,9 +385,9 @@ Open this topic when a morning uses cloud placement, containers, registries, pip
 
 | Day | Why this topic is on the map |
 | --- | --- |
-| Week 2 Day 04 | The morning asks for a service the client can operate. The lecture and the lab carry that day's deploy procedure. This topic carries the transferable shipping path: place, identity, image, registry, pipeline, config, and secrets. |
+| Week 2 Day 04 | The morning asks for a service the client can operate. The day's chapters carry that day's deploy procedure. This topic carries the transferable shipping path: place, identity, image, registry, pipeline, config, and secrets. |
 
-The [course map](course-map.md) lists the other topics that morning typically needs. The lecture comes first. The lab follows. The day's files hold the day's answers.
+The [course map](course-map.md) lists the other topics that morning typically needs. Open this topic when the morning uses the idea. The day's files stay the lab. The day's files hold the day's answers.
 
 Readers who need the floor should open [P04](P04-cloud-vocabulary.md) and [T10](T10-linux-networking.md). Later operations reading is [T48](T48-deployment-release.md) and [T49](T49-observability.md).
 

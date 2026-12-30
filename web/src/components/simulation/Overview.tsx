@@ -2,7 +2,7 @@ const beats = [
   {
     when: "Before you arrive",
     title: "The world is already written",
-    text: "A profile is a seed and a population. Practice uses seed 20270110 and 60,000 invented people. That seed writes the hospitals, the faults, the documents, and the answers. You do not receive that tree. You receive the morning.",
+    text: "A profile is a seed and a population. Practice writes the hospitals, the faults, the documents, and the answers. You do not receive that tree. You receive the morning.",
   },
   {
     when: "10 January 2027",

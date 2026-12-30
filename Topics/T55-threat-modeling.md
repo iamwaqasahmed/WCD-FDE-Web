@@ -25,7 +25,7 @@ Security starts at design because boundaries are cheaper to draw before the copi
 
 OWASP threat-modeling guidance treats the practice as a structured way to find what can go wrong and what to do about it. See https://owasp.org/www-community/Threat_Modeling. NIST AI RMF treats mapping, measuring, managing, and governing as functions. See https://www.nist.gov/itl/ai-risk-management-framework. The FDE uses those as background. The client's reviewer and the client's standard remain in force.
 
-Week 1 asks for a design note. Week 4 asks for a review before go-live. The lecture and the lab carry each day's procedure. This topic carries the transferable threat-modeling and review decision. It stays defensive. It does not teach payloads, obfuscation, or bypass methods.
+Week 1 asks for a design note. Week 4 asks for a review before go-live. The day's chapters carry that day's procedure. This topic carries the transferable threat-modeling and review decision. It stays defensive. It does not teach payloads, obfuscation, or bypass methods.
 
 ## 3. Learning objectives
 
@@ -396,10 +396,10 @@ Open this topic when a morning uses trust boundaries, data-flow diagrams, securi
 
 | Day | Why this topic is on the map |
 | --- | --- |
-| Week 1 Day 05 | The morning asks for a design note. The lecture and the lab carry that day's procedure. This topic carries the transferable boundary and flow questions the design note should not skip. Architecture decisions sit in [T58](T58-architecture-decisions.md). |
+| Week 1 Day 05 | The morning asks for a design note. The day's chapters carry that day's procedure. This topic carries the transferable boundary and flow questions the design note should not skip. Architecture decisions sit in [T58](T58-architecture-decisions.md). |
 | Week 4 Day 01 | The morning asks for guardrails, deletion, and review evidence. This topic carries the pack and the rule that security starts at design and approves before go-live. |
 
-The [course map](course-map.md) lists the other topics those mornings typically need. The lecture comes first. The lab follows. The day's files hold the day's answers.
+The [course map](course-map.md) lists the other topics those mornings typically need. Open this topic when the morning uses the idea. The day's files stay the lab. The day's files hold the day's answers.
 
 Readers who need the floor should open [T53](T53-ai-security.md) and [T43](T43-hybrid-environments.md).
 

@@ -12,7 +12,7 @@ Every critical finding from the December 2026 review is listed here. The owning 
 | STRAT-04 | Critical | Topics, course map, and leftover lecture copy still describe the old book-and-lecture school | 02 | done |
 | STRAT-05 | Critical | Story and rehearsal are two Saudi health clusters with the same sponsor sentence | 02 | in progress |
 | STRAT-06 | High | Arrival morning is taught four times with no owner | 02 | open |
-| STRAT-07 | High | Ghost routes and names remain: `/book`, `/library`, `/lectures`, `/course`, `/path`, `/pricing` | 02 | in progress |
+| STRAT-07 | High | Ghost routes and names remain: `/book`, `/library`, `/lectures`, `/course`, `/path`, `/pricing` | 02 | done |
 | STRAT-08 | High | Root README, PRODUCTS.md, and the live site describe three different products | 02 | done |
 | COMM-01 | Blocker | No price, checkout, invoice, VAT, or refund path; `/pricing` redirects home | 03 | open |
 | COMM-02 | Blocker | No terms, privacy policy, cookie notice, seller identity, contact, or imprint | 03 | open |
@@ -56,7 +56,7 @@ Every critical finding from the December 2026 review is listed here. The owning 
 | SEC-02 | Blocker | Instructor mode is a client-writable `fde-instructor` cookie | 05 | open |
 | SEC-03 | Blocker | Check and interview runners execute learner code with app secrets | 05 | open |
 | SEC-04 | Critical | Card answers ship in the client bundle; reveal is not bound to the current card | 05 | open |
-| SEC-05 | Critical | `/api/files` ignores day lock and step order | 05 | open |
+| SEC-05 | Critical | `/api/files` ignores day lock and step order | 05 | in progress |
 | SEC-06 | Critical | Guest identity is an unsigned cookie; forged IDs can read another guest’s place | 05 | open |
 | SEC-07 | Critical | Email verification is off; sign-up enumerates existing accounts | 05 | open |
 | SEC-08 | Critical | Password reset does not revoke existing sessions | 05 | open |
@@ -67,7 +67,7 @@ Every critical finding from the December 2026 review is listed here. The owning 
 | SEC-13 | High | Local `.env` files hold live secrets on disk; rotate if the workspace was shared | 05 | open |
 | SEC-14 | Medium | Guest rows accumulate forever in the Better Auth user table | 05 | open |
 | SEC-15 | Medium | Check and interview endpoints have no abuse controls | 05 | open |
-| SEC-16 | Medium | Path deny rules are case-sensitive on Windows | 05 | open |
+| SEC-16 | Medium | Path deny rules are case-sensitive on Windows | 05 | done |
 
 ## Assessment integrity
 

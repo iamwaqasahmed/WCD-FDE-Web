@@ -13,7 +13,7 @@ export const profileTable: FactTableData = {
       name: "practice",
       seed: "20270110",
       scale: "60,000 people",
-      use: "The published packs and every check this site runs",
+      use: "The published packs and the learning checks",
     },
     {
       name: "small",

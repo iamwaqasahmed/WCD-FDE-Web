@@ -314,7 +314,7 @@ A second, smaller piece of evidence is a **fault drill record**: fault name, sui
 
 Open this topic when a morning uses tests, clocks, fixtures, journeys, CI, or a definition of done.
 
-The [course map](course-map.md) lists **Week 2 Day 03** as the morning that typically needs this topic, beside [T46](T46-usability-acceptance.md) and [T68](T68-operator-interfaces.md). The lecture comes first. The lab comes after. This topic leaves that day's answers in the day's files.
+The [course map](course-map.md) lists **Week 2 Day 03** as the morning that typically needs this topic, beside [T46](T46-usability-acceptance.md) and [T68](T68-operator-interfaces.md). Open this topic when the morning uses the idea. The day's files stay the lab. This topic leaves that day's answers in the day's files.
 
 Return here when a flake, a sentence grade, or a suite that cannot fail is the thing to get right.
 

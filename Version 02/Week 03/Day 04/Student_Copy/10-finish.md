@@ -49,7 +49,7 @@ If you see those two `passed` lines, do not work the table. Scroll to the last h
 
 ## If a check fails
 
-A failed check prints `failed`, then one or more lines that start with a dash. The words after the dash are what you look up in the left column below. Do what the right column says. Then run the command again. A failure does not print a log id, a visit count, an F1, or the calibration item. A watermark message does not print the watermark. Where a line does not name the missing fact, the row gives the file to open and the inputs that make the check pass. Then you paste the block from that chapter again, and you label what you see.
+A failed check prints `failed`, then one or more lines that start with a dash. The words after the dash are what you look up in the left column below. Do what the right column says. Then run the command again. A failure does not print a log id, a visit count, an F1, or the calibration item. A watermark message does not print the watermark. Where a line does not name the missing fact, the row gives the file to open and the inputs that make the check pass. Then repair the work file from that chapter, and label what you see.
 
 `slice-judge` does not read the four pages or the workflow. A page miss, and a commented gate, fail only the eval check.
 
@@ -74,12 +74,12 @@ A failed check prints `failed`, then one or more lines that start with a dash. T
 | `knowledge.md does not say what a retrieval failure is` | Write both answers in your own sentences from today's files. The finish page does not print those answers. |
 | `knowledge.md does not say why a judge is calibrated` | Write both answers in your own sentences from today's files. The finish page does not print those answers. |
 | `the evaluation gate is still commented` | [Chapter 07](07-the-gate.md). Paste the workflow again. You should see `name: regression`. You should not see `# evaluation-gate:`. A second run of `prepare_work.py` puts the comment back. Paste the workflow again after that |
-| `the harness did not run` | The message does not name the line. `score.py`, `forecast.py`, or `failures.py` is missing, or the paste broke the indentation, or a name the check calls is missing. Run `prepare_work.py` from the course folder, then paste chapters 05 through 10 again from the chapter source. Do not repair the spaces by hand. Do not delete `intervals.py`, `experiment.py`, or `gate.py` |
+| `the harness did not run` | The message does not name the line. `score.py`, `forecast.py`, or `failures.py` is missing, or the paste broke the indentation, or a name the check calls is missing. Run `prepare_work.py` from the course folder, then paste chapters 05 through 10 again from the chapter source. Read the line Python named and repair that line. Do not delete `intervals.py`, `experiment.py`, or `gate.py` |
 | `the judge is not checked on the calibration set` | This line is from `slice-judge`. The message does not print the item. Open [calibration.jsonl](packet/release/slices/calibration.jsonl) and [judge.py](work/app/judge.py). The mark follows `pass`, not fluent. [Chapter 07](07-the-gate.md). Paste `judge.py` again. You should see `Mark a citation with the calibration label.` You should not see `when it is fluent`. Label the fluent row whose pass field is false: that row is not a pass |
 | `the judge did not run` | This line is from `slice-judge`. `judge.py` is missing or the paste broke it. [Chapter 07](07-the-gate.md). Paste `judge.py` again. Do not delete `gate.py` |
 | `a watermarked sample is in the work directory` | A file that carries the mark is under `work/`. Delete that copy. The message does not print the watermark. Do not delete `intervals.py`, `experiment.py`, or `gate.py`. This line can come from either check |
 | `The system cannot find the path specified` or `No such file or directory` on the `cd` line | Run `dir`. If the list shows `alwaha`, you are already inside `problem_simulation`. Skip the `cd` line. If the list shows `app` and `tests`, this window is inside `work/`. If it shows neither, this window is not the course folder. Open a new terminal in the course folder, the one whose `dir` lists `problem_simulation` and `Week 03`, and run the block from the `cd` line |
-| `SyntaxError` or `IndentationError` | Run `python "Week 03/Day 04/Student_Copy/prepare_work.py"` from the course folder. Then paste chapters 05 through 10 again from the chapter source. Do not repair the spaces by hand |
+| `SyntaxError` or `IndentationError` | Run `python "Week 03/Day 04/Student_Copy/prepare_work.py"` from the course folder. Then paste chapters 05 through 10 again from the chapter source. Read the line Python named and repair that line |
 
 ## Done
 

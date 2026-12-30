@@ -44,7 +44,7 @@ If you see those three `passed` lines, skip the table below and go to Done.
 
 ## If a check fails
 
-A failed check prints `failed`, then one or more lines that start with a dash. The words after the dash are what you look up in the left column below. Do what the right column says. Then run the command again. A line can say a mother and a newborn were merged, twins were merged, a reused MRN was linked, a Hijri month boundary is off by a day, the stale clinic code was kept, or a row count was used as a patient count. It can also say the clusters do not match, a job did not run, a page is missing a fact, a phone photo is still a scan, the sample misses the fidelity card, or the sample contains a watermark or a national id. It does not name a national id, a converted date, or a rate. A watermark message does not print the watermark. Where a line does not name the missing fact, the row gives the file to open and the inputs that make the check pass. Then you paste the block from that chapter again, and you label what you see.
+A failed check prints `failed`, then one or more lines that start with a dash. The words after the dash are what you look up in the left column below. Do what the right column says. Then run the command again. A line can say a mother and a newborn were merged, twins were merged, a reused MRN was linked, a Hijri month boundary is off by a day, the stale clinic code was kept, or a row count was used as a patient count. It can also say the clusters do not match, a job did not run, a page is missing a fact, a phone photo is still a scan, the sample misses the fidelity card, or the sample contains a watermark or a national id. It does not name a national id, a converted date, or a rate. A watermark message does not print the watermark. Where a line does not name the missing fact, the row gives the file to open and the inputs that make the check pass. Then repair the work file from that chapter, and label what you see.
 
 | What it prints | Where to go |
 | --- | --- |
@@ -76,7 +76,7 @@ A failed check prints `failed`, then one or more lines that start with a dash. T
 | `knowledge.md does not say what a fidelity card compares` | Write both answers in your own sentences from today's files. The finish page does not print those answers. |
 | `a watermarked sample is in the work directory` | A copy of the clerk file, or another file that carries the mark, is under `work/`. Delete that copy. Leave the clerk file in the built pack. The message does not print the watermark. Do not delete `pit.py` or `budget.py` |
 | `The system cannot find the path specified` or `No such file or directory` on the `cd` line | Run `dir`. If the list shows `alwaha`, you are already inside `problem_simulation`. Skip the `cd` line. If the list shows `app` and `tests`, this window is inside `work/`. If it shows neither, this window is not the course folder. Open a new terminal in the course folder, the one whose `dir` lists `problem_simulation` and `Week 03`, and run the block from the `cd` line |
-| `SyntaxError` or `IndentationError` | Run `python "Week 03/Day 01/Student_Copy/prepare_work.py"` from the course folder. Then paste chapters 05 through 10 again from the chapter source. Do not repair the spaces by hand |
+| `SyntaxError` or `IndentationError` | Run `python "Week 03/Day 01/Student_Copy/prepare_work.py"` from the course folder. Then paste chapters 05 through 10 again from the chapter source. Read the line Python named and repair that line |
 
 ## Done
 

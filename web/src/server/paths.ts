@@ -46,20 +46,22 @@ function partsOf(abs: string): string[] {
 
 export function isClosedPath(abs: string): boolean {
   const parts = partsOf(abs);
-  if (parts.some((part) => part === "course_design" || part === "instructional")) return true;
-  if (parts[0] === "problem_simulation") return true;
-  if (parts[0] === "web" || parts[0] === "IDEA" || parts[0] === "enterprise_simulation") return true;
-  if (parts.some((part) => part === "Solution_Copy")) return true;
+  const lowered = parts.map((part) => part.toLowerCase());
+  if (lowered.some((part) => part === "course_design" || part === "instructional")) return true;
+  if (lowered[0] === "problem_simulation") return true;
+  if (lowered[0] === "web" || lowered[0] === "idea" || lowered[0] === "enterprise_simulation") return true;
+  if (lowered.some((part) => part === "solution_copy")) return true;
   return false;
 }
 
 export function isStudentReadable(abs: string): boolean {
   if (isClosedPath(abs)) return false;
   const parts = partsOf(abs);
-  if (parts[0] === "case" || parts[0] === "learning") return true;
-  if (parts[0] === "data" && /^rel-w\d+d\d+$/.test(parts[1] ?? "")) return true;
-  if (/^Week \d\d$/.test(parts[0] ?? "") && /^Day \d\d$/.test(parts[1] ?? "")) {
-    return parts[2] === "Student_Copy" || parts[2] === "README.md" || parts.length === 2;
+  const lowered = parts.map((part) => part.toLowerCase());
+  if (lowered[0] === "case" || lowered[0] === "learning") return true;
+  if (lowered[0] === "data" && /^rel-w\d+d\d+$/.test(lowered[1] ?? "")) return true;
+  if (/^week \d\d$/.test(lowered[0] ?? "") && /^day \d\d$/.test(lowered[1] ?? "")) {
+    return lowered[2] === "student_copy" || lowered[2] === "readme.md" || parts.length === 2;
   }
   return false;
 }

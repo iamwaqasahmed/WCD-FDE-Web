@@ -314,7 +314,7 @@ Open this topic when a morning uses the words synthetic, fidelity, utility, priv
 
 | Day | Why this topic is on the map |
 | --- | --- |
-| Week 3 Day 01 | The morning that typically needs this topic. Data engineering, labels, and a synthetic sample sit together. Identity and documents sit beside them. The lecture comes first. The lab comes after. This topic stays a lookup. The day's answers stay in the day's files. |
+| Week 3 Day 01 | The morning that typically needs this topic. Data engineering, labels, and a synthetic sample sit together. Identity and documents sit beside them. Open this topic when the morning uses the idea. The day's files stay the lab. This topic stays a lookup. The day's answers stay in the day's files. |
 
 Nearby mornings reuse the idea.
 

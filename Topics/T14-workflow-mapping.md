@@ -299,7 +299,7 @@ Workflow mapping appears after interviews and watched work have produced more th
 
 On arrival, candidate owners are hypotheses and the current path is unmeasured. In discovery, you hold the circulars, watch a desk if access allows, and write the current path with exceptions, workarounds, and owners. Measurement needs a named start, stop, and clock. A person-owned decision stays blocked. The thin slice starts at the real event, follows the allowed current path, and stops at the human decision. Later callers, runbooks, and handover inherit that map, including any workaround that still absorbs a missing deputy.
 
-In this program, Week 1 Day 03 is the morning that typically needs this topic. The lecture and the lab remain the day's procedure. This topic trains the mapping judgment the day assumes. Day questions stay in the day's files.
+In this program, Week 1 Day 03 is the morning that typically needs this topic. The day's chapters remain that day's procedure. This topic trains the mapping judgment the day assumes. Day questions stay in the day's files.
 
 The course rehearsal client is the fictional Al-Waha Health Cluster. Mapping questions on that client are answered from the cluster's documents and from the day's work. This topic leaves those answers in the rehearsal. Healthcare language on that rehearsal stays operational: a clinician owns urgency.
 
@@ -373,7 +373,7 @@ Open this topic when a morning needs the current path, the human owners, or the 
 
 | Day | Why this topic is typically needed |
 | --- | --- |
-| Week 1 Day 03 | The morning asks for a known intake path that stops for a person. Mapping judgment comes first: current path, exceptions, workarounds, owners of urgency or approval, and documented process versus actual practice. The lecture and the lab remain the day's procedure. Day questions stay in the day's files. |
+| Week 1 Day 03 | The morning asks for a known intake path that stops for a person. Mapping judgment comes first: current path, exceptions, workarounds, owners of urgency or approval, and documented process versus actual practice. The day's chapters remain that day's procedure. Day questions stay in the day's files. |
 
 Related mornings that reuse the map: Week 1 Day 01 still treats the current path as unmeasured; Week 1 Day 02 needs a known owner before approach choice; Week 1 Day 04 lets a caller ask for status while writes still wait; Week 2 Day 03 needs the human stop for operator tests; Week 4 Day 05 needs the path the client will actually run. T13 remains the prerequisite for this page.
 

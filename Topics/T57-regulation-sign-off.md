@@ -27,7 +27,7 @@ Regulation is cross-cutting. The FDE Council Professional Capability Framework, 
 
 Course laws stay fictional. Real Saudi public institutions may be mentioned only as background, clearly separated from any case, and never as legal advice. Public materials from SDAIA, NDMO, and published PDPL texts appear in [C02](C02-sdaia-pdpl.md). Official texts prevail. Counsel interprets them. The rehearsal's fictional laws are not real PDPL.
 
-Week 1 asks the cohort to arrive knowing that rules apply from the start. Week 3 asks for a brief with open gates. Week 4 asks for privacy and security gates before go-live. The lecture and the lab carry each day's procedure. This topic carries the transferable sign-off decision.
+Week 1 asks the cohort to arrive knowing that rules apply from the start. Week 3 asks for a brief with open gates. Week 4 asks for privacy and security gates before go-live. The day's chapters carry that day's procedure. This topic carries the transferable sign-off decision.
 
 ## 3. Learning objectives
 
@@ -376,11 +376,11 @@ Open this topic when a morning uses applicable rules, approvers, stage gates, or
 
 | Day | Why this topic is on the map |
 | --- | --- |
-| Week 1 Day 01 | Arrival asks which rules and owners are in force. The lecture and the lab carry that day's procedure. This topic carries the transferable habit: list questions, name approvers, escalate. |
+| Week 1 Day 01 | Arrival asks which rules and owners are in force. The day's chapters carry that day's procedure. This topic carries the transferable habit: list questions, name approvers, escalate. |
 | Week 3 Day 05 | The morning leaves a brief with non-goals and open gates. This topic carries the rule that an open gate stays open until approval is recorded. |
 | Week 4 Day 01 | The morning asks for privacy and security gates. This topic carries sign-off before go-live, and the rule that a risk-tier label does not close a privacy assessment. |
 
-The [course map](course-map.md) lists the other topics those mornings typically need. The lecture comes first. The lab follows. The day's files hold the day's answers.
+The [course map](course-map.md) lists the other topics those mornings typically need. Open this topic when the morning uses the idea. The day's files stay the lab. The day's files hold the day's answers.
 
 Readers who need public background should open [C01](C01-saudi-public-sector.md) and [C02](C02-sdaia-pdpl.md). Those context topics are not legal advice.
 

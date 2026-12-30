@@ -23,7 +23,7 @@ The decision this topic trains has four parts.
 
 A weak engineer treats the sponsor's product sentence as the plan, treats a Friday gathering as a closed gate, and treats a working demo as done. A competent engineer keeps the map, the gate, and the operable path in view at the same time.
 
-The lecture front matter groups the twenty-day rehearsal into a shorter list of movements so the weeks read as one engagement. This topic unpacks that map into twelve, so each decision stays visible. A client may group the work differently. The client's gates still decide when work may proceed.
+The course front matter groups the twenty-day rehearsal into a shorter list of movements so the weeks read as one engagement. This topic unpacks that map into twelve, so each decision stays visible. A client may group the work differently. The client's gates still decide when work may proceed.
 
 ## 2. Why an FDE needs it
 
@@ -256,7 +256,7 @@ Real Saudi public institutions and published guidance may appear as background f
 
 ## 10. Where this appears in an FDE engagement
 
-This topic is the map. Course days are movements on that map. The lecture chapter for a day still comes first. The lab still comes after the lecture. This topic leaves a day's questions for the day's files, and it leaves the gate unnamed until the day's packet names it.
+This topic is the map. Course days are movements on that map. Open this topic when the morning uses the idea. The day's files stay the lab. This topic leaves a day's questions for the day's files, and it leaves the gate unnamed until the day's packet names it.
 
 On the first morning, the work is arrival: hear the ask, unpack jobs, earn least-privilege access, keep secrets and private text out of copies, interview people who live with the work, and stop at the open gate. The questions that morning leaves with you are lifecycle questions. Which movement are you in? Which approval can you honestly occupy? What would a later movement require that you do not yet hold?
 

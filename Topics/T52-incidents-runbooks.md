@@ -27,7 +27,7 @@ After go-live, the builder is still in the room, so memory feels sufficient. Nex
 
 AI incidents have a shape host runbooks often miss. A cache can serve yesterday's circular. A tool can fail while the reply stays fluent. A provider can retire a model the register still names. A drift watch can fire on one language slice. The runbook names those acts. It does not tell the operator to retrain first.
 
-Week 4 asks the cohort to reconstruct an incident and later to hand over. Both mornings need a path the client can run. The lecture and the lab carry each day's procedure. This topic carries the transferable incident and ownership decision.
+Week 4 asks the cohort to reconstruct an incident and later to hand over. Both mornings need a path the client can run. The day's chapters carry that day's procedure. This topic carries the transferable incident and ownership decision.
 
 ## 3. Learning objectives
 
@@ -386,10 +386,10 @@ Open this topic when a morning uses incidents, runbooks, on-call, postmortems, o
 
 | Day | Why this topic is on the map |
 | --- | --- |
-| Week 4 Day 02 | The morning asks the cohort to reconstruct an incident and leave a path the client can run. The lecture and the lab carry that day's procedure. This topic carries the transferable timeline, runbook, and owner. |
+| Week 4 Day 02 | The morning asks the cohort to reconstruct an incident and leave a path the client can run. The day's chapters carry that day's procedure. This topic carries the transferable timeline, runbook, and owner. |
 | Week 4 Day 05 | The morning asks for an operations plan the client can run after the engineer leaves. This topic carries the runbook bar and the rule that "call the builder" is not an operating model. Wider handover sits in [T63](T63-handover.md). |
 
-The [course map](course-map.md) lists the other topics those mornings typically need. The lecture comes first. The lab follows. The day's files hold the day's answers.
+The [course map](course-map.md) lists the other topics those mornings typically need. Open this topic when the morning uses the idea. The day's files stay the lab. The day's files hold the day's answers.
 
 Readers who need the floor should open [T49](T49-observability.md) and [T48](T48-deployment-release.md). Later delivery reading is [T63](T63-handover.md).
 

@@ -2,7 +2,7 @@ export const learnerChapters = [
   {
     id: "overview",
     label: "The rehearsal",
-    line: "From the first morning to a later client.",
+    line: "From the first morning to the last rehearsal day.",
   },
   {
     id: "client",

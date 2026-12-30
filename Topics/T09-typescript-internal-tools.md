@@ -563,7 +563,7 @@ The learner should be able to produce a **page repair note** a later engineer ca
 
 ## 14. Course lookup
 
-Open this topic on **Week 2 Day 03**, when tests that can fail and a finishable journey meet a page or a console. Pair it with [T44](T44-software-testing.md), [T46](T46-usability-acceptance.md), and [T68](T68-operator-interfaces.md). The lecture comes first. The lab follows. The packet holds the day's answers.
+Open this topic on **Week 2 Day 03**, when tests that can fail and a finishable journey meet a page or a console. Pair it with [T44](T44-software-testing.md), [T46](T46-usability-acceptance.md), and [T68](T68-operator-interfaces.md). Open this topic when the morning uses the idea. The day's files stay the lab. The packet holds the day's answers.
 
 ## 15. Review, transfer, and further reading
 

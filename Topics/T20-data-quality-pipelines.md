@@ -410,7 +410,7 @@ Open this topic when a course morning needs pipelines, contracts, schema breaks,
 | Week 2 Day 02 | Feeds, schema pins, ignored extra keys, mart clocks, and the difference between a published figure and a system of record. |
 | Week 3 Day 01 | History extracts, catalog lineage, as-of facts, availability time, and the quality of the files identity and labeling work will trust. |
 
-The lecture comes first. The lab follows. This topic does not contain lab answers.
+Open this topic when the morning uses the idea. The day's files stay the lab. This topic does not contain lab answers.
 
 ## 15. Review, transfer, and further reading
 

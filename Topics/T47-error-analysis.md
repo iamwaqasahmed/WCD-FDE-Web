@@ -367,7 +367,7 @@ The learner should be able to produce an **improvement plan**:
 
 ## 14. Course lookup
 
-Open this topic on Week 3 Day 04 and Day 05, when evaluation and controlled improvement are under load. The [course map](course-map.md) lists those mornings beside [T45](T45-llm-evaluation.md) and requirements. The lecture comes first. The lab comes after. This topic leaves that day's answers in the day's files. It remains useful after every later incident, when production traces become the next set of failures to name.
+Open this topic on Week 3 Day 04 and Day 05, when evaluation and controlled improvement are under load. The [course map](course-map.md) lists those mornings beside [T45](T45-llm-evaluation.md) and requirements. Open this topic when the morning uses the idea. The day's files stay the lab. This topic leaves that day's answers in the day's files. It remains useful after every later incident, when production traces become the next set of failures to name.
 
 ## 15. Review, transfer, and further reading
 

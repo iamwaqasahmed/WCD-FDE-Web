@@ -307,7 +307,7 @@ A second, smaller piece of evidence is a **boundary card** for one interface: fa
 
 Open this topic when a morning uses system boundaries, connectors, vendor APIs, file drops beside live services, or a diagnosis that sits between two owners.
 
-The [course map](course-map.md) places neighboring integration topics on **Week 2 Day 01** and **Week 2 Day 02**, beside [T08](T08-http-api-contracts.md), [T40](T40-events-idempotency.md), [T41](T41-legacy-feeds.md), and [T42](T42-identity-sso.md). **Week 4 Day 05** returns to connections at handover, beside [T41](T41-legacy-feeds.md) and [T63](T63-handover.md). The lecture comes first. The lab comes after. This topic leaves that day's answers in the day's files.
+The [course map](course-map.md) places neighboring integration topics on **Week 2 Day 01** and **Week 2 Day 02**, beside [T08](T08-http-api-contracts.md), [T40](T40-events-idempotency.md), [T41](T41-legacy-feeds.md), and [T42](T42-identity-sso.md). **Week 4 Day 05** returns to connections at handover, beside [T41](T41-legacy-feeds.md) and [T63](T63-handover.md). Open this topic when the morning uses the idea. The day's files stay the lab. This topic leaves that day's answers in the day's files.
 
 Return here when the question is which path to take, which promise the interface can confirm, and which side of the boundary failed.
 

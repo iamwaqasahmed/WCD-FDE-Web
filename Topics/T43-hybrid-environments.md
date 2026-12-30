@@ -314,7 +314,7 @@ A second, smaller piece of evidence is a **copy card** for one confidential fiel
 
 Open this topic when a morning uses zones, residency, private cloud, air-gap, embeddings as copies, or a public model beside private files.
 
-The [course map](course-map.md) lists **Week 1 Day 01** as a morning that typically needs this topic, beside arrival and regulation, and **Week 3 Day 02** beside adaptation residency and cost. Deploy and deletion later reuse the map. The lecture comes first. The lab comes after. This topic leaves that day's answers in the day's files.
+The [course map](course-map.md) lists **Week 1 Day 01** as a morning that typically needs this topic, beside arrival and regulation, and **Week 3 Day 02** beside adaptation residency and cost. Deploy and deletion later reuse the map. Open this topic when the morning uses the idea. The day's files stay the lab. This topic leaves that day's answers in the day's files.
 
 Return here when a vendor default, a new copy, or a restricted site is the thing to get right.
 

@@ -1,11 +1,10 @@
 import Link from "next/link";
-import { cardsPath, simulationPath, storyPath, topicsPath, type SiteSection } from "@/content/routes";
+import { simulationPath, storyPath, topicsPath, type SiteSection } from "@/content/routes";
 
 const links = [
+  { id: "rehearsal", href: simulationPath, label: "Simulated Rehearsal", short: "Rehearsal" },
   { id: "topics", href: topicsPath, label: "Topics", short: "Topics" },
   { id: "story", href: storyPath, label: "Story", short: "Story" },
-  { id: "rehearsal", href: simulationPath, label: "Simulated Rehearsal", short: "Rehearsal" },
-  { id: "cards", href: cardsPath, label: "Cards", short: "Cards" },
 ] as const;
 
 export function SiteLinks({
@@ -22,7 +21,9 @@ export function SiteLinks({
         ? "story"
         : current === "simulation" || current === "course"
           ? "rehearsal"
-          : current;
+          : current === "cards"
+            ? "topics"
+            : current;
   return (
     <nav className={`flex min-w-0 items-center gap-0.5 text-sm font-medium ${className}`} aria-label="Site">
       {links.map((link) => (

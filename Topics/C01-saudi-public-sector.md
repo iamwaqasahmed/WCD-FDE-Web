@@ -163,7 +163,7 @@ Bilingual service is an operating constraint when the service requires Arabic an
 
 Working calendars change the window. Ramadan hours, civil-service calendars, and local holidays can move a contact-center peak. The FDE names the calendar the floor actually uses. A staffing plan copied from a different month is a claim.
 
-The rehearsal client is fictional. Real institutions appear here only as background. A later client will be real clients. Discovery still restarts. [C06](C06-real-client-discovery.md).
+The rehearsal client is fictional. Real institutions appear here only as background. Discovery still restarts on a later client. [C06](C06-real-client-discovery.md).
 
 Escalate legal, classification, and transfer questions to the client's counsel and DPO. A blog is not a ruling. [C02](C02-sdaia-pdpl.md). Public digital-government language does not erase a phone-only user. Name the channels this service actually runs. Confirm accessibility rules with the client rather than interpreting a policy page as a ruling. An internal FDE still follows the entity's classification and sharing rules. The context note keeps those sentences in the background column until the client's in-force procedure is named. Confirm the official page date. Do not freeze a remembered figure. A sponsor quotation of a national program stays background until the local job, the users, and the in-force procedure are named.
 

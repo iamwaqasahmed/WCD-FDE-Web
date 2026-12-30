@@ -15,7 +15,7 @@ export function useRuntime(): RuntimeState | null {
     void fetch("/api/runtime")
       .then((response) => response.json())
       .then((body: RuntimeState) => setRuntime(body))
-      .catch(() => setRuntime({ hosted: true, checksAvailable: false, pythonVersion: null }));
+      .catch(() => setRuntime({ hosted: false, checksAvailable: false, pythonVersion: null }));
   }, []);
 
   return runtime;

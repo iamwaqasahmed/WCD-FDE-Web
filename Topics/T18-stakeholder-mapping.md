@@ -359,7 +359,7 @@ A thin first-morning map is acceptable. An empty seat written as "unnamed," with
 
 ## 14. Course lookup
 
-Open this topic on **Week 1 Day 01**, when arrival asks you to hear the ask, name users as people, earn access, and interview people who live with the work. The lecture chapter comes first. The lab comes after the lecture. This topic does not unlock the day and does not contain lab answers.
+Open this topic on **Week 1 Day 01**, when arrival asks you to hear the ask, name users as people, earn access, and interview people who live with the work. Open this topic when the morning uses the idea. The day's files stay the lab. This topic does not unlock the day and does not contain lab answers.
 
 The same seats return later. Week 1 Day 02 asks who owns a clock and which decision is blocked. Week 2 asks who owns an interface and a sign-in path. Week 3 asks who owns a data set and a guideline in force. Week 4 asks who owns a grant, a vendor clock, a go-live approval, and an operating row. A later client is a different client. The six seats remain.
 

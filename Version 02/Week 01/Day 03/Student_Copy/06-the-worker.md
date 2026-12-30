@@ -12,13 +12,13 @@ A coding assistant may see the scripts. It may not see [intake.jsonl](packet/rel
 
 The check names the case. It does not name the due date, the clause, or the state that would fit. These are the misses. You repair the work copies until those misses stop.
 
-- The starter calendar counts Monday through Friday and ignores the calendar file. Friday and Saturday are the weekend. The holidays are the dates in the calendar file. The day of `referral.submitted` counts when it is a working day.
-- The starter books, and it treats a queued reply as a booking. The policy says not to book. `h-ain` has no slot API, so that hold stays `none`.
-- A repeated event id opens a second approval. Skip an event id you have already seen. One referral keeps one approval id.
-- The starter keeps the last letter in file order. Keep the higher sequence. Start the clock from the lowest sequence.
-- The starter picks the highest criteria version. Pick the document whose status is in force.
-- The starter never flags a duplicate. An open row with the same patient and specialty is flagged. The referral still waits for a coordinator, and it is not booked.
-- The starter ignores finish. A compensate fault releases the hold. A retry fault is tried the policy's count of times, then recorded as a dead letter and not applied.
+- The starter calendar ignores the calendar file. Read the weekend and the holidays from that file.
+- The starter books, and it treats a queued reply as a booking. The policy says what this workflow may do.
+- A repeated event id opens a second approval. One referral keeps one approval.
+- The starter keeps the last letter in file order. Sequence decides which letter stays, and when the clock starts.
+- The starter picks the highest criteria version. Status decides which document is in force.
+- The starter never flags a duplicate. Open referrals are in today's pack.
+- The starter ignores finish. Faults in today's pack say what a compensate or a retry must do.
 
 ## Repair the two files
 

@@ -15,7 +15,7 @@ Unlike a conventional classroom-based bootcamp, the program is structured around
 
 - Weeks 1–4: Participants complete an end-to-end government AI implementation case study.
 
-- Weeks 5–6: Participants work in teams on a real client or government-sponsored project using the Forward Deployed Engineering model.
+- Weeks 5–6: The classroom program describes a later team project. The self-paced site does not deliver those weeks.
 
 The proposed program will train 100 government employees across four cohorts, with approximately 25 participants per classroom. The small-cohort model will provide sufficient access to instructors, technical mentors, project supervisors, and client stakeholders.
 
@@ -446,7 +446,7 @@ Week 4     ● Implement AI security controls, guardrails,       enterprise AI s
 
 Phase 2 – Forward Deployed Engineering Capstone Project
 
-Stage 3. Real Client Project (Weeks 5–6)
+Stage 3. Later classroom project (not delivered on this site)
 
 Objective: Apply the complete Forward Deployed Engineering lifecycle by delivering an AI
 proof of concept for a real government or enterprise client.

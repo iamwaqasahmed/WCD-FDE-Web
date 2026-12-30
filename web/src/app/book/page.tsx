@@ -1,5 +1,13 @@
-import { redirect } from "next/navigation";
+import { MovedPage } from "@/components/course/MovedPage";
 
-export default function BookRedirect() {
-  redirect("/story");
+export default function BookMovedPage() {
+  return (
+    <MovedPage
+      current="story"
+      title="The Story is Live Before Ramadan"
+      body="The old Book address now opens Story. Story is optional reading. The course is the Simulated Rehearsal."
+      href="/story"
+      label="Open Story"
+    />
+  );
 }

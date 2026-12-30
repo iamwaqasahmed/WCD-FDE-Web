@@ -344,7 +344,7 @@ A second, smaller piece of evidence is a **duplicate drill record**: the same id
 
 Open this topic when a morning uses events, webhooks, polls, nightly files, retries, duplicates, or replay.
 
-The [course map](course-map.md) lists **Week 1 Day 03** as a morning that typically needs this topic, beside [T19](T19-systems-of-record.md) and [T65](T65-durable-orchestration.md), and **Week 2 Day 02** beside feeds and systems of record. **Week 4 Day 05** returns to connections at handover. The lecture comes first. The lab comes after. This topic leaves that day's answers in the day's files.
+The [course map](course-map.md) lists **Week 1 Day 03** as a morning that typically needs this topic, beside [T19](T19-systems-of-record.md) and [T65](T65-durable-orchestration.md), and **Week 2 Day 02** beside feeds and systems of record. **Week 4 Day 05** returns to connections at handover. Open this topic when the morning uses the idea. The day's files stay the lab. This topic leaves that day's answers in the day's files.
 
 Return here when a second delivery, a replay, or a missed file is the thing to get right.
 

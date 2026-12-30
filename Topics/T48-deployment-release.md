@@ -42,7 +42,7 @@ Four pressures make the topic load-bearing.
 
 **Zone.** The private-cloud URL is the target when the client's rule keeps private fields in that zone. A public model is not the deploy zone for private data. A healthy endpoint on a private hostname still fails the rule if the serving path still calls a public model with a private field.
 
-Week 2 asks the cohort to deploy. Week 4 asks the cohort to hold a live desk while a batch runs. Both mornings need a named, probed, hashed service. The lecture and the lab carry each day's procedure. This topic carries the transferable release decision.
+Week 2 asks the cohort to deploy. Week 4 asks the cohort to hold a live desk while a batch runs. Both mornings need a named, probed, hashed service. The day's chapters carry that day's procedure. This topic carries the transferable release decision.
 
 ## 3. Learning objectives
 
@@ -386,10 +386,10 @@ Open this topic when a morning uses deployment, serving identity, probes, secret
 
 | Day | Why this topic is on the map |
 | --- | --- |
-| Week 2 Day 04 | The morning asks for a named, probed, hashed service the client can operate. The lecture and the lab carry that day's deploy procedure. This topic carries the transferable release decision: artifact, hash, probe, secrets, smoke, and rollback. |
+| Week 2 Day 04 | The morning asks for a named, probed, hashed service the client can operate. The day's chapters carry that day's deploy procedure. This topic carries the transferable release decision: artifact, hash, probe, secrets, smoke, and rollback. |
 | Week 4 Day 03 | The morning asks the live desk to hold while a batch runs. That question assumes a named serving identity and a probe that already reports the hash. Capacity and quota sit in [T51](T51-cost-capacity.md) and [T66](T66-model-serving.md). |
 
-The [course map](course-map.md) lists the other topics those mornings typically need. The lecture comes first. The lab follows. The day's files hold the day's answers.
+The [course map](course-map.md) lists the other topics those mornings typically need. Open this topic when the morning uses the idea. The day's files stay the lab. The day's files hold the day's answers.
 
 Readers who need the floor should open [T11](T11-cloud-containers-cicd.md). Later operations reading is [T49](T49-observability.md), [T50](T50-reliability-failover.md), and [T52](T52-incidents-runbooks.md).
 

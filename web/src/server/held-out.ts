@@ -1,0 +1,36 @@
+const PACK_RUN = new Set([
+  "events",
+  "agent",
+  "trajectory",
+  "auth",
+  "journey",
+  "tests",
+  "ux",
+  "deploy",
+  "identity",
+  "labels",
+  "synthetic",
+  "model",
+  "lora",
+  "rag",
+  "hybrid",
+  "acl",
+  "eval",
+  "judge",
+  "redteam",
+  "privacy",
+  "access",
+  "fair",
+  "incident",
+  "cache",
+  "slo",
+  "surge",
+  "integrate",
+  "ops",
+  "individual",
+  "interview",
+]);
+
+export function isHeldOutCheck(which: string): boolean {
+  return PACK_RUN.has(which);
+}

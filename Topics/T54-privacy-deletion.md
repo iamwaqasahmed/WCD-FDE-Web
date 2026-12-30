@@ -33,7 +33,7 @@ Government and regulated clients often keep sensitive data in a private cloud. L
 
 Course laws in the rehearsal are fictional. Real PDPL or other law is background. Public Saudi materials on personal-data protection appear in [C02](C02-sdaia-pdpl.md). The FDE follows the client's DPO. The FDE does not invent a transfer ruling from memory.
 
-Week 3 asks for synthetic samples and classification. Week 4 asks for deletion across stores, a DPIA that matches the architecture, and a clock read from the notice. The lecture and the lab carry each day's procedure. This topic carries the transferable privacy decision.
+Week 3 asks for synthetic samples and classification. Week 4 asks for deletion across stores, a DPIA that matches the architecture, and a clock read from the notice. The day's chapters carry that day's procedure. This topic carries the transferable privacy decision.
 
 ## 3. Learning objectives
 
@@ -384,10 +384,10 @@ Open this topic when a morning uses classification, minimization, deletion, DPIA
 
 | Day | Why this topic is on the map |
 | --- | --- |
-| Week 3 Day 01 | The morning asks for classification and synthetic samples. The lecture and the lab carry that day's procedure. This topic carries the transferable scan and minimization rules. |
+| Week 3 Day 01 | The morning asks for classification and synthetic samples. The day's chapters carry that day's procedure. This topic carries the transferable scan and minimization rules. |
 | Week 4 Day 01 | The morning asks for deletion across stores, a DPIA that matches the architecture, and a clock read from the notice. This topic carries the transferable privacy decision. Guardrails sit in [T53](T53-ai-security.md). Sign-off sits in [T57](T57-regulation-sign-off.md). |
 
-The [course map](course-map.md) lists the other topics those mornings typically need. The lecture comes first. The lab follows. The day's files hold the day's answers.
+The [course map](course-map.md) lists the other topics those mornings typically need. Open this topic when the morning uses the idea. The day's files stay the lab. The day's files hold the day's answers.
 
 Readers who need public Saudi background should open [C02](C02-sdaia-pdpl.md). That context topic is not legal advice.
 

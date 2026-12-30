@@ -6,8 +6,9 @@ import { findLesson, isUnlocked, lessons, nextLessonId } from "@/content/lessons
 import type { CatalogLesson, LessonManifest, LessonPayload, StepOutline } from "@/content/types";
 import { assessmentCheckEnv, ensureAssessmentRelease } from "./assessment";
 import { checkPassed } from "./check-pass";
+import { isHeldOutCheck } from "./held-out";
 import { hostedReadOnly } from "./hosted";
-import { lessonIdFromRel } from "./lesson-path";
+import { lessonIdFromAbs } from "./lesson-path";
 import { studentCourseText } from "./instructor-copy";
 import { isWorkPath } from "./ids";
 import { clearPass, hasPassed, passedIds, writePass } from "./pass-store";
@@ -85,25 +86,38 @@ export async function gradeLesson(userId: string, id: string) {
   if ("status" in lesson) return lesson;
   const work = await materializeWork(userId, id, lesson.module, lesson.lesson);
   const release = releaseId(lesson);
-  const prepared = await ensureAssessmentRelease(release);
-  if (!prepared.ok) {
-    return { ok: false, results: [{ which: "assessment", release, code: 1, output: prepared.output.trim() }] };
-  }
   const results = [];
   for (const check of lesson.checks) {
-    const result = await runCheck(
-      check.which,
-      work,
-      check.release ?? release,
-      "assessment",
-      assessmentCheckEnv(),
-    );
+    const result = await runCheck(check.which, work, check.release ?? release, "practice");
     results.push({
       which: check.which,
       release: check.release ?? "",
       code: result.code,
       output: result.output.trim(),
     });
+  }
+  const heldOut = lesson.checks.filter((check) => isHeldOutCheck(check.which));
+  if (heldOut.length && results.every((result) => checkPassed(result.code, result.output))) {
+    const prepared = await ensureAssessmentRelease(release);
+    if (!prepared.ok) {
+      results.push({ which: "assessment", release, code: 1, output: prepared.output.trim() });
+    } else {
+      for (const check of heldOut) {
+        const result = await runCheck(
+          check.which,
+          work,
+          check.release ?? release,
+          "assessment",
+          assessmentCheckEnv(),
+        );
+        results.push({
+          which: `${check.which}-assessment`,
+          release: check.release ?? "",
+          code: result.code,
+          output: result.output.trim(),
+        });
+      }
+    }
   }
   const ok = results.every((result) => checkPassed(result.code, result.output));
   if (ok) await writePass(userId, id, results.map((result) => result.output));
@@ -174,7 +188,7 @@ export async function readAllowed(
 ): Promise<{ text: string } | { error: string; status: number }> {
   const abs = resolveRepoPath(rel);
   if (!abs || !isStudentReadable(abs)) return { error: "That file stays closed.", status: 403 };
-  const lessonId = lessonIdFromRel(rel);
+  const lessonId = lessonIdFromAbs(abs);
   if (lessonId && !isUnlocked(lessonId, await passedIds(userId))) {
     return { error: "That day stays closed until the previous day's checks pass.", status: 403 };
   }

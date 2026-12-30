@@ -35,4 +35,4 @@ To run the whole local stack in Docker:
 docker compose up --build
 ```
 
-That image is a convenience for the local site. Bookworm's default `python3` is 3.11, and the image still starts `next dev`. Use a local Python 3.12 install when you need the checks. Vercel does not run that Docker image, and it does not ship a hosted grader. Deploy the Next.js app on Vercel, with `DATABASE_URL`, `BETTER_AUTH_SECRET`, and `BETTER_AUTH_URL` set.
+That image is a convenience for the local site. It ships Python 3.12 and still starts `next dev`. Vercel does not run that Docker image, and it does not ship a hosted grader. Deploy the Next.js app on Vercel, with `DATABASE_URL`, `BETTER_AUTH_SECRET`, and `BETTER_AUTH_URL` set.

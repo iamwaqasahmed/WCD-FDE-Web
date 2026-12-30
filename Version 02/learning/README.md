@@ -26,7 +26,7 @@ When a day is done, its finish chapter names the next folder. Open that folder's
 | Solution comparison | Opens on the site only after that day's checks pass |
 | Solution `work/` | One finished example. Do not start there |
 
-If you are working alone, the solution folder is already on disk. Leave it closed until that day's finish chapter says the checks have passed. Then open the solution README, not its `work/` folder. Read the solution chapters in order. The trainer chapter at the end is optional.
+Working alone, leave any solution folder closed until that day's checks pass. The site opens a comparison after that pass. Do not start from a finished work folder.
 
 The [concept index](concept-index.md) is a lookup. Open it when a word from an earlier day comes back. It is not the next chapter. [Review questions](review.md) are optional. Nothing on that page is filed. The checks do not read it.
 

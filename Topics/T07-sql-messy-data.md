@@ -435,7 +435,7 @@ Related mornings that reuse the habit, without making this topic a substitute fo
 - Week 2 Day 05, when a site drops a nightly file.
 - Week 3 Day 01, when one person is stored as more than one row.
 
-The [course map](course-map.md) lists every topic a day typically needs. The lecture chapter remains the day-tied theory. The lab remains the day's work. Lab commands, check strings, and rehearsal-client answers stay in the day's files.
+The [course map](course-map.md) lists every topic a day typically needs. The day's chapters remain the day-tied procedure. The lab remains the day's work. Lab commands, check strings, and rehearsal-client answers stay in the day's files.
 
 ## 15. Review, transfer, and further reading
 

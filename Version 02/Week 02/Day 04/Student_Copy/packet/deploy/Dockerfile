@@ -7,4 +7,4 @@ WORKDIR /app
 COPY app/ /app/
 EXPOSE 8080
 USER root
-CMD ["python", "app.py"]
+CMD ["python", "health.py"]

@@ -25,7 +25,7 @@ An average score can hide a broken path for one district or one language. Users 
 
 NIST AI RMF treats trustworthy AI as including validity, safety, security, accountability, transparency, explainability, privacy, and fairness with harmful bias managed. See https://www.nist.gov/itl/ai-risk-management-framework. NIST SP 1270 discusses bias in AI. See https://www.nist.gov/publications/towards-standard-identifying-and-managing-bias-artificial-intelligence. WHO has published ethics and governance guidance for health AI as background. See https://www.who.int/publications/i/item/9789240029200. Those pages are background. The client's rule and the accountable professional remain in force. This topic is not legal advice.
 
-Week 3 asks for evaluation. Week 4 asks for fairness slices and accountability beside privacy and guardrails. The lecture and the lab carry each day's procedure. This topic carries the transferable responsible-AI decision.
+Week 3 asks for evaluation. Week 4 asks for fairness slices and accountability beside privacy and guardrails. The day's chapters carry that day's procedure. This topic carries the transferable responsible-AI decision.
 
 ## 3. Learning objectives
 
@@ -359,10 +359,10 @@ Open this topic when a morning uses fairness slices, disclosure, accountability,
 
 | Day | Why this topic is on the map |
 | --- | --- |
-| Week 3 Day 04 | The morning asks for evaluation. The lecture and the lab carry that day's procedure. This topic carries the transferable slice rule: an average can hide a broken path. |
+| Week 3 Day 04 | The morning asks for evaluation. The day's chapters carry that day's procedure. This topic carries the transferable slice rule: an average can hide a broken path. |
 | Week 4 Day 01 | The morning asks for fairness slices beside guardrails and privacy. This topic carries the owner, the disclosure, and the rule that high-stakes decisions stay with a person. |
 
-The [course map](course-map.md) lists the other topics those mornings typically need. The lecture comes first. The lab follows. The day's files hold the day's answers.
+The [course map](course-map.md) lists the other topics those mornings typically need. Open this topic when the morning uses the idea. The day's files stay the lab. The day's files hold the day's answers.
 
 Readers who need the floor should open [T45](T45-llm-evaluation.md) and [T38](T38-human-in-the-loop.md). Sign-off and disclosure rules sit in [T57](T57-regulation-sign-off.md).
 

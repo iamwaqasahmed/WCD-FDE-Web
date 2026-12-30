@@ -67,7 +67,7 @@ WORKDIR /app
 COPY app/ /app/
 EXPOSE 8080
 USER root
-CMD ["python", "app.py"]
+CMD ["python", "health.py"]
 ```
 
 4. [log.json](packet/release/fixtures/log.json). Open it. Do not copy it into `work/`. Do not paste it into a prompt. The filled admission removes an id from a line it is given. It does not read this file itself. The check reads the file from the built pack.
@@ -222,7 +222,7 @@ WORKDIR /app
 COPY app/ /app/
 EXPOSE 8080
 USER 1000
-CMD ["python", "app.py"]
+CMD ["python", "health.py"]
 ```
 
 Read the file back. You should see `USER 1000`. You should not see `USER root`. The comment still says the shell ends on root. That comment describes the packet file. The last `USER` line in this work file is `1000`.

@@ -43,7 +43,7 @@ export function GradeRecord() {
 
       <RecordSection id="site" title="How this site runs it">
         <RecordText>
-          The site reads Version 02. It does not keep a second copy of the chapters. Week 1 Day 1 is Arrival. Each later day stays locked until the previous day&apos;s checks pass. The Check step runs only the commands named for that day, always with <code>--profile practice</code>, against the learner&apos;s work folder. Python 3.12 or newer has to be on the path. Until Day 1&apos;s setup has built <code>rel-w1d1</code>, a check says to build that release first.
+          The site reads Version 02. It does not keep a second copy of the chapters. Week 1 Day 1 is Arrival. Each later day stays locked until the previous day&apos;s checks pass. The Check step runs the commands named for that day against the learner&apos;s work folder. Practice is the learning world. After those checks pass, a held-out assessment profile grades the runnable work. Python 3.12 or newer has to be on the path. Until Day 1&apos;s setup has built <code>rel-w1d1</code>, a check says to build that release first.
         </RecordText>
         <RecordText>
           The solution for a day opens in the site only after that pass is recorded in <code>web/.progress/</code>. That folder is local. The learner starts the next morning from their own work folder. Coding assistants are allowed. Patient data, secrets, and unpublished cluster documents stay out of their prompts. That rule is <code>pol-assistant-use</code>, and Day 1 refuses the pack if the starter&apos;s copy of it disagrees with the corpus.

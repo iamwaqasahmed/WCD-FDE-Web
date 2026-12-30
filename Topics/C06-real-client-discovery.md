@@ -18,7 +18,7 @@ What evidence would change the decision. A floor observation that changes the pr
 
 What weak work looks like. A city-wide assistant promised in two weeks. No user validation. A readout that tours the demo and asks for nothing.
 
-The syllabus Phase Two is a real client. The rehearsal is practice. The real client will not have the rehearsal's files.
+This topic is optional transfer reading. The rehearsal is practice. A later real client, if one exists, will not have the rehearsal's files. This product does not assign that client.
 
 ## 2. Why an FDE needs it
 

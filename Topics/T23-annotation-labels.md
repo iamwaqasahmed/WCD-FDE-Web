@@ -338,7 +338,7 @@ Open this topic when a morning needs labels, a guideline version, adjudication, 
 
 | Day | Why this topic is on the map |
 | --- | --- |
-| Week 3 Day 01 | The morning that typically needs this topic. Identity, labels under the guideline in force, and a sample sit on the same data day. The lecture comes first. The lab comes after. This topic leaves the lab to the student copy. |
+| Week 3 Day 01 | The morning that typically needs this topic. Identity, labels under the guideline in force, and a sample sit on the same data day. Open this topic when the morning uses the idea. The day's files stay the lab. This topic leaves the lab to the student copy. |
 
 Later mornings often reuse the same decision. Week 3 Day 02 may adapt a model to form that labels already carry. Week 3 Day 04 and Week 3 Day 05 score and inspect errors against a labeled set. Those days still need the guideline version, the writer type, and the agreement evidence this topic teaches. Open the [course map](course-map.md) for the full day list. Topics stay open for the whole course and leave lab answers in the day's files.
 

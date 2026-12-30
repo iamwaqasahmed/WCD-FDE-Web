@@ -11,12 +11,19 @@ const cache: { value: PythonBin | null | undefined } = { value: undefined };
 function candidates(): { command: string; prefix: string[] }[] {
   const listed: { command: string; prefix: string[] }[] = [];
   if (process.env.PYTHON_BIN) listed.push({ command: process.env.PYTHON_BIN, prefix: [] });
-  listed.push(
-    { command: "python", prefix: [] },
-    { command: "py", prefix: ["-3.12"] },
-    { command: "py", prefix: [] },
-    { command: "python3", prefix: [] },
-  );
+  if (process.platform === "win32") {
+    listed.push(
+      { command: "py", prefix: ["-3.12"] },
+      { command: "python", prefix: [] },
+      { command: "py", prefix: [] },
+      { command: "python3", prefix: [] },
+    );
+  } else {
+    listed.push(
+      { command: "python3", prefix: [] },
+      { command: "python", prefix: [] },
+    );
+  }
   return listed;
 }
 

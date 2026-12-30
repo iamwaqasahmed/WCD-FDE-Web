@@ -379,7 +379,7 @@ Open this topic when a morning asks you to hear a proposed solution, name the re
 | Week 1 Day 01 | Arrival. Hear the ask. Treat the sponsor sentence as a hypothesis. Unpack jobs. Keep claims marked as claims. The observed problem is still forming. Construction waits. |
 | Week 1 Day 02 | Measurement and choice. Named problems and leaders' figures arrive. Write the observed problem beside the stated request. Score value, feasibility, data, and harm. Rank without copying the sponsor sentence. |
 
-The lecture chapter for the day still comes first. The lab still comes after the lecture. This topic does not unlock a day, and it does not contain that day's answers.
+Open this topic when the morning uses the idea. The day's files stay the lab. This topic does not unlock a day, and it does not contain that day's answers.
 
 Related lookup after those mornings: [T16](T16-baselines-measurement.md), [T14](T14-workflow-mapping.md), [T17](T17-scoping-sow.md), [T56](T56-responsible-ai.md), and [T57](T57-regulation-sign-off.md).
 

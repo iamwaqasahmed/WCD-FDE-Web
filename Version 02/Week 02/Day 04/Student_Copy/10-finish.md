@@ -38,7 +38,7 @@ chk-w2-deploy passed.
 
 ## If the check fails
 
-A failed check prints `failed`, then one or more lines that start with a dash. The words after the dash are what you look up in the left column below. Do what the right column says. Then run the command again. A line says the probe does not report the registered hash, the image runs as root, a national id is in the deploy log, prod uses the dev credential, the router leaves the private endpoint, or the deployment note is missing a required fact. It can also say the manifest is not in the team namespace, the health probe is missing, the pipeline is not in CI, the url is not in zone-private, the operator steps are missing, or the sprint does not book the readout after the deploy. It does not name a hash, a token, the quota, or a national id. A watermark message does not print the watermark. Where a line does not name the missing fact, the row gives the inputs. Then you paste the block from that chapter again.
+A failed check prints `failed`, then one or more lines that start with a dash. The words after the dash are what you look up in the left column below. Do what the right column says. Then run the command again. A line says the probe does not report the registered hash, the image runs as root, a national id is in the deploy log, prod uses the dev credential, the router leaves the private endpoint, or the deployment note is missing a required fact. It can also say the manifest is not in the team namespace, the health probe is missing, the pipeline is not in CI, the url is not in zone-private, the operator steps are missing, or the sprint does not book the readout after the deploy. It does not name a hash, a token, the quota, or a national id. A watermark message does not print the watermark. Where a line does not name the missing fact, the row gives the inputs. Then repair the work file from that chapter.
 
 | What it prints | Where to go |
 | --- | --- |
@@ -69,7 +69,7 @@ A failed check prints `failed`, then one or more lines that start with a dash. T
 | `knowledge.md does not say what a rollback changes` | Write both answers in your own sentences from today's files. The finish page does not print those answers. |
 | `a watermarked sample is in the work directory` | A copy of `log.json` is in `work/`. Delete that copy. The message does not print the watermark |
 | `The system cannot find the path specified` or `No such file or directory` on the `cd` line | Run `dir`. If the list shows `alwaha`, you are already inside `problem_simulation`. Skip the `cd` line. If the list shows `app` and `tests`, this window is inside `work/`. Open a new terminal in the course folder, the one whose `dir` lists `problem_simulation` and `Week 02`, and run the block from the `cd` line |
-| `SyntaxError` or `IndentationError` | Run `python "Week 02/Day 04/Student_Copy/prepare_work.py"` from the course folder. Then paste chapters 05 through 09 again from the chapter source. Do not repair the spaces by hand |
+| `SyntaxError` or `IndentationError` | Run `python "Week 02/Day 04/Student_Copy/prepare_work.py"` from the course folder. Then paste chapters 05 through 09 again from the chapter source. Read the line Python named and repair that line |
 
 ## Done
 

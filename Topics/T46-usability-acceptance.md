@@ -319,7 +319,7 @@ A second, smaller piece of evidence is a **task card** for the short status path
 
 Open this topic when a morning uses usability tasks, accessibility, UAT, caregiver paths, phone paths, or operator finish.
 
-The [course map](course-map.md) lists **Week 2 Day 03** as the morning that typically needs this topic, beside [T44](T44-software-testing.md) and [T68](T68-operator-interfaces.md). **Week 4 Day 05** returns at adoption and handover. The lecture comes first. The lab comes after. This topic leaves that day's answers in the day's files.
+The [course map](course-map.md) lists **Week 2 Day 03** as the morning that typically needs this topic, beside [T44](T44-software-testing.md) and [T68](T68-operator-interfaces.md). **Week 4 Day 05** returns at adoption and handover. Open this topic when the morning uses the idea. The day's files stay the lab. This topic leaves that day's answers in the day's files.
 
 Return here when a demo tour, a hidden status, or an unfinished caregiver journey is the thing to get right.
 
